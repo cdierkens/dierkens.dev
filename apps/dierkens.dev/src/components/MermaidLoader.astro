@@ -1,0 +1,17 @@
+<script>
+  async function renderMermaid() {
+    if (!document.querySelector("pre.mermaid")) return;
+    const { default: mermaid } = await import("mermaid");
+    mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+    await mermaid.run({ querySelector: "pre.mermaid" });
+  }
+  renderMermaid();
+</script>
+
+<style is:global>
+  pre.mermaid {
+    background: transparent;
+    display: flex;
+    justify-content: center;
+  }
+</style>

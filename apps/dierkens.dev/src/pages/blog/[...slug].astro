@@ -7,12 +7,17 @@ const pages = await getCollection("blog");
 
 const { slug } = Astro.params;
 const page = pages.find((page) => page.slug === slug);
-if (!page || !isPublishedBlog(page, new Date())) {
+// Drafts are previewable in `astro dev` only.
+if (!page || (!import.meta.env.DEV && !isPublishedBlog(page, new Date()))) {
   return Astro.redirect("/404");
 }
 const { Content, remarkPluginFrontmatter } = await page.render();
 ---
 
-<BlogPost readingTime={remarkPluginFrontmatter.readingTime} {...page.data}>
+<BlogPost
+  readingTime={remarkPluginFrontmatter.readingTime}
+  {...page.data}
+  published={page.data.published ?? page.data.created}
+>
   <Content />
 </BlogPost>

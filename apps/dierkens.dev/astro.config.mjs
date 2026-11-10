@@ -7,6 +7,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
 
 import cloudflare from "@astrojs/cloudflare";
+import { remarkMermaid } from "./astro-plugins/remark-mermaid.mjs";
 import { remarkReadingTime } from "./astro-plugins/remark-reading-time.mjs";
 
 // https://astro.build/config
@@ -17,6 +18,6 @@ export default defineConfig({
   output: "server",
   adapter: cloudflare(),
   markdown: {
-    remarkPlugins: [remarkReadingTime],
+    remarkPlugins: [remarkReadingTime, remarkMermaid],
   },
 });

@@ -6,6 +6,7 @@ import FormattedDate from "../components/FormattedDate.astro";
 import Header from "../components/Header.astro";
 import Html from "../components/Html.astro";
 import Main from "../components/Main.astro";
+import MermaidLoader from "../components/MermaidLoader.astro";
 import type { PublishedBlog } from "../components/blog.lib";
 import { SITE_TITLE } from "../consts";
 
@@ -66,5 +67,6 @@ const { title, description, published, hero, updated, readingTime } =
       </article>
     </Main>
     <Footer />
+    <MermaidLoader />
   </Body>
 </Html>
