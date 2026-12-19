@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/discoveries/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "discovery-goal-fit",
+      "status": "pass",
+      "evidence": "All four candidates target the stated goal of more interviews for staff or senior backend/platform roles through the public hiring surface. No repo AGENTS.md exists. Git status shows only untracked IDEAS.md and docs/ (discovery and reports), with no site code, branch, commit, or tracker changes."
+    },
+    {
+      "id": "discovery-evidence",
+      "status": "fail",
+      "evidence": "All cited files, commits, and build output resolve: about.astro metrics and BlogPost layout, index.astro 17/9 years text, SocialLinks (Bluesky/GitHub only), consts generic description, five posts with four published and options-object-pattern unpublished, tags in config and four posts, astro.config site example.com, BaseHead canonical and placeholder image, dist/sitemap-0.xml example.com URLs, pulumi hero placeholder, spanilla 0.1.0-rc.14 with tests, and commits d76a812, e98c843, 304226b, a94a8c7, 878037a, b1a181c. Exception: the d76a812 summary claims About and Home both gained Rise (see F2)."
+    },
+    {
+      "id": "discovery-duplicates",
+      "status": "pass",
+      "evidence": "Read-only GitHub check: open issue #2 is Automatic light/dark mode and unrelated; closed issues #3 (link previews) and #5 (reading time) are covered by commits e98c843 and 304226b cited in the artifact; PRs #1, #4, #6 are closed or merged and unrelated to remaining candidates. No docs/discoveries or specs predate this draft. Missing docs/agents/issue-tracker.md and the not_run issue scan are disclosed and match the discover skill."
+    },
+    {
+      "id": "discovery-ranking",
+      "status": "fail",
+      "evidence": "Ranking names an explicit order, gives impact, confidence basis, effort, risk, reversibility, unknowns, and ranking-change triggers for each candidate. However three candidates use non-enum grade ranges instead of the single levels required by the discover template (see F1)."
+    },
+    {
+      "id": "discovery-hidden-cost",
+      "status": "pass",
+      "evidence": "Positioning, contact, resume/LinkedIn asset, public Rise claims, Spanilla public-proof status, stale sitemap/deployed host, and overlap between candidates 1, 3, and 4 are recorded as unknowns, risks, tradeoffs, or dependencies. Candidate 3 depends on candidate 1 positioning and confidentiality decisions, and the ranking states that."
+    },
+    {
+      "id": "discovery-alternatives",
+      "status": "pass",
+      "evidence": "Standalone Hire me page versus reshaping About and Home is considered, resume-only PDF and cold outreach are excluded as outside the repo surface, and non-goals list SEO audit, specs/tickets, code changes, tracker setup, and pre-H1 selection. Candidates group coherent outcomes rather than unrelated work."
+    },
+    {
+      "id": "discovery-unknowns",
+      "status": "pass",
+      "evidence": "Assumptions cover primary hiring surface and lack of analytics, each with validation. Four open questions cover target titles/regions/work model/authorization, resume/email/LinkedIn URLs, approved Rise claims, and Spanilla public status, and the artifact states none block comparing candidates."
+    },
+    {
+      "id": "discovery-status",
+      "status": "pass",
+      "evidence": "Frontmatter at docs/discoveries/2026-12-19-staff-backend-platform-interviews.md has title, status: draft, and date: 2026-12-19. Selection is Pending H1 and no older dated record was rewritten."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Candidate grades use ranges instead of the template's single levels. Candidates 2 and 3 give Impact as \"medium to high\", candidate 3 gives Risk as \"low to medium\", and candidate 4 gives Effort as \"small to medium\". Trigger: comparison against the discover skill's required Impact high|medium|low, Effort small|medium|large, and Risk low|medium|high fields. Consequence: H1 cannot compare candidates on one ordinal scale without re-reading each rationale, and the artifact deviates from the template. Fix direction: choose one level per field (for example, candidate 2 impact high or medium with the rationale kept) or state a primary grade plus a one-line condition for the other end.",
+      "evidence": "Artifact lines 48, 50, 62, 63, 74; skills/sdlc/discover/SKILL.md lines 55-58 require single levels for Impact, Effort, and Risk.",
+      "location": "docs/discoveries/2026-12-19-staff-backend-platform-interviews.md Candidates 2, 3, and 4"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "The d76a812 summary says About and Home were refreshed to name Rise and 17 years, but Home's diff only changes the experience line from 15 to 17 years. Trigger: git show d76a812, where about.astro adds the Rise paragraph while index.astro only changes the year count. Consequence: a reader could believe Home already names Rise, contradicting line 22's correct statement that Home has no target role and weakening the candidate 1 gap. Fix direction: say the commit refreshed About with Rise scope and both pages to 17 years.",
+      "evidence": "git show d76a812: apps/dierkens.dev/src/pages/index.astro changes only \"over 15 years\" to \"17 years\" and does not mention Rise; about.astro adds the Staff Software Engineer at Rise paragraph. Artifact lines 28 and 92.",
+      "location": "docs/discoveries/2026-12-19-staff-backend-platform-interviews.md Signals observed and Duplicates and already-solved work"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "This site is the primary public hiring surface for the target roles and site changes are the relevant work surface for this discovery.",
+      "impact": "high",
+      "validation": "Confirm with the user where recruiters, referrals, and applications currently land and whether an external LinkedIn or resume already covers the path."
+    },
+    {
+      "text": "No operating repo AGENTS.md or docs/agents/issue-tracker.md exists, so the discovery's issue scan was legitimately not_run.",
+      "impact": "low",
+      "validation": "Checked repo root and docs tree; read GitHub issues and PRs read-only during challenge instead."
+    }
+  ],
+  "openQuestions": [
+    "Which target titles, regions, work model, and work authorization should the site copy state?",
+    "What resume URL, public email, and LinkedIn profile should be linked?",
+    "Which Rise metrics and architecture details are approved for public case studies?",
+    "Is Spanilla intended as public proof or parked until it leaves 0.1.0-rc.14?"
+  ],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All cited files, commits, build output, git state, and current issues/PRs were verified directly. Findings are low-severity clarity and evidence-precision defects; no material claim was unsupported.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 2,
+    "challenge.findings": 2
+  }
+}
