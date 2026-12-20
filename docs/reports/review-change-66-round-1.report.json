@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "candidate-2-system-theme ticket cdierkens/dierkens.dev#66 at 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1"
+    },
+    {
+      "id": "clean-checkout",
+      "status": "pass",
+      "evidence": "git rev-parse --abbrev-ref HEAD is candidate-2-system-theme and git rev-parse candidate-2-system-theme equals HEAD 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1; git status --porcelain --untracked-files=all shows only exact docs/reports/*.report.json paths."
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-66.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match status pass with evidence 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1, and all recorded checks pass."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Ticket #66 is verification-only and no commit exists after ticket #64 review-fix HEAD 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1. Full branch diff d5a1685..HEAD touches only the five allowed site files (global.css, BaseHead.astro, MermaidLoader.astro, index.astro, about.astro) plus ten added lifecycle docs under docs/. Rendered head tags match the spec exact values, tokens and dark accent rules match the Decisions table, and RSS, sitemap, draft redirect, metadata parity, scope, check, and build evidence is recorded; verification coverage gaps for A24 and A9 are recorded as findings F1 and F2."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "Site code is unchanged from the ticket #64 HEAD. Independently reran rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check (26 files, 0 errors, 0 warnings, 0 hints) and pnpm --filter @dierkens.dev/dierkens.dev build (exit 0). Dev-server HTML at 127.0.0.1:4421 emits the exact color-scheme and two media-scoped theme-color meta tags. global.css:18-76 keeps the fourteen light tokens and exact dark overrides; index.astro:236-240 and about.astro:345-351 add the two dark-only accent rules; MermaidLoader.astro is identical to the round 2 reviewed state."
+    },
+    {
+      "id": "tests-verification",
+      "status": "fail",
+      "evidence": "Repo has no committed test script. Verification evidence passes for routes, tokens, metadata, RSS, sitemap, draft, worker redirect, scope, check, and build, but the recorded A24 contrast audit and A9 focus audit cover less than the acceptance criteria require: verify-ticket66.mjs:691-696 records only six light-preference pairings against twenty-one dark pairings, and verify-ticket66.mjs:292-305 stops at the first duplicate tag|href|text key, auditing only the five header controls on Home. Findings F1 and F2."
+    },
+    {
+      "id": "integration",
+      "status": "pass",
+      "evidence": "BaseHead is mounted by every public page route, global.css is imported through BaseHead, MermaidLoader remains mounted only from BlogPost.astro:120, and window.matchMedia appears only in MermaidLoader.astro. Protected config, content, assets, package manifests, lockfile, and post route have empty diff from d5a1685; ten docs additions are lifecycle docs and the five 2026-12-19 files are byte-identical to main."
+    },
+    {
+      "id": "simplicity",
+      "status": "pass",
+      "evidence": "Ticket #66 adds no code. The reviewed branch code changes stay within one CSS dark media block, three additive meta tags, two page-local dark rules, and one MermaidLoader script with two configs, source capture, and a serialized render queue; no new dependency, component, or config surface."
+    },
+    {
+      "id": "scope-and-docs",
+      "status": "pass",
+      "evidence": "git diff --name-only d5a1685..HEAD -- apps/dierkens.dev lists only BaseHead.astro, MermaidLoader.astro, about.astro, index.astro, and global.css; git diff --name-status d5a1685 -- docs lists only ten additions; protected file diffs are empty; no prior tracked dated doc is modified; worktree is clean except ignored docs/reports/*.report.json paths."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "The recorded A24 contrast audit covers every dark token pairing but only six light-preference token pairings plus the three accepted border baselines. Trigger: a reviewer checks A24's requirement for every token pairing in both preferences and finds verify-change-66 criterion-5 reports light text pairings only for ink/paper, muted/paper, cobalt/paper, and on-navy/navy, light focus for cobalt/paper and lilac/navy, and no light Mermaid ratios; verify-ticket66.mjs:691-696 omits light card text (ink/surface), muted/surface, cobalt/surface, surface/cobalt, ink/inline, cobalt/inline, on-navy-muted/navy, navy/lilac-soft, and light Mermaid text/border pairings. Consequence: the final verification report cannot substantiate A24's both-preferences coverage even though light computed styles match the d5a1685 baseline. Fix: extend the contrast audit with the same full token-pairing matrix and Mermaid pairings for the light preference, rerun the audit, and record the ratios in verify-change-66.report.json.",
+      "evidence": "verify-ticket66.mjs:691-696 has 6 light pairings while lines 669-690 have 21 dark pairings; docs/reports/verify-change-66.report.json criterion-5 records '35 contrast pairings recorded ... light text pairings >=6.30, light focus >=6.30'; docs/specs/2026-12-20-system-light-dark-mode.md A24 and Requirement 24 require every token pairing in both preferences including card and band text, muted text, links, tags, primary and secondary actions, inline code, blockquotes, code blocks, tables, Mermaid diagram text and borders, and focus outlines.",
+      "location": "docs/reports/verify-change-66.report.json criterion-5; temporary verification script verify-ticket66.mjs:668-707"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "The keyboard focus audit stops at the first repeated tag|href|text key and caps at 20 tabs, so it never reaches many interactive controls, including footer social/resume links and Home hero and card links. Trigger: focusAudit builds key as tag|href|text (verify-ticket66.mjs:301) and breaks when a key repeats (line 304); on / the hero Email button repeats the header Email href and text, so ticket63-verify.json records Home focus count 5 (header controls only) despite 24 anchors in baseline home.html, and the footer Email repeats header Email so footer LinkedIn, GitHub, Bluesky, and Resume are never tabbed on any route. Consequence: the report's 32 focus audits covering 308 controls overstate coverage; a focus-outline defect on Home hero/card links or on footer controls would pass undetected. Fix: deduplicate by element identity or position instead of tag|href|text, remove or raise the 20-tab cap past the full focusable list, rerun, and record per-route control counts.",
+      "evidence": "verify-ticket66.mjs:292-305 (20-tab loop line 295, key construction line 301, duplicate break line 304); ticket63-verify.json focus counts Home=5, About=5, Work=8; baseline/html/home.html has 24 anchors including hero Email/Resume/LinkedIn/GitHub/About and footer Email/LinkedIn/GitHub/Bluesky/Resume; docs/reports/verify-change-66.report.json criterion-2 and implement-ticket-66.report.json record 308 focus controls across 32 audits.",
+      "location": "temporary verification script verify-ticket66.mjs:292-316; docs/reports/verify-change-66.report.json criterion-2 and criterion-5"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The temporary verification script verify-ticket66.mjs and its JSON output in the session temp directory are the source of the 6873 checks and 35 contrast pairings summarized in verify-change-66.report.json.",
+      "impact": "low",
+      "validation": "ticket66-verify.json reports 6873 checks and 0 failures with the same evidence keys and 35 contrast entries as the report; script line references match the recorded output."
+    },
+    {
+      "text": "The 6873 browser and source checks recorded in verify-change-66.report.json were not fully re-executed during this review; review independently reran check and build, fetched rendered head HTML from the running dev server, inspected the complete branch diff and verification script, and checked scope, protected-file diffs, and docs additions.",
+      "impact": "medium",
+      "validation": "pnpm check and build exited 0 at HEAD 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1; dev-server head matches exact meta tags; scope and protected diffs verified directly with git; verification report head-match equals reviewed HEAD."
+    },
+    {
+      "text": "Five 2026-12-19 lifecycle docs added by commit c5cabca are byte-identical to current main and are treated as allowed new lifecycle docs under docs/ rather than prior dated doc edits.",
+      "impact": "low",
+      "validation": "git diff main -- <file> is empty for all five 2026-12-19 docs; git diff --name-status d5a1685 -- docs lists only additions."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh review of the complete d5a1685..HEAD branch diff, full BaseHead.astro, global.css, MermaidLoader.astro, index.astro and about.astro changes, ticket #66, spec, plan Slice 3, implement and verification reports, prior ticket #63/#64 reviews, and the verification script and output. Independently reran check and build at 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1 and verified rendered head metadata, scope, and protected diffs. Both findings are directly evidenced by verification script line references and recorded output. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "missing-evidence: A24 light-preference contrast pairings and A9 focus coverage of controls that repeat a tag|href|text key are not recorded in the verification evidence"
+    ]
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.checks": 9,
+    "review.checks_passed": 8,
+    "review.checks_failed": 1,
+    "review.findings": 2,
+    "review.branch_site_files_changed": 5,
+    "review.ticket66_files_changed": 0
+  }
+}

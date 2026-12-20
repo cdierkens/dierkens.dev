@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/specs/2026-12-20-system-light-dark-mode.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Problem at lines 9-13 names the affected readers, current state, and close mechanism; verified against source: global.css:18-54 has fourteen light tokens only, BaseHead.astro:47-81 and Html.astro:5 emit no color-scheme or theme-color, MermaidLoader.astro:7-20 hardcodes light themeVariables, and gh issue view 2 is OPEN with body requesting system-settings light/dark via CSS variables. Discovery lines 142-152 and 228-230 support the gap and selection."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Lines 22-26 give measurable signals: computed light and dark token values across the named routes, 1280px and 375px no-overflow, visible-control, contrast, and focus checks, check/build with dist removed, and rendered/RSS/draft/copy/link baseline parity. Every public route list matches the eight public routes in the brief and prior verification."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "fail",
+      "evidence": "Requirement 10 (line 47) says to keep base code text on --color-on-navy (#F6F8FF), but shipped Astro Shiki output sets inline color:#e1e4e8 on pre and explicit #E1E4E8 spans that override global.css:350. Decisions line 142 itself records base #E1E4E8 14.04:1, so the requirement contradicts both source output and the spec's own decision. Requirement 24 also omits a 3:1 non-text threshold for dark --color-border #465A88 despite naming Mermaid borders and tables."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "A10 (line 75) expects base code text #F6F8FF, which cannot pass on unchanged Shiki output where pre and base spans carry inline color:#E1E4E8; A21 (line 86) fails on rendered output because published PokeDojo Mermaid source contains approved double-hyphen edge labels (DEC -- invalid, V1 -- no, CAND -- yes at pokedojo-card-search.md:93-103,167-168); A24 (line 89) does not resolve dark border tokens below 3:1 against adjacent surfaces. Other criteria A1-A25 map one-to-one to Requirements 1-25 and include viewport, focus, live Mermaid, meta, draft, copy, scope, and check/build evidence."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals lines 92-101 exclude manual toggle, stored preference, redesign, copy/layout change, dark images, Shiki/config/metadata/RSS/sitemap/route changes, external behavior changes, sibling candidate work, analytics, dependencies, and prior dated record rewrites. Requirement 22 limits implementation edits to five named site files; all match the problem and brief constraints."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "fail",
+      "evidence": "Decisions explain the dark palette identity, rejected single theme-color and meta-only color-scheme, Home and About accent overrides, keeping Shiki github-dark on #0B1535, dark Mermaid variables, live Mermaid updates with rollback, five-file scope, no test harness, and dist removal before check. However the chosen dark --color-border #465A88 and Mermaid clusterBorder/gridColor #465A88 are not included in the selected contrast pairings (line 124) or Mermaid pairings (line 178), and measure 2.02:1 to 2.84:1 on dark surfaces, leaving an explicit border-contrast constraint unverified."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions line 193 states none blocking and assigns H2 review of the palette, accent adjustments, Mermaid live-update behavior, and additive metadata; brief unknowns (unmeasured demand, unverified Mermaid reaction, theme-color details, Shiki contrast, image variants) are addressed or recorded as decisions/risks at lines 124-203 without presenting unresolved product intent as settled."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "fail",
+      "evidence": "Requirement 10 and A10 expect base code text on --color-on-navy / #F6F8FF while Decisions line 142 states base #E1E4E8 14.04:1, and built output confirms #E1E4E8 inline styling. A21 requires no double-hyphen punctuation between words in rendered output while Requirement 22 forbids editing post content that already renders Mermaid ` -- ` labels. Decisions line 178 also states line/surface 10.09:1 while #BCC7E6 on #111C37 computes to 10.00:1."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec separates problem, requirements, acceptance criteria, non-goals, decisions, risks, and rollback. Named files and CSS/meta changes match the existing shared token pipeline and the brief's allowed scope (BaseHead, global.css, MermaidLoader, index.astro, about.astro). No new framework, script, dependency, or test harness is prescribed; live Mermaid behavior includes runtime validation and rollback. Prescriptive details such as the two page-local dark rules are recorded as decisions with reasons."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter lines 1-5 has title matching the brief, status: draft, date: 2026-12-20. Prior dated specs, briefs, discoveries, plans, tickets, reports, and tracker state remain untouched in the worktree; no excluded or superseded record was rewritten, and the prior design spec's issue #2 exclusion was scoped to its own track as recorded in the brief line 64."
+    }
+  ],
+  "findings": [
+    {
+      "id": "base-code-text-contradicts-shiki-output",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-20-system-light-dark-mode.md Requirement 10 (line 47), A10 (line 75), and Decisions line 142. Trigger: Requirement 10 says to keep base code text on --color-on-navy (#F6F8FF) and A10 expects base code text #F6F8FF, while Decisions line 142 and shipped Astro Shiki output use #E1E4E8. Built PokeDojo HTML emits `<pre class=\"astro-code github-dark\" style=\"background-color:#24292e;color:#e1e4e8; ...\">` and explicit spans such as `color:#E1E4E8`; the stylesheet color at global.css:350 cannot override inline styles. Consequence: A10 cannot pass on unchanged code output unless implementation adds an override touching inline spans, which conflicts with Requirement 10's instruction to leave Astro's github-dark syntax span colors unchanged; the spec's own decision and acceptance criterion disagree. Fix direction: align Requirement 10, A10, and Decisions line 142 to computed base #E1E4E8 (14.04:1 on #0B1535), or explicitly specify a scoped base-text override and its interaction with preserved Shiki span colors.",
+      "evidence": "apps/dierkens.dev/dist/_worker.js/chunks/pokedojo-card-search_I4tH3i2M.mjs renders `<pre class=\"astro-code github-dark\" style=\"background-color:#24292e;color:#e1e4e8; overflow-x: auto;\" ...>` and base tokens `style=\"color:#E1E4E8\"`; apps/dierkens.dev/src/styles/global.css:350 sets color var(--color-on-navy) without !important; contrast #E1E4E8 on #0B1535 = 14.04:1 and #F6F8FF on #0B1535 = 16.87:1; spec line 142 lists base #E1E4E8 14.04:1.",
+      "location": "docs/specs/2026-12-20-system-light-dark-mode.md:47,75,142"
+    },
+    {
+      "id": "dark-border-contrast-gap",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-20-system-light-dark-mode.md Decisions token table line 115, selected pairings line 124, Mermaid variables lines 172 and 176, and Requirement 24/A24 lines 61 and 89. Trigger: dark --color-border is #465A88 and Mermaid clusterBorder/gridColor are also #465A88. Against dark paper #070D1C it measures 2.84:1, against surface #111C37 2.47:1, against navy #1A2B57 2.02:1, and against inline-code #1C294C 2.09:1, all below WCAG 2.1 AA non-text contrast of 3:1 for UI component boundaries and graphical objects. These tokens drive card, tag, table cell, header/footer, post hero, blog row, and Mermaid frame borders plus Mermaid cluster borders and grid lines, while the Decisions pairings record only #8AB4FF border values at 6.83:1-8.07:1. Consequence: the planned contrast audit can fail on borders or accept them below AA while the brief requires AA contrast across borders, controls, and diagrams. Fix direction: lighten dark --color-border, Mermaid clusterBorder, and gridColor to at least 3:1 against each adjacent dark surface and add those pairings to Decisions and A24, or explicitly define the border threshold/exemption and record the accepted limitation in Decisions and A24.",
+      "evidence": "Recomputed WCAG 2.1 contrast with sRGB relative luminance: #465A88 on #070D1C = 2.84:1, on #111C37 = 2.47:1, on #1A2B57 = 2.02:1, on #1C294C = 2.09:1. Source uses --color-border at global.css:159,210,258,314,345,382, Header.astro:21, Footer.astro:42, BlogList.astro:70,113, FeaturedPostCard.astro:103, blog/index.astro:109, MermaidLoader.astro:35. Spec line 178 reports only #8AB4FF border/primary block 6.83:1 and border/surface 8.07:1. Brief line 60 requires AA contrast across text, borders, controls, code, diagrams, and navy bands.",
+      "location": "docs/specs/2026-12-20-system-light-dark-mode.md:115,124,172,176,61,89"
+    },
+    {
+      "id": "copy-scan-hits-approved-mermaid-syntax",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-20-system-light-dark-mode.md A21 (line 86), cross-checked against Requirement 21 (line 58) and Requirement 22 (line 59). Trigger: A21 says grep and copy scans over changed files and rendered output find no double-hyphen punctuation between words, but the published PokeDojo post's approved raw Mermaid fences contain edge labels `DEC -- invalid`, `DEC -- ok`, `V1 -- no`, `V1 -- yes`, `V2 -- no`, `V2 -- yes`, `MAN -- yes`, and `CAND -- yes` and remark-mermaid leaves that source inside `<pre class=\"mermaid\">` in rendered HTML. Consequence: A21 fails on unchanged approved content, and the only way to satisfy it would require editing post content, which Requirement 22 and the five-file scope forbid. Fix direction: scope A21 to changed or added source and rendered copy outside pre/code/Mermaid source, matching Requirement 21, or explicitly exempt unchanged approved Markdown and Mermaid ` -- ` edge syntax as the prior design plan did.",
+      "evidence": "apps/dierkens.dev/src/content/blog/pokedojo-card-search.md:93-103,167-168 contains `DEC -- invalid --> FAIL...`, `DEC -- yes --> ...`, and related edge labels; astro-plugins/remark-mermaid.mjs converts fences to pre.mermaid; Requirement 22 forbids editing post files; Requirement 21 only covers 'Added or modified source' while A21 broadens to 'rendered output'.",
+      "location": "docs/specs/2026-12-20-system-light-dark-mode.md:86"
+    },
+    {
+      "id": "mermaid-line-surface-ratio-mismatch",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-20-system-light-dark-mode.md Decisions line 178. Trigger: the spec records computed dark pairing line/surface as 10.09:1 for lineColor #BCC7E6 on surface #111C37, but WCAG 2.1 relative luminance yields 10.00:1. Consequence: the recorded contrast audit contains a slightly wrong value; the pairing still clears its threshold so no scope or palette decision changes. Fix direction: correct the recorded ratio to 10.00:1 and ensure implementation verification recalculates from computed colors as line 189 already requires.",
+      "evidence": "WCAG 2.1 sRGB contrast for #BCC7E6 on #111C37 = 10.00:1 (9.9994 before rounding); all other listed dark pairings in lines 124, 135-138, 142-143, and 178 recompute to the stated two-decimal values.",
+      "location": "docs/specs/2026-12-20-system-light-dark-mode.md:178"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The existing built worker chunk in the main checkout reflects Astro Shiki github-dark output for the PokeDojo post at or near d5a1685.",
+      "impact": "low",
+      "validation": "Main checkout HEAD is d5a1685 and the chunk contains the current published post body; implementation verification should rebuild on the candidate branch and confirm computed base code text before closing the A10 finding."
+    },
+    {
+      "text": "Contrast ratios are computed with the WCAG 2.1 sRGB relative luminance formula, as the spec itself states at line 189.",
+      "impact": "low",
+      "validation": "Independent recomputation of the spec's listed pairings matched all claimed values except line/surface at 10.09 vs 10.00; implementation verification must recalculate from browser computed colors."
+    },
+    {
+      "text": "H2 review will still decide palette adjustments, accent contrast rules, Mermaid live-update behavior, and additive metadata as stated in Open questions line 193.",
+      "impact": "medium",
+      "validation": "H2 gate after a fresh challenge round and any producer revisions to the spec."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "All ten spec checklist checks were evaluated in a fresh context against the spec, active brief, active discovery, gh issue #2, source files, existing built Shiki output, and independently recomputed WCAG contrast values. Findings are static-evidence and arithmetic findings; no dark-mode implementation or browser emulation exists yet to observe rendered dark surfaces or Mermaid live re-render behavior, and border non-text contrast threshold interpretation is a standard WCAG 1.4.11 judgment. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_evaluated": 10,
+    "challenge.findings": 4
+  }
+}

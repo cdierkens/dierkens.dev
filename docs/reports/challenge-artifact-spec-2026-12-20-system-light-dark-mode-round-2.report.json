@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/specs/2026-12-20-system-light-dark-mode.md",
+  "outcome": "fail",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Problem lines 9-13 names affected readers, the current state, and the close mechanism. Verified against source: global.css:18-54 declares fourteen light tokens only; Html.astro:5 and BaseHead.astro:47-81 emit no color-scheme or theme-color; MermaidLoader.astro:7-20 hardcodes light themeVariables; built Shiki output uses github-dark; gh issue view 2 is OPEN and asks for system-settings light/dark with CSS variables. Discovery lines 142-152 and 228-230 support selection."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Lines 22-26 state measurable signals: computed light and dark values across the eight named public routes, 1280px and 375px no-overflow, visible-control, contrast, and focus checks in both preferences, check/build with dist removed, and rendered/RSS/draft/copy/link baseline parity. Route list matches the brief and source routes: /, /work/, /about/, /blog/, and the four published posts."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-25 map one-to-one to A1-A25 and are testable. Round 1 Requirement 10 contradiction is resolved: line 47 now keeps Astro's inline github-dark base text #E1E4E8 and span colors unchanged, matching built pre style color:#e1e4e8 and span color:#E1E4E8. Requirement 21 now scopes scans to added or modified source and excludes unchanged code blocks and Mermaid source. Dark --color-border is now #667BB2 and listed dark border pairings recompute to border/paper 4.65:1, border/surface 4.05:1, border/navy 3.30:1, border/inline-code 3.43:1, border/code-surface 4.30:1, all at or above 3:1."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "Round 1 A10 and A21 issues are resolved: A10 expects base #E1E4E8 and comment #A6B4D6 matching built output, and A21 exempts unchanged Markdown and approved Mermaid edge syntax such as `DEC -- invalid` while narrowing rendered scans to copy outside pre/code and Mermaid source. Round 1 dark border finding is resolved with #667BB2 and added pairings. However A24 (line 89) requires all UI boundaries in both preferences to be at least 3:1 while Requirement 24 (line 61) names card and tag borders and A1/Requirement 1 freeze light --color-border #D6DDED, which computes to 1.28:1 on light paper #F6F8FC, 1.36:1 on light surface #FFFFFF, and 1.18:1 on light inline-code #EAEFFA. A22 (line 87) also expects `git diff --name-only d5a1685` to show new lifecycle docs under docs/, but those docs are untracked in this workflow and git diff omits untracked files."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals lines 92-101 exclude manual toggle, stored preference, redesign, layout/copy change, dark images, Shiki/config/metadata/RSS/sitemap/route changes, external behavior changes, sibling candidate work, analytics, dependencies, and prior dated record rewrites. Requirement 22 limits site edits to global.css, BaseHead.astro, MermaidLoader.astro, index.astro, and about.astro, which matches the token pipeline and brief scope. No component outside those files carries hardcoded palette colors; only MermaidLoader has fixed colors at lines 12-17."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "fail",
+      "evidence": "Decisions explain the dark palette, rejected single theme-color and meta-only color-scheme, Home and About accent overrides, keeping Shiki github-dark on #0B1535, dark Mermaid variables, live Mermaid updates with rollback, five-file scope, no test harness, and dist removal before check. Contrast math for all listed dark and light pairings recomputes to the stated two-decimal values, including corrected line/surface 10.00:1. The remaining gap is an unstated light-mode border contrast constraint: the spec preserves #D6DDED (1.28:1-1.36:1 on light surfaces) while A24 demands UI-boundary contrast of at least 3:1 in both preferences, with no Decision explaining whether light borders are exempt or accepted below AA."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions line 193 states none blocking and assigns H2 review of the exact palette, accent adjustments, Mermaid live-update behavior, and additive metadata. Brief unknowns (unmeasured demand, Mermaid reaction to live changes, theme-color details, Shiki dark contrast, image variants) are resolved in Decisions or recorded as risks/assumptions at lines 124-203; unresolved product intent is not presented as settled."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "fail",
+      "evidence": "Round 1 consistency defects are resolved: Requirement 10, A10, and Decisions line 142 now agree on #E1E4E8 matching built output; A21 no longer conflicts with unchanged PokeDojo Mermaid edge labels; Decisions line 178 now reports line/surface 10.00:1 matching WCAG 2.1. A new contradiction remains between A24's both-preferences 3:1 UI-boundary requirement and Requirement 1/A1 preserving light --color-border #D6DDED at 1.28:1-1.36:1 on light paper/surface for cards, tags, rows, tables, header/footer, post hero, Mermaid frame, and Work tiles."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec separates Problem, Requirements, Acceptance criteria, Decisions, Risks, and rollback. Named files match the shared token pipeline and brief-allowed scope. No new framework, dependency, webfont, asset, or test harness is required; MermaidLoader keeps the conditional dynamic import and uses the existing mermaid ^12.3.0 dependency. Live Mermaid re-render is specified as an outcome with source preservation and a documented reload-only rollback if unstable. Prescriptive CSS/meta details are recorded as Decisions with reasons."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter lines 1-5 has title matching the active brief, status: draft, date: 2026-12-20. Worktree tracked diff against main d5a1685 is empty apart from untracked lifecycle docs; prior dated specs, briefs, discoveries, plans, tickets, reports, and tracker state were not rewritten, and the prior design spec's issue #2 exclusion was scoped to that track as the brief records at line 64."
+    }
+  ],
+  "findings": [
+    {
+      "id": "light-border-baseline-contradicts-a24",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-20-system-light-dark-mode.md Requirement 24 (line 61), A24 (line 89), A1 (line 66), and the light token table (line 115). Trigger: A24 requires a contrast audit in both preferences reporting all UI boundaries at least 3:1, and Requirement 24 explicitly includes card and tag borders, while Requirement 1/A1 freeze the shipped light --color-border token #D6DDED. On light surfaces that token measures 1.28:1 against paper #F6F8FC, 1.36:1 against surface #FFFFFF, and 1.18:1 against inline-code #EAEFFA. It drives light card, tag, blog row, table, header, footer, post hero, Mermaid frame, and Work tile borders. Consequence: A24 cannot pass without changing light tokens that A1/Requirement 1 forbid changing, or without silently exempting light card/tag borders from a criterion that names them; the audit will either fail on the unchanged light baseline or produce inconsistent pass claims. Fix direction: scope A24's 3:1 UI-boundary requirement to dark borders, focus indicators, and interactive controls, and explicitly record the unchanged light border ratios as accepted shipped baseline in Decisions and A24, or state the specific decorative-border exemption and accepted limitation.",
+      "evidence": "WCAG 2.1 sRGB contrast recomputation: #D6DDED on #F6F8FC = 1.28:1, on #FFFFFF = 1.36:1, on #EAEFFA = 1.18:1. global.css:26 sets --color-border: #D6DDED and global.css:159,210,258,314,345,382 plus Header.astro:21, Footer.astro:42, BlogList.astro:70,113, FeaturedPostCard.astro:103, blog/index.astro:109, MermaidLoader.astro:35 apply it to borders. Requirement 1 line 38 and A1 line 66 preserve the light token values; Requirement 2/A2 line 39/67 override tokens only inside prefers-color-scheme: dark. All dark border pairings now clear 3:1, so the conflict is specific to the light baseline.",
+      "location": "docs/specs/2026-12-20-system-light-dark-mode.md:61,66,89,115"
+    },
+    {
+      "id": "a22-diff-omits-untracked-docs",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-20-system-light-dark-mode.md A22 (line 87) and Requirement 22 (line 59). Trigger: A22 expects `git diff --name-only d5a1685` to show only the five named site files plus the new lifecycle docs under docs/, with no prior dated doc edits. In this repository workflow lifecycle docs are untracked files under docs/ (current worktree `git status --porcelain` shows them as `??`; the discovery records 47 untracked design docs on main at line 31), and git diff never lists untracked files or detects edits to untracked prior docs. Consequence: the stated command cannot observe the allowed new docs or catch accidental edits to untracked prior dated docs, so a verifier following A22 literally gets only the five tracked site files and has no evidence for the prior-doc no-edit condition. Fix direction: replace A22 with explicit checks: `git diff --name-only d5a1685` limited to tracked files and `git status --porcelain` or `git ls-files --others --exclude-standard` to confirm untracked additions are only new lifecycle docs under docs/, with prior dated docs verified unchanged against their baseline content or checksums.",
+      "evidence": "Current worktree `git status --porcelain` reports 56 untracked lifecycle files, including docs/specs/2026-12-20-system-light-dark-mode.md and docs/reports/*.json; `git diff --name-only d5a1685` reports no untracked files because the branch has no tracked modifications from main. docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md:31 records the same pattern on main: 47 untracked files under docs/ and no tracked modifications. Requirement 22 forbids editing prior dated docs under docs/, which are untracked and therefore outside plain git diff.",
+      "location": "docs/specs/2026-12-20-system-light-dark-mode.md:59,87"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "WCAG 2.1 contrast ratios use the sRGB relative luminance formula stated in the spec at line 189.",
+      "impact": "low",
+      "validation": "Independently recomputed every pairing listed in Decisions lines 124, 135-138, 142-143, and 178; all dark values matched to two decimals, including corrected line/surface 10.00:1 and the new #667BB2 border values. Computed light border pairings for A24 under the same formula."
+    },
+    {
+      "text": "Requirement 1 and A1 keep the light --color-border #D6DDED value unchanged, so light card and tag borders cannot be adjusted to meet a 3:1 threshold.",
+      "impact": "medium",
+      "validation": "global.css:20-33 defines the fourteen light tokens including #D6DDED; spec line 38 and A1 line 66 require those values unchanged."
+    },
+    {
+      "text": "Lifecycle docs remain untracked during implementation verification, as prior tracks did.",
+      "impact": "low",
+      "validation": "Current worktree and discovery line 31 show lifecycle docs as untracked on main. If docs are committed before A22 runs, the command would show them, but it still would not catch edits to any prior untracked docs without an explicit tracked/untracked check."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "All ten spec checklist checks were evaluated in a fresh context against the spec, active brief, active discovery, gh issue #2, source files, built Shiki HTML from the main checkout, and independently recomputed WCAG 2.1 contrast values. Round 1 findings were rechecked and are resolved. No dark-mode implementation or browser emulation exists yet, so findings rely on static source and arithmetic; the light-border finding depends on reading A24's UI-boundary threshold as covering the card and tag borders Requirement 24 enumerates and on whether those decorative borders are exempt under WCAG 1.4.11. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": ["challenge-round-cap"]
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_evaluated": 10,
+    "challenge.findings": 2
+  }
+}

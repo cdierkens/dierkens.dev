@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "candidate-2-system-theme ticket cdierkens/dierkens.dev#64 at 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1"
+    },
+    {
+      "id": "clean-checkout",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all shows only exact docs/reports/*.report.json lifecycle report paths; branch candidate-2-system-theme at HEAD 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1."
+    },
+    {
+      "id": "command-check",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check exited 0: astro check Result (26 files): 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev build exited 0: server and client build completed, sitemap-index.xml created."
+    },
+    {
+      "id": "command-browser-matrix",
+      "status": "pass",
+      "evidence": "node /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/candidate-2-theme/verify-ticket64.mjs exited 0: 398 checks, 0 failed after review round 1 fix; PokeDojo desktop/mobile dark-initial, light-initial, and live light->dark->light transitions passed; diagram-free posts and /about/ /work/ loaded no Mermaid chunks; source check verifies listener attaches before initial render and post-initial preference recheck exists."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "MermaidLoader.astro keeps pre.mermaid query/guard before dynamic import; single import(\"mermaid\") exists in site source; no new dependency, script tag, config, or route change; commit 5ceacbe changes only MermaidLoader.astro."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Light config uses mermaid.initialize with theme base, darkMode false, Atkinson sans font family, and exact shipped six light variables (#E8ECFF, #111A33, #1D4ED8, #4A5673, #EDE9FE, #F6F8FC). Rendered PokeDojo light diagrams contain those expected light fills/strokes and byte-identical screenshots to baseline."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Dark config uses theme base, darkMode true, Atkinson sans font family, and all 32 exact dark themeVariables from spec; source checks verified every key/value and runtime dark diagrams contained expected dark palette colors with no light palette colors."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "PokeDojo desktop 1280x900 and mobile 375x812 render four non-empty SVGs with one wrapper each; dark initial fills #1C294C/#2A2455/#111C37/#E8EDF8 and strokes #8AB4FF/#BCC7E6; light has shipped colors; live CDP media light->dark->light re-rendered all four without reload, duplicate wrappers, or console errors."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Dark-before-load rendered dark diagrams on first load at desktop and mobile. Diagram-free posts /blog/pulumi-interpolate/, /blog/unix-principles-for-ai-agents/, and /blog/success-job/ loaded no Mermaid chunks; /about/ and /work/ had no Mermaid script tag or request; no runtime errors."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Diagram frames retained overflow-x auto, dark surface #111C37, dark border #667BB2, stayed within 1280px and 375px viewports with no horizontal page overflow. git diff d5a1685 -- apps/dierkens.dev shows only five allowed files; diff from ticket #63 head c5cabca is only MermaidLoader.astro; protected assets, config, package, lockfile, and 191 prior dated docs match baseline SHA-256 checksums."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Mermaid dark/light computed color checks inspected all rendered SVG fill/stroke values and asserted expected palette colors and absence of opposite-palette colors, excluding one empty hidden default-fill g element with no visible content.",
+      "impact": "low",
+      "validation": "396 checks passed including dark-before-load and live transitions at both viewports; ticket #66 full verification will rerun final matrix."
+    },
+    {
+      "text": "Four screenshot comparisons for PokeDojo light desktop and mobile matched d5a1685 baseline byte-for-byte after MermaidLoader changes.",
+      "impact": "low",
+      "validation": "verify-ticket64.mjs compared current light screenshots against detached d5a1685 baseline captures; no pixel diff recorded."
+    },
+    {
+      "text": "Final full A24 contrast audit including Mermaid and build-worker route checks remain scheduled in ticket #66.",
+      "impact": "medium",
+      "validation": "Ticket #66 is open and blocked by #63 and #64; tickets #63 and #64 verified their scoped surfaces."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout at 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1 after review round 1 fix, exact check/build/browser commands passed, and 398 checks passed with 0 failures. Remaining final full verification is ticket #66. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 3,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 6,
+    "verify.criteria_verified": 6,
+    "verify.browser_checks_passed": 398
+  }
+}

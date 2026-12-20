@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "candidate-2-system-theme ticket cdierkens/dierkens.dev#64 at 5ceacbe0b446965831f805ee1eede323ce8e1311",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "5ceacbe0b446965831f805ee1eede323ce8e1311"
+    },
+    {
+      "id": "clean-checkout",
+      "status": "pass",
+      "evidence": "git rev-parse --abbrev-ref HEAD is candidate-2-system-theme and git rev-parse candidate-2-system-theme equals HEAD 5ceacbe0b446965831f805ee1eede323ce8e1311; git status --porcelain --untracked-files=all shows only exact docs/reports/*.report.json paths."
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-64.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match status pass with evidence 5ceacbe0b446965831f805ee1eede323ce8e1311, and all ten checks pass."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Diff from ticket #63 head c5cabca1525dba6862c572a04200673b6cedb2de touches only apps/dierkens.dev/src/components/MermaidLoader.astro. It keeps a pre.mermaid guard before the single import(\"mermaid\"), uses theme base with Atkinson sans font, darkMode false plus the exact six shipped light variables, and darkMode true plus all 32 dark variables. A programmatic comparison of docs/specs/2026-12-20-system-light-dark-mode.md Decisions against lightThemeVariables and darkThemeVariables found 0 missing, 0 extra, and 0 mismatched values. Diagram framing styles, route structure, config, dependencies, and script count are unchanged."
+    },
+    {
+      "id": "correctness",
+      "status": "fail",
+      "evidence": "apps/dierkens.dev/src/components/MermaidLoader.astro:78-109 reads renderedDark at line 78, awaits the initial queued render at line 101, and only attaches the media-query change listener at line 109. A prefers-color-scheme change event during the first render is never observed and the diagrams stay in the previous palette until another preference change or reload. Mermaid 12.3.0 initialize resets site config per call and run reads innerHTML with data-processed reset, so the tested re-render path and textContent source restoration are otherwise sound."
+    },
+    {
+      "id": "tests-verification",
+      "status": "pass",
+      "evidence": "Repo has no committed test script. verify-change-64 records check and build exit 0 in addition to 396 browser and source checks with 0 failures covering PokeDojo dark-initial, light-initial, and live light-to-dark-to-light transitions at desktop and mobile, diagram-free route loader behavior, and scope. The recorded matrix does not exercise a preference change during the initial render, which is the correctness finding above."
+    },
+    {
+      "id": "integration",
+      "status": "pass",
+      "evidence": "MermaidLoader remains mounted only from apps/dierkens.dev/src/layouts/BlogPost.astro:120. window.matchMedia appears only in MermaidLoader.astro, diagram-free routes and posts unchanged, and the existing pre.mermaid CSS consumes the Slice 1 surface and border tokens."
+    },
+    {
+      "id": "simplicity",
+      "status": "pass",
+      "evidence": "The 107 added lines stay within one component script: two theme variable objects, two configs, source capture, and a serialized render queue. No new dependency, component, abstraction, or config surface is introduced."
+    },
+    {
+      "id": "scope-and-docs",
+      "status": "pass",
+      "evidence": "git diff --name-only d5a1685..HEAD -- apps/dierkens.dev lists only BaseHead.astro, MermaidLoader.astro, about.astro, index.astro, and global.css; git diff --name-only c5cabca..HEAD lists only MermaidLoader.astro; commit 5ceacbe changes only MermaidLoader.astro with 107 insertions and 18 deletions. No package, lockfile, asset, config, route, or tracked prior dated doc is modified."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "On a cold load of /blog/pokedojo-card-search/, a reader whose system preference changes while the four Mermaid diagrams render for the first time loses the change event because the listener is registered only after the initial render awaits completion. The diagrams finish with the old palette and renderedDark still holds the old value, so the page shows mixed diagrams that do not match the active preference until another preference change or reload, contrary to Requirement 16's match-at-load behavior. Attach the change listener before queueing the initial render, or re-check mediaQuery.matches after the initial render and queue a corrective render when it differs from renderedDark.",
+      "evidence": "apps/dierkens.dev/src/components/MermaidLoader.astro:78 records renderedDark, line 101 awaits queueRender(renderedDark), and line 109 calls mediaQuery.addEventListener only afterward, leaving the first-render window with no listener and no post-render match check.",
+      "location": "apps/dierkens.dev/src/components/MermaidLoader.astro:101-109"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The 396 browser and source checks in docs/reports/verify-change-64.report.json were not re-executed during this review; the review independently inspected the full diff, surrounding source, remark-mermaid conversion, Mermaid 12.3.0 initialize and run behavior, and spec variable values, and accepted the recorded browser evidence.",
+      "impact": "low",
+      "validation": "Review confirmed exact light and dark variable values against the spec and traced the Mermaid re-render path in node_modules/.pnpm/mermaid@12.3.0; verification report head-match matches reviewed HEAD 5ceacbe0b446965831f805ee1eede323ce8e1311."
+    },
+    {
+      "text": "Modern browser support for MediaQueryList.addEventListener is assumed; no repository browser support matrix or fallback requirement exists.",
+      "impact": "low",
+      "validation": "No browser target is declared in the spec, plan, or ticket, and the verification harness exercised the listener in headless Chrome."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh review of the complete one-file diff, full MermaidLoader.astro, remark-mermaid conversion, Mermaid 12.3.0 initialize and run implementation, spec variable table, ticket #64 acceptance criteria, plan Slice 2, and verification report at matching HEAD 5ceacbe0b446965831f805ee1eede323ce8e1311. All 32 dark and 6 light variable values matched programmatically. The single finding comes from the deterministic listener ordering at lines 78-109. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.checks": 9,
+    "review.checks_passed": 8,
+    "review.checks_failed": 1,
+    "review.findings": 1,
+    "review.files_changed": 1,
+    "review.lines_added": 107,
+    "review.lines_deleted": 18
+  }
+}

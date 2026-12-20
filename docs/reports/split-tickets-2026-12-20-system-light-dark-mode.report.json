@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "skill": "split-tickets",
+  "skillVersion": "5f68d8692a2fb425245dfecd42719b57bd3505970643f60d2208761f459ba0c5",
+  "subject": "docs/specs/2026-12-20-system-light-dark-mode.md, docs/plans/2026-12-20-system-light-dark-mode.md, docs/tickets/2026-12-20-system-light-dark-mode.md, issues cdierkens/dierkens.dev#63, cdierkens/dierkens.dev#64, cdierkens/dierkens.dev#66",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Issue reads work read-only through gh. No labels applied or created unless requested."
+    },
+    {
+      "id": "spec-active",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-20-system-light-dark-mode.md is status: active after H2 approval on 2026-12-20 and spec challenge round 3 pass with no blocking open questions."
+    },
+    {
+      "id": "plan-active-challenge",
+      "status": "pass",
+      "evidence": "docs/plans/2026-12-20-system-light-dark-mode.md is status: active with challenge round 4 report docs/reports/challenge-artifact-plan-2026-12-20-system-light-dark-mode-round-4.report.json outcome pass and recommendation proceed."
+    },
+    {
+      "id": "ticket-drafts",
+      "status": "pass",
+      "evidence": "Three vertical ticket drafts at docs/tickets/2026-12-20-system-light-dark-mode.md map one-to-one to plan Slices 1 through 3, cover all 25 spec requirements and A1-A25 without overlap, include repo Feature Request template fields, and exclude implementation file paths and code blocks."
+    },
+    {
+      "id": "tickets-challenge",
+      "status": "pass",
+      "evidence": "Fresh ticket challenge docs/reports/challenge-artifact-tickets-2026-12-20-system-light-dark-mode-round-2.report.json passed all eight checks with no findings and recommendation proceed after round 1 findings were fixed."
+    },
+    {
+      "id": "h3-approval",
+      "status": "pass",
+      "evidence": "Ticket drafts, dependency order, and full bodies were shown to the user with the H3 decision brief; the user replied Approve on 2026-12-20."
+    },
+    {
+      "id": "issue-creation",
+      "status": "pass",
+      "evidence": "Created in dependency order with gh issue create and bodies passed through stdin, no labels applied: #63 Honor system dark mode across public routes at https://github.com/cdierkens/dierkens.dev/issues/63 with no blocker; #64 Mermaid diagrams at https://github.com/cdierkens/dierkens.dev/issues/64 blocked by cdierkens/dierkens.dev#63; #66 full cross-surface verification at https://github.com/cdierkens/dierkens.dev/issues/66 blocked by cdierkens/dierkens.dev#63 and cdierkens/dierkens.dev#64."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The three tickets map one-to-one to the three active plan slices, with ticket 2 blocked by ticket 1 and ticket 3 blocked by tickets 1 and 2.",
+      "impact": "low",
+      "validation": "Dependency order in ticket drafts and split-tickets challenge round 2 pass."
+    },
+    {
+      "text": "No configured labels will be applied unless explicitly requested.",
+      "impact": "low",
+      "validation": "Issue creation bodies use gh issue create without label flags; tracker labels unchanged."
+    },
+    {
+      "text": "GitHub Issue creation is the only external side effect after H3 approval; no branches, PRs, code, or tracker labels are changed by split-tickets.",
+      "impact": "low",
+      "validation": "gh issue create calls in dependency order and report updated with created issue URLs."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Ticket drafts are derived directly from active spec and active challenge-passed plan, all 25 requirements and A1-A25 are mapped across three tickets, and the fresh tickets challenge passed all eight checks with no findings. Remaining uncertainty is the pending human H3 approval and possible revision of ticket wording before issue creation. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "split-tickets.tickets_drafted": 3,
+    "split-tickets.issues_created": 3,
+    "split-tickets.challenge_rounds": 2
+  }
+}

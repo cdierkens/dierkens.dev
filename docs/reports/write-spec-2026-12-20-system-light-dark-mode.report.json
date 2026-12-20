@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "ea83e51c240c5790b61aad43a63d0eedaf84450353c342a975977abf1468e5a8",
+  "subject": "docs/specs/2026-12-20-system-light-dark-mode.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-20-system-light-dark-mode.md has status: active after challenge-artifact brief round 2 passed at docs/reports/challenge-artifact-brief-2026-12-20-system-light-dark-mode-round-2.report.json. Discovery docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md is active with H1 selection lines 228-230."
+    },
+    {
+      "id": "existing-spec-check",
+      "status": "pass",
+      "evidence": "docs/specs/ contains prior dated specs for interviews, blog hiring paths, canonical previews, RSS, Work, and the site redesign. None covers system light and dark mode. The design spec's issue #2 exclusion at lines 185 and 201 was scoped to that track and anticipated later theme overrides on the same CSS variables, so this new dated spec does not rewrite prior records."
+    },
+    {
+      "id": "repo-evidence",
+      "status": "pass",
+      "evidence": "Verified on branch candidate-2-system-theme at d5a1685: global.css:18-54 defines fourteen light tokens; global.css:116-124 focus rules; global.css:330-370 code overrides; MermaidLoader.astro:1-45 conditional import and light themeVariables; BaseHead.astro:47-81 head tags; Html.astro:5 and Body.astro:5 roots; tailwind.config.mjs:8-25 variable mappings; work.astro Tailwind color utilities at 76-80,127-131; about contact data-surface navy at 158; index.astro hiring and button styles at 196-285; about.astro contact action styles at 312-343; PokeDojo post has four Mermaid fences at lines 29,89,156,198; live HTML has github-dark pre classes and no theme meta; contrast ratios calculated from candidate hex values."
+    },
+    {
+      "id": "skill-version",
+      "status": "pass",
+      "evidence": "skillVersion is the SHA-256 of /Users/chris/.agents/skills/write-spec/SKILL.md: ea83e51c240c5790b61aad43a63d0eedaf84450353c342a975977abf1468e5a8. No calibration records exist for this skill version, model, and harness."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "Spec has 25 sequentially numbered requirements covering preserved light tokens, exact dark token overrides, color-scheme CSS and meta, theme-color meta, shell/page surfaces, Home and About contrast adjustments, focus outlines, Shiki surfaces and contrast, inline code and blockquotes, conditional Mermaid loader, light and dark Mermaid variables, live Mermaid preference updates, no manual toggle or stored preference, copy and link safety, metadata parity, draft behavior, copy/content boundaries, five-file scope, desktop/mobile route verification, contrast audit, and check/build with dist removed."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "Spec has 25 acceptance criteria A1-A25 mapping one-to-one to Requirements 1-25 with computed colors, meta tags, contrast thresholds, keyboard focus, SVG re-render directions, source grep, route matrix, viewport sizes, diff scope, and check/build exit evidence."
+    },
+    {
+      "id": "decisions-open-questions",
+      "status": "pass",
+      "evidence": "Decisions record exact dark token table with contrast calculations, color-scheme and theme-color approach with rejected alternatives, local contrast overrides for Home and About contact actions, keeping Shiki github-dark on #0B1535, dark inline/blockquote tokens, full Mermaid dark themeVariables, live Mermaid re-render choice, five-file scope, no new test harness, dist removal before check, route matrix, and verification viewports. Open questions state none blocking; H2 review is pending."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "pass",
+      "evidence": "Non-goals exclude manual toggle, stored preference, redesign, copy/layout changes, dark image variants, metadata/RSS/sitemap/route changes, external link changes, sibling candidate work, analytics, dependency/webfont additions, and prior dated record rewrites. Requirement 22 limits site edits to five named files."
+    },
+    {
+      "id": "working-tree-scope",
+      "status": "pass",
+      "evidence": "Only docs/briefs/2026-12-20-system-light-dark-mode.md, docs/specs/2026-12-20-system-light-dark-mode.md, and docs/reports lifecycle files were created or updated in the candidate-2-system-theme worktree; no source, config, asset, prior dated spec, discovery, plan, ticket, or tracker state changed."
+    },
+    {
+      "id": "spec-challenge",
+      "status": "pass",
+      "evidence": "Fresh challenge-artifact spec rounds 1 and 2 found four plus two findings; the human approved continuing after the round cap, all findings were fixed in the draft spec, and fresh round 3 returned outcome pass with no findings at docs/reports/challenge-artifact-spec-2026-12-20-system-light-dark-mode-round-3.report.json."
+    },
+    {
+      "id": "h2-approval",
+      "status": "pass",
+      "evidence": "User replied approve for H2 on 2026-12-20 after the spec passed fresh challenge round 3 with no findings; spec status is active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "dark-palette-requires-runtime-contrast-check",
+      "severity": "low",
+      "summary": "Dark palette ratios are calculated from planned hex tokens, not yet from rendered browser computed styles.",
+      "evidence": "Decisions list calculated contrasts from chosen dark tokens; implementation verification must recalculate actual computed colors and adjust only within the dark media block if any pairing fails.",
+      "location": "docs/specs/2026-12-20-system-light-dark-mode.md"
+    },
+    {
+      "id": "mermaid-live-rerender-needs-runtime-validation",
+      "severity": "low",
+      "summary": "Live Mermaid preference changes require runtime validation of re-render behavior and source retention.",
+      "evidence": "MermaidLoader.astro currently initializes once; Requirement 16 and A16 require re-rendering both directions without duplicate wrappers or console errors. Risks and rollback route an unstable result to reload-only behavior.",
+      "location": "docs/specs/2026-12-20-system-light-dark-mode.md"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Dark palette values derived from existing navy, cobalt, and lilac tokens preserve the shipped visual identity while meeting AA contrast.",
+      "impact": "medium",
+      "validation": "H2 palette review, computed contrast audit, and rendered desktop/375px screenshots in both preferences."
+    },
+    {
+      "text": "Two page-local dark overrides for Home primary actions and About contact actions are sufficient to resolve semantic token collisions without touching other components.",
+      "impact": "medium",
+      "validation": "Computed contrast checks on all public routes and H2 review; fallback is adjusting dark token roles within the media block."
+    },
+    {
+      "text": "Mermaid diagrams can re-render from stored source on a matchMedia change in the existing conditional loader without a new dependency or global script.",
+      "impact": "medium",
+      "validation": "Browser test on /blog/pokedojo-card-search/ switching preference both directions; rollback documented if unstable."
+    },
+    {
+      "text": "Removing generated apps/dierkens.dev/dist before astro check avoids the known OOM.",
+      "impact": "low",
+      "validation": "Run check after deleting dist, then run build; verify no dist remains tracked."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Spec requirements and contrast math are grounded in direct source reads on d5a1685 and live HTML checks, but rendered dark-mode screenshots, browser media emulation, and Mermaid live re-render have not been executed because no code changes are in this stage. Dark aesthetic preference is uncalibrated with no user research or analytics. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write-spec.requirements": 25,
+    "write-spec.acceptance_criteria": 25,
+    "write-spec.open_questions": 0
+  }
+}

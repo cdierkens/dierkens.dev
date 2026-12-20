@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "candidate-2-system-theme ticket cdierkens/dierkens.dev#66 rebased onto 01e7d7dcb6e8428ede63c16f965e28f5bb2677d3 at ba1abd3e29a6140ca6349934ac5f1127f9a43e5c",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "ba1abd3e29a6140ca6349934ac5f1127f9a43e5c"
+    },
+    {
+      "id": "clean-checkout",
+      "status": "pass",
+      "evidence": "Worktree is on branch candidate-2-system-theme; git rev-parse HEAD and git rev-parse candidate-2-system-theme both equal ba1abd3e29a6140ca6349934ac5f1127f9a43e5c; git merge-base HEAD 01e7d7d is 01e7d7dcb6e8428ede63c16f965e28f5bb2677d3; git status --porcelain --untracked-files=all shows only exact docs/reports/*.report.json paths."
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "/Users/chris/Code/Personal/dierkens.dev/docs/reports/verify-change-66.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match status pass with evidence ba1abd3e29a6140ca6349934ac5f1127f9a43e5c, and all recorded checks pass. Review independently reran rm -rf apps/dierkens.dev/dist && TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev check (29 files, 0 errors, 0 warnings, 0 hints) and TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev build (exit 0), then removed generated dist."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Ticket #66 is verification-only and adds no site code. git diff --name-status 01e7d7d..HEAD lists only the five allowed site files (BaseHead.astro, MermaidLoader.astro, about.astro, index.astro, global.css) and four added system-light-dark-mode lifecycle docs. Source matches the spec: fourteen unchanged light tokens plus exact dark token overrides and color-scheme declarations in global.css; exact color-scheme and media-scoped theme-color tags in BaseHead.astro; exact dark-only Home and About accent rules; exact light six and dark 32 Mermaid variables with the initial-render preference race fix preserved; no toggle, storage, or non-Mermaid theme script."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "Dark token values, color meta tags, focus rules, code surface, inline code, blockquotes, and accent rules match the spec table and selectors. The Mermaid change listener is attached before the initial render await and mediaQuery.matches is rechecked afterward, with all renders serialized through one queue. The dark accent overrides appear after the base rules with equal or higher specificity and leave light rules unchanged. Global.css is imported through BaseHead, and shared and page surfaces consume the existing CSS variables."
+    },
+    {
+      "id": "rebase-integration",
+      "status": "pass",
+      "evidence": "BaseHead.astro vs 01e7d7d is purely additive color meta tags and preserves RSS autodiscovery, noindex, Person and BlogPosting JSON-LD, og:type switching, article dates, tags, and updated-date fallback. Sitemap endpoints, RSS, 404 page, skip link, article metadata, and Pulumi WebP picture markup all remain present in the worktree. Fresh report records 7823 dev/browser/source checks, 175 worker HTTP checks, and 10 worker browser checks passing for 8-entry sitemap-0.xml with exact post lastmods, sitemap-index.xml referencing only sitemap-0.xml, RSS four items in order, draft dev preview and worker 302 to /404, /404 and missing-route noindex, skip link, WebP hero selection, and Mermaid dark/live behavior."
+    },
+    {
+      "id": "contrast-accessibility",
+      "status": "pass",
+      "evidence": "Fresh verification report records 64 contrast pairings covering light and dark tokens, code tokens including comments, Mermaid text and borders, and focus indicators with accepted light border baseline ratios; full keyboard focus audits cover all 576 focusable controls across 32 route/viewport/preference audits; overflow, control visibility, containment, reduced-motion, and scripts-disabled checks pass. Dark accent pairings in source match the approved ratios and focus outlines remain 2px with 2px offset."
+    },
+    {
+      "id": "copy-link-safety",
+      "status": "pass",
+      "evidence": "Diff adds no copy, link, target/rel, content, asset, dependency, webfont, or external request changes; scan of the site diff finds no em dash, Spanilla, analytics, or UTM additions; BaseHead metadata additions are limited to the three approved tags; fresh report records copy and link baseline parity and draft absence across listings, RSS, and sitemap."
+    },
+    {
+      "id": "scope-and-docs",
+      "status": "pass",
+      "evidence": "git diff --name-status 01e7d7d..HEAD contains five site files under apps/dierkens.dev and four added docs files, with no package manifest, lockfile, config, content, asset, route, or prior dated doc edits. Worktree remains clean apart from ignored docs/reports/*.report.json paths, and generated dist was removed after the independent build."
+    },
+    {
+      "id": "report-consistency",
+      "status": "pass",
+      "evidence": "Fresh verify-change-66.report.json is internally consistent: 7823 dev/browser/source checks, 175 worker HTTP checks plus 10 worker browser checks matching metrics.verify.worker_checks_passed 185, 64 contrast pairings, and all criterion checks pass. Round 3 was clean at the pre-rebase head; round 4 rebase review finds no regression."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The fresh verification report is the file at /Users/chris/Code/Personal/dierkens.dev/docs/reports/verify-change-66.report.json with head-match ba1abd3e29a6140ca6349934ac5f1127f9a43e5c; the untracked worktree docs/reports/verify-change-66.report.json predates the rebase and was not treated as the fresh gate artifact.",
+      "impact": "low",
+      "validation": "Fresh report subject names candidate-2-system-theme ticket #66 rebased on 01e7d7d at ba1abd3e29a6140ca6349934ac5f1127f9a43e5c and its checks cover post-discovery metadata, 404, skip link, and hero WebP features introduced on main after the original branch point."
+    },
+    {
+      "text": "Ticket #66 original text describes the pre-rebase four-URL sitemap, while active main spec docs/specs/2026-12-20-post-discovery-metadata.md requires eight sitemap URLs including posts with exact lastmods; after rebase the correct behavior is the current main sitemap and verification checked eight entries, exact lastmods, and no draft.",
+      "impact": "low",
+      "validation": "Worktree sitemap-0.xml.ts and sitemap-index.xml.ts match main 01e7d7d; fresh verification report records eight entries on https://dierkens.dev with expected lastmods and sitemap-index referencing only sitemap-0.xml."
+    },
+    {
+      "text": "The 7823 dev/browser/source checks and 185 worker checks recorded in the fresh verification report were not re-executed in full during this review; review independently reran check and build at matching HEAD, inspected the complete rebased diff and surrounding files, verified main feature preservation and scope, and checked report consistency.",
+      "impact": "medium",
+      "validation": "Independent TZ=UTC check exited 0 with 29 files and 0 errors and build exited 0 at ba1abd3e29a6140ca6349934ac5f1127f9a43e5c; git diff 01e7d7d..HEAD shows only the five expected site files and four docs additions; fresh report head-match equals reviewed HEAD."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh round 4 review of the rebased branch diff 01e7d7d..HEAD, full BaseHead.astro, global.css, MermaidLoader.astro, index.astro, and about.astro changes, ticket #63, #64, and #66, system spec/plan/tickets, active main post-discovery spec, prior round reports, fresh verify-change-66.report.json at matching HEAD ba1abd3e29a6140ca6349934ac5f1127f9a43e5c, and an independent check and build run. No supported finding remains. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 4,
+    "review.checks": 10,
+    "review.checks_passed": 10,
+    "review.checks_failed": 0,
+    "review.findings": 0,
+    "review.branch_site_files_changed": 5,
+    "review.lifecycle_docs_added": 4,
+    "review.ticket66_files_changed": 0,
+    "review.verification_browser_checks": 7823,
+    "review.verification_worker_checks": 185
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/specs/2026-12-20-system-light-dark-mode.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Problem lines 9-13 names affected readers, the current state, and the close mechanism. Verified against source: global.css:18-54 defines fourteen light color tokens only; Html.astro:5 and BaseHead.astro:47-81 emit no color-scheme or theme-color handling; MermaidLoader.astro:7-20 hardcodes light themeVariables; built Shiki output uses github-dark on #0B1535; gh issue view 2 is OPEN, titled 'Automatic light/dark mode', and asks for system-settings light/dark with CSS variables. Discovery lines 142-152 and 228-230 and active brief lines 9-23 support the gap, impact, and selection."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Lines 22-26 give measurable signals: computed light and dark token values across the eight public routes, 1280px and 375px no-overflow, visible-control, contrast, and focus checks in both preferences, check/build with generated dist removed, and rendered/RSS/draft/copy/link baseline parity. The route list matches source pages: /, /work/, /about/, /blog/, and the four published posts pokedojo-card-search, unix-principles-for-ai-agents, pulumi-interpolate, and success-job."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-25 are testable and map one-to-one to A1-A25. Round 1 and round 2 requirement fixes hold: Requirement 10 line 47 keeps Astro inline base code text #E1E4E8 and preserves span colors, matching built pre style color:#e1e4e8; Requirement 2 dark table line 115 sets --color-border #667BB2; Requirement 21 line 58 scopes scans to added or modified source and excludes unchanged code blocks and Mermaid source; Requirement 24 line 61 scopes the 3:1 boundary threshold to dark boundaries/controls and focus indicators while recording light border tokens as accepted baseline. Grep confirms only global.css:369 and MermaidLoader.astro:11-19 hardcode palette colors outside tokens, so the five-file scope covers all surfaces."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "A1-A25 cover every requirement and the important failure and edge cases: live light-to-dark and dark-to-light Mermaid updates without duplicate wrappers or errors (A16), both viewports on all eight routes (A23), focus outlines on every control in dark mode (A9), code and Mermaid token contrast including comments (A10-A12), draft dev preview and non-dev redirect (A20), copy/link/metadata parity (A18-A21), tracked and untracked scope checks plus prior-doc checksums (A22), and check/build after removing dist plus no manifest diff (A25). Round 1 A10/A21/dark-border and round 2 A24/A22 defects are resolved; A22 now combines git diff with git status, git ls-files, and recorded SHA-256 checksums."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals lines 92-101 exclude manual toggle, stored preference, redesign/layout/copy changes, dark image variants, Shiki/config/metadata/RSS/sitemap/route changes, external behavior changes, sibling candidate work, analytics/UTM/dependencies/webfonts, and prior dated record edits. Requirement 22 line 59 limits site edits to global.css, BaseHead.astro, MermaidLoader.astro, index.astro, and about.astro, matching the shared token pipeline and brief line 61 constraints."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions lines 103-191 explain the dark palette identity, rejected single theme-color and meta-only color-scheme, Home and About accent overrides, keeping Shiki github-dark on #0B1535, dark Mermaid variables, live Mermaid updates with source preservation and rollback, five-file scope, no test harness, and dist removal before check (verified IDEAS.md:16). All listed dark and light contrast pairings independently recomputed with WCAG 2.1 sRGB luminance to the stated two-decimal values, including border #667BB2 on paper 4.65, surface 4.05, navy 3.30, inline-code 3.43, code-surface 4.30; line/surface 10.00; light border #D6DDED 1.28/1.36/1.18; and Shiki tokens including extra built colors #85E89D 11.96 and #FDAEB7 10.16. Risks and rollback lines 197-205 are explicit."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions lines 193-195 state none blocking and assign H2 review of the exact dark palette, accent contrast adjustments, Mermaid live-update behavior, and additive color-scheme/theme-color metadata. Brief unknowns (unmeasured demand, Mermaid reaction to live changes, theme-color details, Shiki contrast, image variants) are resolved in Decisions or recorded as risks and assumptions at lines 124-205 without presenting unresolved product intent as settled."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Requirements, criteria, and Decisions agree: the dark table lists all fourteen tokens matching global.css:18-54 and the dark contrast pairings; #667BB2 borders are consistent across the table line 115, pairings line 124, Mermaid clusterBorder/gridColor lines 174 and 178, and A24; #E1E4E8 base code text is consistent across Requirement 10, A10, Decisions line 144, and built output; A21 matches Requirement 21 and Requirement 22; the accepted light border baseline line 126 matches Requirement 24, A24, and recomputed ratios; A22 includes tracked and untracked checks. Cited source line ranges global.css:18-54,116-124,330-370, BaseHead.astro:47-81, MermaidLoader.astro:7-20, and IDEAS.md:16 all match the repository."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec separates problem, requirements, acceptance criteria, non-goals, decisions, risks, and rollback. Named files match the token pipeline and brief-allowed BaseHead/global.css/MermaidLoader/index/about scope. No new framework, dependency, webfont, asset, test harness, or separate script is required; apps/dierkens.dev/package.json already has mermaid ^12.3.0 and check/build scripts, and MermaidLoader keeps its conditional dynamic import. Live Mermaid re-render is specified as an outcome with source preservation, verification at A16, and a documented reload-only rollback. Prescriptive CSS/meta details are recorded in Decisions with reasons."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter lines 1-5 has title matching the active brief, status: draft, date: 2026-12-20. Worktree tracked diff against d5a1685 is empty; lifecycle docs under docs/ are untracked (47 prior dated docs plus current-track docs), prior dated records were not rewritten, and the prior design spec's issue #2 exclusion is scoped to that track as recorded in brief line 64. This challenge wrote only its round 3 report and changed no artifact, source, branch, or tracker state."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Contrast ratios use the WCAG 2.1 sRGB relative luminance formula stated in the spec at line 191.",
+      "impact": "low",
+      "validation": "Independently recomputed every claimed pairing in Decisions lines 124, 126, 135-145, and 180 and the extra Shiki tokens in built output; all matched to two decimals or passed their thresholds."
+    },
+    {
+      "text": "The existing main-checkout build chunks at d5a1685 reflect Astro Shiki github-dark HTML for current published posts.",
+      "impact": "low",
+      "validation": "Main HEAD is d5a1685, source global.css matches main, and chunks show pre style color:#e1e4e8 with #6A737D comments and #A6B4D6 override selector; implementation verification rebuilds on the candidate branch and checks computed colors."
+    },
+    {
+      "text": "Lifecycle docs remain untracked in this workflow and prior dated docs are the 47 untracked docs dated before 2026-12-20.",
+      "impact": "low",
+      "validation": "git status and git ls-files report 57 untracked docs total, with 47 dated before 2026-12-20; A22 requires recording SHA-256 checksums at verification start to confirm prior dated docs stay unchanged."
+    },
+    {
+      "text": "No dark-mode implementation or browser emulation exists yet, so computed styles and Mermaid live re-render behavior are verified only through the spec's testable criteria.",
+      "impact": "medium",
+      "validation": "Implementation verification runs CDP light and dark emulation at 1280px and 375px across all eight public routes, including live media switches and recomputed contrast from computed colors."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "All ten spec checklist checks were evaluated in a fresh context against the spec, active brief, active discovery, gh issue #2, source files, built Shiki output from main d5a1685, and independently recomputed WCAG 2.1 contrast values. Round 1 and round 2 findings were rechecked and resolved. No dark implementation or emulated browser run exists yet, so runtime outcomes rely on the spec's acceptance criteria rather than observed rendering. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.checks_evaluated": 10,
+    "challenge.findings": 0
+  }
+}

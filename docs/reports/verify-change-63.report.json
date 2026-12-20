@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "candidate-2-system-theme ticket cdierkens/dierkens.dev#63 at c5cabca1525dba6862c572a04200673b6cedb2de",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "c5cabca1525dba6862c572a04200673b6cedb2de"
+    },
+    {
+      "id": "clean-checkout",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all showed only exact docs/reports/*.report.json lifecycle report paths; branch candidate-2-system-theme at HEAD c5cabca1525dba6862c572a04200673b6cedb2de; git diff --name-only d5a1685 -- apps/dierkens.dev equals four changed site files."
+    },
+    {
+      "id": "command-check",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check exited 0: astro check Result (26 files): 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev build exited 0: server and client build completed, sitemap-index.xml created."
+    },
+    {
+      "id": "command-browser-matrix",
+      "status": "pass",
+      "evidence": "node /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/candidate-2-theme/verify-ticket63.mjs exited 0: 5023 checks, 0 failed against baseline captured from detached d5a1685 worktree on port 4422 and current branch server port 4421."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "global.css:18-92 keeps all fourteen light tokens on default root, adds color-scheme light, and adds prefers-color-scheme dark root with color-scheme dark and all fourteen exact dark values (#070D1C, #111C37, #1A2B57, #22356A, #E8EDF8, #B6C2DC, #667BB2, #8AB4FF, #A78BFA, #C7B8FF, #F6F8FF, #BCC7E6, #0B1535, #1C294C). CDP verified all tokens and computed color-scheme light/dark on all eight routes at both viewports."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "BaseHead.astro:52 adds color-scheme meta and two media-scoped theme-color tags. All eight public routes render exactly one color-scheme meta with content light dark and both theme-color tags with exact #F6F8FC light and #070D1C dark values; original head tags match d5a1685 baseline after removing only those three additive tags."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "CDP dark computation on all eight routes at 1280x900 and 375x812: body background rgb(7,13,28), header/footer/cards rgb(17,28,55), card border rgb(102,123,178), bands rgb(26,43,87), text rgb(232,237,248), muted rgb(182,194,220), inline code rgb(28,41,76), blockquotes rgb(28,41,76) with cobalt border rgb(138,180,255); no element over 1000px area computed to light paper/surface/inline colors."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "About contact primary actions compute background and border rgb(246,248,255) with text rgb(26,43,87); Home Hiring primary actions compute background rgb(138,180,255) with text rgb(26,43,87); values measured from rendered computed styles at both viewports; light modes match baseline #F6F8FF/#1D4ED8 and #FFFFFF/#0B1535 styling."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "32 keyboard Tab audits across all eight routes at 1280x900 and 375x812 in both preferences found visible solid 2px outlines at 2px offset with expected dark cobalt rgb(138,180,255), light cobalt rgb(29,78,216), or lilac-soft rgb(199,184,255) inside band/navy surfaces and all contrast >=3:1; no outline removed."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Post code blocks computed background rgb(11,21,53) in light and dark; base text #E1E4E8 and every rendered syntax span including comment override #A6B4D6 measured >=4.5:1 on #0B1535. Dark inline code and blockquotes computed rgb(28,41,76) background with rgb(232,237,248) ink, blockquote border-left rgb(138,180,255); light values remained #EAEFFA with #111A33 ink and #1D4ED8 border."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Recorded dark contrast audit: ink/paper 16.52, ink/surface 14.38, muted/paper 10.84, muted/surface 9.43, on-navy/navy 12.96, on-navy-muted/navy 8.15, cobalt/paper 9.28, cobalt/surface 8.07, cobalt/inline 6.83, navy/lilac-soft 7.68, surface/cobalt 8.07, navy/cobalt 6.58, ink/inline 12.17, borders 3.30-4.65. Accepted light border baseline recorded: #D6DDED on paper 1.28, surface 1.36, inline code 1.18. Ticket 1 covers all non-Mermaid pairings; full A24 Mermaid audit deferred to ticket #66."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Light baseline parity on all eight routes at both viewports: tokens, computed styles, visible text, links, geometry within 0.5px, and screenshots matched detached d5a1685 baseline; only 14 anti-alias pixels differed by max delta 1 on /blog/success-job/ desktop. No localStorage, sessionStorage, cookie, query switch, data-theme, toggle controls, or non-Mermaid matchMedia found in source or DOM; only four Slice 1 files changed."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "Dev draft /blog/options-object-pattern/ returned 200 with one h1 and dark/light themes on both viewports; draft slug/title absent from /, /blog/, and /rss.xml. Copy, links, target/rel rules matched baseline on all public routes; scoped copy scans passed; no new webfont, @font-face beyond existing two, @import, external url(), or external head request found. Metadata and RSS/sitemap behavior unchanged."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "git diff --name-only d5a1685 -- apps/dierkens.dev shows only global.css, BaseHead.astro, index.astro, and about.astro. git status -- apps/dierkens.dev clean. Protected assets, config, package, lockfile, and 191 prior dated docs match baseline SHA-256 checksums; committed docs diff from d5a1685 contains only the ten new lifecycle docs recorded in c5cabca with no prior dated doc modifications."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Baseline d5a1685 render was captured from a detached worktree copy with frozen dependencies and the same headless Chrome; dev origin differences and dev-toolbar scripts were normalized out of head metadata comparison.",
+      "impact": "low",
+      "validation": "All original meta/title/link/JSON-LD tags matched baseline after normalizing localhost port; production canonical URLs remained https://dierkens.dev."
+    },
+    {
+      "text": "Screenshot parity used pixel diff tolerance <=0.2% pixels and max channel delta <=3 for anti-aliasing noise.",
+      "impact": "low",
+      "validation": "Only /blog/success-job/ desktop light differed: 14 pixels of 1,152,000 with max delta 1, recorded as anti-aliasing only; all other screenshots matched byte-for-byte."
+    },
+    {
+      "text": "Mermaid dark theming is out of scope for ticket #63 and remains scheduled in ticket #64, with final full verification in ticket #66.",
+      "impact": "medium",
+      "validation": "Tickets #64 and #66 are open and blocked on the dependency chain; ticket #63 checks explicitly exclude Mermaid SVG fill from its dark surface scan."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout at c5cabca1525dba6862c572a04200673b6cedb2de, exact required commands passed, and 5023 browser/source/scope checks passed with 0 failures against a d5a1685 baseline. Remaining work is later tickets for Mermaid and full final sweep. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 3,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 10,
+    "verify.criteria_verified": 10,
+    "verify.browser_checks_passed": 5023
+  }
+}

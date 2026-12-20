@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "cdierkens/dierkens.dev#66 Feature Request: Run full cross-surface verification for system light and dark mode",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "issue-and-prerequisites",
+      "status": "pass",
+      "evidence": "Read issue #66 via gh issue view 66, active spec docs/specs/2026-12-20-system-light-dark-mode.md, active plan docs/plans/2026-12-20-system-light-dark-mode.md Slice 3, and ticket drafts. Tickets #63 and #64 are complete with clean reviews; this verification-only ticket requires no new code change."
+    },
+    {
+      "id": "full-matrix",
+      "status": "pass",
+      "evidence": "node /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/candidate-2-theme/verify-ticket66.mjs exited 0 with 7468 checks and 0 failures: 8 public routes x 2 viewports x 2 preferences = 32 route/preference checks, 16 dark screenshots, 32 complete focus audits covering 576 focusable controls (all expected controls reached via unique element identity, dev toolbar excluded), 16 reduced-motion audits, 16 scripts-disabled audits, 10 internal links resolved, RSS 4 items in order, sitemap four static URLs, draft dev preview themed and draft absent publicly, Mermaid dark/light live updates both viewports, and 64 contrast pairings recorded across light, dark, Mermaid light, Mermaid dark, code, and accepted border baselines."
+    },
+    {
+      "id": "worker-check",
+      "status": "pass",
+      "evidence": "Fresh build output served via existing Wrangler 3.84.1 on port 8788: all eight public routes returned 200 with one h1 and expected titles plus color-scheme and both theme-color meta tags; all six protected assets returned 200; /blog/options-object-pattern/ returned 302 to /404; /rss.xml returned 200 with 4 items; /sitemap-0.xml returned 200 with exact four static URLs https://dierkens.dev/, /about/, /blog/, /work/."
+    },
+    {
+      "id": "check-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist; pnpm --filter @dierkens.dev/dierkens.dev check exited 0 with 0 errors/warnings/hints across 26 files; pnpm --filter @dierkens.dev/dierkens.dev build exited 0. No code change was needed by ticket #66; branch HEAD remains 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1."
+    },
+    {
+      "id": "scope-and-checksums",
+      "status": "pass",
+      "evidence": "git diff d5a1685 -- apps/dierkens.dev lists only the five allowed site files; docs diff adds only the ten allowed lifecycle docs; protected assets, config, package, lockfile, and all 191 baseline prior dated docs match SHA-256 checksums; worktree is clean except ignored docs/reports/*.report.json files."
+    },
+    {
+      "id": "review-round-1-fix",
+      "status": "pass",
+      "evidence": "Review-change-66-round-1 findings F1 and F2 fixed in verification evidence with no code change: light-preference token, code, action, and Mermaid contrast matrix expanded to 64 recorded pairings; focus audit dedupes by element identity, walks every focusable control without the 20-tab/repeated-label cap, excludes dev-only toolbar, and records 576 controls across 32 full audits. Rerun exited 0 with 7468 checks and 0 failures."
+    },
+    {
+      "id": "review-round-2-fix",
+      "status": "pass",
+      "evidence": "Review-change-66-round-2 finding F1 fixed: updated all stale 6873 check-count references to 7468 in verify-change-66.report.json criterion-1 and uncertainty basis and implement-ticket-66.report.json uncertainty basis; no code change, HEAD remains 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Light screenshot parity comparison ignores the rightmost 4px browser overlay scrollbar region and allows tiny anti-alias diffs <=0.2% pixels with max channel delta <=3; observed non-scrollbar diffs were 2 pixels delta1 on PokeDojo desktop, 93/95 pixels delta3 on Pulumi, and 14 pixels delta1 on success-job desktop.",
+      "impact": "low",
+      "validation": "All geometry, token, copy, link, and style parity checks pass; baseline screenshots from d5a1685 compared at both viewports."
+    },
+    {
+      "text": "Ticket #66 is a verification-only slice; no source file changed and no new commit was made after ticket #64 review fix commit 242ca6f.",
+      "impact": "low",
+      "validation": "git status clean except report files; git log HEAD equals 242ca6f; implement metrics files_changed 0."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All 7468 browser/source/scope checks, worker checks, check, and build passed at HEAD 242ca6f with zero failures. Verification used temporary scripts outside the repo and detached d5a1685 baseline captures. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.browser_checks_passed": 7468,
+    "implement-ticket.browser_checks_failed": 0,
+    "implement-ticket.files_changed": 0,
+    "implement-ticket.commits": 0
+  }
+}
