@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/specs/2026-12-19-site-design-direction.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Problem at docs/specs/2026-12-19-site-design-direction.md:11 and Users and use cases at :33 were independently verified on main b1530c7. global.css is 0 bytes; tailwind.config.mjs loads only typography with empty theme.extend; public/fonts contains atkinson-regular.woff and atkinson-bold.woff with no font-face load; Main.astro:5 has the default prose wrapper; Header.astro:7-16 renders Blog/About plus hidden md:flex SocialLinks with dead .social-links CSS at :48-56; Footer.astro:7-12 has gradient and SocialLinks; Header.astro:14 and Footer.astro:11 use SocialLinks.astro:5-59 four 32px icons; index.astro:33-116 has emoji h1, hr dividers, Hiring, duplicate Selected work, Socials, BlogList; work.astro:21-91 and about.astro:12-82 are prose columns; blog/index.astro has a numbered ol and static Topics chips; BlogPost.astro:56 renders h1 while Markdown bodies have H1s at pokedojo-card-search.md:10, unix-principles-for-ai-agents.md:10, and options-object-pattern.md:9. The round 2 residual clipping sentence is gone from line 33; a full grep finds no current-mobile clipping claim, only 375px requirements and verification checks."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Goals and success signals at lines 15-26 are observable and measurable: shared shell/cards/bands/token palette across /, /work/, /about/, /blog/, and posts; header renders Work/About/Blog plus direct Email on every page including mobile; Home split hero, Hiring card, stat strip, three proof cards, compact Recent Writing without standalone Socials or duplicate Selected work; About/Work/blog/post compositions with one post title; fresh check and build with dist absent plus rendered desktop and 375px accessibility, focus, copy, and link-safety review. Contrast math on the specified tokens confirms AA feasibility: ink/paper 16.20, ink/surface 17.22, muted/paper 6.88, muted/surface 7.32, on-navy/navy 16.87, on-navy/navy-raised 14.75, on-navy-muted/navy 10.61, on-navy-muted/navy-raised 9.28, cobalt/paper 6.30, cobalt/surface 6.70, lilac-soft/navy 10.00, lilac-soft/navy-raised 8.74."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-62 at lines 37-116 are singular and testable against source, computed styles, DOM, HTTP, and commands, and match the active brief direction. Requirement 14 at line 53 quotes the H5 wording verbatim from docs/briefs/2026-12-19-site-design-direction.md:89 (string equality checked). Requirement 15 at line 54 requires normalized trailing-slash first-segment matching in HeaderLink.astro for /work/, /about/, /blog/, and nested post routes with aria-current, replacing current href === pathname or href === '/' + subpath?.[0] logic at HeaderLink.astro:8-10. Requirement 36 and A36 at lines 84 and 155 use full rendered title About Christopher Dierkens | dierkens.dev, consistent with current about.astro title stem plus BlogPost.astro:38 suffix. Requirement 61 and A61 allow new component files under apps/dierkens.dev/src/components/, consistent with Decision line 210. Header action Email is an explicit decision within H5's Email or Resume allowance."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria A1-A62 at lines 120-181 map one-to-one to Requirements 1-62 with no missing or extra numbers (script check 62/62). They cover exact token hex values, font-face files and type tokens, grid and measure, no hr, landmarks and no new JS, focus-visible, reduced motion, Header/Footer nav/action/link safety, Home hero/Hiring/stats/proof cards/Recent Writing, Work anchors/stat tiles/meta rails/action row, About profile/quick facts/selected work/contact band without blog metadata, blog Topics/featured/rows, draft handling, single post H1, code/blockquote/Mermaid/hiring CTA, 375px checks on six named routes, copy constraints, preserved metadata/RSS/sitemap, cleanup, scope, and check/build. Relevant source facts verified: four published posts plus one unpublished draft, uniqueTagsInOrder in blog.lib.ts, draft route redirects outside DEV, BaseHead/consts/config/rss/content config/post route present, seven unused placeholders present, and SocialLinks imported only by Header, Footer, and Home."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals at lines 183-194 explicitly exclude dark-mode toggle issue #2, new proof claims, Spanilla, resume content changes, analytics/UTM/contact form/newsletter/CMS, external profile redesign, tag routes, draft publication, metadata/RSS/sitemap/preview changes, new visual JS/webfonts, prior dated doc rewrites, and tracker mutations. Requirement 61 and A61 cover named styles, theme, shell components, BlogList/BlogPost/MermaidLoader, new components under apps/dierkens.dev/src/components/, pages, body H1 removals in three Markdown files, SocialLinks.astro deletion, seven placeholder deletions, and optional verification/test files, with no edits to other site files or prior dated docs. Verified three SocialLinks importers (Header, Footer, Home), seven placeholder files present, and no source/config references to the deleted placeholders."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions at lines 196-216 give reasons for the light-first palette from preview art, Atkinson plus system mono, 1120px shell/12-column grid/68ch measure, Email over Resume in the header, normalized trailing-slash HeaderLink matching, About separation from BlogPost, BlogPost as single post heading owner with three body H1 removals, Mermaid theme base variables inside the existing conditional loader, dark Shiki github-dark code framing on navy, cleanup in this pass, compact Footer text links, featured-latest plus rows, static tags with isPublishedBlog filtering, Work dossier copy limits, About facts, unchanged metadata/RSS/sitemap, and dist-absent check before build. Risks and rollback at lines 222-233 cover header supersession, About metadata leakage, draft preview damage, contrast, deleted assets, Mermaid/code overflow, metadata/RSS regression, astro check OOM, and uncalibrated aesthetic preference. IDEAS.md:16 records the dist-present check OOM caveat, and package.json confirms check/build scripts and @dierkens.dev/dierkens.dev package name."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Brief non-blocking choices are settled in the spec: cleanup rides along (Req 20, 58-60), BlogPost owns the single post title and three body H1 lines are removed (Req 44), exact tokens and layouts are recorded (Req 1-12), Mermaid uses theme base with palette variables (Req 47), H5 navigation supersession is recorded verbatim (Req 14), and header action Email is decided. Open questions at lines 218-220 state none blocking and leave H2 copy and palette review to H2 within approved constraints; assumptions are recorded at line 216."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Requirement 14 matches docs/briefs/2026-12-19-site-design-direction.md:89 verbatim and prior dated specs remain unchanged. Requirement 36/A36 full title matches about.astro + BlogPost.astro:38 + BaseHead.astro:57 behavior and Requirement 56/A56 metadata parity. Requirement 15 trailing-slash normalized active matching is consistent with Requirement 13 hrefs and A15 route checks. Requirement 61/A61 allowlist is consistent with Decision line 210 on splitting blog presentations into new components under src/components. Requirement 44 body H1 removal list covers all three Markdown H1s, and A44's no body H1 statement holds after removal (success-job.md and pulumi-interpolate.md already have no body H1). Requirement 47 Mermaid variables match palette tokens; Requirement 48 keeps existing data-post-hiring, heading, copy, and /about plus / links (BlogPost.astro:97-107). Scope and cleanup match non-goals, and the spec contains zero U+2014 em dashes."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "As a visual design spec, exact CSS custom properties, @font-face files, type and layout tokens, 12-column grid, focus outlines, Mermaid theme variables, Shiki dark code framing, and file cleanup are the design requirement itself. The design stays within existing Astro 4, Tailwind 3, and Mermaid 12 features: no new UI framework, client script, webfont, or dependency; MermaidLoader.astro keeps one conditional dynamic import; astro.config.mjs, BaseHead.astro, consts.ts, rss.xml.js, content config, and blog [...slug].astro stay unchanged. Requirement 61 draws an explicit implementation file boundary and allows new components or verification files as needed."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter at lines 1-5 has matching title, status: draft, and date 2026-12-19. H5 approval is recorded in the active brief dated 2026-12-19, and the spec records the exact superseding wording without rewriting prior dated specs or briefs. Existing challenge reports for this artifact key are round 1 (partial/revise) and round 2 (fail/escalate due to challenge-round-cap with one low finding residual-mobile-clip-claim); the human explicitly approved fixing that finding and continuing past the cap, the producer removed the unsupported mobile clipping sentence while keeping 375px no-overflow requirements, and this fresh independent round 3 verifies the fix with no remaining findings. git status --short on main b1530c7 shows only new untracked lifecycle docs for this track; git status --porcelain --untracked-files=all -- apps/dierkens.dev is empty. No shipped or prior dated record was rewritten and no gate is authorized by this report."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The H5 navigation supersession recorded in the active brief at docs/briefs/2026-12-19-site-design-direction.md:89-93 is treated as the authoritative approval record; external user approval was not independently re-verified.",
+      "impact": "low",
+      "validation": "Brief status is active, its challenge round 2 passed, and Requirement 14 quotes the exact wording verbatim."
+    },
+    {
+      "text": "Visual preference for the compact technical dossier palette and typography remains uncalibrated because the repo has no analytics or user research; this challenge verifies artifact accuracy and feasibility, not aesthetic preference.",
+      "impact": "medium",
+      "validation": "Discovery records medium confidence on aesthetics; H2 copy and palette review plus rendered desktop and 375px review during implementation remain required."
+    },
+    {
+      "text": "References to existing approved summaries, bio facts, and hiring copy in Requirements 24, 39, and 48 are traceable to existing pre-change pages, prior approved specs, and H2 copy review.",
+      "impact": "low",
+      "validation": "Source pages index.astro, about.astro, work.astro, and BlogPost.astro contain the referenced facts and copy; final wording is reviewed at H2."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All checklist checks were evaluated against main b1530c7 source, content, config, node_modules facts, the active brief and discovery, prior dated specs, both prior challenge round reports, the producer report, current skill content hash, exact H5 wording match, 62/62 requirement-criteria mapping, token contrast calculations, and the removal of the round 2 mobile clipping claim. No supported finding remains. Aesthetic preference remains uncalibrated, and no documented calibration records exist for this exact skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.checks_total": 10,
+    "challenge.checks_passed": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

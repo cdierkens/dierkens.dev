@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-40-blog-index at f0238e5a2624ea7f52c63ca54e7734b07b3f197a (cdierkens/dierkens.dev#40) against prior slice commit 4602b40",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "f0238e5a2624ea7f52c63ca54e7734b07b3f197a"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-40.report.json: outcome pass, recommendation proceed, humanReview.required false with no reasons, head-match check pass with evidence f0238e5a2624ea7f52c63ca54e7734b07b3f197a matching reviewed HEAD; all 8 command checks including check/build, HTTP 200, helper assertion, HTML parsing, link resolution, copy scan, and scope diff pass, and criterion-1 through criterion-9 pass."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "git diff --name-status 4602b40 f0238e5 lists only A apps/dierkens.dev/src/components/FeaturedPostCard.astro and M apps/dierkens.dev/src/pages/blog/index.astro (209 insertions, 22 deletions). index.astro keeps BaseHead title Blog | dierkens.dev, SITE_DESCRIPTION, single h1 Blog, approved intro copy, and removes hr. Tags still come from uniqueTagsInOrder(getPublishedBlogs(collection, now)) in first-appearance date-descending order and render as static li.tag.topic-label with no anchor, href, or tabindex. featuredBlog/remainingBlogs destructuring from the sorted published list puts pokedojo-card-search in FeaturedPostCard and only the other three posts in BlogList, so no post repeats and the draft cannot enter blogs or tags. FeaturedPostCard renders the title link to /blog/{slug}/, description, updated-else-published through FormattedDate, remark reading time, and static token-styled tag spans outside the anchor. Remaining rows use the existing non-numbered ul/li BlogList presentation with title link, FormattedDate, reading time, and static tags, with no ol."
+    },
+    {
+      "id": "copy-and-claim-safety",
+      "status": "pass",
+      "evidence": "Changed source adds no new visible copy claims beyond preserving the intro and existing Topics heading; the only new strings are the accessible section labels Featured post and More writing. Featured card shows existing frontmatter title, description, and tags; rows reuse existing BlogList output. Diff contains no em dash, double-hyphen punctuation, Spanilla, Rise claim, private job-search term, analytics, or tracking text."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "New anchors in the change are only internal post title links /blog/${blog.slug}/ inside FeaturedPostCard and existing BlogList rows, with no target or rel and no tag URL hrefs. Header and footer are untouched by this commit. Verification report confirms all nine internal hrefs on /blog/ returned 200 and only shared footer LinkedIn, GitHub, and Bluesky anchors use target=_blank rel=noopener noreferrer."
+    },
+    {
+      "id": "accessibility-and-responsive",
+      "status": "pass",
+      "evidence": "index.astro wraps the page in .dossier-grid.grid-12; FeaturedPostCard uses article.card.grid-12 with content span 8 and meta span 4 at 768px+ and one column below, and existing .blog-row rows use 12 tracks with 24px gap at 768px+ and one column below; global.css .grid-12 and .blog-row rules confirm 24px gap. Tags remain static spans or li elements with no tabindex or anchor ancestor. Global :focus-visible gives 2px solid cobalt outline at 2px offset; title links have text accessible names; featured title and row title links enforce min-height 44px. Verification CDP checks at 1280x900, 768x900, and 375x812 confirm 12 tracks/24px gap, single column at 375, zero horizontal overflow, 14 named links, full DOM-order Tab traversal with cobalt outlines, and 28 static tags excluded from tab stops."
+    },
+    {
+      "id": "scope-and-integration",
+      "status": "pass",
+      "evidence": "Worktree clean with git status --porcelain --untracked-files=all empty at reviewed HEAD. Commit touches only src/pages/blog/index.astro and new src/components/FeaturedPostCard.astro on top of prior slice commit 4602b40. Protected BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, blog content, public assets, package.json, tsconfig.json, and README.md have empty diffs versus 4602b40. FeaturedPostCard reuses shared FormattedDate, blog.lib PublishedBlog type, global card/grid-12/tag/focus tokens and adds only component-scoped styles. Home still uses BlogList unchanged and blog.lib helpers are unchanged."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This review independently inspected issue #40, the active spec, plan Slice 5, brief context, ticket section 5, both changed files, blog.lib.ts, BlogList.astro, FormattedDate.astro, global.css grid/card/tag/focus rules, index.astro integration, implementation report, verification report, and scoped git diffs, but did not rerun astro check, build, dev-server HTTP, or headless Chrome CDP checks.",
+      "impact": "low",
+      "validation": "The verification report passes the verification gate at exact reviewed HEAD with all 8 command checks and 9 acceptance criteria passing; independent source and static inspection matches every acceptance criterion."
+    },
+    {
+      "text": "The branch is stacked on prior slice commits 51bbcfa through 4602b40, so the ticket #40 change is the single commit f0238e5 on top of 4602b40, and its diff against main b1530c7 includes earlier reviewed slice files.",
+      "impact": "low",
+      "validation": "git diff --name-status 4602b40 f0238e5 shows only A src/components/FeaturedPostCard.astro and M src/pages/blog/index.astro, matching implementation and verification scope checks."
+    },
+    {
+      "text": "Row titles continue to render at h3 through the shared ticket 2 BlogList component under a section labelled More writing with no visible h2 heading; this matches Home's shared row presentation and the plan constrains slice 5 touches to blog/index.astro and FeaturedPostCard.astro.",
+      "impact": "low",
+      "validation": "BlogList.astro is unchanged by this commit and the verification accessibility checks confirm named regions and non-empty accessible names for all links."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the complete two-file change and relevant shared components, tokens, issue #40, spec Requirements 41-43, plan Slice 5, and ticket section 5 at exact HEAD f0238e5a2624ea7f52c63ca54e7734b07b3f197a with a passing verification report at the same SHA; confirmed clean worktree, scoped protected-file diff absence, static Topics ordering and draft exclusion through existing helpers, featured/row exclusion, tag and anchor semantics, grid/focus integration, and zero copy-scan concerns. Build and browser evidence is taken from the verification report rather than rerun during review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 7,
+    "review.files_reviewed": 2,
+    "review.insertions": 209,
+    "review.deletions": 22
+  }
+}

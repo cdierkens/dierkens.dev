@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "skill": "discover",
+  "skillVersion": "40ab0f5adf164df4857c231e502c61ed61f2b6badd05bb3037207b5e3dce7f70",
+  "subject": "docs/discoveries/2026-12-19-site-design-direction.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "repo-context",
+      "status": "pass",
+      "evidence": "Read global.css (0 bytes), tailwind.config.mjs, Header, Footer, Main, BlogList, BlogPost, Home, Work, About, blog index, post content, public fonts and placeholder assets, existing discoveries, issue tracker config, and current git state. Captured rendered screenshots of /, /work/, /about/, /blog/, and /blog/pokedojo-card-search/ on 2026-12-19."
+    },
+    {
+      "id": "issue-scan",
+      "status": "pass",
+      "evidence": "Read-only scan through docs/agents/issue-tracker.md: only open issue #2 Automatic light/dark mode; no open pull requests. Issue #2 is related through future theme tokens but does not cover the visual system, shell, or page hierarchy."
+    },
+    {
+      "id": "pattern-matching",
+      "status": "pass",
+      "evidence": "Audited four public comparable sites on 2026-12-19 at 1440px desktop: https://brittanychiang.com/, https://leerob.com/, https://www.joshwcomeau.com/, and https://simonwillison.net/about/. Discovery records observed visual patterns, what works, gaps here, non-examples, and differentiation, plus a concrete compact technical dossier direction."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Material current-state claims cite exact source files and rendered screenshot observations: empty stylesheet, default Tailwind theme, unused Atkinson fonts, starter header/footer, duplicate Socials and proof lists, plain prose walls, default numbered blog list, and duplicated post H1 from layout plus Markdown body."
+    },
+    {
+      "id": "ranking",
+      "status": "pass",
+      "evidence": "One strongest candidate ranked by high impact, high gap confidence, medium aesthetic uncertainty, large effort, medium risk, and reversibility, with concrete direction, alternatives, unknowns, and what would change the ranking."
+    },
+    {
+      "id": "artifact",
+      "status": "pass",
+      "evidence": "Discovery written with status draft at docs/discoveries/2026-12-19-site-design-direction.md; selection pending H1; no code, config, assets, existing docs, or tracker state changed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "summary": "The public site has no visual design system and still renders through the Astro starter shell with default Tailwind typography.",
+      "evidence": "apps/dierkens.dev/src/styles/global.css is 0 bytes; tailwind.config.mjs configures only the typography plugin; public/fonts/atkinson-*.woff are never loaded; Main.astro applies one plain prose column to every page; Header.astro and Footer.astro retain starter-era styling and oversized repeated social icons.",
+      "location": "apps/dierkens.dev/src/styles/global.css, apps/dierkens.dev/tailwind.config.mjs, apps/dierkens.dev/src/components/Header.astro, apps/dierkens.dev/src/components/Footer.astro, apps/dierkens.dev/src/components/Main.astro"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Page composition buries strong proof and duplicates chrome and content.",
+      "evidence": "Rendered Home shows emoji greeting, horizontal rules, duplicate Socials and proof lists, and no stat or hiring card hierarchy. Work and About are prose walls with plain Horizontal rules and bullet lists. Blog uses a numbered default list. The PokeDojo post shows its title twice because BlogPost renders an h1 and the Markdown body also starts with # title.",
+      "location": "apps/dierkens.dev/src/pages/index.astro, apps/dierkens.dev/src/pages/work.astro, apps/dierkens.dev/src/pages/about.astro, apps/dierkens.dev/src/layouts/BlogPost.astro"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Starter leftovers and missing layout tokens weaken polish and future theming.",
+      "evidence": "Header.astro contains dead .social-links rules; public/ still holds blog-placeholder-1.jpg through blog-placeholder-5.jpg, blog-placeholder-about.jpg, and placeholder-link-preview.png; there are no shared color, type, spacing, or focus tokens for issue #2 to build on.",
+      "location": "apps/dierkens.dev/src/components/Header.astro, apps/dierkens.dev/public/, apps/dierkens.dev/src/styles/global.css"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The site is the primary considered hiring surface where visual credibility matters to the user and hiring readers.",
+      "impact": "high",
+      "validation": "Confirm this should take priority over external profiles or PokeDojo redesign."
+    },
+    {
+      "text": "A light-first paper canvas with deep navy bands and cards plus cobalt and lilac accents fits long reading and the existing preview art.",
+      "impact": "medium",
+      "validation": "User can request an all-dark first pass during H2 or spec review."
+    },
+    {
+      "text": "Atkinson Hyperlegible from public/fonts plus system monospace is enough typography without adding a webfont dependency.",
+      "impact": "low",
+      "validation": "Review rendered heading and body samples during implementation."
+    },
+    {
+      "text": "Visual impact is judged from rendered pages and comparable sites because the repo has no analytics or user testing data.",
+      "impact": "medium",
+      "validation": "Gather feedback from hiring readers or add qualitative checks after launch."
+    }
+  ],
+  "openQuestions": [
+    "Should the primary header navigation become Work, About, Blog in the redesign, updating the earlier scoped decision that kept only Blog and About?",
+    "Should the redesign be light-first with navy bands/cards, or all-dark first?",
+    "Should leftover starter placeholder files and dead header CSS be removed in the same redesign pass?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Source and rendered screenshot evidence confirm the absence of a design system and the composition weaknesses. Aesthetic preference and exact palette density depend on user review, and there is no analytics or user testing data.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": ["H1 focus selection", "high finding: F1"]
+  },
+  "metrics": {
+    "discover.candidates": 1,
+    "discover.comparables": 4
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "fdb61b408e4a7009bf786a41c0b3e18fa01b9cd7430ae87654aac82956d19bf1",
+  "subject": "docs/briefs/2026-12-19-site-design-direction.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-19-site-design-direction.md has status: active (line 3), defines candidate 1 at lines 97-107, and records H1 selection at lines 136-138: candidate 1, light-first palette with deep navy bands and cards, and Work, About, Blog primary header navigation. No existing brief covers this focus. The earlier Blog/About nav was scoped in dated specs and is not rewritten."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Every material claim cites discovery sections/lines, repo source paths and lines on main b1530c7, command outcomes (wc -c, grep, find, git log), read-only gh issue/PR scan, or the prior approved-claims/contact records. Verified empty global.css and default Tailwind theme, unused Atkinson fonts, Main.astro:5 prose wrapper (discovery cites :4), Header/Footer/SocialLinks starter chrome, Home/Work/About composition, BlogList/BlogPost duplicate H1, MermaidLoader, unused public placeholders, astro config/scripts, open issue #2 and no open PRs, no analytics, and prior spec scoped nav decisions."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No current-state ADR, architecture, glossary, or other doc exists beyond tracker config, dated lifecycle records, and the IDEAS.md working backlog. Current-state doc updates is None; no existing doc was edited."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "Brief at docs/briefs/2026-12-19-site-design-direction.md has status: draft, date 2026-12-19, all contract sections, H1-selected palette recorded, cited evidence, callers/dependencies, constraints, unknowns, Current-state doc updates None, and navigation change routed under Durable changes (H5) with exact superseding wording and target handling. H5 approval is pending, so the brief remains draft and is not ready to activate or proceed to write-spec."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "H5 durable navigation change routed with exact superseding wording and approved by the user on 2026-12-19; no current-state docs/ADRs/glossary exist to edit and prior dated specs remain unchanged."
+    },
+    {
+      "id": "h5-approval",
+      "status": "pass",
+      "evidence": "User approved H5 on 2026-12-19 for the exact header-navigation supersession wording; brief activated with approval record and no prior dated specs rewritten."
+    }
+  ],
+  "findings": [
+    {
+      "id": "discovery-line-drift",
+      "severity": "low",
+      "summary": "The discovery cites Main.astro:4 for the shared prose wrapper, but the wrapper is on line 5 and line 4 is blank.",
+      "evidence": "nl -ba apps/dierkens.dev/src/components/Main.astro shows line 5 '<main class=\"prose mx-auto my-8 flex-grow-1 basis-full w-full px-4\">'; docs/discoveries/2026-12-19-site-design-direction.md:28 cites Main.astro:4.",
+      "location": "docs/discoveries/2026-12-19-site-design-direction.md:28"
+    },
+    {
+      "id": "cleanup-scope-open",
+      "severity": "low",
+      "summary": "Placeholder asset and dead .social-links CSS cleanup appears in candidate effort/risk but was left as an unresolved open question at discovery line 133 and not settled by H1 selection line 138.",
+      "evidence": "Discovery lines 103-104 mention removing or replacing leftover starter assets; lines 106 and 133 ask whether to clean up placeholders and dead CSS in the same pass; line 138 settles only palette and nav. Unused files still exist in apps/dierkens.dev/public/ and dead rules remain at Header.astro:48-56. Brief records this as a non-blocking spec question.",
+      "location": "docs/discoveries/2026-12-19-site-design-direction.md:103-106,133,138"
+    },
+    {
+      "id": "draft-h1-pattern",
+      "severity": "low",
+      "summary": "The duplicate Markdown body H1 also exists in the unpublished draft, not only in the two published posts named by the discovery.",
+      "evidence": "BlogPost.astro:56 renders an h1 from frontmatter. Body H1s exist at pokedojo-card-search.md:10 and unix-principles-for-ai-agents.md:10, and also at options-object-pattern.md:9; the draft redirects to /404 outside dev via blog/[...slug].astro:10-13. Brief notes the draft preview coupling for the heading-owner spec choice.",
+      "location": "apps/dierkens.dev/src/content/blog/options-object-pattern.md:9"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The H1 selection line 138 sets the light-first palette and directs Work/About/Blog navigation, but changing the accepted Blog/About navigation decisions in three active specs requires fresh H5 approval; H1 selection is not a substitute for H5 approval.",
+      "impact": "high",
+      "validation": "Obtain explicit H5 approval of the exact superseding wording, then record it in the new design spec when written and any later knowledge capture without rewriting prior dated specs."
+    },
+    {
+      "text": "Atkinson Hyperlegible from existing public/fonts, system monospace, and navy/cobalt/lilac colors pulled from existing preview art fit the brand and long-form reading.",
+      "impact": "medium",
+      "validation": "Review rendered typography, palette contrast, and page samples during spec/implementation review at desktop and 375px."
+    },
+    {
+      "text": "No analytics or user research exists, so hiring-reader impact is inferred from source, discovery screenshots, and comparable sites.",
+      "impact": "medium",
+      "validation": "Gather qualitative feedback after launch or add analytics later; analytics stays out of scope for this candidate."
+    },
+    {
+      "text": "Placeholder asset and dead CSS cleanup can be decided in spec without blocking planning or the brief.",
+      "impact": "low",
+      "validation": "Confirm scope during spec before implementation."
+    }
+  ],
+  "openQuestions": [
+    "Should the redesign pass also delete unused public/blog-placeholder-*.jpg and placeholder-link-preview.png files and remove dead .social-links CSS in Header.astro:48-56, or keep those as separate maintenance?",
+    "Which owner should keep the single post title heading (layout or Markdown body), and should the two published posts and unpublished draft drop their body H1 lines?",
+    "What exact token values, type scale, grid breakpoints, card layouts, and copy wording should the spec settle within the approved direction and claim list?",
+    "Should Mermaid diagrams keep the default neutral theme or receive token-driven theming inside existing MermaidLoader.astro?",
+    "Final hero headline, card copy, and Work/About/Blog wording need H2 copy review against approved facts and the no-em-dash rule."
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Current-state claims come from direct source reads on main b1530c7, command outputs, a read-only gh scan, and the active discovery. No calibration records exist for this skill version, model, and harness. H5 approval for the navigation supersession is pending. Visual screenshots from the discovery were not re-captured, live deployment was not checked, and aesthetic preference, exact token values, heading ownership, and cleanup scope remain for spec or visual review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 44
+  }
+}

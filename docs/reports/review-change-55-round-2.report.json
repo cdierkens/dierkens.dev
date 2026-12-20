@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "sha256:f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "ticket-55-article-metadata (GitHub issue #55, commit 19fa334888cdb3121143c616592303359d8b9ed0)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "19fa334888cdb3121143c616592303359d8b9ed0"
+    },
+    {
+      "id": "clean-worktree-and-branch",
+      "status": "pass",
+      "evidence": "Worktree `/Users/chris/.local/share/opencode/worktree/24902c/ticket-55-article-metadata` is on branch `ticket-55-article-metadata`, `git rev-parse HEAD` and `git rev-parse ticket-55-article-metadata` both equal `19fa334888cdb3121143c616592303359d8b9ed0`, and `git status --porcelain --untracked-files=all` is empty."
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-55.report.json has outcome=pass, recommendation=proceed, humanReview.required=false, head-match pass with evidence `19fa334888cdb3121143c616592303359d8b9ed0`, all verification checks pass, and all 11 criteria pass at the reviewed rebased HEAD."
+    },
+    {
+      "id": "diff-scope",
+      "status": "pass",
+      "evidence": "git diff --name-status da057fd..HEAD lists only `apps/dierkens.dev/src/components/BaseHead.astro` and `apps/dierkens.dev/src/layouts/BlogPost.astro`, both allowed by spec Requirement 22. No package manifests, lockfile, content, RSS, sitemap, or config changes."
+    },
+    {
+      "id": "conflict-resolution-preservation",
+      "status": "pass",
+      "evidence": "HEAD BaseHead.astro retains the 404 track's optional `noindex` prop, default false, and `{noindex && <meta name=\"robots\" content=\"noindex, follow\" />}` alongside the new optional `article` prop; the RSS autodiscovery link from main is also intact. BlogPost.astro adds only the `article={{ headline: title, published, updated, tags }}` prop while preserving the sibling hero `<picture>`/`<source>`/`<img>` markup and all visible metadata unchanged."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Static pages without `article` keep `og:type=website`, omit all `article:*` tags and BlogPosting JSON-LD. BlogPost passes raw frontmatter `title` as headline while keeping the suffixed document title; BaseHead emits `og:type=article`, `article:published_time`, conditional `article:modified_time`, `article:author` resolved to `https://dierkens.dev/about/`, and ordered `article:tag` meta values. Separate BlogPosting JSON-LD contains @context, @type, headline, description, canonical url and mainEntityOfPage, ISO dates with `published` fallback, author Person, absolute preview image, and comma-space keywords. Person JSON-LD, canonical, author meta, `og:site_name`, and Open Graph/Twitter tags remain unchanged."
+    },
+    {
+      "id": "correctness-and-edge-cases",
+      "status": "pass",
+      "evidence": "`article.updated ?? article.published` handles the updated-absent path in both JSON-LD and the conditional `article:modified_time` tag. `published` arrives from `page.data.published ?? page.data.created` in `[...slug].astro`; `tags` defaults to `[]` in BlogPost; `image={hero}` falls back to `/images/og-default.png` via BaseHead's default destructuring; `absoluteImage` and `aboutURL` resolve against `Astro.site` for apex URLs. Existing `og:url`/`twitter:url` behavior is unchanged."
+    },
+    {
+      "id": "copy-link-and-encoding-safety",
+      "status": "pass",
+      "evidence": "No new public copy, em dash, Spanilla, private job-search detail, or analytics/UTM code; metadata reuses frontmatter and `consts.ts` values. Meta attributes rely on Astro escaping and JSON-LD uses `JSON.stringify` with `is:inline` matching the existing Person script pattern; verify-change-55 parsed all eight route documents and JSON-LD scripts, including Pokémon, apostrophes, and CI/CD."
+    },
+    {
+      "id": "accessibility",
+      "status": "pass",
+      "evidence": "No visible markup, heading, focus-order, or ARIA changes; only head metadata and JSON-LD scripts were added."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The verification report evidence was accepted as recorded and cross-checked against the rebased diff and full changed files rather than by independently re-running dev, Wrangler, or build commands.",
+      "impact": "low",
+      "validation": "verify-change-55 head-match equals reviewed HEAD `19fa334888cdb3121143c616592303359d8b9ed0`; its reported behavior matches the changed code, and the rebased diff preserves both the `noindex` and `article` props plus sibling hero markup."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Two-file diff at a clean checkout matching the verified HEAD; every article, JSON-LD, fallback, static-page, and conflict-preservation behavior traces directly to existing frontmatter schema, consts, and BaseHead/BlogPost code, with a passing verification report tied to the reviewed SHA.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 2,
+    "review.findings": 0,
+    "review.checks": 9,
+    "review.files_reviewed": 2
+  }
+}

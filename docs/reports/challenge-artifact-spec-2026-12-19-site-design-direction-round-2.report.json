@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/specs/2026-12-19-site-design-direction.md",
+  "outcome": "fail",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "fail",
+      "evidence": "Most current-state claims on main b1530c7 were verified: global.css is 0 bytes, tailwind.config.mjs registers only typography with an empty theme, Atkinson fonts in public/fonts are unloaded, Main.astro:5 has the prose wrapper, Header/Footer keep starter styling and 32px SocialLinks icons, Header.astro:14 mounts SocialLinks with hidden md:flex, Home has the emoji heading, hr dividers, plain Hiring block, duplicate Selected work list, standalone Socials and numbered BlogList, Work and About are prose columns, and body H1s exist only at pokedojo-card-search.md:10, unix-principles-for-ai-agents.md:10, and options-object-pattern.md:9. However line 33 still states 'The current mobile Home render clips content on the right.' Direct mobile-emulated page measurements of current Home on the running dev server at 127.0.0.1:4335 showed no horizontal overflow at 375px or 390px: innerWidth/scrollWidth/bodyScrollWidth were 375/375/375 and 390/390/390, with main width equal to viewport width. The claim is not recorded in the discovery and the only clipping artifact was the round 1 390x2000 temp screenshot already found unreproducible. See finding residual-mobile-clip-claim."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Goals and success signals at lines 15-26 are observable: shared tokens and surfaces across /, /work/, /about/, /blog/, and posts; Work/About/Blog plus Email in the header on every page including mobile; Home split hero, Hiring card, stat strip, proof cards, and compact Recent Writing without standalone Socials or duplicate Selected work; About, Work, blog, and post compositions with single post H1; fresh check and build with dist absent plus desktop and 375px accessibility, focus, copy, and link-safety review. Measured token contrast values support the AA requirements: ink/paper 16.20, ink/surface 17.22, muted/paper 6.88, muted/surface 7.32, on-navy/navy 16.87, on-navy/navy-raised 14.75, on-navy-muted/navy 10.61, on-navy-muted/navy-raised 9.28, cobalt/paper 6.30, cobalt/surface 6.70, lilac-soft/navy 10.00, lilac-soft/navy-raised 8.74."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-62 are singular and testable against source, computed styles, DOM, HTTP, and commands. Requirement 15 now accurately requires HeaderLink trailing-slash normalization for /work/, /about/, and /blog/ plus nested post routes with aria-current on the active link, resolving the round 1 mismatch with current HeaderLink.astro:10. Requirement 14 quotes the active brief H5 wording verbatim. Requirement 36 and A36 now use the full rendered title About Christopher Dierkens | dierkens.dev. Requirement 61 and A61 now allow new component files under apps/dierkens.dev/src/components/, matching Decision line 210. Header action Email is a documented choice within the H5-approved Email or Resume wording."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria A1-A62 map one-to-one to Requirements 1-62 with no missing numbers and cover token hex values, fonts and type tokens, grid and measure, no hr, landmarks, focus-visible, reduced motion, Header/Footer behavior and link safety, Home sections and Recent Writing, Work stat tiles/meta rails/action row, About profile/quick facts/selected work/contact band, blog Topics/featured/rows, draft handling, single post H1, code/blockquote/Mermaid/hiring CTA, 375px checks on the six named routes, copy constraints, preserved metadata/RSS/sitemap, cleanup, file scope, and check/build. A36 and A61 reflect the round 1 fixes. Relevant source facts were verified: four published posts plus one unpublished draft, unique published tags order from blog.lib.ts, draft route redirects outside DEV, BaseHead/consts/config/rss/content config/post route currently present, seven unused placeholders present, and SocialLinks imported only by Header, Footer, and Home."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals at lines 183-194 are explicit: no dark-mode toggle, new proof claims, Spanilla, resume content changes, analytics/UTM/contact form/newsletter/CMS, external profile redesign, tag routes, draft publication, metadata/RSS/sitemap/preview changes, new JS/webfonts, prior dated doc rewrites, or tracker mutations. Requirement 61 and A61 now permit changes within the named styles, theme, shell/components, layouts, pages, body H1 removals, SocialLinks deletion, seven placeholder deletions, and new component or optional verification files under apps/dierkens.dev/src/components/, matching Decision line 210. Verified SocialLinks.astro has only three importers to change, placeholders have no source or config references, and the deletion list has seven files."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions at lines 196-216 explain palette and token choices from preview art, Atkinson plus system mono, 1120px shell and 68ch measure, Email over Resume in the header, normalized trailing-slash HeaderLink matching, About separation from BlogPost, BlogPost as single heading owner, Mermaid base theme and variables, dark Shiki github-dark code framing, cleanup in this pass, compact Footer text links, featured-latest plus rows, static tags, Work dossier copy limits, About facts, unchanged metadata/RSS/sitemap, and dist-absent check before build. Risks and rollback at lines 222-233 cover header supersession, About metadata leakage, draft preview damage, contrast, deleted assets, Mermaid/code overflow, metadata/RSS regression, astro check OOM, and uncalibrated aesthetic preference. Node modules confirm Astro markdown-remark default theme github-dark, and Mermaid theme base variable names are valid."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Brief non-blocking choices are settled in the spec: cleanup rides along (Req 20, 58-60), BlogPost owns the single post title with three body H1 lines removed (Req 44), exact tokens and layouts are recorded (Req 1-12), Mermaid uses theme base with palette variables (Req 47), H5 navigation supersession is recorded verbatim (Req 14), and header action Email is decided. Open questions at lines 218-220 state none blocking and leave H2 copy/palette review within approved constraints; assumptions are recorded at line 216."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Requirement 14 matches docs/briefs/2026-12-19-site-design-direction.md:89 verbatim and prior dated specs stay unchanged. Requirement 36/A36 full title About Christopher Dierkens | dierkens.dev matches current about.astro title stem plus BlogPost.astro:38 suffix and Requirement 56/A56 metadata parity. Requirement 15 trailing-slash normalized active matching is consistent with Requirement 13 trailing-slash hrefs and A15 route checks. Requirement 61/A61 allowlist is consistent with Decision line 210 on splitting blog presentations into new components under src/components. Requirement 44 body H1 removal list covers all three Markdown H1s, and A44's no body H1 statement holds after those removals. Requirement 56 unchanged files match A56's diff command. Scope and cleanup match non-goals."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "As a visual design spec, exact CSS custom properties, @font-face files, type and layout tokens, 12-column grid, focus outlines, Mermaid theme variables, Shiki dark code framing, and file cleanup are the design requirement itself. The design stays within existing Astro, Tailwind, and Mermaid features: no new UI framework, client script, webfont, or dependency; Mermaid keeps its existing conditional dynamic import; astro.config.mjs, BaseHead.astro, consts.ts, RSS, content config, and post route stay unchanged. Requirement 61 draws an explicit implementation file boundary and allows new components or verification files as needed."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter at lines 1-5 has matching title, status: draft, and date 2026-12-19. H5 approval is recorded in the active brief dated 2026-12-19 and the spec records the exact superseding wording without rewriting prior dated specs or briefs. git status --short on main b1530c7 shows only new untracked lifecycle docs for this track; git status --porcelain --untracked-files=all -- apps/dierkens.dev is empty. No shipped or prior dated record was rewritten. Round 1 report for this artifact key is partial/revise with no intervening pass or blocked report, so this is round 2 and the consecutive-revise cap applies to the remaining finding."
+    }
+  ],
+  "findings": [
+    {
+      "id": "residual-mobile-clip-claim",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-19-site-design-direction.md:33 (Users and use cases, Current workaround). Trigger: the spec states 'The current mobile Home render clips content on the right.' Direct mobile-emulated viewport checks of current Home on main b1530c7 at 375px and 390px show no horizontal overflow: innerWidth/scrollWidth/bodyScrollWidth are 375/375/375 and 390/390/390, with main width equal to viewport width. The only clipping evidence was the round 1 390x2000 headless screenshot stored outside the repo, which round 1 already found was not a 375px observation and was unreproducible; the producer removed the causal claim and screenshot path from Problem line 11 but left this residual clipping assertion in Users and use cases. Consequence: the spec still asserts an unverified mobile baseline defect that standard mobile rendering does not reproduce, which can misdirect mobile work or misstate current behavior, and the round 1 evidence fix is incomplete. Fix direction: remove the clipping sentence or replace it with a repo-grounded observation (for example that Home has no authored mobile layout and header social icons are hidden below md), and keep 375px no-overflow as a verification requirement in Req 16 and A53 rather than a claimed measured current defect.",
+      "evidence": "docs/specs/2026-12-19-site-design-direction.md:33 states 'The current mobile Home render clips content on the right.' Chrome DevTools Protocol Emulation.setDeviceMetricsOverride with mobile true against current dev server http://127.0.0.1:4335/ measured at 375px: innerWidth 375, scrollWidth 375, bodyScrollWidth 375, main width 375; at 390px: innerWidth 390, scrollWidth 390, bodyScrollWidth 390, main width 390. Source: Header.astro:14 mounts SocialLinks with hidden md:flex, SocialLinks.astro:5 has base flex; Main.astro:5 has w-full px-4 and prose. docs/reports/challenge-artifact-spec-2026-12-19-site-design-direction-round-1.report.json:79 records that the only screenshot is 390x2000 and lives in /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/design-audit outside the repo; docs/discoveries/2026-12-19-site-design-direction.md does not record clipping.",
+      "location": "docs/specs/2026-12-19-site-design-direction.md:33"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The H5 navigation supersession recorded in the active brief at docs/briefs/2026-12-19-site-design-direction.md:89-93 is treated as the authoritative approval record; external user approval was not independently re-verified.",
+      "impact": "low",
+      "validation": "Brief status is active, its challenge round 2 passed, and Requirement 14 quotes the exact wording verbatim."
+    },
+    {
+      "text": "Visual preference for the compact technical dossier palette and typography remains uncalibrated because the repo has no analytics or user research; this challenge verifies artifact accuracy and feasibility, not aesthetic preference.",
+      "impact": "medium",
+      "validation": "Discovery records medium confidence on aesthetics; H2 copy and palette review plus rendered desktop and 375px review during implementation remain required."
+    },
+    {
+      "text": "References to existing approved summaries, bio facts, and hiring copy in Requirements 24, 39, and 48 are traceable to existing pre-change pages, prior approved specs, and H2 copy review.",
+      "impact": "low",
+      "validation": "Source pages index.astro, about.astro, work.astro, and BlogPost.astro contain the referenced facts and copy; final wording is reviewed at H2."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All checklist checks were evaluated against main b1530c7 source, content, config, compiled CSS, node_modules Shiki default, the active brief and discovery, prior dated specs, both challenge round reports, the producer report, and direct mobile-viewport measurements against the running dev server. Concrete findings are supported by file evidence and reproducible measurements. Aesthetic preference remains uncalibrated, and no documented calibration records exist for this exact skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": ["challenge-round-cap"]
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_passed": 9,
+    "challenge.checks_failed": 1,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 1,
+    "challenge.consecutive_revise_rounds": 2
+  }
+}

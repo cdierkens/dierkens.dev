@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-41-post-pages at db0b0793c787fc8649a2d3b9f9533511363180aa (cdierkens/dierkens.dev#41) against prior slice commit 4602b40",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "db0b0793c787fc8649a2d3b9f9533511363180aa"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-41.report.json: outcome pass, recommendation proceed, humanReview.required false with no reasons, head-match check pass with evidence db0b0793c787fc8649a2d3b9f9533511363180aa matching reviewed HEAD; all command checks, command-copy-link-scope, and criterion-1 through criterion-10 pass."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "git diff --name-status 4602b40 db0b079 lists only M apps/dierkens.dev/src/components/MermaidLoader.astro, M apps/dierkens.dev/src/layouts/BlogPost.astro, M apps/dierkens.dev/src/styles/global.css, and the three named content files (298 insertions, 51 deletions). BlogPost.astro renders the single frontmatter-title h1 and removes the old hr; no blog Markdown file contains a '# ' body H1 line or raw h1 markup. Header renders byline By Christopher Dierkens linked to /about with no target, static data-blog-tags spans, published and conditional updated FormattedDate elements, reading time, and optional framed hero only when hero is defined. showPostMeta still defaults true and gates meta and hiring CTA; about.astro imports no BlogPost. Content diffs for pokedojo-card-search.md, unix-principles-for-ai-agents.md, and options-object-pattern.md each remove exactly one heading line and change no frontmatter or other line; options-object-pattern.md still has no published field. global.css styles the 68ch post body, accent-bordered tinted blockquotes, light tinted inline code, framed navy block code with border/radius/padding/overflow-x, and a scoped comment-span override; MermaidLoader keeps one conditional dynamic import behind the pre.mermaid check, uses theme base with the six exact palette variables and Atkinson sans, and styles pre.mermaid as a bordered scrollable surface. Hiring CTA keeps data-post-hiring, Hiring heading, exact approved copy, same-tab /about and / links, and bordered card styling."
+    },
+    {
+      "id": "correctness-and-tests",
+      "status": "pass",
+      "evidence": "Source inspection confirms BlogPost.astro gates hero only on hero presence, supports showPostMeta=false without leaking metadata or CTA, and passes the exact slot content through .post-body. MermaidLoader guards the single import('mermaid') behind pre.mermaid and initializes mermaid with startOnLoad false, theme base, exact themeVariables, and Atkinson fontFamily. global.css scopes the comment override to .post-body pre.astro-code span[style*=\"6A737D\" i] so non-comment Shiki colors stay intact, and keeps code/table/diagram overflow inside their own containers. No site test script exists in this repo; verification covers behavior through astro check/build, dev and Wrangler HTTP assertions, HTML parsing, head parity, and CDP checks at 1280x900 and 375x812."
+    },
+    {
+      "id": "copy-and-claim-safety",
+      "status": "pass",
+      "evidence": "Changed template and style files add no new proof or Rise claims; new visible strings are limited to existing byline/date/reading-time labels, static tag separators, and the existing Hiring CTA copy. Independent scans of BlogPost.astro, MermaidLoader.astro, and global.css found no U+2014 em dash, no double-hyphen punctuation between words, no Spanilla, and no analytics, tracking, or UTM terms. The three content diffs remove only their single H1 lines; remaining approved post prose is out of scan scope."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "New anchors introduced by the commit are the internal byline link to /about and the existing CTA links to /about and /, all without target and with non-empty text names. No external new-tab links, mailto links, resume links, or tag URLs were added; shared Header and Footer are untouched by this commit. Verification report confirms all internal post links resolved 200 and only shared footer LinkedIn, GitHub, and Bluesky anchors use target=_blank rel=noopener noreferrer."
+    },
+    {
+      "id": "accessibility-and-contrast",
+      "status": "pass",
+      "evidence": "Layout exposes one h1, header/nav/main/article/footer landmarks, static tags and reading-time spans with no tabindex or anchor wrapper, decorative hero alt kept empty as before, and hiring section labelled via aria-labelledby. Global :focus-visible provides 2px solid cobalt at 2px offset for byline and CTA links, and card surfaces are light so cobalt applies. New text pairings use ink/muted/cobalt on paper or white and on-navy tokens on navy; scoped comment override #A6B4D6 on #0B1535 computes 8.63:1, and verification CDP checks measured minimum 6.74:1 across 448 code token spans and 6.30:1 UI contrast. Verification also reports no 375px horizontal overflow, Mermaid surfaces bordered with overflow-x auto, reduced-motion disables transitions and animations, and scripts-disabled content remains visible."
+    },
+    {
+      "id": "scope-and-integration",
+      "status": "pass",
+      "evidence": "Worktree is clean with git status --porcelain --untracked-files=all empty at reviewed HEAD. Commit db0b079 touches only the allowed post layout, Mermaid loader, style, and three named content files on top of prior slice commit 4602b40. Diffs from b1530c7 are empty for BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, astro-plugins, package.json, public assets, and unchanged posts pulumi-interpolate.md and success-job.md. Remark Mermaid plugin, post route draft redirect, metadata parity, and draft absence from lists and feed remain intact per verification report."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This review independently inspected issue #41, the active spec, plan Slice 6, brief context, ticket section 6, all six changed files, BaseHead.astro, FormattedDate.astro, blog/[...slug].astro, remark-mermaid.mjs, about.astro, related content frontmatter, implementation report, verification report, and scoped git diffs, but did not rerun astro check, build, dev-server HTTP, Wrangler, or headless Chrome CDP checks.",
+      "impact": "low",
+      "validation": "The verification report passes the verification gate at exact reviewed HEAD db0b0793c787fc8649a2d3b9f9533511363180aa with all checks and acceptance criteria passing; independent source and static inspection matches every reviewed acceptance criterion."
+    },
+    {
+      "text": "The branch is stacked on prior slice commits 51bbcfa through 4602b40, so the ticket #41 change is the single commit db0b079 on top of 4602b40, and its diff against main b1530c7 includes earlier reviewed slice files.",
+      "impact": "low",
+      "validation": "git diff --name-status 4602b40 db0b079 shows only the six Slice 6 files, matching implementation and verification scope checks."
+    },
+    {
+      "text": "The unchanged approved success-job.md body opens with a bold lead-in identical to its frontmatter title. Duplicate title verification is scoped to layout headings, and editing that body file is outside the Slice 6 allowed content edits.",
+      "impact": "low",
+      "validation": "Rendered post pages have exactly one h1 and zero duplicate title headings; success-job.md has an empty diff from b1530c7."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the complete six-file commit and relevant shared components, styles, content, route, and plugin at exact HEAD db0b0793c787fc8649a2d3b9f9533511363180aa with a passing verification report at the same SHA; confirmed clean worktree, scoped protected-file diff absence, single layout h1 ownership, content H1 removals, post header/CTA markup, blockquote/code/Mermaid styling and scoped comment override, Mermaid theme and conditional import, copy/link safety, and contrast/accessibility properties. Runtime check/build, worker, and browser evidence is taken from the verification report rather than rerun during review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 8,
+    "review.files_reviewed": 6,
+    "review.insertions": 298,
+    "review.deletions": 51
+  }
+}

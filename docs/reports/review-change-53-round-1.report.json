@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-53-sitemap at 7dd523610c29cf5e0ca9c20a57e34a1381879b52 (cdierkens/dierkens.dev#53) against 5a8390d",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "7dd523610c29cf5e0ca9c20a57e34a1381879b52"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-53.report.json has outcome pass, recommendation proceed, humanReview.required false, and head-match pass with evidence 7dd523610c29cf5e0ca9c20a57e34a1381879b52. All 9 acceptance criteria and 7 verification checks passed, covering clean UTC check/build, dev and Wrangler sitemap responses, shared filter helper, origin guard, draft redirect, and config/scope diff."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Both routes satisfy requirements 1-7 and issue #53 acceptance criteria: valid XML declaration, urlset/sitemapindex roots with standard namespace, four static routes in required order, published posts ordered by published date descending with slug tiebreak, post-only UTC YYYY-MM-DD lastmod, no draft, apex-only locs, and only the sitemap import/call removed from astro.config.mjs."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "Reviewed full apps/dierkens.dev/src/pages/sitemap-0.xml.ts and sitemap-index.xml.ts with blog.lib.ts and content/config.ts. Uses getPublishedBlogs(blogs, new Date()) which excludes missing and non-past published dates, tiebreaks equal dates by slug, reads updated from required schema field, slices ISO string to UTC date, and escapes generated text. Both routes reject missing or non-apex context.site with an explicit error and no fallback."
+    },
+    {
+      "id": "tests-and-evidence",
+      "status": "pass",
+      "evidence": "Repo has no test script; verification evidence exercises clean TZ=UTC check/build, dev and fresh Wrangler-served responses with xmllint parsing, exact entry/order/lastmod assertions, direct helper test of past/missing/future published filter cases, non-apex origin guard through temporary --site, and production-like draft redirect 302 to /404."
+    },
+    {
+      "id": "scope-integration",
+      "status": "pass",
+      "evidence": "git diff 5a8390d..HEAD touches only apps/dierkens.dev/astro.config.mjs, apps/dierkens.dev/src/pages/sitemap-0.xml.ts, and apps/dierkens.dev/src/pages/sitemap-index.xml.ts. package.json and pnpm-lock.yaml unchanged; other integrations, site origin, adapter, output, and markdown plugins preserved. Worktree clean under git status --porcelain --untracked-files=all."
+    },
+    {
+      "id": "copy-and-link-safety",
+      "status": "pass",
+      "evidence": "Generated XML contains only escaped URLs and derived date strings, no new public copy, tracking code, em dashes, or private content. All locs derive from the verified apex origin and static or slug-derived paths; no user-supplied URL input reaches the XML besides collection slugs."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The verification report's helper check covered missing and future published dates by source inspection of the !site guard plus isolated helper execution for the filter; non-apex origin rejection was exercised with a temporary astro dev --site override.",
+      "impact": "low",
+      "validation": "Both route files contain identical CANONICAL_ORIGIN checks and throw before generating responses; sitemap-0.xml.ts calls getPublishedBlogs(blogs, new Date()) with the shared filter."
+    },
+    {
+      "text": "Runtime date parsing of timezone-less frontmatter timestamps depends on builds running with TZ=UTC, as planned; source code itself does not normalize timezone.",
+      "impact": "low",
+      "validation": "Plan and ticket explicitly require TZ=UTC for clean check/build and worker verification, and the verification report records UTC builds and expected lastmods."
+    },
+    {
+      "text": "The unused @astrojs/sitemap dependency intentionally remains in package.json per the spec non-goal.",
+      "impact": "low",
+      "validation": "No manifest or lockfile diff exists between 5a8390d and 7dd523610c29cf5e0ca9c20a57e34a1381879b52."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the complete three-file diff, surrounding content collection and shared filter code, issue #53 criteria, spec, plan slice, ticket section, and both implement and verify reports. Verified clean branch checkout at exact reviewed HEAD, matching verification head-match, proof of route behavior under dev and Wrangler, origin guard, shared filter semantics, and allowed-file scope. Only minor assumption is reliance on the recorded UTC runtime checks for timezone-sensitive frontmatter parsing, which matches the plan's explicit requirement.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.checks_run": 7,
+    "review.checks_failed": 0,
+    "review.findings_total": 0
+  }
+}

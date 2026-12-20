@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "cdierkens/dierkens.dev#53 Feature Request: Publish every published post in the sitemap",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "ticket-prerequisites",
+      "status": "pass",
+      "evidence": "Read issue #53 via gh issue view 53, active spec docs/specs/2026-12-20-post-discovery-metadata.md, active plan Slice 1, and ticket section 1. Worked in prepared worktree branch ticket-53-sitemap based on main 5a8390d with a clean tree and installed node_modules offline with pnpm install --offline --frozen-lockfile."
+    },
+    {
+      "id": "clean-utc-check-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist, then ran TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev check (0 errors, 0 warnings, 0 hints) and TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev build (Complete). Re-ran the same clean check and build at committed HEAD 7dd5236; both passed."
+    },
+    {
+      "id": "ac-sitemap-0-root-content-type-xml",
+      "status": "pass",
+      "evidence": "Under TZ=UTC astro dev and TZ=UTC Wrangler Pages dev, /sitemap-0.xml returned HTTP 200 with content-type application/xml; charset=utf-8, parsed with xmllint --noout, had XML declaration, and root <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">."
+    },
+    {
+      "id": "ac-sitemap-0-entries-order-loc",
+      "status": "pass",
+      "evidence": "Dev and Wrangler responses contained exactly 8 <url> entries in order: https://dierkens.dev/, /about/, /blog/, /work/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /blog/success-job/, /blog/pulumi-interpolate/, with no duplicates and every <loc> on https://dierkens.dev."
+    },
+    {
+      "id": "ac-sitemap-0-lastmod",
+      "status": "pass",
+      "evidence": "Post entries carried <lastmod> 2026-11-10, 2026-11-03, 2024-12-03, and 2024-11-10 for pokedojo-card-search, unix-principles-for-ai-agents, success-job, and pulumi-interpolate respectively. Only 4 <lastmod> elements existed, and all 4 static entries had zero <lastmod> elements."
+    },
+    {
+      "id": "ac-draft-and-published-filter",
+      "status": "pass",
+      "evidence": "Both sitemap responses excluded options-object-pattern. A one-off TZ=UTC Node check imported blog.lib.ts and confirmed isPublishedBlog/getPublishedBlogs include a past-dated post, exclude a post with no published date, and exclude a future-dated post. Source calls getPublishedBlogs(blogs, new Date()) and sorts published dates descending with slug tiebreak."
+    },
+    {
+      "id": "ac-sitemap-index",
+      "status": "pass",
+      "evidence": "Under dev and Wrangler, /sitemap-index.xml returned HTTP 200 with XML content type, parsed with xmllint --noout, had root <sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">, one <sitemap>, and a single <loc> of https://dierkens.dev/sitemap-0.xml."
+    },
+    {
+      "id": "ac-config-diff",
+      "status": "pass",
+      "evidence": "git diff 5a8390d..HEAD -- apps/dierkens.dev/astro.config.mjs removes only the @astrojs/sitemap import and sitemap() integration call. site: \"https://dierkens.dev\", mdx(), tailwind(), output: \"server\", cloudflare(), and remarkPlugins remain unchanged."
+    },
+    {
+      "id": "ac-origin-guard",
+      "status": "pass",
+      "evidence": "Both sitemap routes read context.site with no fallback and throw when context.site is missing or its origin is not https://dierkens.dev. Source inspection confirmed the !site guard. A temporary TZ=UTC astro dev run with --site https://example.com returned HTTP 500 for both sitemap routes and logged the explicit configuration error; no config file was changed."
+    },
+    {
+      "id": "ac-production-draft-redirect",
+      "status": "pass",
+      "evidence": "Against the fresh TZ=UTC build served by Wrangler Pages dev, /blog/options-object-pattern/ returned HTTP 302 with Location: /404. /rss.xml returned 200 and contained no options-object-pattern reference."
+    },
+    {
+      "id": "ac-wrangler-sitemap-parity",
+      "status": "pass",
+      "evidence": "Installed Wrangler 3.84.1 Pages dev over TZ=UTC dist returned both sitemap routes with the same namespace, entries, order, lastmods, and no draft as astro dev; generated XML files were byte-identical between dev and Wrangler. xmllint --noout passed for both Wrangler responses."
+    },
+    {
+      "id": "scope-changed-files",
+      "status": "pass",
+      "evidence": "Commit 7dd5236 changes exactly apps/dierkens.dev/astro.config.mjs, apps/dierkens.dev/src/pages/sitemap-0.xml.ts, and apps/dierkens.dev/src/pages/sitemap-index.xml.ts. No package manifest, lockfile, content, docs, or other source files changed. Worktree is clean after commit; no push, PR, or tracker update performed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Prettier reflow before commit changed only line wrapping in sitemap-0.xml.ts; a clean TZ=UTC check and build were re-run on committed HEAD.",
+      "impact": "low",
+      "validation": "TZ=UTC check and build passed at HEAD 7dd5236; Wrangler verification ran against the semantically identical pre-reflow fresh UTC build."
+    },
+    {
+      "text": "Missing context.site rejection was confirmed by source inspection of the explicit !site guard in both routes, while non-apex rejection was exercised through astro dev --site https://example.com.",
+      "impact": "low",
+      "validation": "Both routes contain the same CANONICAL_ORIGIN check and throw before reading the collection or returning XML."
+    },
+    {
+      "text": "The unused @astrojs/sitemap package dependency remains in package.json as required by the spec non-goal.",
+      "impact": "low",
+      "validation": "package.json and pnpm-lock.yaml are unchanged from base 5a8390d."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean TZ=UTC check and build passed at HEAD, dev and fresh Wrangler-served dist responses passed exact XML assertions, shared published filter exclusion was tested directly, origin guard rejection was observed, and the commit changed only the three allowed files.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.acceptance_criteria": 9,
+    "implement-ticket.files_changed": 3,
+    "implement-ticket.checks_passed": 12
+  }
+}

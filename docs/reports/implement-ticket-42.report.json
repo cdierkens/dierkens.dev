@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "cdierkens/dierkens.dev#42: Remove dead starter files and run full cross-surface desktop, mobile, copy, and metadata verification",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "cleanup-deletions",
+      "status": "pass",
+      "evidence": "Deleted SocialLinks.astro and the seven starter placeholder files; all eight paths are absent from the working tree and public/ now contains only favicon.svg, both WOFF fonts, both preview images, and resume.pdf."
+    },
+    {
+      "id": "reference-sweep",
+      "status": "pass",
+      "evidence": "grep across src, tailwind.config.mjs, astro.config.mjs, and public found no SocialLinks, social-links, blog-placeholder, or placeholder-link-preview references; git grep at b1530c7 confirmed the only historical importers were Header, Footer, and Home, already removed by earlier slices."
+    },
+    {
+      "id": "protected-assets",
+      "status": "pass",
+      "evidence": "sha256sum -c against design-baseline/protected-assets.sha256 returned OK for both fonts, both preview images, favicon, and resume; git diff b1530c7 for protected assets is empty."
+    },
+    {
+      "id": "protected-files-diff",
+      "status": "pass",
+      "evidence": "git diff b1530c7 is empty for BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, pages/blog/[...slug].astro, package.json, tsconfig.json, README files, astro-plugins, fonts, images, favicon, and resume."
+    },
+    {
+      "id": "check-clean-dist-absent",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check exited 0 with 26 files, 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "build",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev build exited 0 and produced fresh dist; no deleted placeholder filenames or placeholder/social-links references exist in dist, and sitemap-0.xml has four URLs all on https://dierkens.dev."
+    },
+    {
+      "id": "dev-routes-rss-draft",
+      "status": "pass",
+      "evidence": "Local Astro dev server returned 200 for all eight public routes, /rss.xml, and the dev-only draft preview /blog/options-object-pattern/."
+    },
+    {
+      "id": "metadata-parity-baseline",
+      "status": "pass",
+      "evidence": "Normalized rendered head title, description, canonical, author, og:site_name, og:image, twitter:image, og:type, twitter:card, og/twitter title and description, and Person JSON-LD matched the b1530c7 baseline captures for all eight public routes; og:url and twitter:url matched after normalizing request origin."
+    },
+    {
+      "id": "rss-sitemap-parity",
+      "status": "pass",
+      "evidence": "Python XML assertions passed: RSS 2.0, channel title dierkens.dev, exact SITE_DESCRIPTION, channel link https://dierkens.dev/, exactly four published items in order (PokeDojo 2026-11-10, Unix 2026-11-03, build-green 2024-12-03, Pulumi 2024-07-17), exact titles/descriptions, exact links and GUIDs under https://dierkens.dev/blog/<slug>/, no draft; sitemap locs all start https://dierkens.dev."
+    },
+    {
+      "id": "link-safety-sweep",
+      "status": "pass",
+      "evidence": "Parsed every anchor across all eight routes plus draft preview: all new-tab external links use target=_blank rel=noopener noreferrer with exact approved destinations (LinkedIn, GitHub, Bluesky, live PokeDojo tool); internal, mailto, and resume links have no target; every internal href returned 200; /work/#rise, /work/#pokedojo, and /work/#ai-developer-tooling fragments exist; no tag URL hrefs; unchanged approved Markdown post links remain same-tab as exempt approved prose."
+    },
+    {
+      "id": "copy-claim-sweep",
+      "status": "pass",
+      "evidence": "Scoped source added-line and rendered non-code text scans found zero em dashes, double-hyphen punctuation, case-insensitive Spanilla, excluded Rise architecture terms, private job-search terms, or analytics/UTM terms; rendered post/draft scans found zero em dash/Spanilla/analytics terms outside pre blocks; unchanged approved Markdown prose, code fences, and Mermaid syntax excluded."
+    },
+    {
+      "id": "content-h1-diffs",
+      "status": "pass",
+      "evidence": "Diff from b1530c7 for the three marked content files shows only one removed body H1 line each (options-object-pattern, pokedojo-card-search, unix-principles-for-ai-agents) with no added lines or frontmatter changes; pulumi-interpolate and success-job content diffs are empty."
+    },
+    {
+      "id": "cdp-desktop-mobile-tokens-typography",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP sweeps at 1280x900 and 375x812 across all eight routes passed 1,224 assertions: all 14 exact color tokens and type/layout tokens, computed paper/ink body colors, Atkinson sans stack, local font loads only, mono stack on eyebrows/metrics/dates/tags, uppercase mono label tracking, bold mono stat values, 1.65 body and 1.1 heading line heights, 1120px container, 16px mobile and 24px desktop gutters, 12-column/24px desktop grids with mobile collapse, and <=68ch reading measures."
+    },
+    {
+      "id": "cdp-geometry-overflow-hit-areas",
+      "status": "pass",
+      "evidence": "CDP geometry passed: zero horizontal overflow at 375px on all routes, header controls visible non-overlapping with >=44x44 nav and Email hit areas and single 72px row at 1280px, footer links one row at 1280px and wrapped without clipping at 375px, primary action hit areas >=44x44 on Home/Work/About at 375px, all five footer links and exact header nav/Email destinations present."
+    },
+    {
+      "id": "cdp-accessibility-landmarks-aria",
+      "status": "pass",
+      "evidence": "Accessibility tree assertions passed on all routes: banner, named Primary navigation, main, contentinfo, article on Home/About/posts, exactly one named h1 matching expected title, and non-empty accessible names on every link and button; exactly one h1 and zero hr in DOM; only the active header link carries aria-current=page per route (none on Home)."
+    },
+    {
+      "id": "cdp-focus-tab-order-outlines",
+      "status": "pass",
+      "evidence": "Keyboard Tab traversal reached every expected interactive control in DOM order on all routes with visible 2px solid outline at 2px offset in cobalt (#1D4ED8) on light surfaces and lilac-soft (#C7B8FF) on navy surfaces; tags and stat tiles were not Tab stops and lacked tabindex; dev-only Astro toolbar elements were excluded from page-control assertions."
+    },
+    {
+      "id": "cdp-contrast-tokens",
+      "status": "pass",
+      "evidence": "Exact palette contrast ratios all met WCAG AA: ink/paper 16.20, ink/surface 17.22, muted/paper 6.88, muted/surface 7.32, on-navy/navy 16.87, on-navy/navy-raised 14.75, on-navy-muted/navy 10.61, on-navy-muted/navy-raised 9.28, cobalt/paper 6.30, cobalt/surface 6.70, lilac-soft/navy 10.00, lilac-soft/navy-raised 8.74, and focus pairings above 3:1."
+    },
+    {
+      "id": "cdp-reduced-motion-scripts-disabled",
+      "status": "pass",
+      "evidence": "prefers-reduced-motion emulation removed transitions (0s), animations (none), and smooth scrolling (scrollBehavior auto) on all routes while base scroll behavior was smooth; scripts-disabled loads still exposed the expected h1 and static content via the accessibility tree on all eight routes."
+    },
+    {
+      "id": "screenshots-reviewed",
+      "status": "pass",
+      "evidence": "Captured 16 screenshots at 1440x900 and 375x812 covering all eight public routes and visually inspected Home, Work, About, Blog index, PokeDojo post, and Pulumi post: authored paper canvas, navy Hiring/CTA bands, cobalt links/actions, lilac-soft accents, Atkinson typography, mono labels/metrics, card/grid system, and no starter social icon rows, gradient footer, or logo box-shadow."
+    },
+    {
+      "id": "production-worker-routes-assets",
+      "status": "pass",
+      "evidence": "Local Wrangler Pages worker over fresh dist returned 200 for all eight public routes, /rss.xml, /resume.pdf, both fonts, both preview images, and /favicon.svg; /blog/options-object-pattern/ returned 302 with Location /404; all seven deleted placeholder paths returned 404."
+    },
+    {
+      "id": "scope-status-diff",
+      "status": "pass",
+      "evidence": "Final git status for apps/dierkens.dev contains only the eight deletions and the one allowed global.css typography fix; no docs or unrelated files were changed by implementation, and commit ec4f6d1 contains 9 files changed."
+    },
+    {
+      "id": "post-dates-mono-defect-fix",
+      "status": "pass",
+      "evidence": "CDP sweep exposed .post-dates inheriting Atkinson sans instead of the required system monospace stack on published posts; fixed within owning Slice 6 allowed global.css by adding font-family: var(--font-mono), then reran check/build, HTTP sweep (642/642), and CDP sweep (1,224/1,224)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Published post date rows used Atkinson sans instead of the required system monospace stack during the cross-surface sweep.",
+      "evidence": "CDP computed .post-dates font-family as Atkinson on all published posts; added font-family: var(--font-mono) in the allowed Slice 6 style file and reran all verification with zero remaining failures.",
+      "location": "apps/dierkens.dev/src/styles/global.css (.post-dates)"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Astro dev toolbar custom elements are dev-server-only injected controls and are excluded from site Tab-order/focus assertions; production worker routes and source checks verify no toolbar or tracking markup is shipped.",
+      "impact": "low",
+      "validation": "CDP filtered astro-dev-toolbar elements; production Wrangler checks passed over fresh dist."
+    },
+    {
+      "text": "Unchanged approved Markdown body prose, external same-tab links, code fences, and Mermaid syntax in the three earlier content files are exempt from link-target and copy-term scope per spec/ticket, while their diffs were separately verified to change only the single body H1 line each.",
+      "impact": "low",
+      "validation": "git diff b1530c7 content checks and scoped source/rendered scans passed."
+    },
+    {
+      "text": "Visual screenshots were captured from the dev server and include the harmless Astro dev toolbar overlay; site content was additionally verified through the production worker and computed styles.",
+      "impact": "low",
+      "validation": "16 screenshots reviewed and production worker status/asset checks passed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All ticket acceptance criteria were checked with check/build exit 0, 642 HTTP/source assertions, 1,224 headless Chrome CDP assertions across desktop and 375px mobile, 16 screenshots, and production worker route/asset checks; the only discovered typography defect was fixed within the owning slice and all sweeps reran clean.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "checks.http_and_source": 642,
+    "checks.http_and_source_failed": 0,
+    "checks.cdp": 1224,
+    "checks.cdp_failed": 0,
+    "files.deleted": 8,
+    "files.modified": 1,
+    "commands.check_passed": 1,
+    "commands.build_passed": 1,
+    "routes.public": 8,
+    "screenshots.captured": 16,
+    "findings.low_resolved": 1,
+    "acceptance.total": 9,
+    "acceptance.passed": 9,
+    "acceptance.failed": 0
+  }
+}

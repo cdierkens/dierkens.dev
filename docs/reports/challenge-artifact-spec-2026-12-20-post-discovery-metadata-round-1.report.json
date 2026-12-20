@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "458df06ffd5eef01602affd11fc1de479a6fd203",
+  "subject": "docs/specs/2026-12-20-post-discovery-metadata.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Problem is grounded in verified current state: live https://dierkens.dev/sitemap-0.xml returns 200 application/xml with only https://dierkens.dev/, /about/, /blog/, and /work/; all four published post routes return 200; /blog/options-object-pattern/ returns 302 to /404; live post head for /blog/pokedojo-card-search/ has og:type=website, only Person JSON-LD, no RSS alternate link, and default og:image; astro.config.mjs:17 registers stock sitemap(); BaseHead.astro:69 hardcodes og:type=website. Affected users and the no-analytics constraint match the active discovery and brief."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Success signals are measurable on rendered output and HTTP responses: valid sitemap XML with eight exact URLs, one RSS alternate link per public page, article metadata and valid BlogPosting JSON-LD on posts, static pages unchanged, preserved canonical/Person/OG/Twitter/RSS behavior, and passing clean check and build. The spec explicitly states success is judged from rendered metadata rather than traffic because no analytics or Search Console data exists."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "fail",
+      "evidence": "Requirement 15 says BlogPosting headline is 'equal to the post title'. BlogPost.astro:38 renders the document title as `${title} | ${SITE_TITLE}`, while frontmatter title is bare (for example pokedojo-card-search.md:2 'Searching Pokémon cards by what they do'), so 'post title' has two plausible values. Requirement 15 mixes explicit 'frontmatter description' with unspecified 'post title', and acceptance criterion 66 only says 'required fields and values'. See finding f1."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "Acceptance criterion 68 requires rendered meta attributes and JSON-LD to parse for titles, descriptions, and tags containing quotes, &, and Pokémon, but the four published posts' frontmatter contain Pokémon and apostrophes only; no title, description, or tag contains & or a double quote, and no synthetic fixture or helper test is specified, so requirement 18 cannot be exercised as written. Several explicit requirements also lack matching assertions: req 17 static-page preview images, req 16 author meta and og:site_name, req 10 absence of og:type=website on posts, req 7 unchanged mdx/tailwind/markdown plugins, and req 4 future-dated post exclusion (only the no-published draft is tested). See findings f2 and f3."
+    },
+    {
+      "id": "spec-scope",
+      "status": "fail",
+      "evidence": "Non-goals and scope boundaries are otherwise clear and stay within the selected candidate, excluding sibling candidates, RSS changes, tag routes, analytics, and dependency cleanup. Requirement 22 and criterion 71 are ambiguous on allowed file scope: they allow new sitemap route files under apps/dierkens.dev/src/ and 'optional verification files under apps/dierkens.dev' while saying existing pages, styles, consts.ts, rss.xml.js, and package manifest stay unchanged, without defining which new paths or verification files are permitted. See finding f4."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions state reasons and choose among the alternatives the brief left open: custom Astro endpoints replacing stock sitemap integration to enumerate the content collection with getPublishedBlogs/isPublishedBlog; retaining sitemap-index.xml for URL continuity; deterministic static-then-posts ordering; post-only lastmod from updated; leaving @astrojs/sitemap installed to avoid lockfile churn; shared BaseHead RSS link; post-only og:type=article; self-hosted about author URL; separate BlogPosting script alongside Person JSON-LD; ISO dates; and clean check/build verification without a new framework. Risks and rollback actions are explicit, including stale dist output and draft leakage."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions is None. The brief's non-blocking choices (sitemap approach, lastmod policy, feed link placement, JSON-LD field choices) are resolved in Decisions with rationale. No unresolved product intent is presented as settled. Assumption about Astro SSR route endpoints working under output: server and Cloudflare is recorded in this report rather than left hidden."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "The spec matches the active brief and discovery candidate 1. Requirements and criteria agree on routes, lastmod values (published/updated frontmatter confirmed: pokedojo updated 2026-11-10, unix 2026-11-03, pulumi 2024-11-10T18:35, success-job 2024-12-03T15:37), tag examples (CI/CD, TypeScript, JavaScript), Pulumi hero /images/pulumi-interpolate-hero.png, live 302 draft behavior, and apex origin. Prior canonical-domain spec's og:type non-goal is track-scoped (2026-12-19-canonical-domain-link-previews.md:82) and this spec records the intentional post-only article contract, satisfying the brief's direction; prior design spec metadata freeze is also dated."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "Requirements primarily describe observable HTTP, XML, head metadata, and JSON-LD contracts; implementation choices such as endpoint routes, allowlisted files, and date serialization are separated into Decisions, with requirement 7 and 22 expressing scope constraints rather than prescribing internal code structure. Requirement 15's field-level JSON-LD contract is testable at the rendered artifact boundary. The endpoint design is consistent with existing exports in blog.lib.ts:17-21 and the dynamic route in blog/[...slug].astro:6-23."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Spec frontmatter has title Complete post discovery metadata, status: draft, date: 2026-12-20 matching the filename and brief. No earlier challenge report exists for this spec key, so this is round 1 and writes only the round 1 report. Git status confirms no tracked modifications and the underlying dated records were not rewritten."
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "medium",
+      "summary": "Requirement 15 does not disambiguate BlogPosting headline between frontmatter title and rendered document title, and acceptance criterion 66 does not list expected JSON-LD values. Trigger: BlogPost.astro:38 passes `${title} | ${SITE_TITLE}` as BaseHead title while frontmatter title is bare, so an implementer could emit 'Searching Pokémon cards by what they do | dierkens.dev' for headline and still satisfy the prose; criterion 66 only says 'required fields and values'. Consequence: structured data differs from intent and verification can pass with the wrong headline, description, or date strings. Fix direction: state in requirement 15 that headline equals the frontmatter title (and description equals frontmatter description), and make criterion 66 enumerate exact expected values for at least one post or define an explicit frontmatter-to-JSON-LD mapping.",
+      "evidence": "docs/specs/2026-12-20-post-discovery-metadata.md:47,66; apps/dierkens.dev/src/layouts/BlogPost.astro:37-41; apps/dierkens.dev/src/content/blog/pokedojo-card-search.md:2; live /blog/pokedojo-card-search/ head has <title>Searching Pokémon cards by what they do | dierkens.dev</title> and og:title with the same suffix.",
+      "location": "docs/specs/2026-12-20-post-discovery-metadata.md:47,66"
+    },
+    {
+      "id": "f2",
+      "severity": "medium",
+      "summary": "Requirement 18's escaping contract is not testable against the current content as written. Trigger: acceptance criterion 68 expects rendered meta and JSON-LD to parse for titles, descriptions, and tags containing quotes, &, and Pokémon, but none of the four published posts has & or a double quote in title, description, or tags; only Pokémon (pokedojo title and description) and apostrophes (pulumi and success-job descriptions) exist. Consequence: the ampersand and quote cases can pass without ever being exercised, or verification blocks on the absence of matching data. Fix direction: specify a synthetic verification step (for example a helper-level serialization check, temporary fixture, or explicit test input) for quotes, &, and non-ASCII text, or narrow criterion 68 to the characters actually present and test escaping separately.",
+      "evidence": "docs/specs/2026-12-20-post-discovery-metadata.md:50,68; apps/dierkens.dev/src/content/blog/pokedojo-card-search.md:2-7; unix-principles-for-ai-agents.md:2-7; pulumi-interpolate.md:2-13; success-job.md:6-10; no frontmatter title, description, or tag contains & or a double quote.",
+      "location": "docs/specs/2026-12-20-post-discovery-metadata.md:50,68"
+    },
+    {
+      "id": "f3",
+      "severity": "medium",
+      "summary": "Acceptance criteria leave several explicit requirements without matching assertions, including an important failure case. Trigger: requirement 10 forbids emitting og:type=website on posts but criterion 65 only asserts og:type=article; requirement 16 requires preserved author meta and og:site_name but criterion 67 does not assert them; requirement 17 requires static pages to keep og-default preview images but criterion 67 covers only post images; requirement 7 requires mdx/tailwind/markdown plugins unchanged but criterion 71 checks only sitemap removal and site; requirement 4 excludes posts whose published date is not before current time but criterion 62 tests only the draft with no published date. Consequence: regressions or a scheduled-post leak could pass verification. Fix direction: add assertions for absence of website og:type, preserved author and og:site_name on all eight routes, static og:image/twitter:image defaults, unchanged plugin config, and a future-dated fixture or source assertion that the endpoint uses isPublishedBlog/getPublishedBlogs.",
+      "evidence": "docs/specs/2026-12-20-post-discovery-metadata.md:36,39,41,49,54,62,65,67,71; apps/dierkens.dev/src/components/BaseHead.astro:60,71; apps/dierkens.dev/src/content/blog/options-object-pattern.md:1-7 has no published field; apps/dierkens.dev/src/components/blog.lib.ts:9-21 shows time-aware filtering.",
+      "location": "docs/specs/2026-12-20-post-discovery-metadata.md:62-71"
+    },
+    {
+      "id": "f4",
+      "severity": "low",
+      "summary": "Requirement 22 and criterion 71 leave allowed implementation and verification paths ambiguous. Trigger: requirement 22 allows new sitemap route or helper files under apps/dierkens.dev/src/ and 'optional verification files under apps/dierkens.dev' while saying existing pages, styles, consts.ts, rss.xml.js, and package manifest stay unchanged; 'pages' could be read to exclude new route files, and optional verification files have no defined location or type even though package.json has no test script. Consequence: scope review may flag legitimate new route or verification files, or accept unrelated edits. Fix direction: enumerate permitted new path patterns (for example src/pages/sitemap-index.xml.ts, src/pages/sitemap-0.xml.ts, and any sitemap helper) and state where verification scripts or evidence may live and that package.json/pnpm-lock remain untouched.",
+      "evidence": "docs/specs/2026-12-20-post-discovery-metadata.md:54,71; apps/dierkens.dev/src/pages currently contains about.astro, blog/, index.astro, rss.xml.js, work.astro; apps/dierkens.dev/package.json:5-11 has no test script.",
+      "location": "docs/specs/2026-12-20-post-discovery-metadata.md:54,71"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Astro server route endpoints under src/pages/ can use getCollection plus getPublishedBlogs and isPublishedBlog under output: server with the Cloudflare adapter without new dependencies or lockfile changes.",
+      "impact": "medium",
+      "validation": "Clean check, build, and a fresh runtime request to /sitemap-index.xml and /sitemap-0.xml in implementation verification, including XML content type and eight entries."
+    },
+    {
+      "text": "Rendered-route verification can be run through local dev/preview or an equivalent runtime request despite the app having no test framework or test script.",
+      "impact": "low",
+      "validation": "Verification records the exact command and fresh responses for all eight public routes, draft route, sitemap endpoints, and RSS."
+    },
+    {
+      "text": "Prior canonical-domain and design spec metadata exclusions are track-scoped dated constraints, not durable architecture rules, so post-only og:type=article and new metadata scripts are consistent with accepted decisions.",
+      "impact": "low",
+      "validation": "H2 reviewers confirm the intentional metadata contract recorded in Decisions supersedes those scoped exclusions for this track."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the draft spec, active brief, round 2 brief challenge report, document report, active discovery candidate 1, write-spec report, source files (astro.config.mjs, BaseHead.astro, BlogPost.astro, blog.lib.ts, content config, four post frontmatters, draft, rss.xml.js, package.json), prior canonical-domain spec, and live HTTP checks on https://dierkens.dev on 2026-12-20. All material claims verified; findings concern requirement precision, criteria coverage, and scope wording. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 4,
+    "challenge.findings_medium": 3,
+    "challenge.findings_low": 1
+  }
+}

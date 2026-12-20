@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/briefs/2026-12-19-site-design-direction.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-19-site-design-direction.md has status: active (line 3), defines candidate 1 at lines 97-107, and records H1 selection at lines 136-138 of candidate 1 with the light-first palette, deep navy bands and cards, and Work/About/Blog header navigation. The brief keeps that direction, scope boundaries, issue #2 separation, and prior hiring records without broadening or dropping the discovery's candidate."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "All material citations independently resolve on main b1530c7: discovery lines 3, 17-19, 23-35, 39, 43-93, 97-107, 116-117, 125, 136-138; global.css is 0 bytes; tailwind.config.mjs:1-10 has only typography with empty theme.extend; public/fonts/atkinson-*.woff exist and grep for atkinson/@font-face returns no matches; Main.astro:5 is the prose wrapper; Header.astro:7-16,17-56, Footer.astro:7-12, SocialLinks.astro:5-59, HeaderLink.astro:8-10, BaseHead.astro:4,18; index.astro:33-116, work.astro:10-11,21-91, about.astro:6-11,12-82, BlogList.astro:14-52, blog/index.astro:16-19,29-51, BlogPost.astro:46-108, blog/[...slug].astro:10-23, blog.lib.ts:9-21; body H1s at pokedojo-card-search.md:10, unix-principles-for-ai-agents.md:10, options-object-pattern.md:9, and pulumi-interpolate.md:5 hero; MermaidLoader.astro:1-17 with theme neutral at :5, remark-mermaid.mjs:9-25; placeholder files exist and grep finds no source references; public/images has og-default.png and pulumi-interpolate-hero.png; astro.config.mjs:15-22 and package.json:5-10,12-27 match; no test script or test files; gh shows only open issue #2 (created 2024-11-10, asks for CSS variables) and no open PRs; analytics grep returns none; git log shows b1530c7 and cited commits 28802c7, ec06f11, 93319e2, 8564c6d; prior spec/brief citations at staff spec :82,85, blog spec :50,68,80,92, work spec :47,48,69,81,92, hiring brief :52,55-57 resolve to the stated constraints."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Source reads on main b1530c7 match the brief's current-state description: empty global stylesheet, starter Tailwind config, unused Atkinson fonts, shared prose Main wrapper, starter Header/Footer with repeated 32px social icons, Home emoji heading/rules/Hiring/Selected work/Socials/BlogList, prose-only Work and About, numbered BlogList, duplicate h1 plus Markdown body H1 on two published posts and the draft, Mermaid neutral theme, unused placeholders, current preview art, and dist/ present. The docs inventory is accurate: no ADR, glossary, architecture, or current-state docs exist beyond tracker config, dated lifecycle records, and IDEAS.md."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "The brief records the shared shell surfaces and HeaderLink pathname behavior, About/BlogPost showPostMeta coupling, shared BlogList mounted on Home and blog index with different discovery presentation, heading ownership plus draft preview coupling, existing post features and no tag routes, Mermaid client-side loading, approved copy/proof/contact/Spanilla/no-em-dash/link-safety constraints, scope exclusions including dark-mode toggle, Astro/Tailwind stack, astro check and dist caveat, and unverified screenshots/live checks/Mermaid theme/cleanup choices. No missing caller or operational constraint found."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "The brief consistently applies the H1 direction across Home, Work, About, Blog, and posts, and explicitly names the prior Blog/About header-navigation conflict with the three active specs (lines 13, 58, 82) rather than hiding it. Copy, proof, contact, Spanilla, link-safety, and no-em-dash constraints agree with the prior brief and specs. The remaining defect is H5 routing of the accepted-decision change, recorded under brief-durable."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or domain glossary exists in the repo. Terms such as compact technical dossier, candidate 1, H1, H5, hiring card, proof cards, and primary users match the discovery and lifecycle vocabulary without redefinition or duplicate terms."
+    },
+    {
+      "id": "brief-durable",
+      "status": "fail",
+      "evidence": "Brief line 82 states Durable changes (H5): None and says no H5 approval is required, citing the H1 selection and calling the earlier navigation decision track-scoped. But the earlier decision is an accepted decision in active specs: docs/specs/2026-12-19-staff-backend-platform-interviews.md:82 says keep header navigation at Blog and About with no new top-level nav item; docs/specs/2026-12-19-blog-hiring-paths.md:92 and docs/specs/2026-12-19-work-projects-page.md:92 repeat it; the work brief's Durable changes section calls it accepted header navigation. The brief changes shared header navigation to Work, About, Blog, which affects every page via Header.astro. Even if H1 line 138 records user selection of the new nav, the brief must list the accepted-decision change under Durable changes (H5) with the supersession/approval record or stop for H5, rather than declaring None. See F1."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching the filename, status: draft, and date: 2026-12-19. The selected discovery remains status: active. No dated record, code, doc, or tracker state was edited by this challenge, and the brief itself reports no in-place rewrite of prior records. No earlier challenge report exists for docs/briefs/2026-12-19-site-design-direction.md, so this is round 1."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "summary": "Location: docs/briefs/2026-12-19-site-design-direction.md:82 (also lines 13, 58, 78, and 88-92). Trigger: the brief changes shared header navigation from Blog/About to Work/About/Blog, which is an accepted decision in three active specs (staff-backend-platform-interviews.md:82, blog-hiring-paths.md:92, work-projects-page.md:92), while stating Durable changes (H5): None and no H5 approval is required because the discovery H1 selection settles it and no ADR or glossary exists. Consequence: accepting the brief would treat an accepted-decision change as H5-free and skip the explicit H5 routing/supersession record the lifecycle requires for accepted decisions, even though the discovery H1 line 138 records the user's selected direction. The H1 selection may be the approval basis, but the brief must still route and record the durable change rather than claim None. Fix direction: move the header-navigation change into ## Durable changes (H5) with the exact superseding statement for the active-spec navigation decisions (note that dated specs are not rewritten), record whether discovery H1 line 138 is the explicit approval or request fresh H5 approval, and set humanReview/status accordingly; avoid describing the prior decision as merely track-scoped where the work brief and specs treated it as accepted header navigation.",
+      "evidence": "docs/briefs/2026-12-19-site-design-direction.md:13,58,63,82; docs/discoveries/2026-12-19-site-design-direction.md:132,138; docs/specs/2026-12-19-staff-backend-platform-interviews.md:82; docs/specs/2026-12-19-blog-hiring-paths.md:92; docs/specs/2026-12-19-work-projects-page.md:81,92; docs/briefs/2026-12-19-work-projects-page.md:89-91; apps/dierkens.dev/src/components/Header.astro:7-16 mounted across Home, Work, About, blog index, and posts; challenge-artifact brief checklist brief-durable and document skill Durable changes (H5) rules; prior challenge-artifact-brief-2026-12-19-work-projects-page-round-1 finding F1 treating the same header-navigation decision as an accepted decision requiring H5 routing.",
+      "location": "docs/briefs/2026-12-19-site-design-direction.md:82"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Discovery H1 line 138 explicitly selects Work, About, Blog header navigation with the light-first palette; line 138 is user direction, not a reason to omit the H5 durable-change record.",
+      "impact": "medium",
+      "validation": "Confirm during brief revision whether H1 line 138 is recorded as the H5 approval for the navigation supersession or whether a fresh explicit H5 approval is still required."
+    },
+    {
+      "text": "Active dated specs are treated as accepted decision records even though the repo has no ADR, architecture, or glossary docs to edit in place.",
+      "impact": "medium",
+      "validation": "Confirm the lifecycle convention for accepted decisions held only in active dated specs and record the supersession/approval in the brief."
+    },
+    {
+      "text": "Discovery screenshot observations were not re-captured; current-state conclusions were verified from source and command checks on main b1530c7.",
+      "impact": "low",
+      "validation": "Rendered desktop and 375px review after implementation."
+    }
+  ],
+  "openQuestions": [
+    "Is the discovery H1 selection at docs/discoveries/2026-12-19-site-design-direction.md:138 intended to serve as explicit H5 approval for superseding the active-spec Blog/About header-navigation decision, or does the brief need a fresh recorded H5 approval before activation?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Fresh-context direct reads of the full brief, active discovery, producer report, cited repo sources and prior specs/briefs, IDEAS.md, gh issue/PR scan, and git log on main b1530c7. Skill version is the SHA-256 of challenge-artifact/SKILL.md. No calibration records exist for this skill version, model, and harness. Source claims verified; uncertainty is limited to whether H1 selection is accepted as the H5 approval record for the navigation supersession, which the brief does not document.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "high finding in brief-durable",
+      "H5 durable knowledge approval or supersession record for header navigation is unresolved"
+    ]
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 1,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 1
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "sha256:d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "GitHub issue #39: Render About directly through the shared shell with profile, quick facts, selected work, and contact band (branch ticket-39-about-shell)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "2475d901b639026dfa191c6726c4498c502f9ce3"
+    },
+    {
+      "id": "command-clean-check-build",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check && pnpm --filter @dierkens.dev/dierkens.dev build exited 0. astro check reported 26 files, 0 errors, 0 warnings, 0 hints; astro build completed and created dist including sitemap-index.xml."
+    },
+    {
+      "id": "command-about-http",
+      "status": "pass",
+      "evidence": "Local dev server on http://127.0.0.1:4339 (port 4321 was occupied); GET /about/ returned HTTP 200 via curl and urllib."
+    },
+    {
+      "id": "command-content-metadata-scan",
+      "status": "pass",
+      "evidence": "python3 temp verify39-content.py exited 0. Confirmed no BlogPost import or layouts dependency; direct BaseHead, Body, Footer, Header, Html, Main imports; exact title 'About Christopher Dierkens | dierkens.dev', exact meta description, canonical https://dierkens.dev/about/; all 21 baseline /about/ head metadata entries matched after dev-only script and local-origin normalization; one h1 'Christopher Dierkens'; one article; zero hr; zero img; no published/updated date, reading time, tags, post hiring CTA, or byline href=/about; exact eyebrow, four quick-fact pairs, bio facts, four selected-work links, and contact band copy/links."
+    },
+    {
+      "id": "command-link-resolution",
+      "status": "pass",
+      "evidence": "curl status checks: /blog/pokedojo-card-search/ 200, /blog/unix-principles-for-ai-agents/ 200, /work/ 200, /resume.pdf 200, and https://pokedojo.pro/toolbelt/card-search 200 with a desktop Chrome user agent. Main-content new-tab destinations are exactly PokeDojo card search, LinkedIn, and GitHub, each with target=_blank rel=noopener noreferrer; all other main links have no target."
+    },
+    {
+      "id": "command-cdp-geometry-focus-a11y",
+      "status": "pass",
+      "evidence": "node temp verify39-cdp.mjs exited 0. At 1280x900 and 768x900 .about-grid computed display grid with 12 tracks and 24px gap, bio beside facts card, bio max-width 705.024px matching computed 68ch 705.031px and actual bio width 615.33px, all columns/cards inside .site-container. At 375x812 grid and work grid collapsed to one column, document/body scrollWidth 375 <= innerWidth 375, all six about action hit rects >=44px high. First tab cycle reached 20 page links with main order Email, Resume, PokeDojo card search, Searching Pokémon cards by what they do, Unix principles for AI agents, Work, band Email, Resume, LinkedIn, GitHub; all page tabs had 2px solid outline at 2px offset, cobalt rgb(29, 78, 216) on light surfaces and lilac-soft rgb(199, 184, 255) on the navy band. AX tree had 20 links, 0 unnamed, single h1, banner/main/contentinfo/navigation landmarks, Biography region, Quick facts complementary, Selected work and Get in touch regions. Body background rgb(246, 248, 252), ink rgb(17, 26, 51), surface card rgb(255, 255, 255), band navy rgb(11, 21, 53), band heading on-navy rgb(246, 248, 255), band copy on-navy-muted rgb(188, 199, 230), primary action cobalt rgb(29, 78, 216); Atkinson Hyperlegible loaded. Reduced-motion emulation gave transitions 0s, animation none, scroll-behavior auto. Captured 1440x900 and 375x812 screenshots outside the repo; visual review confirmed paper canvas, white cards, navy band, cobalt actions and links, and stacked mobile composition."
+    },
+    {
+      "id": "command-contrast-aa",
+      "status": "pass",
+      "evidence": "Automated WCAG ratio check in CDP script passed all 14 pairings: ink/paper 16.20, muted/paper 6.88, ink/surface 17.22, muted/surface 7.32, cobalt link/surface 6.70, surface/cobalt 6.70, on-navy/navy 16.87, on-navy-muted/navy 10.61, band primary navy/surface 17.90, on-navy/navy 16.87, work copy muted/surface 7.32, focus cobalt/paper 6.30, focus cobalt/surface 6.70, focus lilac-soft/navy 10.00. All exceed 4.5:1 for normal text and 3:1 for focus indicators."
+    },
+    {
+      "id": "command-copy-scan",
+      "status": "pass",
+      "evidence": "Source about.astro and stripped rendered main text scan returned zero matches for U+2014, [A-Za-z]--[A-Za-z] and spaced double-hyphen punctuation, spanilla, excluded Rise terms, private job-search terms, and analytics/UTM terms."
+    },
+    {
+      "id": "command-scope-protected-diff",
+      "status": "pass",
+      "evidence": "git diff --name-status 51bbcfa -- apps/dierkens.dev shows only M apps/dierkens.dev/src/pages/about.astro (368 insertions, 80 deletions). Protected BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, BlogPost.astro, blog content, and public diffs are empty. SHA-256 checksums for both fonts, both preview images, favicon.svg, and resume.pdf match design-baseline/protected-assets.sha256 exactly."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "about.astro imports BaseHead, Body, Footer, Header, Html, and Main directly with no BlogPost import or layouts dependency. Rendered /about/ returned 200 with exact title 'About Christopher Dierkens | dierkens.dev', exact existing description, canonical https://dierkens.dev/about/, exactly one h1 'Christopher Dierkens', zero hr/img, and none of Published on, Updated on, reading time, data-blog-tags, data-post-hiring, byline href=/about, or post Hiring CTA."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Rendered profile header contains h1 'Christopher Dierkens' and mono .eyebrow with exact text 'Staff Software Engineer · Remote US'."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "CDP at 1280x900 and 768x900 showed .about-grid display grid, 12 tracks, 24px row and column gap, bio left of facts card on the same row. At 375x812 grid collapsed to one track and facts stacked below bio. Bio computed max-width 705.024px equals computed 68ch 705.031px and measured bio width 615.33px is within it; .reading-measure sets max-width var(--measure) 68ch."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Rendered quick-facts dl has exact pairs Role/Staff Software Engineer, Focus/Full-stack with backend and platform depth, payments infrastructure, and AI developer tooling, Location/Remote in the United States, Work authorization/Authorized to work in the US without sponsorship. Its actions are Email to mailto:cjdierkens@gmail.com and Resume to /resume.pdf, both with no target or rel."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Rendered bio preserves Rise, $2B+, 146 countries, 17 years, Thangs.com full-text/autocomplete APIs, Pinecone semantic search, and role-fit copy. Four .about-work-card cards render exact links: PokeDojo card search to https://pokedojo.pro/toolbelt/card-search with target=_blank rel=noopener noreferrer; Searching Pokémon cards by what they do to /blog/pokedojo-card-search/ same-tab; Unix principles for AI agents to /blog/unix-principles-for-ai-agents/ same-tab; Work to /work/ same-tab. Live PokeDojo URL and local targets returned 200."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "The final article child is a navy section.band about-contact with background rgb(11, 21, 53), heading 'Get in touch', exact copy 'If you think I’d fit well on your team, email me or connect on LinkedIn.', primary Email (mailto:cjdierkens@gmail.com) and Resume (/resume.pdf) with no target, and LinkedIn (https://www.linkedin.com/in/cjdierkens) and GitHub (https://github.com/cdierkens) with target=_blank rel=noopener noreferrer. Zero hr on the page."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Scans of about.astro and stripped rendered main text found zero em dash, zero double-hyphen punctuation between words, zero case-insensitive Spanilla, zero excluded Rise terms, zero private job-search terms, and zero analytics/UTM terms. Bio and selected-work copy reuse approved facts and destinations."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Main-content anchors with target=_blank are exactly PokeDojo card search, LinkedIn, and GitHub, each with rel=noopener noreferrer. Every internal, mailto, and /resume.pdf anchor omits target. Local targets returned 200 and live PokeDojo URL returned 200 with browser user agent."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "At 375x812 document and body scrollWidth equal 375 with no overflow. Quick-facts and band Email/Resume hit rects are 76.30x44 and 94.30x44 CSS px; band LinkedIn and GitHub are also 44px high. Tab order reaches all 20 page links with main links in DOM order and visible outlines. All 20 AX links have non-empty accessible names. Light-surface outlines computed 2px solid rgb(29, 78, 216) at 2px offset; navy band outlines computed 2px solid rgb(199, 184, 255) at 2px offset."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "Diff against prior slice commit 51bbcfa adds only apps/dierkens.dev/src/pages/about.astro. Protected metadata, constants, config, RSS, content config, post route, post layout, blog content, and public assets have empty diffs, and protected asset checksums match baseline."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Head metadata parity compared the 21 baseline metadata entries for /about/, excluding Astro dev-only injected module/toolbar scripts and normalizing the local 127.0.0.1 origin in og:url and twitter:url.",
+      "impact": "low",
+      "validation": "All 21 baseline metadata entries matched after normalization, including title, description, canonical, Person JSON-LD, and default preview URLs."
+    },
+    {
+      "text": "Verification used a local Astro dev server on port 4339 because 4321 was already occupied in the environment.",
+      "impact": "low",
+      "validation": "GET /about/ and all local link targets returned 200 from the worktree server."
+    },
+    {
+      "text": "Temporary verification scripts, renders, and screenshots were written under the OpenCode temp directory outside the repository; no code, tests, config, or docs were modified in the worktree.",
+      "impact": "low",
+      "validation": "git status --porcelain --untracked-files=all -- apps/dierkens.dev is empty after checks."
+    },
+    {
+      "text": "This report is written to the main repo docs/reports path per the verification request and stays untracked there; the worktree checkout itself remains clean.",
+      "impact": "low",
+      "validation": "Report path is outside the committed worktree."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean worktree at exact HEAD 2475d901b639026dfa191c6726c4498c502f9ce3; all required check/build, HTTP, metadata, content, copy, link safety, scope, CDP geometry, focus, accessibility, screenshot, reduced-motion, and contrast checks passed with no failures.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 8,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 10,
+    "verify.criteria_verified": 10,
+    "verify.contrast_pairs_passed": 14,
+    "verify.local_links_checked": 4,
+    "verify.ax_links_named": 20,
+    "verify.page_tabs_checked": 20
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "cdierkens/dierkens.dev#38 Feature Request: Render Work as a dossier with anchored case studies, stat tiles, meta rails, and action row",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "prerequisites-and-baseline",
+      "status": "pass",
+      "evidence": "Read issue #38 via gh, docs/agents/issue-tracker.md, active spec docs/specs/2026-12-19-site-design-direction.md, active plan Slice 3 docs/plans/2026-12-19-site-design-direction.md, ticket section 3, and the approved public Rise claim allowlist. Worked only in worktree /Users/chris/.local/share/opencode/worktree/24902c/ticket-38-work-dossier on branch ticket-38-work-dossier based on main 51bbcfa; main repo was not edited except writing the required report under docs/reports/."
+    },
+    {
+      "id": "check-and-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist, then pnpm --filter @dierkens.dev/dierkens.dev check passed with 0 errors, 0 warnings, 0 hints; pnpm --filter @dierkens.dev/dierkens.dev build completed with exit code 0."
+    },
+    {
+      "id": "http-routes-and-links",
+      "status": "pass",
+      "evidence": "Dev server returned HTTP 200 for /work/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, and all local href paths exercised on Work (/ , /about/, /blog/, /resume.pdf, /work/). Live tool https://pokedojo.pro/toolbelt/card-search returned 200 with a Mozilla/5.0 browser user agent."
+    },
+    {
+      "id": "head-metadata-and-post-metadata-absence",
+      "status": "pass",
+      "evidence": "Rendered /work/ has exact title Work | dierkens.dev, canonical https://dierkens.dev/work/, exact existing meta description, single h1 Work, author meta Christopher Dierkens, og:site_name Christopher Dierkens, Person JSON-LD matching BaseHead, and no Published on, Updated on, reading-time, or min-read text. Semantic head metadata for all eight public routes matched the b1530c7 baseline exactly, including /work/."
+    },
+    {
+      "id": "sections-and-surface-markup",
+      "status": "pass",
+      "evidence": "Sections with ids rise, pokedojo, and ai-developer-tooling each render a non-empty mono eyebrow, heading, card surface, and reading-measure body copy; zero hr elements; shared header, nav, main, section, and footer landmarks present. Preserved approved intro, Rise, PokeDojo, and supporting-writing copy."
+    },
+    {
+      "id": "stat-tiles",
+      "status": "pass",
+      "evidence": "Exact six stat tiles rendered: Rise $2B+ / completed withdrawals, 146 / bank-account countries, <0.01% / external errors, down from 0.94%; PokeDojo 2 / search halves, 4 / ranking signals, 24 / verbs in the vocabulary. Tiles are not inside anchors or buttons, contain no tabindex, are not Tab stops, and computed values are bold monospace (font-weight 700, ui-monospace stack)."
+    },
+    {
+      "id": "meta-rails",
+      "status": "pass",
+      "evidence": "Exact six meta pairs rendered: Rise Role / Staff Software Engineer, Team / Deposits and withdrawals, four engineers and three direct reports, Scope / 5M+ requests a month; 350k+ active withdrawal accounts; PokeDojo Role / Builder, Scope / Offline classifier and online search, Signals / Dense, sparse, structured, and usage. Labels compute uppercase mono with 0.08em tracking and are not Tab stops."
+    },
+    {
+      "id": "action-row-and-supporting-link",
+      "status": "pass",
+      "evidence": "PokeDojo action group renders Try live card search to https://pokedojo.pro/toolbelt/card-search with target=_blank rel=noopener noreferrer and Read the write-up to /blog/pokedojo-card-search/ with no target. Supporting AI developer tooling section links Unix principles for AI agents to /blog/unix-principles-for-ai-agents/ same-tab with no target and no Rise claims nearby."
+    },
+    {
+      "id": "link-safety-and-accessibility-names",
+      "status": "pass",
+      "evidence": "Inside Work main only the live PokeDojo tool opens a new tab with target=_blank rel=noopener noreferrer. Across all 13 Work anchors, the external new-tab destination set is exactly footer LinkedIn, GitHub, Bluesky plus the live tool, each with rel=noopener noreferrer; all internal, /resume.pdf, and mailto links have no target; every anchor has a non-empty accessible name; all three fragment ids exist for /work/#rise, /work/#pokedojo, and /work/#ai-developer-tooling."
+    },
+    {
+      "id": "copy-and-claim-scan",
+      "status": "pass",
+      "evidence": "Scanned work.astro source and stripped rendered visible text: zero matches for U+2014, double-hyphen punctuation between words, Spanilla case-insensitive, excluded Rise terms (Node, Fastify, Cloud Run, GCP, MySQL, Inngest, 15 currencies, 10 networks, agent skills, evals, context-backed escape hatch, provider data, BigQuery Kysely adapter), private job-search terms (criteria, applications, targets, evidence ledger, internal notes, ../job-search, /Users/), and analytics terms. Manual review confirmed every Rise metric and sentence stays in the approved public allowlist and every PokeDojo fact stays in existing public post and Work copy; added strings are required spec labels/values or presentation eyebrows."
+    },
+    {
+      "id": "cdp-desktop-mobile-geometry-focus-accessibility",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP at 1280x900 and 375x812 passed 41/41 assertions. Desktop sections compute 12 grid tracks with 24px gap and mobile computes 1 column; all three reading-measure bodies are 673.33px at desktop and 293px at mobile, at or below the 68ch cap of 705.02px; zero horizontal overflow at both widths; action-row hit rects are 188.3x50.4 and 177.3x52.4 desktop and 245x50.4 and 245x52.4 mobile (all >=44x44); all 13 anchors reachable in DOM order with non-empty AX names; focus outlines are solid 2px at 2px offset, cobalt on light surfaces and lilac-soft on the PokeDojo navy action band; static stat tiles and meta labels are not Tab stops; token swatches match paper, surface, navy, border, lilac-soft, and cobalt."
+    },
+    {
+      "id": "contrast",
+      "status": "pass",
+      "evidence": "Computed WCAG contrast for all 12 Work token pairings passed: ink/paper 16.20, ink/surface 17.22, muted/surface 7.32, muted/paper 6.88, cobalt/surface 6.70, cobalt/paper 6.30, on-navy/navy 16.87, on-navy-muted/navy 10.61, navy/lilac-soft 10.00, focus cobalt/surface 6.70, focus cobalt/paper 6.30, focus lilac-soft/navy 10.00."
+    },
+    {
+      "id": "protected-metadata-assets-and-scope-diff",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all -- apps/dierkens.dev lists only src/pages/work.astro before commit, now clean. git diff against 51bbcfa shows only apps/dierkens.dev/src/pages/work.astro changed. Protected BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, blog content, and public/ diff is empty. sha256sum -c confirms all six protected assets unchanged."
+    },
+    {
+      "id": "commit-and-clean-tree",
+      "status": "pass",
+      "evidence": "Committed implementation on ticket-38-work-dossier as bb0f33afd5f77d367b2dab3d27228dbe375a227f (Render Work as a dossier with case studies, stats, meta rails, and action row). No push, PR, issue close, label change, or main edit performed; only implementation file changed in commit."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Worktree had no node_modules, so pnpm install --frozen-lockfile was run in the worktree to enable astro check and build; pnpm-lock.yaml and tracked files were unchanged and node_modules is ignored.",
+      "impact": "low",
+      "validation": "Scope diff shows only src/pages/work.astro changed."
+    },
+    {
+      "text": "New display copy is limited to exact spec-required labels/values plus presentation eyebrows Rise · Case study, PokeDojo · Case study, and Supporting writing; all substantive Rise and PokeDojo copy reuses existing approved Work facts and retained copy.",
+      "impact": "low",
+      "validation": "Copy/claim scan passed and manual allowlist review confirmed no new claims."
+    },
+    {
+      "text": "Head metadata parity was compared with the b1530c7 baseline captured before Slice 1 into /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/design-baseline/; all eight public routes match exactly.",
+      "impact": "low",
+      "validation": "Automated semantic head metadata comparison returned true for all eight routes."
+    },
+    {
+      "text": "Verification artifacts live outside the repo at /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/ticket38-verify/ (HTML results, CDP results, desktop and mobile screenshots).",
+      "impact": "low",
+      "validation": "Artifacts remain available for review."
+    },
+    {
+      "text": "Slice 3 scope only: Home, About, blog index, post layouts, shell/token changes, new components, and starter cleanup remain for tickets 2, 4, 5, 6, and 7.",
+      "impact": "low",
+      "validation": "Scope diff limited to work.astro."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Check and build passed with dist removed; 38/38 rendered HTML assertions, 41/41 headless Chrome CDP assertions at desktop and 375px, all 12 contrast pairings, 8/8 baseline head metadata matches, protected file and asset checks, and scoped diff all passed on the committed branch.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.files_changed": 1,
+    "implement-ticket.acceptance_criteria": 10,
+    "implement-ticket.checks_passed": 14,
+    "implement-ticket.html_assertions_passed": 38,
+    "implement-ticket.cdp_checks_passed": 41,
+    "implement-ticket.contrast_pairings_passed": 12,
+    "implement-ticket.anchors_verified": 13,
+    "implement-ticket.protected_assets_verified": 6,
+    "implement-ticket.head_metadata_routes_matched": 8
+  }
+}

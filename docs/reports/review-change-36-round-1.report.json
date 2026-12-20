@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-36-design-foundation at e2c6b4c5eeed0bd97e1bf3c0776352d42af0ab35 (cdierkens/dierkens.dev#36) against base b1530c78c655d5e6c7b439d834151903772ad4d6",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "e2c6b4c5eeed0bd97e1bf3c0776352d42af0ab35"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-36.report.json: outcome pass, recommendation proceed, humanReview.required false with no reasons, head-match check pass with evidence e2c6b4c5eeed0bd97e1bf3c0776352d42af0ab35 matching reviewed HEAD; all 15 checks pass and report criterion-1 through criterion-15 verified, including 75 CDP checks with 0 failures across 1280x900, 768x900, and 375x812."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Diff b1530c7..e2c6b4c touches only the six Slice 1 files named by issue #36 and plan Slice 1. global.css:20-53 declares all 14 exact color tokens, both font stacks, all six type tokens, --line-height-body 1.65, --line-height-heading 1.1, --container-max 1120px, --gutter 1rem with 1.5rem at min-width 768px, --measure 68ch, --header-height 72px, --radius-card 12px, and --border-width 1px; lines 2-16 register /fonts/atkinson-regular.woff weight 400 and /fonts/atkinson-bold.woff weight 700 with font-display swap and no external URL; lines 68-75 paint body paper/ink; lines 116-124 give cobalt focus-visible on light surfaces and lilac-soft on .band or data-surface=navy; lines 196-208 implement prefers-reduced-motion; lines 140-194 provide grid, card, band, eyebrow/mono-label, tag, stat-value, and measure primitives; no @tailwind directive is added. tailwind.config.mjs maps all 14 colors, font families, type sizes, line heights, max widths, spacing, card radius, and border width to the CSS variables while keeping content globs and plugins [typography] and package manifests unchanged."
+    },
+    {
+      "id": "shell-and-landmarks",
+      "status": "pass",
+      "evidence": "Main.astro:5-9 renders semantic <main class=\"site-main\"> with a .site-container wrapper and no prose or starter my-8/px-4 classes. All public pages and BlogPost layout use Header and Footer around Main. Header.astro:5-15 renders <header>, <nav aria-label=\"Primary\">, and Footer.astro:5-58 renders <footer>. Verify report HTML assertions and script-disabled CDP pass confirm header, nav, main, and footer landmarks and visible shell content on all six routes."
+    },
+    {
+      "id": "header-navigation-and-active-state",
+      "status": "pass",
+      "evidence": "Header.astro:7-16 renders visible wordmark from SITE_TITLE (dierkens.dev) to /, nav[aria-label=Primary] with exactly HeaderLink /work/ Work, /about/ About, /blog/ Blog in order, and one Email anchor mailto:cjdierkens@gmail.com with no target. HeaderLink.astro:10-27 trims trailing slashes from href and Astro.url.pathname while keeping / exact and compares first path segments; lines 29-36 set aria-current=page only when active and add active styling. Source reading and verify HTML assertions agree: / marks none, /work/ only Work, /about/ only About, /blog/ and nested post routes only Blog, inactive links omit aria-current, and the active class is present only on the active link. H5 supersession matches Requirement 14 and the brief's approved Work/About/Blog plus Email decision."
+    },
+    {
+      "id": "header-footer-responsive-and-accessibility",
+      "status": "pass",
+      "evidence": "Header.astro:22-69 and HeaderLink.astro:38-59 give the wordmark, nav links, and Email at least 44px min-height (nav and Email also min-width 44px) and allow wrapping below 768px; at 768px and wider .site-header fixes 72px height with nowrap inner row and margin-left:auto on nav. Footer.astro:60-86 lays out copyright and links with wrapping and switches to nowrap at 768px. Verify report CDP confirms one 72px header row and one footer row at 768/1280, all five controls visible with no overlap or overflow at 375, nav/Email hit areas at least 44x44 CSS px, main gutters 16px at 375 and 24px at 768/1280, and both local Atkinson faces loaded with no external font host."
+    },
+    {
+      "id": "footer-and-link-safety",
+      "status": "pass",
+      "evidence": "Footer.astro:5-58 renders dynamic &copy; {today.getFullYear()} Christopher Dierkens and inline links in order Email mailto:cjdierkens@gmail.com, LinkedIn https://www.linkedin.com/in/cjdierkens, GitHub https://github.com/cdierkens, Bluesky https://bsky.app/profile/dierkens.dev, and Resume /resume.pdf. Source shows target=_blank rel=noopener noreferrer only on LinkedIn, GitHub, and Bluesky; Email and Resume have no target. Footer and Header no longer import SocialLinks; grep over Header.astro and Footer.astro finds no SocialLinks, social-links, box-shadow, bg-gradient, or border-bottom-color. Home's temporary SocialLinks import remains only in index.astro, which the issue explicitly defers to ticket 2/7."
+    },
+    {
+      "id": "focus-motion-tests",
+      "status": "pass",
+      "evidence": "Global :focus-visible uses 2px solid var(--color-cobalt) at 2px offset, overridden to var(--color-lilac-soft) on .band and [data-surface=navy] descendants, with no outline removal rule in src. Reduced-motion block disables animation, transition, and smooth scroll with auto behavior. The app has no test script by design (plan rejects adding one); verify report covers static CSS assertions, route HTTP 200 checks, HTML and active-link assertions, tab-order focus and accessible-name checks, reduced-motion and no-script checks, and 375px overflow checks."
+    },
+    {
+      "id": "scope-and-integration",
+      "status": "pass",
+      "evidence": "Worktree is clean at e2c6b4c5eeed0bd97e1bf3c0776352d42af0ab35; git diff --name-only main...HEAD lists only apps/dierkens.dev/src/components/Footer.astro, Header.astro, HeaderLink.astro, Main.astro, src/styles/global.css, and tailwind.config.mjs (428 insertions, 55 deletions). Protected BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, public assets, package manifests, and prior docs have no diff; verified by own git status/diff checks and matching verify-change-36 scope checks."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This review independently inspected the full six-file diff, current source, issue #36, spec Requirements 1-20 and 50-52, plan Slice 1, brief H5 decisions, ticket section 1, implementation report, and verification report, and reran clean-tree and scoped-diff checks, but did not rerun astro check, build, dev-server HTTP, or headless Chrome CDP checks.",
+      "impact": "low",
+      "validation": "The verification report passes the verification gate at the exact reviewed SHA with all 15 checks pass, including 75 CDP checks at desktop, breakpoint, and 375px widths; independent source inspection confirms every acceptance criterion in the diff."
+    },
+    {
+      "text": "Slice 1 intentionally leaves SocialLinks.astro present and still imported only by Home's temporary Socials section; deletion and Home composition are assigned to tickets 2 and 7 by issue #36 and plan Slice 1.",
+      "impact": "low",
+      "validation": "Issue #36 Additional Context, plan Slice 1 scope, and ticket language limit Slice 1 acceptance to the Header and Footer portions of A20 and A60; grep shows Header.astro and Footer.astro have no SocialLinks import and only index.astro still renders it."
+    },
+    {
+      "text": "The H5 navigation supersession is recorded in the active design spec Requirement 14 and applies to this track only; prior dated specs remain active and unrewritten by design.",
+      "impact": "low",
+      "validation": "Spec lines 53 and 198 record the exact approved superseding wording; git diff shows no docs changes in the branch, and rendered header navigation matches the superseded Work/About/Blog plus Email decision."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed complete diff and full shell/style/theme files at e2c6b4c5eeed0bd97e1bf3c0776352d42af0ab35 against active spec, plan Slice 1, brief H5 decision, ticket section 1, and issue #36; confirmed clean worktree, exact HEAD match, six-file scope, protected-file diff absence, and a passing verification report at the same SHA with 75 CDP checks. Build and browser evidence is taken from the verification report rather than rerun during review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 9,
+    "review.files_reviewed": 6,
+    "review.insertions": 428,
+    "review.deletions": 55
+  }
+}

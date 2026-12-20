@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "cdierkens/dierkens.dev#37 Feature Request: Rebuild Home as a compact dossier with hero, Hiring card, stats, proof cards, and Recent Writing",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "prerequisites-and-baseline",
+      "status": "pass",
+      "evidence": "Read issue #37 via gh, active spec, plan Slice 2, and ticket section 2. Worked only in worktree ticket-37-home-dossier on branch ticket-37-home-dossier based on main 51bbcfa; main repository implementation files were not edited. Installed workspace dependencies with frozen offline lockfile so Astro check and build could run in the worktree."
+    },
+    {
+      "id": "ac1-split-hero-exact-copy",
+      "status": "pass",
+      "evidence": "Rendered / assertions passed: single h1 exact text 'I build payments infrastructure and AI developer tooling.', mono eyebrow exact 'Staff Software Engineer · Remote US · Authorized to work in the US without sponsorship', no emoji heading, and the two hero paragraphs preserve the approved positioning, Rise scope, and Thangs copy verbatim with positioning in the first p and Rise/Thangs in the second p."
+    },
+    {
+      "id": "ac2-hiring-card",
+      "status": "pass",
+      "evidence": "Rendered / has a .band.hiring-card navy card with heading 'Hiring', exact copy 'If you think I’d fit well on your team, email me or connect on LinkedIn.', primary Email mailto:cjdierkens@gmail.com and Resume /resume.pdf with no target, compact LinkedIn and GitHub links with target=_blank and rel=noopener noreferrer, and About to /about/ with no target."
+    },
+    {
+      "id": "ac3-stat-strip",
+      "status": "pass",
+      "evidence": "Rendered / has three .stat-card items with exact pairs $2B+ / in completed withdrawals, 146 / bank-account countries, and 17 / years of experience, no anchors or buttons inside stats, no tabindex, and CDP computed stat values as font-weight 700 with the ui-monospace stack."
+    },
+    {
+      "id": "ac4-proof-cards",
+      "status": "pass",
+      "evidence": "Rendered / has three .proof-card articles in order Rise: deposits and withdrawals, PokeDojo card search, and AI developer tooling with approved summaries reused from existing page copy, exact link texts, hrefs, targets, and rels. Internal links resolve same-tab; only Try live card search opens a new tab with target=_blank rel=noopener noreferrer."
+    },
+    {
+      "id": "ac5-removed-home-sections",
+      "status": "pass",
+      "evidence": "Rendered / and source assertions passed: zero <hr> elements, no standalone Socials heading or markup, no SocialLinks import or markup in source or HTML, no Selected work heading or bullet list, no emoji heading, and no social icon row."
+    },
+    {
+      "id": "ac6-recent-writing",
+      "status": "pass",
+      "evidence": "Rendered / has heading Recent Writing, an All writing link to /blog/ with no target, a non-numbered ul.blog-row-list with the three latest published posts in order Searching Pokémon cards by what they do, Unix principles for AI agents, and Who decides your build is green?, each with title-only link, displayed date via FormattedDate using updated when present, reading time outside links, and static tag labels outside links."
+    },
+    {
+      "id": "ac7-draft-and-tag-sets",
+      "status": "pass",
+      "evidence": "Rendered / tag sets are exactly ai, search, embeddings, pokemon, TypeScript; ai, agents, unix; and CI/CD, quick-tip with exact frontmatter display capitalization, no tag routes, and no anchors around tags. The Options Object Pattern title and options-object-pattern slug are absent from rendered / and /blog/."
+    },
+    {
+      "id": "ac8-shared-blog-rows",
+      "status": "pass",
+      "evidence": "/blog/ returns 200 and renders four published posts as non-numbered li.blog-row items with one title anchor each, accessible name equal to the title only, displayed dates, reading times, and static non-link tag labels outside anchors; the draft is absent."
+    },
+    {
+      "id": "ac9-desktop-grids",
+      "status": "pass",
+      "evidence": "CDP at 1280x900, 1440x900, and 768x900 confirmed hero, proof-grid, stats-grid, and blog-row layouts compute 12 grid tracks with 24px gap, hero copy and Hiring card sit side by side, Hiring card background is rgb(11, 21, 53) with on-navy text rgb(246, 248, 255), and desktop has no overflow."
+    },
+    {
+      "id": "ac10-mobile-375-geometry-focus-a11y",
+      "status": "pass",
+      "evidence": "CDP at 375x812 with mobile emulation confirmed document and body scrollWidth 375, one-column hero/proof/stats/blog-row grids, all main elements and shared header/footer controls within viewport, header controls non-overlapping with 44x44 hit areas, footer links visible, 16px main gutters, Hiring primary actions and proof-card links at least 44x44 CSS px, all 24 links reached in DOM tab order with visible outlines (cobalt on light surfaces and rgb(199, 184, 255) lilac-soft on navy), all accessible names non-empty, and static stats/tags not Tab stops."
+    },
+    {
+      "id": "ac11-link-safety",
+      "status": "pass",
+      "evidence": "Within Home main, target=_blank destinations are only LinkedIn, GitHub, and https://pokedojo.pro/toolbelt/card-search, all with rel=noopener noreferrer. Across all Home anchors the deduplicated new-tab set is LinkedIn, GitHub, Bluesky, and the live tool, all with safe rel. All local, /resume.pdf, and mailto links omit target; every local path returned HTTP 200. curl with browser user agent returned 200 for https://pokedojo.pro/toolbelt/card-search."
+    },
+    {
+      "id": "ac12-copy-and-claim-scan",
+      "status": "pass",
+      "evidence": "Source scan over index.astro and BlogList.astro and rendered visible-text scan over / and /blog/ found no em dash, no double-hyphen punctuation between words, no Spanilla, no excluded Rise terms, no private job-search terms or paths, and no analytics/tracking or UTM terms. Proof summaries reuse existing approved page copy for Rise, PokeDojo, and AI developer tooling."
+    },
+    {
+      "id": "ac13-scope-and-protected-files",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all -- apps/dierkens.dev lists only src/pages/index.astro and src/components/BlogList.astro. git diff on BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, and public/ is empty. SocialLinks.astro and placeholder files remain untouched for Slice 7."
+    },
+    {
+      "id": "check-and-build",
+      "status": "pass",
+      "evidence": "After final edits, removed apps/dierkens.dev/dist, ran pnpm --filter @dierkens.dev/dierkens.dev check (0 errors, 0 warnings, 0 hints across 26 files), then pnpm --filter @dierkens.dev/dierkens.dev build (exit code 0)."
+    },
+    {
+      "id": "rendered-html-assertions",
+      "status": "pass",
+      "evidence": "Python HTML parser verification script ran 266 assertions with 0 failures across rendered / and /blog/ plus source scans, covering exact hero copy, Hiring card, stats, proof cards, removed sections, Recent Writing rows, tags, dates, reading times, draft absence, link targets/rels, local link 200 responses, and copy/claim scan."
+    },
+    {
+      "id": "cdp-desktop-mobile-focus-a11y",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP script ran 81 checks with 0 failures at 1280x900, 1440x900, 768x900, and 375x812: geometry, token colors, 12-column grid tracks and 24px gaps, single-column mobile collapse, overflow, hit areas, AXTree 24 link nodes with non-empty names, full 24-link DOM-order tab traversal, cobalt and lilac-soft focus outlines, and static stats/tags not Tab stops. Dev-only astro-dev-toolbar was removed in the test page before focus checks and screenshots so results reflect the site itself."
+    },
+    {
+      "id": "metadata-parity-baseline",
+      "status": "pass",
+      "evidence": "Parsed semantic head metadata (title, meta, link, JSON-LD) for all eight public routes from the local dev server matched /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/design-baseline/head-metadata.json after normalizing only the local dev origin port from 4337 to baseline 4321. All 8 routes matched."
+    },
+    {
+      "id": "protected-assets",
+      "status": "pass",
+      "evidence": "sha256sum -c on protected-assets.sha256 confirmed both Atkinson woff files, og-default.png, pulumi-interpolate-hero.png, favicon.svg, and resume.pdf unchanged. Public placeholder files still exist for Slice 7."
+    },
+    {
+      "id": "commit-and-clean-tree",
+      "status": "pass",
+      "evidence": "Committed implementation on branch ticket-37-home-dossier as 2de9c6f9a227cc0219917637eefcbecffc2ed68e (Rebuild Home as compact dossier with Hiring card, stats, proof cards, and recent writing (#37)). Working tree is clean; no push, PR, issue close, label change, or main implementation edit was performed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Proof-card summaries reuse existing approved copy verbatim: Rise from about.astro (deposits and withdrawals team, four engineers and three direct reports, $2B+ withdrawals across 146 countries), PokeDojo from work.astro (live multi-signal search over Standard-legal Pokemon TCG cards with LLM query parser, embeddings, keywords, and tournament deck data), and AI developer tooling from existing selected-work copy (Unix philosophy maps onto composable AI skills and the audit-to-review pipeline).",
+      "impact": "low",
+      "validation": "Rendered assertion checked exact summary strings and copy/claim scan found no new or excluded claims."
+    },
+    {
+      "text": "No automated test suite exists in apps/dierkens.dev and adding a test runner is out of scope, so behavioral validation used a temporary Python HTML assertion script, local dev route fetches, and a temporary headless Chrome CDP script outside the repo.",
+      "impact": "low",
+      "validation": "266 rendered/source assertions and 81 CDP checks passed; artifacts live at /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/ticket37-verify/."
+    },
+    {
+      "text": "The dev-only Astro toolbar is injected by astro dev and is not part of site markup; the CDP script removed astro-dev-toolbar from the test page before tab-order checks and screenshots so keyboard checks covered the site's 24 anchors.",
+      "impact": "low",
+      "validation": "Tab traversal reached exactly 24 anchors in DOM order after toolbar removal; AXTree reported 24 link nodes with matching non-empty names."
+    },
+    {
+      "text": "Shared BlogList.astro now renders non-numbered compact rows and applies to /blog/ before Slice 5 adds Topics and the featured card, as required by Slice 2; existing blog index heading and hr remain untouched for Slice 5.",
+      "impact": "low",
+      "validation": "/blog/ returned 200 with four published rows, no ol, static non-link tags, and no draft; scope diff limited to index.astro and BlogList.astro."
+    },
+    {
+      "text": "Local verification used dev server port 4337 and headless Chrome debug port 9337 rather than 4321/9222 to avoid collisions; metadata baseline comparison normalized only the local origin port value.",
+      "impact": "low",
+      "validation": "All eight routes matched baseline metadata after local origin port normalization; no other metadata differences existed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Exact rendered copy, link safety, draft exclusion, tag sets, grid geometry, focus outlines, accessible names, hit areas, check/build, metadata parity across eight routes, protected assets, and scope diff all passed after the final edit and before the clean commit.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.files_changed": 2,
+    "implement-ticket.acceptance_criteria": 13,
+    "implement-ticket.checks_passed": 19,
+    "implement-ticket.rendered_assertions_passed": 266,
+    "implement-ticket.cdp_checks_passed": 81,
+    "implement-ticket.metadata_routes_matched": 8,
+    "implement-ticket.baseline_routes": 8,
+    "implement-ticket.protected_assets_verified": 6,
+    "implement-ticket.screenshots": 4
+  }
+}

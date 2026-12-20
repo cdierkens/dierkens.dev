@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "sha256:d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#55: Feature Request: Add article metadata and BlogPosting JSON-LD to published posts",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "command-clean-check-build",
+      "status": "pass",
+      "evidence": "In worktree `/Users/chris/.local/share/opencode/worktree/24902c/ticket-55-article-metadata` at new rebased HEAD `19fa334888cdb3121143c616592303359d8b9ed0` with clean `git status --porcelain --untracked-files=all`, ran `rm -rf apps/dierkens.dev/dist && TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev check && TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev build`; exited 0. `astro check` reported 29 files, 0 errors, 0 warnings, 0 hints; `astro build` completed the @astrojs/cloudflare server build. Non-fatal warnings were the pre-existing Sharp adapter warning, stale caniuse-lite notice, empty astro/env-setup chunk, and Vite chunk-size warning."
+    },
+    {
+      "id": "command-dev-route-verification",
+      "status": "pass",
+      "evidence": "Started `TZ=UTC pnpm --dir apps/dierkens.dev exec astro dev --host 127.0.0.1 --port 4321` in the worktree; port 4321 was already in use, so this worktree's server bound to `http://127.0.0.1:4322/`. Ran one-off `TZ=UTC node /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55.mjs dev http://127.0.0.1:4322 /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55-dev`, exited 0 with `checks=424 failures=0` across `/`, `/work/`, `/about/`, `/blog/`, four published posts, 404 page, missing route, preview image assets, draft preview, RSS and sitemap responses. Ran `TZ=UTC python3 /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55_xml.py dev /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55-dev`, exited 0 with `checks=39 failures=0` for sitemap and RSS XML. Dev server stopped after checks."
+    },
+    {
+      "id": "command-updated-absent-fallback",
+      "status": "pass",
+      "evidence": "Created temporary dev-only route `apps/dierkens.dev/src/pages/verify-no-updated.astro` mounting `BaseHead` with `article={{ headline: \"Verify\", published: new Date(\"2026-01-02T03:04:05.000Z\"), tags: [\"test\"] }}` and no `updated`. Under the TZ=UTC dev server, `/verify-no-updated/` returned HTTP 200 and `TZ=UTC node /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55_fallback.mjs http://127.0.0.1:4322` exited 0 with `checks=15 failures=0`: zero `article:modified_time` tags, BlogPosting `dateModified` equaled `datePublished` `2026-01-02T03:04:05.000Z`, `og:type=article`, and no robots meta. Temporary route deleted, confirmed absent on disk, fetch then returned 404, and scoped git status was empty."
+    },
+    {
+      "id": "command-wrangler-route-verification",
+      "status": "pass",
+      "evidence": "Served the fresh TZ=UTC `apps/dierkens.dev/dist` build with `TZ=UTC node node_modules/.pnpm/wrangler@3.84.1_@cloudflare+workers-types@4.20241022.0/node_modules/wrangler/bin/wrangler.js pages dev apps/dierkens.dev/dist --port 8788`. Ran one-off `TZ=UTC node /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55.mjs wrangler http://127.0.0.1:8788 /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55-wrangler`, exited 0 with `checks=422 failures=0` over all eight public routes, production draft redirect, 404 and missing-route noindex, compressed PNG and WebP assets, RSS and sitemap. Ran `TZ=UTC python3 /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55_xml.py wrangler /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55-wrangler`, exited 0 with `checks=39 failures=0`; exact sitemap lastmods and RSS fields matched dev. Wrangler compatibility-date fallback and out-of-date warnings were non-fatal. Worker stopped and root `.wrangler` artifacts removed."
+    },
+    {
+      "id": "command-copy-scan",
+      "status": "pass",
+      "evidence": "Ran `TZ=UTC node /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55_copy.mjs /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify55-wrangler`, exited 0 with `sources=2 htmlRoutes=8 xmlRoutes=3 matches=0`. Scanned both changed source files plus eight production HTML responses and `/rss.xml`, `/sitemap-0.xml`, `/sitemap-index.xml` for em dash U+2014, Spanilla, private job-search terms/paths, strict source terms `criteria|applications|targets`, and analytics/UTM code."
+    },
+    {
+      "id": "command-scope-check",
+      "status": "pass",
+      "evidence": "`git diff --name-status da057fd..HEAD -- apps/dierkens.dev package.json pnpm-lock.yaml` lists only `M apps/dierkens.dev/src/components/BaseHead.astro` and `M apps/dierkens.dev/src/layouts/BlogPost.astro`, both allowed by Spec Requirement 22; unallowed-path filter returned none. Diff for root/app `package.json` and `pnpm-lock.yaml` vs base `da057fd` is empty (0 lines). `astro.config.mjs` diff is empty and still keeps `site`, `mdx()`, `tailwind()`, `output`, `cloudflare()`, and remark plugins without `sitemap()`. Scoped and full git status empty after cleanup; temporary verification route absent."
+    },
+    {
+      "id": "checkout-cleanliness",
+      "status": "pass",
+      "evidence": "Initial and final `git status --porcelain --untracked-files=all` in `/Users/chris/.local/share/opencode/worktree/24902c/ticket-55-article-metadata` were empty. Branch `git rev-parse --abbrev-ref HEAD` is `ticket-55-article-metadata`; `git rev-parse HEAD` and `git rev-parse ticket-55-article-metadata` both equal `19fa334888cdb3121143c616592303359d8b9ed0`. Worktree is based on current main `da057fd`; generated `.wrangler` temp files and temporary route were removed."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "19fa334888cdb3121143c616592303359d8b9ed0"
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Under TZ=UTC dev (424 checks) and Wrangler-served fresh dist (422 checks), `/`, `/work/`, `/about/`, and `/blog/` each returned HTTP 200 and passed assertions: exactly one `meta property=\"og:type\" content=\"website\"` with zero article values, zero `article:*` meta tags, exactly one Person JSON-LD script with zero BlogPosting scripts, and preserved baseline `og:url`, `og:title`, `og:description`, `twitter:url`, `twitter:title`, and `twitter:description` matching each route's title and description. All four static routes and all four posts also had zero `<meta name=\"robots\">` tags (noindex absent on public routes). The 404 page and a missing route returned HTTP 404 with exactly one `<meta name=\"robots\" content=\"noindex, follow\">`, `og:type=website`, zero article tags, one unchanged Person JSON-LD, no BlogPosting, and default preview images, confirming preserved noindex behavior from the 404 track."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Under TZ=UTC dev and Wrangler-served dist, all four published post routes returned HTTP 200 with exactly one `og:type=article`, zero `og:type=website`, one each of `article:published_time`, `article:modified_time`, `article:author` equal to `https://dierkens.dev/about/`, and ordered `article:tag` values matching frontmatter exactly: pokedojo-card-search `ai, search, embeddings, pokemon, TypeScript`; unix-principles-for-ai-agents `ai, agents, unix`; pulumi-interpolate `pulumi, iac, python, TypeScript, JavaScript`; success-job `CI/CD, quick-tip`."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "TZ=UTC dev and Wrangler route verification matched exact UTC meta and JSON-LD timestamps for all four posts: pokedojo-card-search published/modified `2026-11-10T00:00:00.000Z` both; unix-principles-for-ai-agents `2026-11-03T00:00:00.000Z` both; pulumi-interpolate `2024-07-17T00:00:00.000Z` and `2024-11-10T18:35:00.000Z`; success-job `2024-12-03T00:00:00.000Z` and `2024-12-03T15:37:00.000Z`. The same assertion script also matched `/sitemap-0.xml` post lastmods `2026-11-10`, `2026-11-03`, `2024-11-10`, and `2024-12-03` in dev and Wrangler; static entries had no lastmod."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "In dev and Wrangler responses, parse5 parsed each post HTML and JSON.parse parsed every `application/ld+json` script. Each post emitted two scripts: one Person JSON-LD deep-equal to baseline and one BlogPosting deep-equal to expected with `@context` `https://schema.org`, `@type` `BlogPosting`, exact frontmatter headline (without site suffix) and description, canonical `url` and `mainEntityOfPage`, exact dates, author Person name `Christopher Dierkens` and url `https://dierkens.dev/about/`, resolved absolute `image`, and `keywords` joined by `, ` in frontmatter order (`ai, search, embeddings, pokemon, TypeScript`; `ai, agents, unix`; `pulumi, iac, python, TypeScript, JavaScript`; `CI/CD, quick-tip`)."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Dev and Wrangler assertions confirmed pulumi-interpolate uses `https://dierkens.dev/images/pulumi-interpolate-hero.png` in `og:image`, `twitter:image`, and BlogPosting `image`; pokedojo-card-search, unix-principles-for-ai-agents, success-job, and all four static pages use `https://dierkens.dev/images/og-default.png` in the applicable preview and BlogPosting fields. After the rebase onto main including the image-weight track, both compressed PNGs are still served correctly (og-default.png 90,277 bytes; pulumi hero.png 101,573 bytes, valid PNG signatures), and the Pulumi article body now renders the sibling responsive `<picture>` with `<source type=\"image/webp\">` srcset for 480/800/1200 WebP variants (9,910/18,830/31,190 bytes, valid RIFF/WEBP signatures, HTTP 200) and the PNG fallback img; metadata preview and JSON-LD image URLs remain the required `.png` paths."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Across all eight public routes in TZ=UTC dev and Wrangler responses, assertions confirmed exactly one `<meta name=\"author\" content=\"Christopher Dierkens\">`, `og:site_name` `Christopher Dierkens`, baseline Person JSON-LD fields and values deep-equal, canonical URLs on `https://dierkens.dev`, exactly one exact RSS alternate link (`rel=alternate`, `type=application/rss+xml`, `title=dierkens.dev`, `href=https://dierkens.dev/rss.xml`), and preserved Open Graph and Twitter title, description, URL, and image tags. The existing `Astro.url`-based og:url/twitter:url behavior is unchanged from base and matched each rendered request URL."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Temporary dev-only route rendering `BaseHead` with an article published `2026-01-02T03:04:05.000Z` and no `updated` returned HTTP 200 under TZ=UTC. Assertions found zero `article:modified_time` meta tags and BlogPosting `dateModified` equal to `datePublished` `2026-01-02T03:04:05.000Z`, with `og:type=article`, author URL, one test tag, default preview image, and no robots meta. Temporary file was deleted, absent from source and git status, and the route then returned HTTP 404."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "parse5 parsed all eight public route HTML documents plus fallback, 404, and missing-route pages in dev and Wrangler, and every JSON-LD script parsed with JSON.parse. Rendered values containing `Pokémon` in the PokeDojo title/description, apostrophes in Pulumi and success-job descriptions and titles, and `CI/CD` tags were asserted exact in meta attributes and BlogPosting/Person JSON-LD without malformed HTML or JSON."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "TZ=UTC dev draft preview `/blog/options-object-pattern/` returned HTTP 200 with exactly one h1 `The Options Object Pattern`; Wrangler production `/blog/options-object-pattern/` returned 302 with `Location: /404`. `/rss.xml` returned HTTP 200 XML in dev and Wrangler, identical 2400-byte responses with sha256 `2e6c4dc28112a18cdca6371f5c064466f339092c4b633c4bc8200b4fcfba21b7` (matching prior baseline), four published items in baseline order with exact titles, descriptions, links, GUIDs, isPermaLink=true, pubDates, channel title `dierkens.dev`, and channel description. `/sitemap-0.xml` parsed as valid urlset with eight exact entries in order and exact lastmods, no duplicates, all apex locs, and no `options-object-pattern`; `/sitemap-index.xml` parsed as valid sitemapindex referencing only `https://dierkens.dev/sitemap-0.xml`."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "Copy scan over both changed source files and eight production HTML plus three XML responses returned zero matches for em dash, Spanilla, private job-search paths/terms, or analytics/UTM code. Changed-path union against rebase base `da057fd` is only `apps/dierkens.dev/src/components/BaseHead.astro` and `apps/dierkens.dev/src/layouts/BlogPost.astro`, both allowed by spec Requirement 22; `package.json`, `apps/dierkens.dev/package.json`, and `pnpm-lock.yaml` are unchanged, and no unallowed paths changed."
+    },
+    {
+      "id": "criterion-11",
+      "status": "pass",
+      "evidence": "With `apps/dierkens.dev/dist` removed first, `TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev check` completed with 0 errors, 0 warnings, 0 hints across 29 files and `TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev build` completed under TZ=UTC; combined command exited 0."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The branch was rebased onto current main `da057fd` as new commit `19fa334888cdb3121143c616592303359d8b9ed0`; the prior implementation report described old head `2d332cf` and base `0c963ac`, while current source includes merged sibling tracks for image weight and 404 recovery while the ticket #55 acceptance criteria are unchanged.",
+      "impact": "low",
+      "validation": "Full verification was re-run at new HEAD `19fa334888cdb3121143c616592303359d8b9ed0`; `git diff da057fd..HEAD` is only BaseHead.astro and BlogPost.astro, and BaseHead preserves both `noindex` and `article` metadata behavior."
+    },
+    {
+      "text": "Preview images now use compressed PNGs and Pulumi serves WebP hero variants in the article body from the sibling image-weight track, while metadata still uses the spec's `.png` URLs.",
+      "impact": "low",
+      "validation": "Both dev and Wrangler assertions confirmed compressed PNG byte sizes/signatures, WebP srcset variants and signatures, Pulumi `<picture>` markup, and exact `.png` URLs in og:image, twitter:image, and BlogPosting image."
+    },
+    {
+      "text": "Port 4321 was occupied by another worktree's Astro dev server, so this worktree's TZ=UTC dev server bound to port 4322; all dev assertions ran against http://127.0.0.1:4322.",
+      "impact": "low",
+      "validation": "Worktree dev log showed `Port 4321 is in use, trying another one` and `Local http://127.0.0.1:4322/`; verification script passed 424 assertions plus 39 XML assertions against 4322."
+    },
+    {
+      "text": "Wrangler Pages dev created untracked `.wrangler/tmp` artifacts at the worktree root during worker verification; these were removed after stopping the worker.",
+      "impact": "low",
+      "validation": "Final full `git status --porcelain --untracked-files=all` is empty and scoped status for `apps/dierkens.dev package.json pnpm-lock.yaml` is empty."
+    },
+    {
+      "text": "The repository worktree has no AGENTS.md; required commands come from package scripts, issue #55 via gh, and plan Slice 3 verification instructions.",
+      "impact": "low",
+      "validation": "Read issue #55 through `gh issue view 55`, spec, plan Slice 3, ticket section 3, implementation report, app package.json, and ran clean TZ=UTC check and build plus dev, fallback, Wrangler, copy, and scope checks."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout at verified full HEAD `19fa334888cdb3121143c616592303359d8b9ed0` on rebased commit over `da057fd` passed clean TZ=UTC check/build, 424 dev and 422 Wrangler HTML/asset assertions plus 39 XML assertions per server, temporary updated-absent fallback, preserved 404 noindex, compressed PNG and WebP hero asset checks, RSS baseline parity, draft redirect/preview, sitemap lastmods, copy scan, and scope checks. Diff is limited to BaseHead.astro and BlogPost.astro.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 6,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 11,
+    "verify.criteria_verified": 11,
+    "verify.routes_verified_dev": 8,
+    "verify.routes_verified_wrangler": 8,
+    "verify.assertions_dev": 424,
+    "verify.assertions_dev_xml": 39,
+    "verify.assertions_wrangler": 422,
+    "verify.assertions_wrangler_xml": 39,
+    "verify.assertions_fallback": 15,
+    "verify.files_changed": 2,
+    "verify.rss_items_verified": 4,
+    "verify.sitemap_entries_verified": 8
+  }
+}

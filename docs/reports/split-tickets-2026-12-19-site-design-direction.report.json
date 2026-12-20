@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "skill": "split-tickets",
+  "skillVersion": "5f68d8692a2fb425245dfecd42719b57bd3505970643f60d2208761f459ba0c5",
+  "subject": "docs/specs/2026-12-19-site-design-direction.md, docs/plans/2026-12-19-site-design-direction.md, docs/tickets/2026-12-19-site-design-direction.md, issues cdierkens/dierkens.dev#36, cdierkens/dierkens.dev#37, cdierkens/dierkens.dev#38, cdierkens/dierkens.dev#39, cdierkens/dierkens.dev#40, cdierkens/dierkens.dev#41, cdierkens/dierkens.dev#42",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Issue creation used gh issue create with bodies passed through stdin; no labels applied or created."
+    },
+    {
+      "id": "spec-active",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-19-site-design-direction.md is status: active after H2 approval on 2026-12-20 and spec challenge round 3 pass with no blocking open questions."
+    },
+    {
+      "id": "plan-active-challenge",
+      "status": "pass",
+      "evidence": "docs/plans/2026-12-19-site-design-direction.md is status: active with challenge round 3 report docs/reports/challenge-artifact-plan-2026-12-19-site-design-direction-round-3.report.json outcome pass and recommendation proceed."
+    },
+    {
+      "id": "ticket-drafts",
+      "status": "pass",
+      "evidence": "Seven vertical ticket drafts at docs/tickets/2026-12-19-site-design-direction.md mapped 1:1 to seven plan slices and covering all 62 spec requirements, with repo Feature Request template structure and no implementation file paths or code."
+    },
+    {
+      "id": "tickets-challenge",
+      "status": "pass",
+      "evidence": "Fresh ticket challenge docs/reports/challenge-artifact-tickets-2026-12-19-site-design-direction-round-1.report.json passed all eight checks with no findings and recommendation proceed."
+    },
+    {
+      "id": "h3-approval",
+      "status": "pass",
+      "evidence": "Ticket drafts, dependency order, and parallelization plan were shown to the user, and the user replied do it approving creation of the seven GitHub issues."
+    },
+    {
+      "id": "issue-creation",
+      "status": "pass",
+      "evidence": "Created in dependency order with gh issue create and bodies passed through stdin, no labels applied. #36 tokens/shell/footer at https://github.com/cdierkens/dierkens.dev/issues/36 with no blocker; #37 Home at https://github.com/cdierkens/dierkens.dev/issues/37 blocked by #36; #38 Work at https://github.com/cdierkens/dierkens.dev/issues/38 blocked by #36; #39 About at https://github.com/cdierkens/dierkens.dev/issues/39 blocked by #36; #40 blog index at https://github.com/cdierkens/dierkens.dev/issues/40 blocked by #36 and #37; #41 posts at https://github.com/cdierkens/dierkens.dev/issues/41 blocked by #36 and #39; #42 cleanup/verification at https://github.com/cdierkens/dierkens.dev/issues/42 blocked by #36 through #41."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No labels were requested for the issues, so none were applied and no labels were created or modified.",
+      "impact": "low",
+      "validation": "User can ask to add configured labels later if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Tracker config, active spec, active plan with passing challenge, seven drafted tickets, passing tickets challenge, explicit H3 approval, and sequential GitHub issue creation for #36 through #42 were all verified.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "split-tickets.tickets_drafted": 7,
+    "split-tickets.issues_created": 7,
+    "split-tickets.challenge_rounds": 1
+  }
+}

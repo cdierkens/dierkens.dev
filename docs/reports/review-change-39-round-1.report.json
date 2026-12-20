@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-39-about-shell at 2475d901b639026dfa191c6726c4498c502f9ce3 (cdierkens/dierkens.dev#39) against prior slice commit 51bbcfa",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "2475d901b639026dfa191c6726c4498c502f9ce3"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-39.report.json: outcome pass, recommendation proceed, humanReview.required false with no reasons, head-match check pass with evidence 2475d901b639026dfa191c6726c4498c502f9ce3 matching reviewed HEAD; all 8 command checks and criterion-1 through criterion-10 pass, covering clean check/build, HTTP 200, metadata parity, copy scans, link resolution and safety, CDP grid/measure/mobile geometry/focus/AX checks, contrast AA, and scoped protected-file diffs."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "git diff --name-status 51bbcfa 2475d90 lists only apps/dierkens.dev/src/pages/about.astro (368 insertions, 80 deletions). about.astro:1-8 imports BaseHead, Body, Footer, Header, Html, Main, and consts directly with no BlogPost or layouts dependency. SITE_DESCRIPTION in consts.ts is character-identical to the prior literal About description, and title About ${SITE_AUTHOR} | ${SITE_TITLE} renders About Christopher Dierkens | dierkens.dev, matching baseline metadata parity. Lines 22-28 render profile header with h1 Christopher Dierkens (one h1, no other h1) and eyebrow with U+00B7 separator 'Staff Software Engineer · Remote US'. Lines 30-100 place bio beside quick-facts card in .dossier-grid.grid-12 with 24px gap at 768px+ and one column below; global.css .measure sets 68ch max-width. Lines 66-99 render exact Role, Focus, Location, Work authorization dt/dd pairs and primary Email mailto:cjdierkens@gmail.com and Resume /resume.pdf actions with no target. Lines 102-153 render four cards with exact visible link texts, hrefs, and target/rel rules. Lines 155-189 close with navy .band section data-surface=navy headed Get in touch, exact next-step copy, primary Email and Resume with no target, and LinkedIn https://www.linkedin.com/in/cjdierkens and GitHub https://github.com/cdierkens with target=_blank rel=noopener noreferrer; no hr, img, date, reading time, tags, byline, or post hiring CTA exist in the template."
+    },
+    {
+      "id": "copy-and-claim-safety",
+      "status": "pass",
+      "evidence": "Independent scan of about.astro markup found zero U+2014 em dashes, zero [A-Za-z]--[A-Za-z] or spaced double-hyphen punctuation, zero Spanilla, excluded Rise terms, private job-search terms, or analytics/UTM terms. Bio paragraphs preserve the prior approved text verbatim, including Rise $2B+, 146 countries, 17 years, four engineers and three direct reports, Thangs.com MongoDB Atlas full-text/autocomplete APIs and Pinecone semantic search, and role-fit copy; selected-work descriptions and contact copy preserve prior public wording with curly apostrophes. No new proof claims introduced."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "Main-content anchors with target=_blank are exactly PokeDojo card search (https://pokedojo.pro/toolbelt/card-search), LinkedIn (https://www.linkedin.com/in/cjdierkens), and GitHub (https://github.com/cdierkens), each rendered with rel=noopener noreferrer. Mailto Email, /resume.pdf, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, and /work/ anchors omit target and rel. Verification report confirms all local targets and the live PokeDojo URL returned 200."
+    },
+    {
+      "id": "accessibility-and-responsive",
+      "status": "pass",
+      "evidence": "Template uses article labelled by h1, header profile, section landmarks labelled Biography/Selected work/Get in touch, labelled complementary aside for quick facts with sr-only h2, ordered headings h1/h2/h3, and named links. Global :focus-visible gives 2px solid cobalt at 2px offset on light surfaces, overridden to lilac-soft on .band and data-surface=navy; .about-action and card title links enforce at least 44px hit height. Verification report CDP checks at 1280x900, 768x900, and 375x812 confirm 12-track grid with 24px gap, bio width within computed 68ch, one-column mobile stack with no horizontal overflow, all six primary actions at least 44x44 CSS px, full tab order with cobalt/lilac-soft outlines, non-empty accessible names on all 20 page links, reduced-motion behavior, and AA contrast for every token pairing."
+    },
+    {
+      "id": "scope-and-integration",
+      "status": "pass",
+      "evidence": "Worktree is clean at 2475d90 with no untracked files inside the checkout. Diff against prior slice commit 51bbcfa touches only src/pages/about.astro. Protected BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, BlogPost.astro, content/blog, and public assets have empty diffs. About reuses existing global primitives (.dossier-grid, .grid-12, .card, .band, .eyebrow, .mono-label, .reading-measure, .measure, focus-visible rules) and adds only page-scoped styles; no dependency, config, or client-script change."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This review independently inspected the single-file diff, full about.astro, global.css, Main.astro, BaseHead.astro, consts.ts, Header/Footer/Body/Html, issue #39, active spec, plan Slice 4, brief, ticket section 4, implementation report, and verification report, and reran clean-tree, scoped-diff, metadata-description, and copy scans, but did not rerun astro check, build, dev-server HTTP, or headless Chrome CDP checks.",
+      "impact": "low",
+      "validation": "The verification report passes the verification gate at the exact reviewed SHA with all 8 command checks and 10 acceptance criteria passing; independent source and static inspection confirms every acceptance criterion."
+    },
+    {
+      "text": "The branch is stacked on prior Slice 1 commit 51bbcfa, so a diff against main b1530c7 would include the already-reviewed shell files; the ticket #39 change itself is the single commit 2475d90 on top of 51bbcfa.",
+      "impact": "low",
+      "validation": "git diff --name-status 51bbcfa 2475d90 shows only M apps/dierkens.dev/src/pages/about.astro, matching the implementation and verification reports' scope checks."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the complete single-file change and full relevant shell/style source at exact HEAD 2475d901b639026dfa191c6726c4498c502f9ce3 against issue #39, active spec Requirements 36-40 and 50-55, plan Slice 4, ticket section 4, and a passing verification report at the same SHA; confirmed clean worktree, exact HEAD match, single-file scope, protected-file diff absence, and zero copy-scan matches. Build and browser evidence is taken from the verification report rather than rerun during review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 7,
+    "review.files_reviewed": 1,
+    "review.insertions": 368,
+    "review.deletions": 80
+  }
+}

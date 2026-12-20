@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "sha256:f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "ticket-55-article-metadata (GitHub issue #55, commit 2d332cf20afae8a6352b6d6108875ffdf172a367)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "2d332cf20afae8a6352b6d6108875ffdf172a367"
+    },
+    {
+      "id": "worktree-clean",
+      "status": "pass",
+      "evidence": "Worktree `/Users/chris/.local/share/opencode/worktree/24902c/ticket-55-article-metadata` is on branch `ticket-55-article-metadata`, `git rev-parse HEAD` equals `git rev-parse ticket-55-article-metadata` at `2d332cf20afae8a6352b6d6108875ffdf172a367`, and `git status --porcelain --untracked-files=all` is empty."
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-55.report.json outcome=pass, recommendation=proceed, humanReview.required=false, head-match pass with evidence 2d332cf20afae8a6352b6d6108875ffdf172a367, all 11 criteria and 8 verification checks pass."
+    },
+    {
+      "id": "diff-scope",
+      "status": "pass",
+      "evidence": "git diff 0c963acffc520b84299e002577a51462d18027f2..HEAD shows only BaseHead.astro (66 insertions, 3 deletions) and BlogPost.astro (1 insertion), both allowed by spec Requirement 22; no package.json, pnpm-lock.yaml, content, RSS, or sitemap changes."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Article prop is optional; og:type is article only when article is present; article:published_time, conditional article:modified_time, article:author https://dierkens.dev/about/, and ordered article:tag map values are emitted; separate BlogPosting JSON-LD includes @context, @type, frontmatter headline, description, canonical url and mainEntityOfPage, ISO dates with published fallback, author Person, absolute image, and comma-space keywords; Person JSON-LD, canonical, identity tags, and preview image resolution are unchanged."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "BlogPost passes raw frontmatter title as headline while keeping the suffixed document title; published falls back to created in [...slug].astro; updated-absent path omits article:modified_time and sets dateModified to datePublished; absoluteImage resolves hero or og-default against Astro.site; static pages pass no article prop and stay website with no article metadata."
+    },
+    {
+      "id": "copy-and-link-safety",
+      "status": "pass",
+      "evidence": "Changed source adds no public copy beyond existing frontmatter and consts values, no em dash, Spanilla, private job-search detail, or analytics/UTM code; links use apex https://dierkens.dev paths; meta attributes are escaped by Astro and JSON-LD serialized with JSON.stringify, matching the existing Person JSON-LD pattern and verified parseable by verify-change-55."
+    },
+    {
+      "id": "accessibility",
+      "status": "pass",
+      "evidence": "No visible markup, headings, focus order, or ARIA changes; only head metadata and JSON-LD scripts were added."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The verification report evidence was accepted as recorded and cross-checked against the diff and full changed files rather than by independently re-running the dev server and Wrangler assertions.",
+      "impact": "low",
+      "validation": "Diff matches every reported behavior in BaseHead.astro and BlogPost.astro; verify-change-55 head-match equals the reviewed commit and reports clean check/build and route assertions."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "The diff is two small files with straightforward conditional metadata and JSON-LD construction, all values traced to existing frontmatter schema and consts, and a passing verification report tied to the reviewed SHA covers all acceptance criteria.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings": 0,
+    "review.checks": 8,
+    "review.files_reviewed": 2
+  }
+}

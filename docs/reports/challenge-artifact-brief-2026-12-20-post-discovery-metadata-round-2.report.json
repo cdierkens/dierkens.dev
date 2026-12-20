@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/briefs/2026-12-20-post-discovery-metadata.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md is status: active (line 3). Selection lines 228-230 record H1 selecting all five candidates on 2026-12-20 for parallel tracks. The brief owns candidate 1 (discovery lines 130-140), ranked first (line 192), and carries its full outcome: sitemap coverage for published posts, page-head RSS autodiscovery, Article or BlogPosting JSON-LD, og:type=article, and article date/author/tag metadata. It keeps non-goals out and does not broaden into tag routes, search, or analytics."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "All material claims resolve. Round 1 citation defects are fixed: line 60 now cites canonical-domain requirement 2 for canonical, requirement 5 only for identity metadata (author meta, og:site_name, Person JSON-LD), and requirements 8-10 for preview image behavior; line 41 now cites blog/index.astro:17-20,27 with getPublishedBlogs at line 19 and BaseHead at line 27; line 62 now cites discovery line 17 for public-copy rules and docs/specs/2026-12-19-blog-hiring-paths.md:40, work-projects-page.md:50, and staff-backend-platform-interviews.md:42 for private job-search details, all confirmed at those lines; line 64 cites package.json:5-11 and IDEAS.md:16. Other checked citations resolve: astro.config.mjs:15-19 sets apex site with stock sitemap and server output; blog/[...slug].astro:6-23 filters isPublishedBlog outside dev and redirects to /404; BaseHead.astro:7-11,13,21-44,53-54,62-66,68-81 matches props, canonical, Person JSON-LD, og:type=website, and Twitter tags; BlogPost.astro:13-31,37-41,57-95 matches props, BaseHead forwarding, and visible metadata; content/config.ts:3-13 makes created and updated required and published/hero optional; blog.lib.ts:9-21 and 23-36 match; rss.xml.js:6-34 matches; page BaseHead call sites index.astro:68-71, work.astro:47, about.astro:14-17 match; installed @astrojs/sitemap is 3.2.1 with filter/customPages/serialize types and customPages merged at dist/index.js:74; PR #14 (7913958) confirms apex site, author meta, og:site_name, and Person JSON-LD; comparable checks re-verified live (jvns.ca canonical and Atom alternate with 769 sitemap URLs, lethain.com sitemap with 1,169 URLs, simonwillison.net canonical and Atom alternate)."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Live HTTP on 2026-12-20 confirms sitemap-0.xml HTTP 200, 522 bytes, exactly four URLs (/, /about/, /blog/, /work/) and no posts; sitemap-index.xml points only to sitemap-0.xml; all four published post routes return 200; draft /blog/options-object-pattern/ returns 302; /, /about/, /blog/, /work/, and /rss.xml return 200; rss.xml has four items in date order with no draft; no alternate link exists on any of the eight live HTML pages; pokedojo post head has canonical, author meta, Person JSON-LD only, og:type=website, default og:image, and no article metadata; source grep for rss.xml returns no matches. Round 1 current-state error fixed: line 20 now lists created and updated as carried fields and optional published/hero, matching content/config.ts. Post frontmatter ranges match (pokedojo-card-search 5 tags, unix-principles 3 tags, pulumi-interpolate 5 tags and hero, success-job 2 tags, draft lacks published). Home Recent Writing exists at index.astro:155 and derives from getPublishedBlogs. Local main and origin/main are both d5a1685 with only untracked docs; apps/dierkens.dev/dist exists; only open issue is #2 and there are no open PRs; no ADR, glossary, or architecture doc exists; IDEAS.md:17 carries the og:type gap."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "Callers, shared BaseHead use, BlogPost coupling, dynamic post route, isPublishedBlog draft filtering, unchanged RSS behavior, parallel-candidate file overlap, prior track-scoped exclusions, apex-origin constraint, public-copy constraints, and metadata escaping are recorded. Round 1 missing constraints are fixed at line 64 and line 71: package.json:5-11 has only dev, start, check, build, astro and no test script; IDEAS.md:16 records astro check OOM when dist exists; apps/dierkens.dev/dist is present; verification runs clean check with dist removed first, then build, then build/output assertions unless test tooling is added; validation requires build/output proof instead of assuming tests. No analytics/UTM in scope, and Cloudflare caching/operational follow-up is noted."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "No remaining internal contradiction. The line 20 created-optional error is fixed and matches line 37 and content/config.ts. Scope, constraints, and unknowns agree with the active discovery. Brief lines 54, 75, and 83 explicitly name the prior canonical-domain spec's og:type non-goal and the design spec's metadata freeze (requirement 56 at docs/specs/2026-12-19-site-design-direction.md:110), classify them as track-scoped dated constraints, and direct the spec to record the intentional metadata contract."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or current-state architecture record exists under docs/ or the repo root. Terms candidate 1, H1, H5, post discovery metadata, feed autodiscovery, article metadata, apex host, and sitemap align with the discovery and prior lifecycle records without redefinition or duplicate terminology."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. The brief explicitly records the earlier og:type non-goal and design-spec metadata file freeze as dated track-scoped constraints rather than a standing architecture rule, and requires the new metadata spec to record the intentional contract. No durable decision, architecture rule, or glossary change is silently applied."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title Complete post discovery metadata, status: draft, date: 2026-12-20 matching the filename and active discovery. No shipped or superseded dated record was rewritten; git status shows only untracked docs on main d5a1685 and no tracked modifications. Existing reports for this key contain only round 1; this is round 2 and does not overwrite it. This challenge wrote only this round 2 report."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Prior canonical-domain and design spec exclusions on og:type and metadata files are track-scoped dated constraints, not durable architecture rules, so Durable changes (H5): None is acceptable provided the new metadata spec records the intentional contract.",
+      "impact": "medium",
+      "validation": "Confirm during spec review or H5 policy check that an active dated spec non-goal is not treated as a durable accepted decision requiring H5 before og:type=article is adopted."
+    },
+    {
+      "text": "External comparable observations were re-checked live on 2026-12-20 and matched: jvns.ca canonical and Atom alternate with 769 sitemap URLs, lethain.com sitemap with 1,169 URLs including posts and tags, and simonwillison.net canonical and Atom alternate.",
+      "impact": "low",
+      "validation": "Re-fetch comparable sites if their current metadata is used for later scope decisions."
+    },
+    {
+      "text": "No Search Console, analytics, or share-debugger data exists to verify search or social impact; impact remains inferred from live gaps and comparable patterns as the discovery records.",
+      "impact": "low",
+      "validation": "Inspect search and share previews after deployment if access exists."
+    },
+    {
+      "text": "Live HTTP checks reflect the deployed site on 2026-12-20 and local main at d5a1685; Cloudflare and preview-platform caches may briefly serve old metadata after deployment.",
+      "impact": "low",
+      "validation": "Re-check live output post-deploy as an operational follow-up outside this brief gate."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the revised brief, active discovery, document report, round 1 challenge report, prior specs, IDEAS.md, app source and content, package.json, installed @astrojs/sitemap 3.2.1 types and integration, read-only gh issue/PR checks, git status and commit 7913958, and live HTTP fetches for dierkens.dev and comparable sites on 2026-12-20. All four round 1 findings were confirmed addressed. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.round_1_findings_resolved": 4
+  }
+}

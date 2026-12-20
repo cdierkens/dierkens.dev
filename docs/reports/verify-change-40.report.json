@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "sha256:d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "GitHub issue #40 / branch ticket-40-blog-index: Show ordered static Topics plus a featured latest post card and remaining compact rows on the blog index",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "f0238e5a2624ea7f52c63ca54e7734b07b3f197a"
+    },
+    {
+      "id": "command-check-build",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check && pnpm --filter @dierkens.dev/dierkens.dev build exited 0. astro check reported 27 files, 0 errors, 0 warnings, 0 hints; astro build completed."
+    },
+    {
+      "id": "command-blog-http",
+      "status": "pass",
+      "evidence": "Dev server on 127.0.0.1:4327; curl -s -o verify40-blog.html -w '%{http_code}' http://127.0.0.1:4327/blog/ returned 200 (55501 bytes)."
+    },
+    {
+      "id": "command-helper-assertion",
+      "status": "pass",
+      "evidence": "node verify40-helper.mjs imported apps/dierkens.dev/src/components/blog.lib.ts and exited 0: isPublishedBlog excludes draft, future, and missing-published entries; getPublishedBlogs returns the four published slugs in descending order; uniqueTagsInOrder returns the exact 13-label order and collapses duplicates ['x','y','x'] + ['y','z'] to ['x','y','z']."
+    },
+    {
+      "id": "command-html-assertions",
+      "status": "pass",
+      "evidence": "python3 verify40_parse.py exited 0: head, single h1, intro copy, zero hr, exact 13 Topics labels with no anchors/href/tabindex, featured card content and tags, three remaining rows, four unique post links once in order, draft absent, tags outside anchors and not tabbable, anchor target/rel rules, and all 9 internal hrefs returned 200."
+    },
+    {
+      "id": "command-cdp-checks",
+      "status": "pass",
+      "evidence": "node verify40-cdp.mjs exited 0 with CDP at 1280x900, 768x900, and 375x812: 12 grid tracks and 24px row/column gap on .blog-index/.featured-post/.blog-row at 768+; 1 track at 375; zero document/body horizontal overflow; 14 AX named links all non-empty; 14 Tab stops in DOM order reaching featured and all three row title links with 2px solid rgb(29, 78, 216) outline at 2px offset; 28 static tags tabIndex -1, no tabindex attribute, no anchor ancestor; token colors body paper rgb(246, 248, 252), ink rgb(17, 26, 51), card white, links cobalt rgb(29, 78, 216)."
+    },
+    {
+      "id": "command-copy-scan",
+      "status": "pass",
+      "evidence": "Python scan of blog/index.astro, FeaturedPostCard.astro, and stripped rendered /blog/ visible text found 0 matches for em dash, double-hyphen between words, Spanilla, and analytics/UTM terms."
+    },
+    {
+      "id": "command-scope-diff",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all was empty; git diff 4602b40..HEAD --name-status -- apps/dierkens.dev lists only A src/components/FeaturedPostCard.astro and M src/pages/blog/index.astro; git diff 4602b40..HEAD for BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, content/blog, public, package.json, tsconfig.json, and README.md is 0 bytes; sha256sum -c protected-assets.sha256 reports OK for both fonts, both images, favicon.svg, and resume.pdf."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "/blog/ returned HTTP 200; rendered head has <title>Blog | dierkens.dev</title>, meta description matching SITE_DESCRIPTION, canonical https://dierkens.dev/blog/; exactly one h1 with text Blog; approved intro copy present; zero <hr> elements."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Topics section lists exactly ai, search, embeddings, pokemon, TypeScript, agents, unix, CI/CD, quick-tip, pulumi, iac, python, JavaScript in order via uniqueTagsInOrder; Topics markup contains zero anchors, zero href, zero tabindex, no tag URLs; helper assertion confirmed order and duplicate collapse."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Featured card renders pokedojo-card-search title link to /blog/pokedojo-card-search/, exact frontmatter description, <time datetime=\"2026-11-10T00:00:00.000Z\"> via FormattedDate using updated, 12 min read, and static tags ai, search, embeddings, pokemon, TypeScript. FeaturedPostCard imports and calls shared FormattedDate with updated fallback to published; newest published selected by getPublishedBlogs."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Row section contains only unix-principles-for-ai-agents, success-job, and pulumi-interpolate; pokedojo-card-search is absent from the rows section and appears only in the featured card."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Remaining rows render unix-principles-for-ai-agents, success-job, and pulumi-interpolate in published descending order with no <ol> anywhere on the page; each row has title link, FormattedDate <time> value, reading time (5/2/4 min read), and exact static tags [ai, agents, unix], [CI/CD, quick-tip], [pulumi, iac, python, TypeScript, JavaScript]."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "All main post links are exactly the four published slugs once in order featured then rows; options-object-pattern slug, The Options Object Pattern title, and draft-tag fixture absent from full rendered HTML and visible text; all 28 tag spans have no anchor ancestor; CDP Tab traversal hits only the 14 anchors and no tags."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "CDP at 1280x900 and 768x900 computes 12 grid tracks with 24px gap on .blog-index, .featured-post, and .blog-row; at 375x812 each computes one track; document and body scrollWidth never exceed viewport width at 1280, 768, or 375; all 14 anchors are reached in order with non-empty accessible names and 2px solid cobalt rgb(29, 78, 216) focus outline at 2px offset."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "All 14 anchors' target/rel attributes checked: only external new-tab anchors are footer LinkedIn https://www.linkedin.com/in/cjdierkens, GitHub https://github.com/cdierkens, and Bluesky https://bsky.app/profile/dierkens.dev, each target=_blank rel=noopener noreferrer. Header/footer mailto, Resume, and all internal links have no target. No tag URL hrefs exist. Every internal href (/, /work/, /about/, /blog/, four post routes, /resume.pdf) returned 200 from the dev server."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "HEAD commit f0238e5a adds src/components/FeaturedPostCard.astro and modifies src/pages/blog/index.astro only on top of prior slice commit 4602b40. Protected metadata, constants, config, RSS, content schema, post route, content files, public assets, package.json, tsconfig.json, and README.md diffs are empty; protected asset checksums match design-baseline/protected-assets.sha256. Worktree is clean with --untracked-files=all."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "FormattedDate renders dates in the local America/New_York timezone, so UTC-midnight frontmatter dates display one calendar day earlier (for example Nov 9, 2026 for 2026-11-10); verification asserts shared component usage and timezone-local output rather than a UTC calendar string.",
+      "impact": "low",
+      "validation": "Browser and Node both produced Nov 9, 2026 for new Date('2026-11-10T00:00:00.000Z'); FormattedDate markup and source usage verified."
+    },
+    {
+      "text": "Temporary verification scripts, screenshots, and HTTP capture live outside the repository under the OpenCode temp directory and were not committed.",
+      "impact": "low",
+      "validation": "git status --porcelain --untracked-files=all is empty after verification."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All required check/build commands and issue #40 acceptance checks passed against the committed HEAD, including parser, helper, link-resolution, CDP geometry/focus/accessibility, copy scan, and protected-scope checks.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 7,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 9,
+    "verify.criteria_verified": 9,
+    "blog.topics_rendered": 13,
+    "blog.published_posts_rendered": 4,
+    "blog.static_tags_checked": 28,
+    "cdp.viewports_passed": 3
+  }
+}

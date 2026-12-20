@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "sha256:1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "GitHub issue #39: Render About directly through the shared shell with profile, quick facts, selected work, and contact band",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "clean-check-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist, then pnpm --filter @dierkens.dev/dierkens.dev check (26 files, 0 errors, 0 warnings, 0 hints) and build exited 0."
+    },
+    {
+      "id": "about-route-200",
+      "status": "pass",
+      "evidence": "GET /about/ returned 200 from local Astro dev server on branch worktree."
+    },
+    {
+      "id": "shell-separation",
+      "status": "pass",
+      "evidence": "about.astro imports BaseHead, Body, Footer, Header, Html, and Main directly; no BlogPost import or layouts dependency."
+    },
+    {
+      "id": "metadata-parity",
+      "status": "pass",
+      "evidence": "HEAD metadata parity matched design-baseline/head-metadata.json for all 8 public routes (21 fields each), including About title 'About Christopher Dierkens | dierkens.dev', existing meta description, canonical https://dierkens.dev/about/, Person JSON-LD, and default preview URLs."
+    },
+    {
+      "id": "blog-chrome-absent",
+      "status": "pass",
+      "evidence": "Rendered About has no Published on, Updated on, reading time, data-blog-tags, data-post-hiring, byline anchor href=/about in main, hero img in main, or hr; exactly one h1 'Christopher Dierkens'."
+    },
+    {
+      "id": "profile-and-bio-facts",
+      "status": "pass",
+      "evidence": "Exact eyebrow 'Staff Software Engineer · Remote US', h1 Christopher Dierkens, and approved bio covering Rise $2B+, 146 countries, 17 years, four engineers and three direct reports, Thangs.com full-text/autocomplete and Pinecone semantic search, and role-fit copy."
+    },
+    {
+      "id": "quick-facts",
+      "status": "pass",
+      "evidence": "Exact Role, Focus, Location, Work authorization labels/values plus Email mailto:cjdierkens@gmail.com and Resume /resume.pdf anchors with no target."
+    },
+    {
+      "id": "selected-work",
+      "status": "pass",
+      "evidence": "Four compact cards with exact link texts and destinations: PokeDojo card search external new-tab with rel noopener noreferrer; Searching Pokémon cards by what they do, Unix principles for AI agents, and Work same-tab."
+    },
+    {
+      "id": "contact-band",
+      "status": "pass",
+      "evidence": "About ends with navy .band section headed 'Get in touch', exact next-step copy, primary Email and Resume actions without target, and LinkedIn and GitHub links with exact destinations and target=_blank rel=noopener noreferrer."
+    },
+    {
+      "id": "link-safety-and-resolution",
+      "status": "pass",
+      "evidence": "Only PokeDojo live tool, LinkedIn, and GitHub use new-tab rel noopener noreferrer; all other main links omit target and rel. Local targets /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /work/, /resume.pdf returned 200; live PokeDojo URL returned 200."
+    },
+    {
+      "id": "copy-scans",
+      "status": "pass",
+      "evidence": "About source and stripped rendered main text had zero matches for em dash, double-hyphen punctuation between words, Spanilla, excluded Rise terms, private job-search terms, and analytics/UTM terms."
+    },
+    {
+      "id": "grid-and-measure",
+      "status": "pass",
+      "evidence": "CDP at 1280x900 and 768x900 found 12 grid columns with 24px gap and bio beside quick-facts card; bio width within computed 68ch. At 375x812 grid was one column with 24px gap and stacked."
+    },
+    {
+      "id": "mobile-geometry",
+      "status": "pass",
+      "evidence": "At 375x812 no horizontal overflow (documentElement and body scrollWidth <= innerWidth); facts, cards, and navy band stayed inside the 1120px container; all four quick-facts and band Email/Resume hit rects were at least 44x44 CSS px."
+    },
+    {
+      "id": "keyboard-focus-and-names",
+      "status": "pass",
+      "evidence": "CDP keyboard Tab at 375x812 reached main links in order Email, Resume, all four selected-work links, then band Email, Resume, LinkedIn, GitHub; all showed 2px solid outline at 2px offset, cobalt rgb(29, 78, 216) on light surfaces and lilac-soft rgb(199, 184, 255) on navy band. Accessibility tree had 20 named links, 0 unnamed, named landmarks, and one h1."
+    },
+    {
+      "id": "contrast-aa",
+      "status": "pass",
+      "evidence": "Computed WCAG ratios: ink on paper 16.20, ink on surface 17.22, muted on paper 6.88, muted on surface 7.32, cobalt on surface 6.70, cobalt on paper 6.30, surface on cobalt 6.70, navy on surface 17.90, on-navy on navy 16.87, on-navy-muted on navy 10.61, focus cobalt on paper 6.30 and surface 6.70, focus lilac-soft on navy 10.00."
+    },
+    {
+      "id": "visual-screenshots",
+      "status": "pass",
+      "evidence": "Captured 1440x900 desktop and 375x812 mobile screenshots; review confirmed paper canvas, surface cards, navy band, cobalt primary actions and links, lilac focus styling, and stacked mobile layout."
+    },
+    {
+      "id": "reduced-motion",
+      "status": "pass",
+      "evidence": "Emulated prefers-reduced-motion: reduce on About; transitions and animations computed 0s and scroll behavior auto."
+    },
+    {
+      "id": "protected-files-scope",
+      "status": "pass",
+      "evidence": "git diff --name-status 51bbcfa -- apps/dierkens.dev shows only M apps/dierkens.dev/src/pages/about.astro. Protected BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, BlogPost.astro, blog content, and public assets diffs are empty."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Full-route implementation was used because issue #39 links an active spec, plan slice 4, and ticket section 4; no Full-route gates were skipped.",
+      "impact": "low",
+      "validation": "Read issue #39, active spec, plan slice 4, and ticket section 4 before editing."
+    },
+    {
+      "text": "The worktree started without installed node_modules, so pnpm install --frozen-lockfile was run to execute the repository checks; no lockfile or manifest changes were committed.",
+      "impact": "low",
+      "validation": "git status after checks shows only apps/dierkens.dev/src/pages/about.astro modified."
+    },
+    {
+      "text": "Temporary verification scripts, renders, screenshots, and contrast outputs live outside the repository under the OpenCode temp directory and were not committed.",
+      "impact": "low",
+      "validation": "Scope diff confirms only about.astro changed on the branch."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All required content, metadata parity, check/build, geometry, focus, link safety, copy scan, contrast, and scope checks passed against the rendered About page and branch diff.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "filesChanged": 1,
+    "linesAdded": 368,
+    "linesRemoved": 80,
+    "contentChecksPassed": 43,
+    "metadataParityRoutesPassed": 8,
+    "cdpChecksPassed": 62,
+    "contrastPairsPassed": 13,
+    "totalChecksFailed": 0
+  }
+}

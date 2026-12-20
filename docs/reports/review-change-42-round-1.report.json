@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-42-cleanup-verification at ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4 (cdierkens/dierkens.dev#42) against prior slice commit 3dca4b1",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-42.report.json: outcome pass, recommendation proceed, humanReview.required false with no reasons, head-match check pass with evidence ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4 matching reviewed HEAD; all command checks and criterion-1 through criterion-9 pass."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "git diff --name-status 3dca4b1 ec4f6d1 lists exactly eight deletions (SocialLinks.astro plus seven starter placeholder files) and one added declaration in apps/dierkens.dev/src/styles/global.css. All eight deleted paths are absent from the working tree, apps/dierkens.dev/public contains only favicon.svg, both WOFF fonts, both preview images, and resume.pdf, and the commit meets the Slice 7 cleanup and verification scope plus the allowed owning-slice defect fix for the mono date row."
+    },
+    {
+      "id": "cleanup-deletions",
+      "status": "pass",
+      "evidence": "test ! -e passed for SocialLinks.astro and for blog-placeholder-1.jpg through blog-placeholder-5.jpg, blog-placeholder-about.jpg, and placeholder-link-preview.png. git grep -n SocialLinks b1530c7 -- apps/dierkens.dev/src shows the only historical importers were Footer.astro, Header.astro, and index.astro, all already removed by earlier slices; current tree has no importers."
+    },
+    {
+      "id": "reference-safety",
+      "status": "pass",
+      "evidence": "grep -rnE 'SocialLinks|social-links|blog-placeholder|placeholder-link-preview' across apps/dierkens.dev/src, tailwind.config.mjs, astro.config.mjs, and public returned no matches. Only historical mentions remain in IDEAS.md and prior dated docs under docs/, which are not source, config, or fresh build output. Fresh dist after removing dist and running pnpm check/build contains no placeholder files and no placeholder, SocialLinks, or social-links references."
+    },
+    {
+      "id": "defect-fix-scope",
+      "status": "pass",
+      "evidence": "The single global.css change adds font-family: var(--font-mono) to .post-dates, fixing the Slice 7 sweep finding that post date rows inherited Atkinson sans instead of the required system monospace stack. global.css is an allowed Slice 6 owning file (plan Slice 6 Touches), and issue #42 permits fixing a verification defect only within that slice's allowed files. The rule applies to the post metadata date row and complements the existing mono .tag rule; no protected file or new feature behavior changed."
+    },
+    {
+      "id": "full-sweep-evidence",
+      "status": "pass",
+      "evidence": "verify-change-42.report.json records passing checks for all eight public routes, RSS 2.0 four-item parity, sitemap host constraints, metadata parity against b1530c7, 1224 CDP assertions at 1280x900 and 375x812 with 16 screenshots, 642 HTTP/source/link/copy/scope assertions, and local Wrangler worker statuses (200 routes/assets, 302 draft redirect to /404, 404 deleted placeholders). Review independently reran rm -rf dist plus pnpm --filter @dierkens.dev/dierkens.dev check (26 files, 0 errors/warnings/hints) and build (exit 0), confirmed fresh dist has no placeholders and sitemap locs all start https://dierkens.dev, and confirmed worktree status remained clean."
+    },
+    {
+      "id": "protected-files-assets",
+      "status": "pass",
+      "evidence": "shasum -a 256 -c on baseline protected-assets.sha256 passed for both WOFF fonts, both preview images, favicon.svg, and resume.pdf. Fresh build emitted all six files at dist/fonts, dist/images, dist/favicon.svg, and dist/resume.pdf with hashes matching baseline. git diff --name-status b1530c7 for BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, package.json, tsconfig.json, README.md, public/fonts, public/images, public/favicon.svg, and public/resume.pdf is empty."
+    },
+    {
+      "id": "scope-integration",
+      "status": "pass",
+      "evidence": "Worktree was clean with git status --porcelain --untracked-files=all empty before and after review checks at HEAD ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4. git diff --name-status b1530c7 -- apps/dierkens.dev lists exactly the allowed modified style/theme/shell/blog/post-layout/Mermaid-loader/pages and three named content posts, new FeaturedPostCard.astro, and eight deletions. Content diffs from b1530c7 for options-object-pattern.md, pokedojo-card-search.md, and unix-principles-for-ai-agents.md remove only their single body H1 line with no added lines, and pulumi-interpolate.md and success-job.md are unchanged. No tracked docs changed in the commit; the only commit file outside deletions is the allowed global.css defect fix."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This review independently inspected issue #42, the active spec, plan Slice 7, brief context, ticket section 7, the full ec4f6d1 diff, the global.css context, content and protected-file diffs, baseline asset checksums, and reran clean astro check and build, but did not rerun dev-server HTTP, RSS parsing, head-parity, Wrangler, or headless Chrome CDP sweeps.",
+      "impact": "low",
+      "validation": "The verification report passes the verification gate at exact reviewed HEAD ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4 with all checks and acceptance criteria passing; independent source, deletion, reference, protected-asset, check/build, sitemap, and diff checks match the reviewed change."
+    },
+    {
+      "text": "Historical mentions of the deleted placeholder filenames and SocialLinks component in IDEAS.md and prior dated docs are backlog and historical records, not source, config, or fresh build output references prohibited by issue #42.",
+      "impact": "low",
+      "validation": "Current source, Astro/Tailwind config, and public grep have no matches, and fresh dist contains no placeholder files or references."
+    },
+    {
+      "text": "The one-line global.css mono font fix is in scope under issue #42's explicit allowance to fix a sweep-discovered earlier-slice defect within that slice's allowed files; Slice 6 Touches lists global.css and Slice 7 Touches requires fixes to go through the owning slice's allowed files.",
+      "impact": "low",
+      "validation": "Commit diff contains only the eight allowed deletions plus that single declaration; implementation and verification reports document the sweep finding and rerun."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the complete nine-file commit at exact HEAD ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4 with a passing verification report at the same SHA; confirmed clean worktree, all eight deletions absent, zero remaining source/config/public/build references, protected asset checksums and diffs unchanged, content H1-only diffs, allowed scope, and clean check/build with fresh dist free of placeholders. Runtime dev, worker, metadata, and browser evidence is taken from the verification report rather than rerun during review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 9,
+    "review.files_reviewed": 9,
+    "review.insertions": 1,
+    "review.deletions": 60,
+    "review.files_deleted": 8,
+    "review.files_modified": 1
+  }
+}

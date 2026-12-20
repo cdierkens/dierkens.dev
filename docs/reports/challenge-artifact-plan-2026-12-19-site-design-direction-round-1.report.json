@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/plans/2026-12-19-site-design-direction.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "Plan docs/plans/2026-12-19-site-design-direction.md is built from the active spec docs/specs/2026-12-19-site-design-direction.md and active brief docs/briefs/2026-12-19-site-design-direction.md. Its coverage table and per-slice traces cover all 62 spec requirements and A1-A62: tokens/shell/nav (1-6,10-20,50-52), Home (21-27), Work (28-35), About (36-40), blog index (41-43), posts/draft (44-49), cross-surface/cleanup (53-62). No spec requirement is dropped. H5 navigation wording in spec Requirement 14 matches brief line 89 and the plan uses Work/About/Blog plus Email without rewriting prior dated specs."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "fail",
+      "evidence": "Touched files exist on main b1530c7; package name matches pnpm filters; Node v26.5.0, pnpm 9.14.4, Chrome, and Wrangler 3.84.1 exist; @astrojs/tailwind injects base.css with applyBaseStyles true; four published posts and exact dates/tags order match; blog.lib.ts exports verified; dist/ and protected assets verified. However, Repo facts line 68 claims index.astro has five `<hr>` elements, while the source has four (lines 47, 71, 103, 107). See F3."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Seven slices are vertical visitor-surface outcomes: shared token/shell on every route (Slice 1), Home plus compact BlogList rows (Slice 2), Work (Slice 3), About direct shell (Slice 4), blog index plus FeaturedPostCard (Slice 5), posts/draft plus reading styles (Slice 6), cleanup/full verification (Slice 7). Each is independently buildable and checkable; Slice 5 explicitly depends on Slice 2 BlogList rows, and Slice 6 depends on Slice 4 removing About from BlogPost."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Dependencies are explicit and acyclic: Slice 1 first; Slices 2-4 depend on Slice 1; Slice 5 depends on Slice 1 and Slice 2; Slice 6 depends on Slice 1 and Slice 4; Slice 7 depends on all prior slices. Cleanup of SocialLinks.astro waits until Header/Footer stop importing it in Slice 1 and Home stops in Slice 2, then deletion in Slice 7. Placeholder deletion is after reference checks."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Verification is otherwise detailed and feasible: dist-absent check/build, HTML/XML parsing, dev/Wrangler route and draft checks, copy/claim scans, CDP desktop/mobile geometry, focus, accessibility tree, reduced motion, scripts-disabled, contrast, screenshots, and scope diffs. Three concrete verification contradictions remain: Slice 2 and Slice 3 link assertions conflict with shared Footer external links (F1), Slice 2 expects three preserved Home paragraphs while current source has two `<p>` elements (F2), and Slice 7 metadata parity compares only six named pages instead of all eight public routes, leaving unix-principles-for-ai-agents and success-job unmeasured (F5)."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "No current-state architecture doc, ADR, glossary, or migration record exists; brief Current-state doc updates is None and Requirement 61 forbids edits to prior dated docs. IDEAS.md is a working backlog, not a current-state record. All slices correctly list Docs updates None; check/build output and cleanup are covered by verification instead of generated-file edits."
+    },
+    {
+      "id": "plan-risk",
+      "status": "fail",
+      "evidence": "Risks and stop points cover unapproved claims, H5 nav, About isolation, contrast, Shiki/Mermaid constraints, dist-present astro check OOM, browser availability, scope drift, and external URL availability; every slice has Stop criteria. However, Slice 6 rollback line 244 says to restore global.css from b1530c7, which would also wipe the Slice 1 token and shell styles rather than only reversing Slice 6 changes. See F4."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "All planned edits stay inside Requirement 61 allowed files: global.css, tailwind.config.mjs, Header/HeaderLink/Footer/Main, BlogList, BlogPost, MermaidLoader, new component FeaturedPostCard.astro under src/components, pages index/work/about/blog index, body H1 line removals in three named posts, SocialLinks.astro plus seven placeholder deletions, and optional test files. Out of scope section excludes dark-mode toggle issue #2, new claims, Spanilla, tag routes, analytics, metadata/config/route/RSS behavior, dependencies, and prior dated records."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan records the H5-approved Work/About/Blog primary nav plus Email action matching spec Requirement 14 and Decisions; prior dated specs remain untouched. Other decisions match spec: CSS variables and Tailwind mapping, no duplicate @tailwind directives, About direct shell, BlogPost single post H1 with three body H1 removals, Mermaid theme base variables inside existing conditional loader, Shiki github-dark code framing, cleanup in this pass, static tags, featured-latest plus rows, and dist-absent check before build. H2 copy/visual review is preserved as the final wording check."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has matching title, status: draft, and date 2026-12-19. Source cites spec active after H2 and spec challenge round 3 pass report, brief active after H5 and brief challenge round 2 pass report, discovery active with H1 candidate 1, and plan challenge none yet. Existing reports confirm those rounds; no prior plan challenge report exists for this artifact key, so this is round 1. Working tree remains main b1530c7 with only new untracked lifecycle docs; no dated record was rewritten."
+    }
+  ],
+  "findings": [
+    {
+      "id": "shared-footer-link-assertion",
+      "severity": "medium",
+      "summary": "Location: Slice 2 Verification line 137 and Slice 3 Verification line 164. Trigger: Slice 2 says to extract every Home anchor and assert external new-tab anchors are only LinkedIn, GitHub, and the live PokeDojo tool; Slice 3 says only the live tool has target=_blank on /work/. Both pages render the shared Footer from Slice 1, which per Requirement 19 includes LinkedIn, GitHub, and Bluesky anchors with target=_blank rel=noopener noreferrer. Consequence: the assertions fail even when the implementation is correct, or an implementer removes target/rel from Footer links and violates Requirements 19 and 55. Fix direction: scope Slice 2/3 link assertions to `<main>` or page-content anchors, or include the Footer LinkedIn/GitHub/Bluesky destinations in the expected new-tab set and assert duplicates separately.",
+      "evidence": "docs/plans/2026-12-19-site-design-direction.md:137 requires external new-tab anchors on Home to be only LinkedIn, GitHub, live PokeDojo; :164 requires only the live tool to have target=_blank on /work/. Requirement 19 and Slice 1 acceptance line 102 require Footer LinkedIn, GitHub, Bluesky with target=_blank rel=\"noopener noreferrer\". Current Footer.astro:11 and SocialLinks.astro:8-10,22-24,36-38 confirm those destinations.",
+      "location": "docs/plans/2026-12-19-site-design-direction.md:137,164"
+    },
+    {
+      "id": "home-paragraph-count",
+      "severity": "low",
+      "summary": "Location: Slice 2 Verification line 135. Trigger: verification requires \"three preserved paragraphs\" from current index.astro:35-45, but the source has two `<p>` elements: positioning at lines 35-40 and combined Rise scope plus Thangs at lines 41-45. Consequence: a literal assertion for three preserved paragraphs fails even if the approved copy is preserved verbatim, or forces an unstated paragraph split in the hero. Fix direction: assert the three approved copy segments and allow the existing two-paragraph structure, or explicitly state the intended paragraph split in acceptance criteria and verification.",
+      "evidence": "docs/plans/2026-12-19-site-design-direction.md:125 cites paragraphs from index.astro:35-45 and :135 requires three preserved paragraphs. apps/dierkens.dev/src/pages/index.astro:35-45 contains exactly two `<p>` blocks.",
+      "location": "docs/plans/2026-12-19-site-design-direction.md:135"
+    },
+    {
+      "id": "index-hr-count",
+      "severity": "low",
+      "summary": "Location: Repo facts line 68. Trigger: the plan claims index.astro contains five `<hr>` elements. Consequence: the repo-fact baseline is inaccurate, weakening traceability and inviting a verifier to expect five before/after elements or misstate the cleanup delta. Fix direction: change the count to four (source lines 47, 71, 103, 107).",
+      "evidence": "docs/plans/2026-12-19-site-design-direction.md:68 says five `<hr>` elements. `grep -n '<hr' apps/dierkens.dev/src/pages/index.astro` returns lines 47, 71, 103, and 107.",
+      "location": "docs/plans/2026-12-19-site-design-direction.md:68"
+    },
+    {
+      "id": "slice6-rollback-global-css",
+      "severity": "low",
+      "summary": "Location: Slice 6 Rollback or stop line 244. Trigger: the first rollback instruction says to restore global.css from b1530c7 to undo Slice 6, but global.css also contains all Slice 1 tokens and shell rules. Consequence: following that instruction reverts the Slice 1 foundation and breaks the redesigned shell and pages instead of returning only to the pre-Slice-6 state. Fix direction: instruct reversing only the Slice 6 global.css diff (or restoring the pre-Slice-6 file state), keeping the base-commit restoration for a full rollback only.",
+      "evidence": "docs/plans/2026-12-19-site-design-direction.md:244 says restore BlogPost.astro, MermaidLoader.astro, global.css, and three content files from b1530c7. Slice 1 line 91 defines tokens and components in global.css; b1530c7 global.css is 0 bytes.",
+      "location": "docs/plans/2026-12-19-site-design-direction.md:244"
+    },
+    {
+      "id": "metadata-parity-route-coverage",
+      "severity": "low",
+      "summary": "Location: Slice 7 Verification line 265 (also Slice 6 line 237). Trigger: metadata parity compares normalized head fields only for the six named pages (Home, Work, About, blog index, PokeDojo, Pulumi), while the public route set has eight routes after the change, also including /blog/unix-principles-for-ai-agents/ and /blog/success-job/. Consequence: two published posts can regress title, description, canonical, OG, Twitter, or JSON-LD fields without failing the stated metadata parity command, despite the acceptance criterion covering rendered metadata across pages. Fix direction: capture baseline head metadata and compare all eight public routes, or explicitly extend the six-page check to include the two remaining published posts.",
+      "evidence": "docs/plans/2026-12-19-site-design-direction.md:265 requires metadata parity \"for all six named pages\"; :266 sweeps eight routes; current published posts are pokedojo-card-search, unix-principles-for-ai-agents, success-job, and pulumi-interpolate (verified from frontmatter).",
+      "location": "docs/plans/2026-12-19-site-design-direction.md:265"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The active spec and brief are authoritative for the H5 Work/About/Blog navigation plus Email action, and prior dated specs stay unchanged.",
+      "impact": "low",
+      "validation": "Spec Requirement 14 matches brief line 89 verbatim; plan and verification assert Work/About/Blog plus Email and no prior docs edits."
+    },
+    {
+      "text": "No current-state docs, ADRs, or glossary require updates; implementation scope stays within Requirement 61 and temporary verification harness files live outside the repo.",
+      "impact": "low",
+      "validation": "Brief Current-state doc updates is None; repo inventory confirms no current-state docs; plan scope checks stay on apps/dierkens.dev plus temp dirs."
+    },
+    {
+      "text": "Exact palette contrast ratios in the plan are correct and visible focus/contrast checks remain feasible in headless Chrome CDP.",
+      "impact": "low",
+      "validation": "Recomputed ratios on the 14 tokens matched every listed value (ink/paper 16.20, muted/paper 6.88, cobalt/paper 6.30, lilac-soft/navy 10.00, etc.); Chrome and Node 26 exist."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All checklist checks were evaluated against the artifact, active spec/brief/discovery, producer report, existing lifecycle reports, and main b1530c7 source. Findings are direct contradictions between plan assertions or rollback text and current source requirements. No required source was unavailable.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_evaluated": 10,
+    "challenge.findings": 5,
+    "challenge.requirements_checked": 62
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/plans/2026-12-20-post-discovery-metadata.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "All 22 spec requirements and 17 acceptance criteria map to the three slices. Slice 1 covers requirements 1-7 and sitemap/config/draft/future-date criteria. Slice 2 covers requirement 8 and the RSS link criterion. Slice 3 covers requirements 9-22 including article metadata, BlogPosting exact values, preserved metadata, preview images, escaping, draft/RSS checks, copy scan, and allowed-path scope. Verified against docs/specs/2026-12-20-post-discovery-metadata.md:33-74 and plan lines 51-96; no required scope is dropped."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "fail",
+      "evidence": "Most repo facts and commands check out: astro.config.mjs has site, sitemap(), output server, Cloudflare adapter, and remark plugins; blog.lib.ts exports getPublishedBlogs and isPublishedBlog; content frontmatter and dates match; BaseHead and BlogPost props match; every public page uses BaseHead; consts exports SITE_TITLE; both preview images exist; package scripts are dev, start, check, build, astro; Node 26.5.0 imports blog.lib.ts directly; wrangler 3.84.1 exists and runs; astro 4.16.9 is installed; dist is present with stale sitemap files; rss.xml.js already uses context.site. However build-time timezone behavior is not modeled and the context.site fallback contradicts the stop point. See f1 and f4."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Three vertical slices each deliver an observable outcome: sitemap endpoints listing posts, one RSS autodiscovery link on pages, and post-only article metadata plus BlogPosting JSON-LD. Each slice changes only code and generated responses in allowed paths, and each can ship without breaking the others. Slice 3 lists Slice 1 and Slice 2 as prerequisites for final cross-surface checks, but its code outcome is separable."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slice 1 and Slice 2 have no dependency on each other. Slice 3 states its dependency on both for final cross-surface checks and notes parallel development before integration. No cycle exists, the critical path is clear, and shared files with sibling tracks are called out in Risks and stop points."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Commands are runnable in this environment: clean check/build script exists, Node 26.5.0 can import blog.lib.ts, TZ=UTC astro dev is available, and the installed Wrangler binary at node_modules/.pnpm/wrangler@3.84.1_@cloudflare+workers-types@4.20241022.0 can serve dist. Slice 3 assertions are detailed for eight routes, JSON-LD, images, copy scan, and RSS. Gaps remain in built-output timezone verification, sitemap root/namespace and static-lastmod assertions, updated-absent fallback coverage, and the scope diff command. See f1, f2, f3, and f5."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "No ADR, glossary, or current-state architecture document exists. Spec requirement 22 limits implementation changes to code paths and excludes IDEAS.md, and the plan explicitly records IDEAS.md:17 as a separate post-implementation docs cleanup. Generated dist files are to be removed and regenerated, not edited. No missing migration or current-state doc update was found."
+    },
+    {
+      "id": "plan-risk",
+      "status": "fail",
+      "evidence": "Risks and rollback cover stale dist files, draft leakage, escaping, shared sibling files, og:type regression, and per-slice/overall revert. However the time-zone risk at line 101 is understated as only a route-verification concern, while astro build bakes parsed dates into the Cloudflare worker using the build machine timezone. The context.site stop point also conflicts with the fallback approach. See f1 and f4."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Planned edits stay inside requirement 22 paths: astro.config.mjs, BaseHead.astro, BlogPost.astro, sitemap-0.xml.ts, sitemap-index.xml.ts, and optional scripts/verify-post-discovery-metadata.mjs. Out of scope explicitly excludes RSS content, blog layout/copy, tag routes, theme/404/skip-link/image-weight sibling work, package and lockfile changes, analytics, deployment settings, and editing dist or dated docs. No hidden scope expansion found."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "The plan follows the active spec decisions: stock sitemap integration replaced by endpoint routes using shared published filters, index preserved with one child, static-then-newest-post order with slug tiebreak, post-only lastmod from updated, @astrojs/sitemap package retained, shared BaseHead RSS link with SITE_TITLE, post-only og:type=article, separate BlogPosting script after preserved Person JSON-LD, ISO dates, and no new test framework. No spec-contradicting decision found."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has title Complete post discovery metadata, status: draft, date 2026-12-20 matching the filename. The file is new and untracked, no prior challenge-artifact-plan report exists for this artifact key, so this is round 1 and no earlier round was overwritten. Existing dated docs were not rewritten by this challenge."
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "medium",
+      "summary": "Location: docs/plans/2026-12-20-post-discovery-metadata.md:23,58,61,73,87-91,101. Trigger: the plan treats TZ=UTC as a route-verification setting for astro dev and leaves the Slice 1/2 clean build command without TZ=UTC, but astro build parses timezone-less frontmatter dates and bakes the resulting instants into the Cloudflare worker. The existing dist built in EST contains Pulumi updated new Date(1731281700000) (2024-11-10T23:35:00.000Z) and success-job updated new Date(1733258220000) (2024-12-03T20:37:00.000Z), not the spec values 2024-11-10T18:35:00.000Z and 2024-12-03T15:37:00.000Z. The Wrangler check only asserts route status/draft redirect and never compares post metadata or lastmod against built output. Consequence: dev assertions under TZ=UTC can pass while the built worker emits shifted article timestamps, or shifts a future lastmod across a date boundary, and production correctness depends on an unrecorded build-environment timezone. Fix direction: prefix TZ=UTC on every clean check/build command used for verification and worker checks (and require the production build environment to be UTC), state that build-time date parsing is the reason, and assert article/JSON-LD timestamps and sitemap lastmod against the Wrangler-served dist output as well as astro dev.",
+      "evidence": "docs/plans/2026-12-20-post-discovery-metadata.md:23,58,61,73,87-91,101; apps/dierkens.dev/dist/_worker.js/chunks/pulumi-interpolate_Cm4JWXRM.mjs has created:new Date(1730734560000), published:new Date(1721174400000), updated:new Date(1731281700000); apps/dierkens.dev/dist/_worker.js/chunks/success-job_BEz7Zsej.mjs has updated:new Date(1733258220000); node in EST prints 1731281700000 as 2024-11-10T23:35:00.000Z and 1733258220000 as 2024-12-03T20:37:00.000Z; expected UTC epochs for 2024-11-10T18:35:00Z and 2024-12-03T15:37:00Z are 1731263700000 and 1733240220000; docs/specs/2026-12-20-post-discovery-metadata.md:44,47,68.",
+      "location": "docs/plans/2026-12-20-post-discovery-metadata.md:23,58,61,73,87-91,101"
+    },
+    {
+      "id": "f2",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-20-post-discovery-metadata.md:56,59. Trigger: sitemap verification says 'valid XML' and exact lastmods in corresponding post entries, but does not explicitly assert the required urlset root with xmlns http://www.sitemaps.org/schemas/sitemap/0.9, the sitemapindex root, or that static entries have no lastmod element. Consequence: a response with the wrong namespace/root or a lastmod on static entries could pass the described verification while failing requirement 1, requirement 6, and acceptance criterion 60. Fix direction: add explicit assertions for the urlset root and namespace, the sitemapindex root, and zero lastmod children on the four static entries.",
+      "evidence": "docs/specs/2026-12-20-post-discovery-metadata.md:33,37,38,59,60; docs/plans/2026-12-20-post-discovery-metadata.md:56,59.",
+      "location": "docs/plans/2026-12-20-post-discovery-metadata.md:56,59"
+    },
+    {
+      "id": "f3",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-20-post-discovery-metadata.md:21,89. Trigger: all four published posts have updated, and content schema requires updated, so plan assertions only exercise the present-updated path. Requirement 15 requires BlogPosting dateModified to fall back to published when updated is absent, and requirement 12 makes article:modified_time conditional. BaseHead article.updated is optional per the plan, so an implementation could omit the fallback or emit an undefined date and still pass every plan check. Consequence: a synthetic or future caller without updated can produce invalid JSON-LD or omit the required fallback. Fix direction: add a helper-level or synthetic render check with an article lacking updated, asserting no article:modified_time tag and dateModified equal to datePublished.",
+      "evidence": "docs/specs/2026-12-20-post-discovery-metadata.md:44,47; apps/dierkens.dev/src/content/config.ts:9 makes updated required; apps/dierkens.dev/src/content/blog/pulumi-interpolate.md:7 and success-job.md:4 have updated; docs/plans/2026-12-20-post-discovery-metadata.md:21,89.",
+      "location": "docs/plans/2026-12-20-post-discovery-metadata.md:21,89"
+    },
+    {
+      "id": "f4",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-20-post-discovery-metadata.md:19,64,104. Trigger: the approach says sitemap endpoints use context.site with https://dierkens.dev as a fallback, while the stop point and risks say to stop if context.site is absent so origin cannot be verified. Consequence: an implementer cannot tell whether a missing context.site should be masked by the hardcoded fallback or halt the slice, and silently using the fallback could hide a broken site configuration. Fix direction: choose one policy and align approach, stop point, and risks. Either stop when context.site is absent, or use the fallback and assert that the resolved origin equals https://dierkens.dev and warn or stop on mismatch.",
+      "evidence": "docs/plans/2026-12-20-post-discovery-metadata.md:19,64,104; apps/dierkens.dev/src/pages/rss.xml.js:27 uses context.site without a fallback; apps/dierkens.dev/astro.config.mjs:16 sets site to https://dierkens.dev.",
+      "location": "docs/plans/2026-12-20-post-discovery-metadata.md:19,64,104"
+    },
+    {
+      "id": "f5",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-20-post-discovery-metadata.md:92. Trigger: the scope check runs bare git diff --name-only with no base ref or untracked-file handling. New sitemap route files and the optional verification script are untracked before add/commit, staged changes are omitted by default, and after commit the working-tree diff is empty. Consequence: the requirement 22 file-scope acceptance check can produce an empty or partial list and falsely pass, missing disallowed edits or extra files. Fix direction: compare against a recorded base commit such as git diff --name-only <base>..HEAD and include untracked files through git status --porcelain, then assert the resulting set is limited to the exact allowed paths.",
+      "evidence": "docs/plans/2026-12-20-post-discovery-metadata.md:92; docs/specs/2026-12-20-post-discovery-metadata.md:54,74; new route files in Slice 1 and optional script do not exist yet and would be untracked until add/commit.",
+      "location": "docs/plans/2026-12-20-post-discovery-metadata.md:92"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The working tree HEAD is 5a8390d (parent d5a1685), not d5a1685 as stated in the request. The delta removes Spanilla packages/patches, updates root package.json and pnpm-lock.yaml, adds .prettierignore, and removes two IDEAS.md lines; apps/dierkens.dev source, content, package, and dates cited by the plan are unchanged.",
+      "impact": "low",
+      "validation": "Verified with git diff --stat d5a1685..HEAD and direct reads of site source and IDEAS.md line numbers."
+    },
+    {
+      "text": "Production deployment builds run in UTC or will run with TZ=UTC. The repo has no config enforcing this and the current local checkout was built in EST, so worker bundle date instants can differ from spec values by five hours.",
+      "impact": "medium",
+      "validation": "Confirm the Cloudflare or CI build timezone, or set TZ=UTC in the build command/environment, then assert rendered post metadata from the built worker as described in f1."
+    },
+    {
+      "text": "Astro attribute escaping and the existing set:html JSON.stringify pattern are safe for the actual frontmatter values (apostrophes, Pokemon unicode, backticks, and CI/CD slash; no angle brackets, ampersands, or double quotes in titles, descriptions, or tags). Future content containing closing script sequences or ampersands would need explicit escaping.",
+      "impact": "low",
+      "validation": "Run the Slice 3 HTML and JSON-LD parse assertions; if future content can contain HTML-sensitive characters, escape angle brackets in JSON-LD serialization."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the draft plan, active spec, active brief, brief and spec challenge reports, active discovery candidate 1, write-plan report, source files (astro.config.mjs, BaseHead.astro, BlogPost.astro, blog.lib.ts, content config, four published post frontmatters, draft, rss.xml.js, consts.ts, all page BaseHead call sites, package.json), built worker chunks under apps/dierkens.dev/dist, current Node/pnpm/Astro/Wrangler versions, live sitemap response, and git state. No calibration records exist for this exact skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 5,
+    "challenge.findings_medium": 1,
+    "challenge.findings_low": 4
+  }
+}

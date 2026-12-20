@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#36 branch ticket-36-design-foundation",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "e2c6b4c5eeed0bd97e1bf3c0776352d42af0ab35"
+    },
+    {
+      "id": "command-remove-dist-check-build",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check && pnpm --filter @dierkens.dev/dierkens.dev build exited 0. astro check reported 0 errors, 0 warnings, 0 hints across 26 files; astro build completed with exit code 0."
+    },
+    {
+      "id": "command-static-css-tokens-theme",
+      "status": "pass",
+      "evidence": "Python static assertions on apps/dierkens.dev/src/styles/global.css passed: all 14 exact color tokens, six type tokens, sans and mono stacks, body/heading line heights 1.65/1.1, --gutter 1rem with 1.5rem at min-width 768px, six layout tokens, two @font-face rules for /fonts/atkinson-regular.woff (400) and /fonts/atkinson-bold.woff (700) with font-display: swap, no external font URL, no @tailwind directives, cobalt and lilac-soft focus-visible rules with no outline removal, reduced-motion block, 12-column 24px-gap grid, card/band/eyebrow/tag/stat-value/measure primitives, and no outline: none or outline: 0 rule. tailwind.config.mjs maps all 14 colors plus font families, type sizes, line heights, max widths, spacing, radius, and border width to CSS custom properties; plugins remain [typography] and content globs are unchanged."
+    },
+    {
+      "id": "command-shell-grep-fonts",
+      "status": "pass",
+      "evidence": "grep -nE 'SocialLinks|social-links|box-shadow|bg-gradient|border-bottom-color' apps/dierkens.dev/src/components/Header.astro apps/dierkens.dev/src/components/Footer.astro exited 1 with no matches. find apps/dierkens.dev/public/fonts -type f sorted only atkinson-bold.woff and atkinson-regular.woff."
+    },
+    {
+      "id": "command-dev-routes-http-200",
+      "status": "pass",
+      "evidence": "Local Astro dev server at http://127.0.0.1:4321 returned HTTP 200 for /, /work/, /about/, /blog/, /blog/pokedojo-card-search/, and /blog/pulumi-interpolate/."
+    },
+    {
+      "id": "command-html-shell-assertions",
+      "status": "pass",
+      "evidence": "Python html.parser assertions passed for all six captured routes: one shared header.site-header, nav[aria-label=Primary], one main, one footer; header/nav/main/footer landmarks present; wordmark dierkens.dev href /; nav links exactly Work /work/, About /about/, Blog /blog/ in order; one header Email mailto:cjdierkens@gmail.com with no target; zero header/footer svg icons; footer links in order Email mailto:cjdierkens@gmail.com, LinkedIn https://www.linkedin.com/in/cjdierkens target=_blank rel='noopener noreferrer', GitHub https://github.com/cdierkens target=_blank rel='noopener noreferrer', Bluesky https://bsky.app/profile/dierkens.dev target=_blank rel='noopener noreferrer', Resume /resume.pdf with no target; copyright text © 2026 Christopher Dierkens; main has no prose class and contains .site-container."
+    },
+    {
+      "id": "command-active-link-assertions",
+      "status": "pass",
+      "evidence": "Rendered HTML assertions: / marks no nav link active; /work/ marks only Work; /about/ marks only About; /blog/, /blog/pokedojo-card-search/, and /blog/pulumi-interpolate/ mark only Blog; active links carry class active and aria-current=page; inactive links omit aria-current."
+    },
+    {
+      "id": "command-cdp-desktop-tokens-geometry",
+      "status": "pass",
+      "evidence": "Headless Chrome 159 CDP at 1280x900 and 768x900 passed: all 14 token computed values exact, body rgb(246, 248, 252) background and rgb(17, 26, 51) text, body font family Atkinson Hyperlegible, body line-height 1.650, h1/h2 line-height 1.100, eyebrow and mono-label uppercase with 0.96px tracking on ui-monospace stack, stat-value weight 700 ui-monospace, container max-width 1120px with 24px gutters, header height 72px with five controls on one row, footer links on one row, copyright exact, card/band/grid primitives computed correctly, measure max-width 705.024px equal to a 68ch probe, both font faces loaded from local /fonts URLs with no external font host requested. 75 total CDP checks passed with 0 failures."
+    },
+    {
+      "id": "command-cdp-keyboard-focus-motion-nojs",
+      "status": "pass",
+      "evidence": "CDP tab traversal on / and /work/ reached header and footer controls in DOM order (wordmark, Work, About, Blog, header Email, footer Email, LinkedIn, GitHub, Bluesky, Resume) with non-empty accessible names and zero unnamed links in the AX tree; each focused control computed solid 2px cobalt outline rgb(29, 78, 216) at 2px offset. Injected .band link focused with solid 2px lilac-soft rgb(199, 184, 255) outline at 2px offset. prefers-reduced-motion reduce computed transition-duration 0s, animation-name none, scroll-behavior auto. With script execution disabled, header, Primary nav, main, footer, and dierkens.dev wordmark remained visible."
+    },
+    {
+      "id": "command-cdp-mobile-375-six-routes",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP mobile emulation at 375x812 across /, /work/, /about/, /blog/, /blog/pokedojo-card-search/, and /blog/pulumi-interpolate/ passed: document and body scrollWidth 375 with no horizontal overflow; all five header controls visible within viewport with no pairwise overlap; nav and Email hit areas at least 44x44 CSS px; all five footer links visible and unclipped with no footer overflow; main gutters 16px."
+    },
+    {
+      "id": "command-scope-and-protected-diff",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all was empty; git rev-parse --abbrev-ref HEAD returned ticket-36-design-foundation; HEAD and ticket-36-design-foundation both resolved to e2c6b4c5eeed0bd97e1bf3c0776352d42af0ab35. git diff --name-only main...HEAD listed only Footer.astro, Header.astro, HeaderLink.astro, Main.astro, global.css, and tailwind.config.mjs. git diff main...HEAD on BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, and public was empty. sha256sum -c confirmed all six protected assets unchanged."
+    },
+    {
+      "id": "command-head-metadata-baseline-parity",
+      "status": "pass",
+      "evidence": "Parsed head metadata for all eight public routes (/, /work/, /about/, /blog/, /blog/pokedojo-card-search/, /blog/pulumi-interpolate/, /blog/success-job/, /blog/unix-principles-for-ai-agents/) matched /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/design-baseline/head-metadata.json from b1530c7 exactly."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "global.css lines 20-63 declare all 14 exact color tokens, --font-sans and --font-mono stacks, six type tokens, --line-height-body 1.65, --line-height-heading 1.1, eyebrow/mono-label uppercase 0.08em tracking, stat-value bold mono, six layout tokens, and --gutter 1rem with 1.5rem at min-width 768px; static CSS assertions and CDP token checks passed."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "global.css lines 2-16 declare /fonts/atkinson-regular.woff weight 400 and /fonts/atkinson-bold.woff weight 700 with font-display: swap; CDP document.fonts showed both faces loaded from local /fonts URLs, no external font resource was requested, public/fonts contains only those two WOFF files, and grep found no @tailwind directives in global.css."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "tailwind.config.mjs extend maps colors, fontFamily, fontSize, lineHeight, maxWidth, spacing, borderRadius, and borderWidth to CSS custom properties; plugins remains [typography], content glob unchanged, and git diff shows no package.json or lockfile change."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Main.astro renders <main class=site-main><div class=site-container><slot /></div></main> with no prose or starter my-8/px-4 wrapper; HTML assertions confirmed main contains .site-container on all six routes; CDP computed container max-width 1120px and body background rgb(246, 248, 252) with color rgb(17, 26, 51)."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "All six rendered routes expose shared header.site-header, nav[aria-label=Primary], main, and footer landmarks; CDP with script execution disabled confirmed header, nav, main, footer, and wordmark content remained visible on /."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "HTML assertions on all six routes confirmed visible dierkens.dev wordmark href /, nav[aria-label=Primary] anchors exactly Work /work/, About /about/, Blog /blog/ in order, and one header Email anchor mailto:cjdierkens@gmail.com with no target attribute."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "HeaderLink.astro trims trailing slashes from both href and pathname while keeping / exact, compares first segments, and sets aria-current=page only when active; rendered HTML confirmed / marks none, /work/ only Work, /about/ only About, /blog/ and job and pulumi post routes only Blog, active links have active class, inactive links omit aria-current."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "CDP at 1280x900 and 768x900 measured header height 72px with wordmark, Work, About, Blog, and Email in one row; at 375x812 across all six routes all five controls were visible within viewport with no overlap and nav/Email hit areas at least 44x44 CSS px; 75 CDP checks passed."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "Header.astro imports only SITE_TITLE and HeaderLink, renders no social icon row, uses var(--color-surface), var(--color-ink), var(--color-cobalt), var(--color-border), var(--border-width), var(--header-height), and var(--line-height-heading); grep found no SocialLinks, social-links, box-shadow, white background, or border-bottom-color starter rules in Header.astro or Footer.astro; rendered header/footer contain zero svg icons."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "Footer.astro renders dynamic © {today.getFullYear()} Christopher Dierkens (rendered © 2026 Christopher Dierkens) and inline links in order Email mailto:cjdierkens@gmail.com, LinkedIn https://www.linkedin.com/in/cjdierkens, GitHub https://github.com/cdierkens, Bluesky https://bsky.app/profile/dierkens.dev, Resume /resume.pdf; LinkedIn, GitHub, and Bluesky render target=_blank rel='noopener noreferrer'; Email and Resume have no target; verified by HTML parsing on all six routes."
+    },
+    {
+      "id": "criterion-11",
+      "status": "pass",
+      "evidence": "CDP at 1280x900 and 768x900 confirmed all five footer links share one row; at 375x812 across all six routes all five links were visible and unclipped with no footer horizontal overflow; Footer.astro has no gradient, no SocialLinks import, and renders no 32px icon row or svg."
+    },
+    {
+      "id": "criterion-12",
+      "status": "pass",
+      "evidence": "CDP tab traversal on / and /work/ confirmed focused header/footer controls have solid 2px cobalt rgb(29, 78, 216) outline at 2px offset; injected .band link computed solid 2px lilac-soft rgb(199, 184, 255) outline at 2px offset; grep found no outline: none or outline: 0 rule; reduced-motion emulation computed transition-duration 0s, animation-name none, and scroll-behavior auto."
+    },
+    {
+      "id": "criterion-13",
+      "status": "pass",
+      "evidence": "CDP injected primitive probes confirmed .dossier-grid computes 12 tracks with 24px gap at 1280 and 768 and single column below 768 in CSS, .card and .band compute token surfaces and 12px radius, .eyebrow/.mono-label are uppercase 0.08em ui-monospace, .stat-value is 700 ui-monospace, .measure max-width equals 68ch (705.024px); git diff shows only six shell/style/theme files with no package or script dependency changes."
+    },
+    {
+      "id": "criterion-14",
+      "status": "pass",
+      "evidence": "Local dev server returned HTTP 200 for /, /work/, /about/, /blog/, /blog/pokedojo-card-search/, and /blog/pulumi-interpolate/, and HTML/CDP checks confirmed the shared shell on all six routes."
+    },
+    {
+      "id": "criterion-15",
+      "status": "pass",
+      "evidence": "git diff --name-only main...HEAD lists only apps/dierkens.dev/src/components/Footer.astro, Header.astro, HeaderLink.astro, Main.astro, src/styles/global.css, and tailwind.config.mjs; protected file diff is empty; six protected public assets passed sha256 checks; head metadata matched b1530c7 baseline for all eight routes; clean worktree at e2c6b4c5eeed0bd97e1bf3c0776352d42af0ab35."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The reading-measure primitive was probed by comparing computed max-width 705.024px against a temporary 68ch probe width 705.015625px because getComputedStyle resolves the ch unit to pixels.",
+      "impact": "low",
+      "validation": "Both CDP desktop runs passed the measure check after comparing computed px to the 68ch probe."
+    },
+    {
+      "text": "Slice 1 pages do not yet consume the eyebrow, mono-label, tag, stat-value, card, band, grid, or measure primitives, so CDP verified them with temporary elements injected in the page outside the repository.",
+      "impact": "low",
+      "validation": "Injected probes were removed after measurement; no repository files were changed."
+    },
+    {
+      "text": "Verification generated apps/dierkens.dev/dist via the required build, which is ignored and did not affect worktree cleanliness or scope checks.",
+      "impact": "low",
+      "validation": "git status --porcelain --untracked-files=all remained empty after build and checks."
+    },
+    {
+      "text": "Baseline head metadata parity across eight routes and protected-asset checksums were checked as supplemental evidence outside the six-route Slice 1 shell assertions.",
+      "impact": "low",
+      "validation": "All eight parsed head metadata records matched b1530c7 baseline and all six checksums passed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout at e2c6b4c5eeed0bd97e1bf3c0776352d42af0ab35; check and build exited 0; static CSS assertions, shell grep, six HTTP 200 route renders, HTML and active-link assertions, 75 headless Chrome CDP checks at 1280, 768, and 375 widths, protected diff and asset checksums, and eight-route baseline head metadata parity all passed.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 11,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 15,
+    "verify.criteria_verified": 15,
+    "verify.cdp_checks_run": 75,
+    "verify.cdp_checks_failed": 0,
+    "verify.routes_verified": 6,
+    "verify.baseline_routes_verified": 8,
+    "verify.files_changed": 6,
+    "verify.protected_assets_verified": 6
+  }
+}
