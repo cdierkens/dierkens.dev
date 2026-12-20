@@ -1,83 +1,371 @@
 ---
-import { SITE_AUTHOR } from "../consts";
-import Layout from "../layouts/BlogPost.astro";
+import BaseHead from "../components/BaseHead.astro";
+import Body from "../components/Body.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Html from "../components/Html.astro";
+import Main from "../components/Main.astro";
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 ---
 
-<Layout
-  title={`About ${SITE_AUTHOR}`}
-  description="Christopher Dierkens: Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling."
-  published={new Date("2024-11-04")}
-  showPostMeta={false}
->
-  <p>
-    I’m Christopher Dierkens, a Staff Software Engineer at Rise, working remotely
-    in the United States and authorized to work in the US without sponsorship.
-    I’m a full-stack engineer with backend and platform depth, focused on
-    payments infrastructure and AI developer tooling. At Rise, I lead the
-    deposits and withdrawals team: four engineers and three direct reports, on
-    a platform that has moved $2B+ in withdrawals across 146 countries. Across
-    17 years, I tend to end up owning the highest-leverage part of the system,
-    from payments infrastructure to the AI developer tooling other teams now use.
-  </p>
+<!doctype html>
+<Html>
+  <head>
+    <BaseHead
+      title={`About ${SITE_AUTHOR} | ${SITE_TITLE}`}
+      description={SITE_DESCRIPTION}
+    />
+  </head>
+  <Body>
+    <Header />
+    <Main>
+      <article class="about" aria-labelledby="about-name">
+        <header class="about-profile">
+          <p class="eyebrow about-eyebrow">
+            Staff Software Engineer · Remote US
+          </p>
+          <h1 id="about-name" class="about-name">Christopher Dierkens</h1>
+        </header>
 
-  <p>
-    Before Rise, at Thangs.com, I collaborated on backend solutions for search, building
-    full-text and autocomplete APIs with MongoDB Atlas that the UI team
-    integrated. I also worked with teammates to implement semantic search using
-    Pinecone and MongoDB as vector stores, making the Thangs chatbot more
-    context-aware for users exploring a vast 3D model library.
-  </p>
+        <div class="dossier-grid grid-12 about-grid">
+          <section
+            class="about-bio reading-measure measure"
+            aria-label="Biography"
+          >
+            <p>
+              I’m Christopher Dierkens, a Staff Software Engineer at Rise,
+              working remotely in the United States and authorized to work in
+              the US without sponsorship. I’m a full-stack engineer with backend
+              and platform depth, focused on payments infrastructure and AI
+              developer tooling. At Rise, I lead the deposits and withdrawals
+              team: four engineers and three direct reports, on a platform that
+              has moved $2B+ in withdrawals across 146 countries. Across 17
+              years, I tend to end up owning the highest-leverage part of the
+              system, from payments infrastructure to the AI developer tooling
+              other teams now use.
+            </p>
 
-  <p>
-    I’m looking for a team where I’d fit well: one that is run honestly, cares
-    about people, and grows sustainably rather than at all costs. I want to work
-    with people who own outcomes end to end, care about craft, and make room to
-    keep learning. If you think I’d fit well on your team, email me or connect
-    on LinkedIn.
-  </p>
+            <p>
+              Before Rise, at Thangs.com, I collaborated on backend solutions
+              for search, building full-text and autocomplete APIs with MongoDB
+              Atlas that the UI team integrated. I also worked with teammates to
+              implement semantic search using Pinecone and MongoDB as vector
+              stores, making the Thangs chatbot more context-aware for users
+              exploring a vast 3D model library.
+            </p>
 
-  <h2>Selected work</h2>
-  <ul>
-    <li>
-      <a
-        href="https://pokedojo.pro/toolbelt/card-search"
-        target="_blank"
-        rel="noopener noreferrer">PokeDojo card search</a
-      >: live multi-signal search over Standard-legal Pokémon TCG cards,
-      combining an LLM query parser, embeddings, keywords, and tournament deck
-      data.
-    </li>
-    <li>
-      <a href="/blog/pokedojo-card-search/"
-        >Searching Pokémon cards by what they do</a
-      >: how PokeDojo labels cards by what they do and ranks results across four
-      signals, including the bugs that shaped it.
-    </li>
-    <li>
-      <a href="/blog/unix-principles-for-ai-agents/"
-        >Unix principles for AI agents</a
-      >: how the Unix philosophy maps onto composable AI skills and the
-      audit-to-review pipeline they run.
-    </li>
-    <li>
-      <a href="/work/">Work</a>: staff-level case studies of Rise deposits and
-      withdrawals and PokeDojo card search.
-    </li>
-  </ul>
+            <p>
+              I’m looking for a team where I’d fit well: one that is run
+              honestly, cares about people, and grows sustainably rather than at
+              all costs. I want to work with people who own outcomes end to end,
+              care about craft, and make room to keep learning. If you think I’d
+              fit well on your team, email me or connect on LinkedIn.
+            </p>
+          </section>
 
-  <h2>Get in touch</h2>
-  <p>
-    <a href="mailto:cjdierkens@gmail.com">Email</a> ·
-    <a
-      href="https://www.linkedin.com/in/cjdierkens"
-      target="_blank"
-      rel="noopener noreferrer">LinkedIn</a
-    > ·
-    <a
-      href="https://github.com/cdierkens"
-      target="_blank"
-      rel="noopener noreferrer">GitHub</a
-    > ·
-    <a href="/resume.pdf">Resume</a>
-  </p>
-</Layout>
+          <aside class="card about-facts" aria-labelledby="quick-facts-heading">
+            <h2 id="quick-facts-heading" class="sr-only">Quick facts</h2>
+            <dl class="about-facts__list">
+              <div class="about-fact">
+                <dt class="mono-label">Role</dt>
+                <dd>Staff Software Engineer</dd>
+              </div>
+              <div class="about-fact">
+                <dt class="mono-label">Focus</dt>
+                <dd>
+                  Full-stack with backend and platform depth, payments
+                  infrastructure, and AI developer tooling
+                </dd>
+              </div>
+              <div class="about-fact">
+                <dt class="mono-label">Location</dt>
+                <dd>Remote in the United States</dd>
+              </div>
+              <div class="about-fact">
+                <dt class="mono-label">Work authorization</dt>
+                <dd>Authorized to work in the US without sponsorship</dd>
+              </div>
+            </dl>
+            <div class="about-actions about-facts__actions">
+              <a
+                class="about-action about-action-primary"
+                href="mailto:cjdierkens@gmail.com">Email</a
+              >
+              <a
+                class="about-action about-action-primary"
+                href="/resume.pdf">Resume</a
+              >
+            </div>
+          </aside>
+        </div>
+
+        <section class="about-section" aria-labelledby="selected-work-heading">
+          <h2 id="selected-work-heading" class="about-section__heading">
+            Selected work
+          </h2>
+          <div class="dossier-grid grid-12 about-work-grid">
+            <div class="card about-work-card">
+              <h3 class="about-work-card__title">
+                <a
+                  href="https://pokedojo.pro/toolbelt/card-search"
+                  target="_blank"
+                  rel="noopener noreferrer">PokeDojo card search</a
+                >
+              </h3>
+              <p class="about-work-card__copy">
+                Live multi-signal search over Standard-legal Pokémon TCG cards,
+                combining an LLM query parser, embeddings, keywords, and
+                tournament deck data.
+              </p>
+            </div>
+            <div class="card about-work-card">
+              <h3 class="about-work-card__title">
+                <a href="/blog/pokedojo-card-search/"
+                  >Searching Pokémon cards by what they do</a
+                >
+              </h3>
+              <p class="about-work-card__copy">
+                How PokeDojo labels cards by what they do and ranks results
+                across four signals, including the bugs that shaped it.
+              </p>
+            </div>
+            <div class="card about-work-card">
+              <h3 class="about-work-card__title">
+                <a href="/blog/unix-principles-for-ai-agents/"
+                  >Unix principles for AI agents</a
+                >
+              </h3>
+              <p class="about-work-card__copy">
+                How the Unix philosophy maps onto composable AI skills and the
+                audit-to-review pipeline they run.
+              </p>
+            </div>
+            <div class="card about-work-card">
+              <h3 class="about-work-card__title">
+                <a href="/work/">Work</a>
+              </h3>
+              <p class="about-work-card__copy">
+                Staff-level case studies of Rise deposits and withdrawals and
+                PokeDojo card search.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="band about-contact"
+          aria-labelledby="contact-heading"
+          data-surface="navy"
+        >
+          <h2 id="contact-heading" class="about-contact__heading">
+            Get in touch
+          </h2>
+          <p class="about-contact__copy">
+            If you think I’d fit well on your team, email me or connect on
+            LinkedIn.
+          </p>
+          <div class="about-actions">
+            <a
+              class="about-action about-action-primary"
+              href="mailto:cjdierkens@gmail.com">Email</a
+            >
+            <a
+              class="about-action about-action-primary"
+              href="/resume.pdf">Resume</a
+            >
+            <a
+              class="about-action about-action-secondary"
+              href="https://www.linkedin.com/in/cjdierkens"
+              target="_blank"
+              rel="noopener noreferrer">LinkedIn</a
+            >
+            <a
+              class="about-action about-action-secondary"
+              href="https://github.com/cdierkens"
+              target="_blank"
+              rel="noopener noreferrer">GitHub</a
+            >
+          </div>
+        </section>
+      </article>
+    </Main>
+    <Footer />
+  </Body>
+</Html>
+
+<style>
+  .about {
+    padding-block: 2rem 3rem;
+  }
+
+  .about-profile {
+    margin-bottom: 2rem;
+  }
+
+  .about-eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--color-muted);
+  }
+
+  .about-name {
+    margin: 0;
+  }
+
+  .about-grid {
+    align-items: start;
+  }
+
+  .about-bio {
+    min-width: 0;
+  }
+
+  .about-bio p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-facts {
+    min-width: 0;
+  }
+
+  .about-facts__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .about-fact {
+    min-width: 0;
+  }
+
+  .about-fact dt {
+    margin: 0 0 0.25rem;
+    color: var(--color-muted);
+  }
+
+  .about-fact dd {
+    margin: 0;
+  }
+
+  .about-facts__actions {
+    margin-top: 1.5rem;
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .about-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-card);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .about-action-primary {
+    background-color: var(--color-cobalt);
+    border-color: var(--color-cobalt);
+    color: var(--color-surface);
+  }
+
+  .about-action-primary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .about-section {
+    margin-top: 2.5rem;
+  }
+
+  .about-section__heading {
+    margin: 0 0 1rem;
+  }
+
+  .about-work-card {
+    min-width: 0;
+  }
+
+  .about-work-card__title {
+    margin: 0 0 0.5rem;
+  }
+
+  .about-work-card__title a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .about-work-card__copy {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .about-contact {
+    margin-top: 2.5rem;
+  }
+
+  .about-contact__heading {
+    margin: 0 0 0.75rem;
+    color: var(--color-on-navy);
+  }
+
+  .about-contact__copy {
+    margin: 0 0 1.5rem;
+    color: var(--color-on-navy-muted);
+  }
+
+  .about-contact a {
+    color: var(--color-on-navy);
+  }
+
+  .about-contact .about-action-primary {
+    background-color: var(--color-surface);
+    border-color: var(--color-surface);
+    color: var(--color-navy);
+  }
+
+  .about-contact .about-action-secondary {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--color-on-navy);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.15em;
+  }
+
+  @media (min-width: 768px) {
+    .about {
+      padding-block: 3rem 4rem;
+    }
+
+    .about-profile {
+      margin-bottom: 2.5rem;
+    }
+
+    .about-bio {
+      grid-column: span 7;
+    }
+
+    .about-facts {
+      grid-column: span 5;
+    }
+
+    .about-work-card {
+      grid-column: span 6;
+    }
+
+    .about-contact {
+      margin-top: 3rem;
+      padding: 2rem;
+    }
+  }
+</style>
