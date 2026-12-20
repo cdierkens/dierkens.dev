@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "740b20e6c6478711eb40e1f400000e6132666bc3552bc26e416c03838b0d3f00",
+  "subject": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-19-staff-backend-platform-interviews.md has status: active and Selection records H1 candidate 1, Add a hiring path to About and Home, on 2026-12-19. Active discovery committed on branch discovery/hiring-path at 4a265fc."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Every material claim in the brief cites repo path and line, command output, package metadata, the discovery Pattern matching section with access date 2026-12-19, or sibling job-search sources under ../job-search with paths and lines. Repository line numbers rechecked for about.astro, index.astro, SocialLinks.astro, consts.ts, Header.astro, BlogPost.astro, astro.config.mjs, pokedojo-card-search.md, and packages/spanilla/package.json. Job-search citations cover profile/criteria.md, profile/resume.md, profile/big-three.md, profile/resume.pdf, applications/toast/answers.md, applications/oura/answers.md, and .scratch/presence files."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No current-state docs exist besides the active dated discovery and reports; the brief records Current-state doc updates as None and avoids rewriting dated records."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "Brief written at docs/briefs/2026-12-19-staff-backend-platform-interviews.md with all template sections, verified evidence, constraints and accepted decisions, unknowns, and handoff notes. Fresh brief challenge round 4 passed with all 8 checks and no findings, so brief is now status: active with no blocking open questions."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "No accepted decisions, architecture rules, or glossary terms change, so Durable changes (H5) is None and no H5 approval is required."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This site is the candidate-facing hiring surface for staff or senior backend/platform roles and the selected candidate should focus on About and Home.",
+      "impact": "high",
+      "validation": "Confirm with the user where recruiters, referrals, and applications currently land."
+    },
+    {
+      "text": "Public Rise claims include about.astro facts plus the job-search master resume metrics and architecture details explicitly approved by the user for public site publication on 2026-12-19; contact, target-role, and work-authorization copy comes from sibling job-search profile files as of 2026-12-19.",
+      "impact": "medium",
+      "validation": "Use only the approved master resume claims and public contact block; do not copy other non-public job-search data such as criteria, applications, targets, evidence ledger, or internal notes."
+    },
+    {
+      "text": "PokeDojo is approved as a proof link while broader public-surface upleveling is tracked in IDEAS.md Inbox; Spanilla is not public proof yet.",
+      "impact": "medium",
+      "validation": "Confirm final proof-link list in the spec and revisit Spanilla when its public status is decided."
+    },
+    {
+      "text": "No issue tracker configuration exists, so no issue or PR evidence was collected for the brief; source and command evidence covers the selected candidate.",
+      "impact": "low",
+      "validation": "Confirm issues are not used for this repo or run setup-repo later."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Current-state claims come from direct repository reads and rechecked line numbers; target role, contact links, work authorization, and explicit public resume claim approval come from sibling job-search files and user confirmation dated 2026-12-19; the four comparables were fetched with access dates in the active discovery. Remaining uncertainty is about conversion impact and future public-surface polish, not the brief's decisions.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 20
+  }
+}

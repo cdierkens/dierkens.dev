@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Spec lines 9-11 and 25-29 ground the problem in current repo source: about.astro:1-34 has the Rise scope and Thangs facts, the generic closing paragraph, no anchors, and renders through BlogPost.astro with a fixed published date; index.astro:14,32-53 computes 9 years separately from the 17-year hero sentence, has a generic greeting, only SocialLinks, and recent posts; SocialLinks.astro:5-31 links only Bluesky and GitHub; Header.astro:10-14 links only Blog and About and hides its SocialLinks mount below md while Footer.astro:11 keeps footer social links visible; consts.ts:4-6 has generic copy consumed by index.astro:27, blog/index.astro:23, and rss.xml.js:9. Primary/secondary users and the current workaround are stated. The H2 correction changes target positioning copy, not this current-state grounding."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Spec lines 13-23 give observable outcomes for both pages: target role and fit on Home and About, approved proof and contact links (PokeDojo, selected posts, email, LinkedIn, GitHub, /resume.pdf), About without blog date/reading-time metadata while blog index and posts keep date, updated, and reading time, /resume.pdf matching the approved master resume with no private job-search paths or data in source or build, passing checks/build, and mobile/desktop link usability. Conversion and interview attribution data are explicitly unavailable. Success signal line 19 uses 'target role' generically, so it does not contradict the full-stack correction; AC line 51's omission of specific role-copy clauses is scored under spec-criteria."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-15 at spec lines 33-47 are singular or cohesive and testable. Req 1 now requires 'Staff Software Engineer, full-stack with backend and platform depth and AI developer tooling, remote in the United States, authorized to work in the US without sponsorship' on About; Reqs 5-7 cover Home role, 17-year statement, CTA, and proof; Req 3 excludes Spanilla on both pages; Req 4 preserves blog index and post date/updated/reading-time presentation; Req 8 pins email, LinkedIn, GitHub, and /resume.pdf; Req 10 draws the public resume and private-data boundary; Req 11 permits global or documented page-specific description; Req 12 covers existing Bluesky and GitHub links, rel=noopener noreferrer on new-tab external links, and standard navigation for internal, resume, and mailto links; Reqs 13-15 cover check/build, link resolution, and file scope. Goal line 15 and Decision line 79 name 'payments infrastructure' and 'AI developer tooling' in target copy, but Req 1 omits payments infrastructure and no criterion tests either phrase; the one cause is recorded as F1 under spec-criteria and consistency of the explicit requirement list."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "Acceptance criteria lines 51-64 cover most requirements, including both-page role/remote/work-authorization wording, proof and contact links, About metadata removal with blog date/updated/reading time, 17-year statement without contradictory computed count, new-tab and no-new-tab link rules, resume and private-data checks, description consistency, check/build, link resolution, and changed-file scope. However AC line 51 omits Requirement 1's 'AI developer tooling' clause and both Goal line 15 and Decision line 79's 'payments infrastructure' term, checking only 'Staff Software Engineer, full-stack with backend and platform depth, remote US, and authorized to work without sponsorship.' AC line 55 references 'target role' without naming those clauses. An implementation can pass every acceptance criterion while publishing copy that omits the AI developer tooling differentiator and payments infrastructure scope. See finding F1."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals lines 68-74 exclude the Work/Projects page, blog tag pages and filters, canonical domain fix, link-preview placeholder fix, edits to PokeDojo or other public surfaces, broader public-surface upleveling and working in public, analytics/UTM, visual redesign, new claims, non-public job-search data, ../job-search source changes, GitHub issues, and tracker setup. These match active brief lines 57-59, discovery candidates 2-4, and IDEAS.md Inbox lines 5, 15, 27. Decision line 82 keeps header nav at Blog and About and routes dead .social-links CSS to IDEAS.md:15. The global description update is explicitly accepted per brief line 44 and Decision 84. No work beyond candidate 1 remains."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions lines 78-85 record reasons, alternatives, and constraints: approved job-search master resume as /resume.pdf source with the 2026-12-19 user approval recorded in brief lines 52 and 55; target copy now full-stack with backend and platform depth, payments infrastructure, and AI developer tooling, with H2 feedback correction explicitly explained and sourced to ../job-search/profile/criteria.md:28 (Function: platform/product engineering, full-stack range as a strength, AI tooling/developer platforms as differentiator) and ../job-search/profile/resume.md:7 (Full-stack engineer, 17 years); PokeDojo and recent PokeDojo/Unix principles posts highlighted with Spanilla deferred; About presentation split instead of removing dates/reading time from blog posts; header nav kept at Blog/About; stable 17-year copy instead of computed years; global description update because three consumers intentionally share it; external new-tab links use target=_blank with rel=noopener noreferrer while internal, resume, and mailto links navigate normally. Risks lines 93-98 name concrete failure modes, mitigations, and rollbacks."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions line 89 states none blocking and routes PokeDojo and broader public-surface upleveling follow-up to IDEAS.md:5. Active brief lines 77-79 settle target role, remote/work-authorization wording, contact links, public resume claim approval, proof-link choices, and Spanilla exclusion; discovery open questions lines 161-165 are resolved. Decision 79 records the user's H2 feedback on 2026-12-19 correcting the earlier backend/platform-only spin to full-stack with backend and platform depth, matching criteria.md:28 and resume.md:7. Brief line 64's undefined copy-once versus sync mechanism for /resume.pdf remains a planning implementation choice recorded as an assumption. No unresolved product intent is presented as settled."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Spec aligns with active discovery H1 candidate 1 (discovery line 169), candidate-1-only scope, contact/proof choices, resume approval, IDEAS.md routing, and the recorded H2 review correction. The user's H2 feedback ('the only thing I'd challenge is the backend only spin. I'm decidedly full stack.') is reflected in Goal line 15, Requirement 1 line 33, AC line 51, and Decision line 79; the spec presents Staff Software Engineer as full-stack with backend and platform depth, payments infrastructure, and AI developer tooling. This matches ../job-search/profile/criteria.md:28 (full-stack range as a strength; AI tooling and developer platforms as differentiator) and ../job-search/profile/resume.md:7 (Full-stack engineer, 17 years). The active brief predates the H2 feedback and still says backend/platform focus at brief lines 36 and 54; it is not rewritten per skill rules, and Decision 79 explicitly records the later user correction and its sources, so the apparent brief conflict is explained rather than unexplained. Internal links: Req 12, Decision 85, AC 58, and AC 61 consistently cover existing Bluesky/GitHub links and no-new-tab internal/resume/mailto navigation. The AC line 51 omission is a coverage gap under spec-criteria, not a contradictory requirement."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec states outcomes and constraints rather than over-prescribing design. Requirement 4 leaves the mechanism for separating About from blog metadata open; Requirement 11 allows global copy or a documented page-specific override; exact copy strings, component structure, tests, and resume sync method remain for planning. Required link attributes in Requirement 12 are accessibility and security requirements tied to the approved scope. Exact contact URLs and /resume.pdf are product requirements. Requirement 15 bounds changed files without dictating edits inside them. Decisions remain distinct from requirements."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter lines 1-5 has title matching the filename, brief, and discovery, status: draft pending H2 approval, and date: 2026-12-19. The spec is a new untracked file under docs/specs/ with no prior spec rewritten. Active brief has status: active with brief challenge round 4 passed; active discovery has status: active with H1 candidate 1 selected on 2026-12-19. Existing spec challenge reports are rounds 1-3, with round 3 outcome pass, so this fresh-context check resolves to round 4 and does not overwrite earlier rounds or hit the consecutive-revise cap. git status shows only lifecycle docs/specs, docs/briefs, docs/reports, and IDEAS.md modification; no site code, job-search sources, or tracker state changed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: Goal line 15, Decision line 79, Requirement 1 line 33, and Acceptance criteria lines 51 and 55. Trigger: after the H2 full-stack correction, Goal line 15 and Decision line 79 define target copy as 'Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure and AI developer tooling', and Requirement 1 requires About to state 'full-stack with backend and platform depth and AI developer tooling', but AC line 51 checks only 'Staff Software Engineer, full-stack with backend and platform depth, remote US, and authorized to work without sponsorship' and omits both 'AI developer tooling' and 'payments infrastructure'; AC line 55 says only 'target role' for the Home hero. Consequence: an implementation can omit the approved AI developer tooling differentiator and payments infrastructure scope from both Home and About and still satisfy every acceptance criterion, while violating Requirement 1 and the Goal/Decision target copy, causing review rework or losing the approved positioning. Fix direction: align Goal, Decision, Requirements 1 and 5, and AC lines 51 and 55 on the exact role-copy clauses; add AI developer tooling to AC line 51 (and either add payments infrastructure to Requirement 1 and AC 51 or remove it from Goal/Decision if it is not required copy), and make AC line 55 reference the same full target-role wording for the Home hero.",
+      "evidence": "docs/specs/2026-12-19-staff-backend-platform-interviews.md:15 'Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure and AI developer tooling, remote in the United States, authorized to work in the US without sponsorship'; :33 Req 1 'full-stack with backend and platform depth and AI developer tooling, remote in the United States, authorized to work in the US without sponsorship'; :51 'Home and About each show Staff Software Engineer, full-stack with backend and platform depth, remote US, and authorized to work without sponsorship' (no AI developer tooling or payments infrastructure); :55 'Home hero names the target role and proof'; :79 Decision 'full-stack with backend and platform depth, payments infrastructure and AI developer tooling... matching ../job-search/profile/criteria.md:28 and ../job-search/profile/resume.md:7'. Sources confirm AI tooling and payments are approved positioning: ../job-search/profile/criteria.md:28 names AI tooling and developer platforms as the differentiator and full-stack range as a strength; ../job-search/profile/resume.md:7 and :17-28 cover full-stack and payments platform work.",
+      "location": "docs/specs/2026-12-19-staff-backend-platform-interviews.md Goal line 15; Decision line 79; Requirement 1; Acceptance criteria lines 51 and 55"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The user's 2026-12-19 approval to publish the job-search master resume's Rise claims on the public site, recorded in active brief lines 52 and 55, and the later H2 feedback that Chris is decidedly full stack, supplied in the challenge task context, are accurate attended decisions not separately transcribed in the repo.",
+      "impact": "low",
+      "validation": "Confirm only if an audit trail outside lifecycle records is needed; ../job-search/profile/criteria.md:28 and resume.md:7 support the full-stack positioning, and resume.md and the two-page profile/resume.pdf contain the approved claims and contact block."
+    },
+    {
+      "text": "Serving a public static copy of ../job-search/profile/resume.pdf at /resume.pdf is acceptable, and choosing copy-once versus an automated sync step is a planning implementation choice per active brief line 64.",
+      "impact": "medium",
+      "validation": "Confirm the copy/sync approach during planning; the spec only requires the served file to match the approved master resume."
+    },
+    {
+      "text": "Decision line 80 naming the recent PokeDojo and Unix principles posts defines the selected existing posts referenced in Requirements 3 and 7 and AC line 53.",
+      "impact": "low",
+      "validation": "If a different post set is intended, name it in Decision line 80 and update the requirement and criterion before H2 approval; both posts exist at apps/dierkens.dev/src/content/blog/pokedojo-card-search.md and unix-principles-for-ai-agents.md with published and updated dates."
+    },
+    {
+      "text": "The active brief predates the 2026-12-19 H2 feedback and remains unchanged per skill rules; Decision line 79 is the authoritative record of the full-stack correction where brief lines 36 and 54 still say backend/platform focus.",
+      "impact": "low",
+      "validation": "Confirm no H5 or brief rewrite is expected before H2 approval; if the brief must be refreshed, that is a separate attended decision."
+    },
+    {
+      "text": "The spec's status: draft frontmatter is correct pre-H2 review; this challenge does not authorize H2 approval, implementation, or activation.",
+      "impact": "low",
+      "validation": "H2 approval is still required after this challenge before the spec becomes active and moves to planning."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full current spec, active brief, active discovery, IDEAS.md, write-spec/document/discover reports, all three prior spec challenge reports, all cited site source files (about.astro, index.astro, SocialLinks.astro, Header.astro, Footer.astro, BlogPost.astro, BlogList.astro, blog/index.astro, blog/[...slug].astro, rss.xml.js, BaseHead.astro, blog.lib.ts, content config, consts.ts, astro.config.mjs, app package.json, PokeDojo and Unix posts, packages metadata), and sibling job-search sources (profile/resume.md, profile/criteria.md, profile/big-three.md, toast/oura answers, presence spec). PDF checked as a two-page PDF with metadata showing no local path. The H2 feedback text is taken from the challenge task context because no separate transcript exists in the repo. External comparables were not re-fetched this round; the spec makes no new external claims beyond the active discovery and brief records.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 4,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 1,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 1,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Active discovery (status: active, Selection H1 candidate 1 on 2026-12-19) matches the brief. Problem line 15, scope line 17, line 39, and constraint line 49 now include fixing About's dated-blog presentation, matching candidate 1 outcome \"About reads as a hiring page, not a dated blog post\" and its BlogPost.astro citation. Out-of-scope items (Work page, blog tag pages, canonical domain fix) stay excluded, and no scope is broadened. Round 1 F2 resolved."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "All material citations resolve to the cited facts: about.astro:5-9 (title, description, fixed published date, BlogPost layout), 10-17 (Rise scope and metrics), 19-25 (Thangs search), 27-33 (generic closing paragraph), 1-34 (no anchors), 2 (BlogPost import); index.astro:14 (years = 2026-2017 = 9), 27 (SITE_DESCRIPTION), 32-39 (hero), 42-53 (socials, recent posts, blog link); SocialLinks.astro:5-31 (Bluesky and GitHub only); consts.ts:4-6; Header.astro:10-14 (Blog and About links, hidden md:flex SocialLinks), 48-55 (.social-links dead CSS); Footer.astro:11 (SocialLinks without hiding); BlogPost.astro:49-62 (Published on, optional updated and readingTime); astro.config.mjs:15-19 (server output, Cloudflare adapter); pokedojo-card-search.md:14 (live PokeDojo link); packages/spanilla/package.json:2-3 (name and 0.1.0-rc.14). Discovery Pattern matching lines 30-81 contain the four comparables, accessed dates, and three explicit contact/resume/ways-I-help paths; the brief's range 30-86 encloses that section and the candidate 1 heading. Round 1 F1 citation issue resolved."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Direct reads confirm current state: about.astro has Rise metrics and Thangs history, no anchor tags, generic closing paragraph, and renders through BlogPost.astro so Published on shows. index.astro computes years as 2026-2017=9 separate from 17 years, renders the generic hero and only socials/recent posts/blog link. SocialLinks links only Bluesky (bsky.app/profile/dierkens.dev) and GitHub (github.com/cdierkens). consts SITE_DESCRIPTION is generic. Header has only Blog and About internal links and class=\"hidden md:flex\"; built CSS shows md:flex at min-width 768px and no element carries social-links, so Header.astro:48-55 is dead CSS, while Footer mounts SocialLinks unhidden. BlogPost renders Published on plus optional updated and reading time. find apps/dierkens.dev/src/pages lists only about.astro, index.astro, blog/index.astro, blog/[...slug].astro, and rss.xml.js; no page links PokeDojo or Spanilla. SITE_DESCRIPTION consumers are index.astro:27, blog/index.astro:23, and rss.xml.js:9. Round 1 F1 state issue resolved."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "Brief names affected surfaces (Home, About, Header, SocialLinks, consts), both Header and Footer SocialLinks mounts and the blog-page exposure, BlogPost.astro sharing between About and blog posts, all three SITE_DESCRIPTION consumers (Home meta, blog index meta, RSS channel description) with a page-specific fallback if only Home should change, prior commit d76a812, existing linkable proof (PokeDojo post and Spanilla package), public-facts-only constraint, absence of analytics, absence of repo AGENTS.md, docs/agents/issue-tracker.md, specs, and prior briefs, and IDEAS.md Inbox for out-of-scope findings. Round 1 F3 resolved."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "No linked spec or prior brief exists. Internal claims are consistent: scope lines 17 and 49 match line 39's treatment of About's blog presentation; line 35's three-contact-path count matches discovery synthesis and candidate 1 evidence; constraints and open questions align with the active discovery. No unresolved conflict found."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary file or domain glossary exists in the repo. Terms (staff or senior backend/platform roles, hiring path, candidate 1, H1, H5, proof links) match the active discovery, discover and document reports, and SDLC vocabulary without redefinition or duplicate terms."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. The brief introduces no accepted decision, architecture rule, or glossary change. Target-role copy, contact links, and proof-link selection remain open questions rather than silent durable edits."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title \"Add a hiring path to About and Home\", status: draft, date: 2026-12-19. The active discovery remains status: active with H1 candidate 1 selected and committed at 4a265fc. Git status shows no tracked modifications; only untracked docs/briefs, reports, and IDEAS.md from this lifecycle. No shipped or superseded dated record was rewritten."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The active discovery's Pattern matching observations for the four external comparables accessed 2026-12-19 are accurate; the brief's summary matches discovery lines 30-81 and the discovery round 2 challenge report records direct fetches of all four pages on 2026-12-19.",
+      "impact": "low",
+      "validation": "Discovery round 2 report and discovery lines 30-81 were read; external pages were not re-fetched in this round."
+    },
+    {
+      "text": "The three open questions are blocking for final copy and implementation decisions, as the brief states, but do not block the brief's current-state conclusions or a pass on the brief challenge.",
+      "impact": "medium",
+      "validation": "Brief lines 68-76, document report, and discovery round 2 report agree on these open questions."
+    }
+  ],
+  "openQuestions": [
+    "Which target titles, regions, work model, and work authorization should About and Home state?",
+    "What public email, LinkedIn URL, and résumé asset or URL should be linked?",
+    "Which proof links should be featured on About and Home: PokeDojo card search, selected posts, Spanilla, or a subset? Is Spanilla ready to be public proof?"
+  ],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the brief, active discovery, discover and document reports, discovery round 2 challenge report, and all cited repo files; git log/show, find, grep, and built CSS confirmed citations and responsive behavior. External comparable pages were not re-fetched and rely on the discovery dated access.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "blocking-open-question"
+    ]
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}

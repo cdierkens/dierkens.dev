@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "fail",
+      "evidence": "Discovery candidate 1 outcome (docs/discoveries/2026-12-19-staff-backend-platform-interviews.md:87-88) includes \"About reads as a hiring page, not a dated blog post\" and cites its use of BlogPost.astro. Brief lines 17 and 49 claim full candidate 1 scope, but line 39 defers About's presentation (\"given its own presentation later\"). See F2."
+    },
+    {
+      "id": "brief-citations",
+      "status": "fail",
+      "evidence": "Most citations resolve: about.astro:5-9, 10-25, 27-33, 34; index.astro:14, 32-39, 42-53; SocialLinks.astro:5-31; consts.ts:4-6; Header.astro:10-14; BlogPost.astro:49-62; astro.config.mjs:15-19; pokedojo-card-search.md:14; packages/spanilla/package.json:2-3; discovery Pattern matching lines 30-86 (section is lines 30-81, range runs into Candidates). Header citation at lines 31 and 15 does not resolve to the cited behavior: Header.astro:52-55 targets .social-links, a class SocialLinks.astro never applies. See F1."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "fail",
+      "evidence": "Current-state claims verified against repo except the responsive social-links claim: about.astro has Rise scope and no anchors, index.astro computes years as 2026-2017=9 and renders generic hero/socials/recent posts, SocialLinks has only Bluesky and GitHub, consts SITE_DESCRIPTION is generic, Header has only Blog and About internal links, BlogPost renders Published on, src/pages has only about.astro, index.astro, blog/index.astro, blog/[...slug].astro, rss.xml.js, and no page links PokeDojo or Spanilla. Header social hiding actually comes from Header.astro:14 class=\"hidden md:flex\" (Tailwind md = 768px), not Header.astro:52-55 at 720px. See F1."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "fail",
+      "evidence": "Brief covers SocialLinks callers in Header and Footer, BlogPost.astro sharing, prior commit d76a812, and open questions. It omits two consumers of SITE_DESCRIPTION: apps/dierkens.dev/src/pages/blog/index.astro:23 (Blog page meta description) and apps/dierkens.dev/src/pages/rss.xml.js:9 (RSS feed description). See F3."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "No linked spec or prior brief exists. Internal claims are consistent with the active discovery selection and open questions; the tension between full candidate 1 scope and deferring About's presentation is captured under brief-discovery F2."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary file or docs glossary exists in the repo. Terms (staff or senior backend/platform roles, hiring path, candidate 1, H1, H5, proof links) match the discovery, document report, and SDLC vocabulary without redefinition."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Brief states Durable changes (H5): None. It introduces no accepted decision, architecture rule, or glossary change; copy and contact-link choices are treated as open questions rather than durable policy."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft, and date: 2026-12-19 matching the discovery filename and selection. Discovery remains active at committed 4a265fc; git status shows no tracked modifications, only untracked brief and document report. No shipped or superseded dated record was rewritten."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Location: Verified evidence line 31 and Problem line 15. Trigger: the brief says Header.astro:52-55 hides social links at widths up to 720px. Consequence: .social-links is dead CSS because SocialLinks.astro's root has no social-links class (classes are flex justify-center gap-4 mt-4 plus the passed className) and Astro component styles are scoped; the actual hiding is Header.astro:14 class=\"hidden md:flex\", which hides below Tailwind md (768px), so a spec or edit could touch unused CSS or plan against the wrong breakpoint. Fix direction: cite Header.astro:14 and md/768px (or omit the exact pixel width), note the unused .social-links rules, and keep Footer's SocialLinks in view since it stays visible on mobile.",
+      "evidence": "apps/dierkens.dev/src/components/Header.astro:14 passes class=\"hidden md:flex\"; Header.astro:48-55 styles .social-links; apps/dierkens.dev/src/components/SocialLinks.astro:5 has class:list={[\"flex justify-center gap-4 mt-4\", className]}. No element carries social-links (grep found only Header.astro). tailwind.config.mjs has default screens; dist CSS contains .hidden{display:none}, .md\\:flex{display:flex}, and @media (min-width: 768px).",
+      "location": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md line 31 (Verified evidence) and line 15 (Problem and current state); apps/dierkens.dev/src/components/Header.astro:14, 48-55"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: Callers, dependencies, and prior art line 39, with Problem line 15 and Selected discovery line 17. Trigger: the selected discovery candidate 1 outcome includes \"About reads as a hiring page, not a dated blog post\" and cites BlogPost.astro, while the brief says the layout can be left alone and About \"given its own presentation later\" without marking that piece out of scope. Consequence: implementation could ship hiring copy still showing the Published on date, leaving part of the selected outcome unmet or causing rework when presentation is added, while the brief claims full candidate 1 scope. Fix direction: state explicitly whether replacing or bypassing the BlogPost presentation for About (custom layout or optional date rendering) is in scope for this brief, or record an explicit, reasoned deferral against the discovery outcome.",
+      "evidence": "docs/discoveries/2026-12-19-staff-backend-platform-interviews.md:87-88 states the outcome and cites BlogPost.astro; docs/briefs/2026-12-19-staff-backend-platform-interviews.md:15 notes the Published on date, :17 scopes the selected candidate, :39 says \"unless the layout is left alone and About is given its own presentation later\", and :49 says the selected scope is candidate 1 only. apps/dierkens.dev/src/layouts/BlogPost.astro:49-62 always renders Published on (updated and reading time optional).",
+      "location": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md line 39 (Callers, dependencies, and prior art), lines 15-17, line 49"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Location: Callers, dependencies, and prior art and Affected surfaces line 39. Trigger: the brief lists consts.ts site description as an affected surface but names no consumers beyond the Home page. Consequence: changing SITE_DESCRIPTION also changes the Blog index meta description and RSS channel description, so scope and copy review for those surfaces are not recorded and may cause rework or unintended published text. Fix direction: list blog/index.astro and rss.xml.js as SITE_DESCRIPTION callers and confirm the revised description is intended for blog meta and RSS, or scope a Home-only description.",
+      "evidence": "apps/dierkens.dev/src/pages/index.astro:27 consumes SITE_DESCRIPTION; apps/dierkens.dev/src/pages/blog/index.astro:23 passes SITE_DESCRIPTION as BaseHead description; apps/dierkens.dev/src/pages/rss.xml.js:9 sets feed description from SITE_DESCRIPTION. Brief line 39 names only Home, About, Header, SocialLinks, and consts.",
+      "location": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md line 39 (Callers, dependencies, and prior art); apps/dierkens.dev/src/pages/blog/index.astro:23; apps/dierkens.dev/src/pages/rss.xml.js:9"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The selected discovery is the authoritative source for the four external comparables accessed 2026-12-19; the brief's summary matches discovery lines 30-81 and was not re-fetched independently.",
+      "impact": "low",
+      "validation": "Discovery round 2 challenge report records direct fetches of all four comparables on 2026-12-19."
+    },
+    {
+      "text": "The brief's open questions are blocking for final copy and contact decisions, as the brief states, though not for its current-state conclusions.",
+      "impact": "medium",
+      "validation": "Discovery and document reports both list the same open questions and mark human review required."
+    }
+  ],
+  "openQuestions": [
+    "Which target titles, regions, work model, and work authorization should About and Home state?",
+    "What public email, LinkedIn URL, and résumé asset or URL should be linked?",
+    "Which proof links should be featured on About and Home: PokeDojo card search, selected posts, Spanilla, or a subset? Is Spanilla ready to be public proof?"
+  ],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the brief, active discovery, discover and document reports, and all cited repo source files; git log/show, find, grep, and built CSS confirmed citations and responsive behavior. External comparable pages were not re-fetched and rely on the discovery dated access, which was verified in the prior challenge round.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "blocking-open-question"
+    ]
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 4,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 3
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Spec lines 9-11 and 25-29 state a concrete current-state gap grounded in repo source: about.astro:1-34 has Rise/Thangs facts and generic closing copy but no links and renders via BlogPost.astro; index.astro:32-53 has a generic hero, only SocialLinks, and recent posts; SocialLinks.astro:5-31 links only Bluesky and GitHub; Header.astro:10-14 links only Blog and About; consts.ts:5-6 has generic copy. A visitor and secondary use case are named. Req 6's computed-years mismatch and Req 14's dead CSS are also real current-state facts (index.astro:14, Header.astro:48-55), with the Req 14 scope concern logged under spec-scope."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Spec lines 13-23 give observable outcomes for role/availability copy, About metadata removal, resume resolution and private-data exclusion, passing checks/build, and mobile/desktop link usability, and explicitly note that conversion/interview attribution data is unavailable. Success signal line 19 mentions Home work-authorization wording that the requirements omit; that inconsistency is logged under spec-requirements and spec-consistency rather than as an unmeasurable signal."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "fail",
+      "evidence": "Requirements 5 and 7 cover Home role, proof, and CTAs but not remote US or work-authorization wording, while success signal line 19 and AC line 50 require both Home and About to show those. Requirement 12 says 'safe external-link behavior' without defining it, and SocialLinks.astro:6-10,19-23 currently uses target=_blank without rel. Requirement 3 forbids Spanilla only on About while AC line 52 checks About and Home. See findings F1 and F2."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "AC lines 56-61 cover most requirements, but AC line 60 checks keyboard reachability only for email, LinkedIn, and resume links and does not cover proof links, accessible names for proof links, or safe external-link behavior required by Req 12. AC line 61 runs check and build but does not verify Req 13's 'without changing unrelated pages or introducing broken links'. See findings F2 and F3."
+    },
+    {
+      "id": "spec-scope",
+      "status": "fail",
+      "evidence": "Non-goals lines 66-72 correctly exclude the Work page, tags, canonical/link previews, public-surface upleveling, analytics, private job-search data, ../job-search edits, GitHub issues, and tracker setup. However Requirement 14 and AC line 62 add dead .social-links header CSS cleanup (Header.astro:48-55) that is not tied to the stated Problem or Goals and does not affect mobile reachability, which Requirement 9 already routes through Footer.astro:11 and page CTAs. See finding F4."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions lines 74-83 state choices with reasons or alternatives: master resume source with user approval recorded, specific target copy, PokeDojo/Unix proof with Spanilla deferred, separating About from blog metadata instead of removing dates from posts, keeping header nav at Blog/About instead of a new nav item, stable 17-year copy, global description update, and header CSS choice. Risks lines 89-96 name concrete failure modes, mitigations, and rollback for claims, metadata, mobile links, external link rot, and description consumers. Constraints in the brief and spec non-goals are explicit."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions line 87 states none blocking; brief lines 77-79 settle target role, remote/work-authorization wording, contact links, public resume claim approval, and proof-link choices, and route PokeDojo/public-surface upleveling to IDEAS.md Inbox. Brief line 64 leaves resume sync open as an implementation choice; that is non-blocking and recorded as an assumption here."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "fail",
+      "evidence": "Spec self-contradiction: success signal line 19 requires Home and About to show remote/work-authorization wording and AC line 50 requires both pages to show remote US and authorized to work without sponsorship, but Req 1 applies those only to About and Reqs 5 and 7 do not require them on Home. Req 3 also says About does not link Spanilla while AC line 52 checks no Spanilla link on About or Home. Decisions and non-goals otherwise match the active brief and discovery candidate 1. See finding F1."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "Spec states outcomes rather than prescribing an About layout, a metadata flag, a specific description string, or exact copy, so implementation choices stay open for planning (for example Req 4's presentation outcome and Req 11's global or page-specific description). Requirement 14 names dead CSS rules, but its issue is scope rather than over-prescribed design and is logged under spec-scope."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching the filename and brief, status: draft pending H2, and date: 2026-12-19. No prior spec exists to rewrite; docs/reports has no prior spec challenge report, so this is round 1. write-spec report marks outcome pass with H2 approval still required. git status shows only untracked lifecycle docs/reports and the IDEAS.md modification; site code and tracker state are unchanged. Required sources brief (active, brief challenge round 4 passed) and discovery (active, H1 candidate 1 selected) are present."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: Requirements 5 and 7 (lines 37, 39) versus success signal line 19 and AC line 50. Trigger: the spec requires Staff Software Engineer positioning, remote US, and authorized-to-work-without-sponsorship wording on both Home and About in its success signal and acceptance criterion, but only Req 1 mentions remote and work-authorization wording and it applies to About alone; Reqs 5 and 7 never require that wording on Home. Consequence: an implementer who satisfies all requirements can still fail the acceptance criteria on Home, causing rework or conflicting interpretations at review. Fix direction: extend Req 5 or add a shared requirement that both Home and About state the target role, remote in the United States, and authorized to work in the US without sponsorship, or narrow success signal line 19 and AC line 50 to About. Apply the same alignment to Req 3's Spanilla exclusion versus AC line 52 (About or Home).",
+      "evidence": "docs/specs/2026-12-19-staff-backend-platform-interviews.md:19 'Both Home and About show the target role, remote/work-authorization wording, approved proof links, and contact links.'; :33 Req 1 'About states the target role and availability'; :37 Req 5 'Home names the target role and core proof in the hero area'; :39 Req 7 covers CTA and proof links only; :50 'Home and About each show Staff Software Engineer, backend/platform positioning, remote US, and authorized to work without sponsorship.'; :35 Req 3 says About does not link Spanilla while :52 says no Spanilla link on About or Home.",
+      "location": "docs/specs/2026-12-19-staff-backend-platform-interviews.md Requirements 3, 5, 7; Goals and success signals line 19; Acceptance criteria line 50"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: Requirement 12 (line 44) and acceptance criterion line 60. Trigger: Requirement 12 requires all new contact and proof links to be keyboard reachable, have discernible names, and use 'safe external-link behavior', but 'safe external-link behavior' is undefined and AC line 60 checks keyboard access only for email, LinkedIn, and resume links, omitting proof links and safe external-link behavior entirely; AC line 57 only checks accessible names on shared social links. Existing SocialLinks links use target=_blank without rel (SocialLinks.astro:6-10, 19-23), so whether new links must add rel=noopener noreferrer, omit target=_blank, or follow another pattern is unspecified. Consequence: implementation and review can disagree, and unsafe or inaccessible proof links can pass all acceptance checks. Fix direction: define safe external-link behavior in the requirement (for example, add rel=\"noopener noreferrer\" to external target=_blank links or avoid target=_blank) and add an acceptance criterion covering every new contact and proof link for keyboard reachability, discernible accessible name, and that defined external-link behavior.",
+      "evidence": "docs/specs/2026-12-19-staff-backend-platform-interviews.md:44 'All new contact and proof links are keyboard reachable, have discernible names, and use safe external-link behavior.'; :57 checks shared social/contact accessible names; :60 'Email, LinkedIn, and resume links are reachable on mobile and desktop with keyboard access.'; apps/dierkens.dev/src/components/SocialLinks.astro:6-10 and 19-23 use href external links with target=\"_blank\" and no rel attribute.",
+      "location": "docs/specs/2026-12-19-staff-backend-platform-interviews.md Requirement 12; Acceptance criteria lines 57 and 60"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Location: Requirement 13 (line 45) and acceptance criterion line 61. Trigger: Requirement 13 requires the type check and build to pass 'without changing unrelated pages or introducing broken links', but AC line 61 only specifies running the check and build commands. Trigger: a passing build does not prove only expected pages changed or that external proof URLs (for example the PokeDojo card-search link) resolve. Consequence: unrelated regressions or a broken proof link can satisfy every acceptance item. Fix direction: add acceptance checks for changed-file scope (only expected pages/components/assets/consts and docs differ) and for link resolution, such as an internal link check plus verification that the PokeDojo card-search URL and selected post paths resolve.",
+      "evidence": "docs/specs/2026-12-19-staff-backend-platform-interviews.md:45 'The Astro type check and production build pass without changing unrelated pages or introducing broken links.'; :61 only '`pnpm --filter @dierkens.dev/dierkens.dev check` and `pnpm --filter @dierkens.dev/dierkens.dev build` pass.'; apps/dierkens.dev/src/content/blog/pokedojo-card-search.md:14 links https://pokedojo.pro/toolbelt/card-search.",
+      "location": "docs/specs/2026-12-19-staff-backend-platform-interviews.md Requirement 13; Acceptance criteria line 61"
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "summary": "Location: Requirement 14 (line 46), Decisions line 83, and acceptance criterion line 62. Trigger: the spec adds removal or reconciliation of dead .social-links header CSS (Header.astro:48-55), but the Problem and Goals never mention dead CSS or a header styling defect, Requirement 9 already satisfies mobile reachability through Footer.astro:11 and page calls to action, and Header's .social-links selectors currently match no element because SocialLinks renders a div without a social-links class. Consequence: the change carries unrelated cleanup and diff surface without a user-visible outcome, against the brief's guidance that out-of-scope technical findings stay in IDEAS.md Inbox (brief line 59). Fix direction: remove Requirement 14, Decision line 83, and AC line 62 from this spec and record the dead CSS cleanup in IDEAS.md Inbox, or if it is intentionally in scope, state the concrete header accessibility or responsive problem it fixes in the Problem/Goals and keep it tied to Requirement 9 rather than as standalone CSS cleanup.",
+      "evidence": "docs/specs/2026-12-19-staff-backend-platform-interviews.md:11,13-22 Problem and Goals do not mention dead CSS or header hiding; :44 Requirement 9 routes mobile reachability through footer and page calls to action; :46 and :62 require dead .social-links rules removed or reconciled; apps/dierkens.dev/src/components/Header.astro:14 mounts SocialLinks with class=\"hidden md:flex\" but :48-55 styles .social-links, which SocialLinks.astro:5 never emits; apps/dierkens.dev/src/components/Footer.astro:11 mounts SocialLinks unhidden; docs/briefs/2026-12-19-staff-backend-platform-interviews.md:59 says out-of-scope technical findings stay in IDEAS.md Inbox.",
+      "location": "docs/specs/2026-12-19-staff-backend-platform-interviews.md Requirement 14, Decision line 83, Acceptance criteria line 62"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The user's 2026-12-19 approval of the job-search master resume's Rise claims for public site publication, recorded in the active brief lines 52 and 55 and the brief challenge reports, is an accurate attended decision; no separate approval transcript exists in the repo.",
+      "impact": "low",
+      "validation": "Confirm only if an audit trail outside lifecycle reports is needed; resume.md lines 11-28 and profile/resume.pdf contain the approved Rise claims and contact block."
+    },
+    {
+      "text": "Serving a static copy of ../job-search/profile/resume.pdf at /resume.pdf is acceptable, and snapshotting it once without an automated sync step is acceptable unless planning adds sync.",
+      "impact": "medium",
+      "validation": "Confirm the copy-once or sync approach during planning; the brief line 64 records sync as undefined and resume.pdf metadata contains no local path leak."
+    },
+    {
+      "text": "Decisions line 78's naming of the PokeDojo and Unix principles posts is intended to define the 'selected posts' referenced in Requirements 3 and 7 and acceptance criteria lines 52 and 55.",
+      "impact": "low",
+      "validation": "Confirm those two posts are the intended selected links or name the exact posts in the requirements and criteria."
+    },
+    {
+      "text": "The spec's status: draft frontmatter is correct for pre-H2 review and this challenge does not authorize H2 approval or implementation.",
+      "impact": "low",
+      "validation": "H2 approval is still required after a passing fresh challenge before the spec becomes active."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full spec, active brief, active discovery, IDEAS.md, all cited site source files (about.astro, index.astro, SocialLinks.astro, Header.astro, Footer.astro, BlogPost.astro, blog index, rss.xml.js, BaseHead.astro, BlogList.astro, [...slug].astro, consts.ts, astro.config.mjs, pokedojo-card-search.md, packages/spanilla/package.json), sibling job-search files (resume.md, resume.pdf metadata, criteria.md, big-three.md, toast/oura answers, presence scratch files), and prior discovery/brief/document/write-spec reports. Findings are based on exact spec line comparisons rather than external claims.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 4,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 4
+  }
+}
