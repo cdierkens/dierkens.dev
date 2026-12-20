@@ -31,6 +31,21 @@ const blogs = Astro.props.blogs.filter((blog) => isPublishedBlog(blog, now));
               .then((result) => result.remarkPluginFrontmatter.readingTime)}
           </p>
         </a>
+        {
+          blog.data.tags.length > 0 && (
+            <p
+              class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0 mb-2 text-sm"
+              data-blog-tags
+            >
+              {blog.data.tags.map((tag, index) => (
+                <>
+                  {index > 0 && <span aria-hidden="true">·</span>}
+                  <span>{tag}</span>
+                </>
+              ))}
+            </p>
+          )
+        }
       </li>
     ))
   }
