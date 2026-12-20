@@ -9,7 +9,7 @@ import Header from "../components/Header.astro";
 import Html from "../components/Html.astro";
 import Main from "../components/Main.astro";
 import SocialLinks from "../components/SocialLinks.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { SITE_AUTHOR, SITE_DESCRIPTION } from "../consts";
 
 const collection = await getCollection("blog");
 const now = new Date();
@@ -22,13 +22,16 @@ const blogs = collection
 <!doctype html>
 <Html>
   <head>
-    <BaseHead title={`Home | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+    <BaseHead
+      title={`${SITE_AUTHOR} | Staff Software Engineer`}
+      description={SITE_DESCRIPTION}
+    />
   </head>
   <Body>
     <Header />
     <Main>
       <header>
-        <h1>👋 I'm Chris</h1>
+        <h1>👋 I'm {SITE_AUTHOR}</h1>
         <p>
           I'm a Staff Software Engineer, full-stack with backend and platform
           depth, payments infrastructure, and AI developer tooling. I have 17

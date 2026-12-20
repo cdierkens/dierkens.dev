@@ -2,6 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import "../styles/global.css";
+import { SITE_AUTHOR } from "../consts";
 
 interface Props {
   title: string;
@@ -16,6 +17,31 @@ const {
   description,
   image = "/placeholder-link-preview.png",
 } = Astro.props;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_AUTHOR,
+  alternateName: "Chris Dierkens",
+  url: new URL("/", Astro.site).toString(),
+  jobTitle: "Staff Software Engineer",
+  worksFor: {
+    "@type": "Organization",
+    name: "Rise",
+    url: "https://www.riseworks.io/",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Solon",
+    addressRegion: "OH",
+    addressCountry: "US",
+  },
+  sameAs: [
+    "https://www.linkedin.com/in/cjdierkens/",
+    "https://github.com/cdierkens",
+    "https://bsky.app/profile/dierkens.dev",
+  ],
+};
 ---
 
 <!-- Global Metadata -->
@@ -31,10 +57,18 @@ const {
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
+<meta name="author" content={SITE_AUTHOR} />
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(personJsonLd)}
+/>
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url} />
+<meta property="og:site_name" content={SITE_AUTHOR} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.url)} />
