@@ -7,7 +7,6 @@ published: 2026-11-10
 tags: ["ai", "search", "embeddings", "pokemon", "TypeScript"]
 ---
 
-# Searching Pokémon cards by what they do
 
 I wanted to type "gust" into a search box and get every card that gusts, whether or not the card says so. So I built a multi-modal search that combines an LLM, embeddings, keywords, and real deck data. It only took a little tuning.
 

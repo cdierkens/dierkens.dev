@@ -2,7 +2,22 @@
   async function renderMermaid() {
     if (!document.querySelector("pre.mermaid")) return;
     const { default: mermaid } = await import("mermaid");
-    mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+    const fontFamily =
+      '"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif';
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      fontFamily,
+      themeVariables: {
+        primaryColor: "#E8ECFF",
+        primaryTextColor: "#111A33",
+        primaryBorderColor: "#1D4ED8",
+        lineColor: "#4A5673",
+        secondaryColor: "#EDE9FE",
+        tertiaryColor: "#F6F8FC",
+        fontFamily,
+      },
+    });
     await mermaid.run({ querySelector: "pre.mermaid" });
   }
   renderMermaid();
@@ -10,8 +25,21 @@
 
 <style is:global>
   pre.mermaid {
-    background: transparent;
-    display: flex;
-    justify-content: center;
+    display: block;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    text-align: center;
+    white-space: pre;
+  }
+
+  pre.mermaid svg {
+    max-width: 100%;
+    height: auto;
   }
 </style>
