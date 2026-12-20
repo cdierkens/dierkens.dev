@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "update-knowledge",
+  "skillVersion": "cab901c609ec47ffb2619cc66bcbdb017359d69d3c021430f7d6855684ef83ce",
+  "subject": "docs/knowledge/2026-12-20-hero-share-image-weight.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "shipped-change",
+      "status": "pass",
+      "evidence": "gh pr view 59 read via docs/agents/issue-tracker.md: PR #59 state MERGED at 2026-12-20T15:59:42Z, headRefOid 1a6e7179dc63f23f278360a7467d9da328755ecf, mergeCommit.oid a9efa55a7f46abc1076870717b67d5e5b8f7e99e. docs/reports/integrate-change-59.report.json outcome pass, recommendation proceed, merge and post-state checks pass. git merge-base --is-ancestor a9efa55a7f46abc1076870717b67d5e5b8f7e99e origin/main succeeded. Issues #50 and #51 CLOSED at 2026-12-20T15:59:43Z."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Knowledge record cites merged commit and PR, integration/verification/review reports, merged-main file sizes via git cat-file, BlogPost.astro:33-51 and :69-92, global.css:205-223, spec Decisions line 90 and requirements, implementation reports, and verification/browser evidence. Every material fact resolves to merged main files, reports, or tracker/commit evidence."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No current-state architecture doc, ADR, glossary, or evals directory exists. apps/dierkens.dev/README.md makes no claim contradicted by this change; IDEAS.md is a working backlog and was not edited; no existing doc was changed. Record marks Current-state updates None."
+    },
+    {
+      "id": "source-of-truth",
+      "status": "pass",
+      "evidence": "Knowledge record links to spec, reports, and code lines instead of copying implementation code or session narrative. No second glossary or duplicate decision record was created."
+    },
+    {
+      "id": "supersession",
+      "status": "pass",
+      "evidence": "Record notes for this track only the H5-approved wording in spec:90 supersedes prior track-scoped asset-immutability clauses and canonical per-track changed-file allowlist, while prior dated spec bodies remain unmodified and all six hashes still match Requirement 1. No ADR exists to supersede or status-edit."
+    },
+    {
+      "id": "knowledge-record",
+      "status": "pass",
+      "evidence": "docs/knowledge/2026-12-20-hero-share-image-weight.md exists with required frontmatter title/status draft/date and sections Source change, Verified facts, Current-state updates, Eval updates, Durable changes (H5), Supersession, and Left out and unverified. Ready for fresh knowledge challenge."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "No new durable changes require H5 approval. The prior H5-approved supersession wording was already recorded verbatim in docs/specs/2026-12-20-hero-share-image-weight.md:90 after H5 approval on 2026-12-20; no ADR, architecture doc, or glossary exists to edit."
+    },
+    {
+      "id": "eval-updates",
+      "status": "pass",
+      "evidence": "No evals directory or scenario files exist in this checkout; no eval update is required or made."
+    },
+    {
+      "id": "knowledge-challenge",
+      "status": "pass",
+      "evidence": "Fresh knowledge challenge round 3 at docs/reports/challenge-artifact-knowledge-2026-12-20-hero-share-image-weight-round-3.report.json returned pass/proceed with no findings after round 1 F1/F2 and round 2 F3 citation fixes. All eight knowledge checklist checks passed."
+    },
+    {
+      "id": "record-activation",
+      "status": "pass",
+      "evidence": "With challenge pass and prior H5 approval recorded, docs/knowledge/2026-12-20-hero-share-image-weight.md status set to active with activation note under Durable changes; no pending durable changes; record committed locally on short-lived branch."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "H5 approval already recorded during the document stage covers the durable supersession wording now noted in the knowledge record; no new ADR/architecture/glossary edit is required.",
+      "impact": "low",
+      "validation": "Spec line 90 already contains exact approved wording, and no ADR or glossary exists in repo."
+    },
+    {
+      "text": "Local main was not modified per user's isolated-worktree instruction; knowledge record and reports remain in the worktree checkout.",
+      "impact": "low",
+      "validation": "git status shows worktree branch state; merge commit is on origin/main."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Merged PR state, merge commit on origin/main, closed linked issues, integration/verification/review reports, merged-main file byte sizes and source lines, spec H5 wording and hashes were verified directly.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "knowledge.citations": 18,
+    "knowledge.current_state_updates": 0,
+    "knowledge.eval_updates": 0,
+    "knowledge.durable_changes": 0,
+    "knowledge.supersessions": 0,
+    "knowledge.challenge_rounds": 3
+  }
+}

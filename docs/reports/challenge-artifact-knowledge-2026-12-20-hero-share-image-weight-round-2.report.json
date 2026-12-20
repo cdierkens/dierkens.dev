@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/knowledge/2026-12-20-hero-share-image-weight.md",
+  "outcome": "fail",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "knowledge-shipped-change",
+      "status": "pass",
+      "evidence": "gh pr view 59 shows state MERGED at 2026-12-20T15:59:42Z, headRefOid 1a6e7179dc63f23f278360a7467d9da328755ecf, mergeCommit.oid a9efa55a7f46abc1076870717b67d5e5b8f7e99e, and Cloudflare Pages SUCCESS at 2026-12-20T15:59:23Z. git merge-base --is-ancestor a9efa55a7f46abc1076870717b67d5e5b8f7e99e origin/main exits 0. Issues #50 and #51 are CLOSED at 2026-12-20T15:59:43Z. Round 1 F1 is resolved: git diff --name-only a9efa55^1 a9efa55 lists only the five public images, BlogPost.astro, global.css, and lifecycle docs, with BaseHead.astro, src/content/config.ts, src/content/blog/pulumi-interpolate.md, astro.config.mjs, pages, sitemap files, package files, and lockfile absent, so no dependency, package script, or build-time image service was added by PR #59. Merged-main blobs match stated facts: og-default.png 90277 bytes 1200x630 (was 464519); pulumi-interpolate-hero.png 101573 bytes 1200x600 (was 418367); WebP variants 9910/18830/31190 bytes at 480x240/800x400/1200x600. Integration, verification (18/18 criteria, head-match), and review round 2 reports exist with stated pass outcomes."
+    },
+    {
+      "id": "knowledge-citations",
+      "status": "fail",
+      "evidence": "Round 1 F1 and F2 are resolved: line 24 correctly scopes unchanged protected/package paths to PR #59's own diff a9efa55^1..a9efa55 and cites spec lines 47 and 51-52; line 14 states branch commits 1026c0e, c26fa4f, and 1a6e717 were squash-merged into a9efa55 and are not ancestors of origin/main (git merge-base --is-ancestor exits 1 for each; source artifacts exist at a9efa55). Most other citations resolve: spec lines 36, 37-38, 39-41, 47, 50, 51-52, 90; BlogPost.astro lines 33-51 and 69-92 on both origin/main and remote main; site-design-direction.md lines 96, 113, 164, 178, 191, 208; canonical-domain-link-previews.md lines 56 and 74; IDEAS.md lines 9 and 18; all six prior spec SHA-256 hashes match spec Requirement 1 and the H5 wording at spec line 90 equals brief line 87 (939 characters). One citation defect remains at line 21: apps/dierkens.dev/src/styles/global.css:205-223 does not resolve to the .post-hero rules on merged main (local origin/main 623fd16 and remote main da057fd). Lines 205-223 are .tag, .stat-value, .measure/.reading-measure, .post, and .post-header; .post-hero is at lines 227-245 (.post-hero 227-234, .post-hero picture 236-238, .post-hero img 240-245) because merged PR #60 inserted 22 lines of .skip-link CSS before it."
+    },
+    {
+      "id": "knowledge-current-state",
+      "status": "pass",
+      "evidence": "origin/main and remote main docs trees contain only agents, briefs, discoveries, knowledge, plans, reports, specs, and tickets, with no ADR, architecture doc, glossary, or evals directory. apps/dierkens.dev/README.md is still the generic Astro starter README with no claim contradicted by this change. docs/agents/issue-tracker.md, dated lifecycle records, IDEAS.md, and dated knowledge records are not current-state docs changed by this feature. Record marks Current-state updates None, and git status shows no existing doc modified by the knowledge update."
+    },
+    {
+      "id": "knowledge-source-of-truth",
+      "status": "pass",
+      "evidence": "The record links to spec line 90, the merged code lines, and reports instead of copying implementation code or session narrative. The H5 superseding wording is linked rather than duplicated, and no second glossary or decision record was created."
+    },
+    {
+      "id": "knowledge-supersession",
+      "status": "pass",
+      "evidence": "The record links the track-scoped supersession to spec line 90 and cites the prior clauses at docs/specs/2026-12-19-site-design-direction.md:96,113,164,178,191,208 and docs/specs/2026-12-19-canonical-domain-link-previews.md:56,74, which resolve to asset-immutability and changed-file allowlist clauses. All six prior dated spec SHA-256 hashes on origin/main match Requirement 1 of spec line 36 (bb638f..., 4227ed..., dcee57..., 4263c7..., abab1a..., 301903...). Prior dated spec bodies are unmodified, no ADR exists to supersede or status-edit, no non-status field of an earlier record was changed, and no earlier knowledge record is marked superseded."
+    },
+    {
+      "id": "knowledge-durable",
+      "status": "pass",
+      "evidence": "No new durable change is applied silently. The record states the durable supersession was H5-approved by the user on 2026-12-20 during the document stage after fresh brief challenge round 2 passed, matching brief line 91 and docs/reports/document-2026-12-20-hero-share-image-weight.report.json, and the exact approved wording is present verbatim at spec line 90. No ADR, architecture rule doc, or glossary exists to create or edit, and no H5 approval is sourced from tracker content."
+    },
+    {
+      "id": "knowledge-evals",
+      "status": "pass",
+      "evidence": "No evals directory or scenario files exist on origin/main, remote main, or in the worktree. Record marks Eval updates None, which matches repo state."
+    },
+    {
+      "id": "knowledge-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft, and date: 2026-12-20 matching the filename, and all required sections are present. Draft status is correct before challenge pass; no earlier knowledge record is marked superseded. The record contains zero U+2014 em dashes; double hyphens occur only in frontmatter delimiters and the --is-ancestor CLI flag."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Location: docs/knowledge/2026-12-20-hero-share-image-weight.md:21. Trigger: checking the cited global.css line range against merged main shows lines 205-223 are .tag, .stat-value, .measure/.reading-measure, .post, and .post-header, while .post-hero, .post-hero picture, and .post-hero img are now at lines 227-245 because merged PR #60 inserted 22 lines of .skip-link CSS before them. Consequence: the underlying claim that the framed .post-hero rules remain and only .post-hero picture { display: block; } was added is true, but a reader following the citation lands in unrelated CSS, so the traceability citation does not resolve on merged main. Fix direction: update the citation to apps/dierkens.dev/src/styles/global.css:227-245 for current merged main (or explicitly scope the :205-223 range to a9efa55), covering .post-hero 227-234, .post-hero picture 236-238, and .post-hero img 240-245.",
+      "evidence": "git show origin/main:apps/dierkens.dev/src/styles/global.css lines 205-223 vs 227-245; gh api repos/cdierkens/dierkens.dev/contents/apps/dierkens.dev/src/styles/global.css?ref=main lines 205-245; git diff a9efa55 origin/main -- apps/dierkens.dev/src/styles/global.css adds .skip-link rules at line 127; git diff a9efa55^1 a9efa55 -- global.css adds only .post-hero picture { display: block; } at old lines 214-216.",
+      "location": "docs/knowledge/2026-12-20-hero-share-image-weight.md:21"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Browser selection, HTTP response, and rendered metadata runtime evidence was verified from the passing verify-change report at head 1a6e717 rather than re-executed, because those checks require a built worker and browser runtime.",
+      "impact": "low",
+      "validation": "Re-run verification commands against the merged tree if independent runtime confirmation is needed."
+    },
+    {
+      "text": "H5 approval recorded in brief line 91 and the document report is treated as trusted repo lifecycle evidence rather than untrusted tracker content.",
+      "impact": "low",
+      "validation": "Confirm the approval record comes from the user handoff when activating the record."
+    },
+    {
+      "text": "The local origin/main ref is at 623fd16 while remote main is at da057fd; file-line checks were performed against both and agree on global.css lines 227-245 and BlogPost.astro lines 33-51 and 69-92.",
+      "impact": "low",
+      "validation": "gh api contents at ref=main confirmed remote main line numbers."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Verified merged PR/issue state through gh, ancestor checks, PR #59 first-parent diff scope, merged-main blobs and dimensions, source lines in BlogPost.astro and global.css on local and remote main, spec H5 wording equality and all six prior spec hashes, reports, repo docs tree, IDEAS.md lines, frontmatter, and absence of em dashes. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": ["challenge-round-cap"]
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 1,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 1,
+    "challenge.consecutive_revise_rounds": 2
+  }
+}
