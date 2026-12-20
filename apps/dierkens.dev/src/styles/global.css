@@ -1,0 +1,208 @@
+/* Atkinson Hyperlegible local font faces */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/atkinson-regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/atkinson-bold.woff") format("woff");
+}
+
+:root {
+  /* Palette */
+  --color-paper: #F6F8FC;
+  --color-surface: #FFFFFF;
+  --color-navy: #0B1535;
+  --color-navy-raised: #132149;
+  --color-ink: #111A33;
+  --color-muted: #4A5673;
+  --color-border: #D6DDED;
+  --color-cobalt: #1D4ED8;
+  --color-lilac: #7C5CE6;
+  --color-lilac-soft: #C7B8FF;
+  --color-on-navy: #F6F8FF;
+  --color-on-navy-muted: #BCC7E6;
+  --color-code-surface: #0B1535;
+  --color-inline-code: #EAEFFA;
+
+  /* Typography */
+  --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-display: clamp(2.25rem, 5vw, 3.5rem);
+  --text-h2: clamp(1.5rem, 3vw, 2rem);
+  --text-h3: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-mono-label: 0.75rem;
+  --line-height-body: 1.65;
+  --line-height-heading: 1.1;
+
+  /* Layout */
+  --container-max: 1120px;
+  --gutter: 1rem;
+  --measure: 68ch;
+  --header-height: 72px;
+  --radius-card: 12px;
+  --border-width: 1px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+html {
+  font-family: var(--font-sans);
+  line-height: var(--line-height-body);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+}
+
+h1 {
+  font-size: var(--text-display);
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+}
+
+p {
+  margin-block: 0 1rem;
+}
+
+a {
+  color: var(--color-cobalt);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+
+.band :focus-visible,
+[data-surface="navy"] :focus-visible {
+  outline-color: var(--color-lilac-soft);
+}
+
+/* Shared shell primitives */
+.site-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+}
+
+/* Reusable dossier primitives */
+.dossier-grid,
+.grid-12 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .dossier-grid,
+  .grid-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.card {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+}
+
+.band {
+  background-color: var(--color-navy);
+  color: var(--color-on-navy);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+}
+
+.eyebrow,
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-label);
+  line-height: var(--line-height-heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-label);
+  letter-spacing: 0.04em;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.measure,
+.reading-measure {
+  max-width: var(--measure);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
