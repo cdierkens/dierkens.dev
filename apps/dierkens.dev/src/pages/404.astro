@@ -1,0 +1,192 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Body from "../components/Body.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Html from "../components/Html.astro";
+import Main from "../components/Main.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+
+const recoveryLinks = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work/" },
+  { label: "About", href: "/about/" },
+  { label: "Blog", href: "/blog/" },
+];
+
+const contactLinks = [
+  { label: "Email", href: "mailto:cjdierkens@gmail.com" },
+  { label: "Resume", href: "/resume.pdf" },
+];
+---
+
+<!doctype html>
+<Html>
+  <head>
+    <BaseHead
+      title={`Page not found | ${SITE_TITLE}`}
+      description={SITE_DESCRIPTION}
+      noindex
+    />
+  </head>
+  <Body>
+    <Header />
+    <Main>
+      <div class="not-found">
+        <section
+          class="grid-12 not-found__layout"
+          aria-labelledby="not-found-title"
+        >
+          <div class="not-found__intro">
+            <p class="eyebrow not-found__eyebrow">404 · Page not found</p>
+            <h1 id="not-found-title" class="not-found__title">
+              That page isn't here.
+            </h1>
+            <p class="not-found__copy">
+              The link may be outdated, or the address may have a typo. Use the
+              links below to get back to the right place.
+            </p>
+          </div>
+
+          <section
+            class="card not-found__recovery"
+            aria-labelledby="recovery-heading"
+          >
+            <h2 id="recovery-heading" class="not-found__heading">
+              Where to go next
+            </h2>
+            <ul class="not-found__links">
+              {
+                recoveryLinks.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="not-found__actions">
+              {
+                contactLinks.map((link) => (
+                  <a class="not-found__action" href={link.href}>
+                    {link.label}
+                  </a>
+                ))
+              }
+            </div>
+          </section>
+        </section>
+      </div>
+    </Main>
+    <Footer />
+  </Body>
+</Html>
+
+<style>
+  .not-found {
+    padding-block: 2rem 3rem;
+  }
+
+  .not-found__layout {
+    align-items: start;
+  }
+
+  .not-found__intro,
+  .not-found__recovery {
+    min-width: 0;
+  }
+
+  .not-found__eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--color-cobalt);
+  }
+
+  .not-found__title {
+    margin: 0 0 1rem;
+    max-width: 18ch;
+  }
+
+  .not-found__copy {
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  .not-found__heading {
+    margin: 0 0 1rem;
+    font-size: var(--text-h3);
+  }
+
+  .not-found__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .not-found__links li {
+    min-width: 0;
+  }
+
+  .not-found__links a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-paper);
+    color: var(--color-cobalt);
+    font-weight: 700;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .not-found__links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .not-found__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: var(--border-width) solid var(--color-cobalt);
+    border-radius: var(--radius-card);
+    background-color: var(--color-cobalt);
+    color: var(--color-surface);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .not-found__action:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  @media (min-width: 768px) {
+    .not-found {
+      padding-block: 3rem 4rem;
+    }
+
+    .not-found__intro {
+      grid-column: span 7;
+    }
+
+    .not-found__recovery {
+      grid-column: span 5;
+    }
+  }
+</style>
