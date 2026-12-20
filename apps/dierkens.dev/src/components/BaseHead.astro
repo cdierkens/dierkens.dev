@@ -2,7 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import "../styles/global.css";
-import { SITE_AUTHOR } from "../consts";
+import { SITE_AUTHOR, SITE_TITLE } from "../consts";
 
 interface Props {
   title: string;
@@ -52,6 +52,14 @@ const personJsonLd = {
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+
+<!-- RSS autodiscovery -->
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={SITE_TITLE}
+  href={new URL("/rss.xml", Astro.site).toString()}
+/>
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
