@@ -98,8 +98,6 @@
       return renderQueue;
     };
 
-    await queueRender(renderedDark);
-
     const handlePreferenceChange = (event: MediaQueryListEvent) => {
       if (event.matches === renderedDark) return;
       renderedDark = event.matches;
@@ -107,6 +105,13 @@
     };
 
     mediaQuery.addEventListener("change", handlePreferenceChange);
+
+    await queueRender(renderedDark);
+
+    if (mediaQuery.matches !== renderedDark) {
+      renderedDark = mediaQuery.matches;
+      await queueRender(renderedDark);
+    }
   }
 
   renderMermaid();
