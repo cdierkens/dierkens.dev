@@ -1,68 +1,83 @@
-# Astro Starter Kit: Blog
+# dierkens.dev
 
-```sh
-npm create astro@latest -- --template blog
-```
+Personal site for Christopher Dierkens, Staff Software Engineer. The site is an Astro application deployed through Cloudflare Pages.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/blog)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/blog)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/blog/devcontainer.json)
+## Stack
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- Astro 4 with `output: "server"` and `@astrojs/cloudflare`
+- Tailwind CSS 3 with `@tailwindcss/typography`
+- Markdown content collections in `src/content/blog/`
+- Local Atkinson Hyperlegible fonts in `public/fonts/`
+- RSS feed at `/rss.xml` through `@astrojs/rss`
+- Custom sitemap endpoints at `/sitemap-index.xml` and `/sitemap-0.xml`
+- Mermaid diagram conversion and reading time through local remark plugins in `astro-plugins/`
 
-![blog](https://github.com/withastro/astro/assets/2244813/ff10799f-a816-4703-b967-c78997e8323d)
-
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-├── public/
+apps/dierkens.dev/
+├── astro-plugins/          # remark reading-time and Mermaid plugins
+├── public/                 # favicon, fonts, preview images, resume.pdf
 ├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
+│   ├── components/         # shared shell, head metadata, blog list pieces
+│   ├── content/blog/       # published posts and the parked draft
+│   ├── layouts/            # BlogPost.astro
+│   ├── pages/              # page routes, RSS, sitemap endpoints, 404
+│   ├── styles/global.css   # design tokens and dossier primitives
+│   └── consts.ts           # site title, author, description
 ├── astro.config.mjs
-├── README.md
 ├── package.json
 └── tsconfig.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Routes
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Route                                  | Purpose                                                |
+| -------------------------------------- | ------------------------------------------------------ |
+| `/`                                    | Home dossier                                           |
+| `/work/`                               | Work case studies                                      |
+| `/about/`                              | About and contact paths                                |
+| `/blog/`                               | Blog index                                             |
+| `/blog/<slug>/`                        | Published posts                                        |
+| `/rss.xml`                             | Published-post RSS feed                                |
+| `/sitemap-index.xml`, `/sitemap-0.xml` | Sitemap endpoints for static pages and published posts |
+| `/404` and unmatched paths             | Dossier recovery page with HTTP 404                    |
+| `/resume.pdf`                          | Resume asset                                           |
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+## Content and posts
 
-Any static assets, like images, can be placed in the `public/` directory.
+- Blog posts live in `src/content/blog/*.md`. Frontmatter follows `src/content/config.ts`: `title`, `description`, `published`, `updated`, `created`, optional `hero`, and `tags`.
+- `isPublishedBlog` and `getPublishedBlogs` in `src/components/blog.lib.ts` are the shared publication rule. Entries need a past `published` date to appear on Home, the blog index, RSS, and the sitemap.
+- `src/content/blog/options-object-pattern.md` stays unpublished. It previews in `astro dev` only; non-dev requests redirect to `/404`.
+- `src/layouts/BlogPost.astro` owns the single post `<h1>` from the frontmatter title. Do not add `#` H1 headings inside post Markdown.
+- Fenced `mermaid` blocks are converted by `astro-plugins/remark-mermaid.mjs` and loaded on posts with diagrams only.
 
-## 🧞 Commands
+## Shell, metadata, and styling
 
-All commands are run from the root of the project, from a terminal:
+- Shared shell components are `Html`, `Body`, `Header`, `Main`, and `Footer`. `Body.astro` provides the skip link, and `Main.astro` provides the `#main-content` target.
+- `BaseHead.astro` owns the document title, description, canonical URL, author, Person JSON-LD, RSS autodiscovery, Open Graph and Twitter tags, optional article metadata and BlogPosting JSON-LD for posts, and the optional `noindex` prop used by the 404 page.
+- Design tokens and reusable dossier primitives live in `src/styles/global.css`. Keep page-specific styles in scoped `<style>` blocks.
+- The 404 page uses the shared shell, returns HTTP 404, renders `noindex, follow`, and provides links to Home, Work, About, Blog, Email, and Resume.
+- Copy rules for this site: plain voice, no em dashes, approved proof only, no Spanilla links, and no analytics or tracking code. External new-tab links use `target="_blank" rel="noopener noreferrer"`; internal, resume, and `mailto:` links navigate in the same tab.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Commands
 
-## 👀 Want to learn more?
+Run these from the repository root with pnpm:
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command                                          | Action                                                           |
+| ------------------------------------------------ | ---------------------------------------------------------------- |
+| `pnpm install --frozen-lockfile`                 | Install workspace dependencies                                   |
+| `pnpm --filter @dierkens.dev/dierkens.dev dev`   | Start the local dev server at `http://localhost:4321`            |
+| `pnpm --filter @dierkens.dev/dierkens.dev check` | Run `astro check`                                                |
+| `pnpm --filter @dierkens.dev/dierkens.dev build` | Build the Cloudflare server output into `apps/dierkens.dev/dist` |
+| `pnpm --filter @dierkens.dev/dierkens.dev start` | Preview the built app with `astro preview`                       |
 
-## Credit
+Remove generated `apps/dierkens.dev/dist` before running `check`. `astro check` can run out of memory when generated build output is present.
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+## Deployment
+
+Cloudflare Pages is configured outside this repository and runs preview checks on pull requests. The site is live at `https://dierkens.dev`.
+
+## Credits
+
+Originally based on the Astro blog starter and the Bear Blog theme, rewritten for this site.
