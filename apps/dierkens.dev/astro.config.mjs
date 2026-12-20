@@ -2,8 +2,6 @@
 import mdx from "@astrojs/mdx";
 import { defineConfig } from "astro/config";
 
-import sitemap from "@astrojs/sitemap";
-
 import tailwind from "@astrojs/tailwind";
 
 import cloudflare from "@astrojs/cloudflare";
@@ -14,7 +12,7 @@ import { remarkReadingTime } from "./astro-plugins/remark-reading-time.mjs";
 
 export default defineConfig({
   site: "https://dierkens.dev",
-  integrations: [mdx(), sitemap(), tailwind()],
+  integrations: [mdx(), tailwind()],
   output: "server",
   adapter: cloudflare(),
   markdown: {
