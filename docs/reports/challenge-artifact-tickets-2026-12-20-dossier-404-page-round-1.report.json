@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/tickets/2026-12-20-dossier-404-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "One draft maps one-to-one to the single active plan slice (plan lines 55-95, 'Deliver the dossier 404 recovery page with 404-only noindex and preserved routing') and delivers one independently observable end-to-end outcome: unmatched URLs and direct /404 return HTTP 404 inside the shared dossier shell with the six explicit recovery links and 404-only robots noindex, follow, while the draft redirect and existing routes stay unchanged. It is not a horizontal layer or a bundle of unrelated work; the plan rejected splitting route and noindex because an intermediate slice would leave an indexable 404 (plan lines 23, 28)."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "pass",
+      "evidence": "All 18 acceptance criteria in the draft (lines 38-55) are concrete, testable, and trace to all 20 active spec requirements 1-20 and acceptance criteria A1-A20: Req 1/A1 line 38; Req 2-3/A2-A3 line 39; Req 4/A4 line 40; Req 5-6/A5-A6 line 41; Req 7/A7 line 42; Req 8/A8 line 43; Req 9/A9 line 44; Req 10/A10 line 45; Req 11/A11 line 46; Req 12/A12 line 47; Req 13/A13 line 48; Req 14/A14 line 49; Req 15/A15 line 50; Req 16/A16 line 51; Req 17/A17 line 52; Req 18/A18 line 53; Req 19/A19 line 54; Req 20/A20 line 55. Exact copy strings, title, description source, URLs, statuses, metadata values, link pairs, viewport widths, and changed-file bounds match the active spec and repo sources (BaseHead.astro canonical/person JSON-LD, consts.ts SITE_DESCRIPTION/SITE_AUTHOR, Footer.astro target=_blank links, package.json scripts, public assets)."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "The single plan slice and all 20 spec requirements are covered once with no gap, duplication, or overlapping work. The draft explicitly states it implements the single slice of docs/plans/2026-12-20-dossier-404-page.md and covers all 20 requirements of the active spec (draft line 74). Verification (lines 57-70) carries the plan slice verification steps: dependency install, baseline from d5a1685, dist removal before check, check and build, Wrangler production-like status and metadata checks, sitemap, draft 302, dev preview 200, rendered desktop and 375px checks, copy/scope scans, and local commit."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Draft line 14 states 'Blocked by: None.', matching plan Slice 1 'Depends on: None.' (plan line 94). A single ticket has no dependency cycles, no missing blockers, and no hidden critical path. Footer Related Issues is None."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "The ticket can be picked up alone from the repo: it links the active spec and plan slice (draft lines 3-4, 10), states What to build, Blocked by, Summary, Problem Statement, Proposed Solution, Use Cases, full Acceptance Criteria, Verification, Additional Context, Potential Challenges, and Out of Scope. All needed exact copy, link destinations, metadata behavior, baseline commit d5a1685, routes, and scope boundaries live in the linked spec/plan and repository, not only in this conversation. Verification commands are self-contained, including dependency install, dist removal, Wrangler invocation, dev preview, and browser checks."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "The draft states observable behavior and constraints and does not hand-author implementation code or unnecessary internals; component and prop mentions (shared shell, Header, Main, Footer, shared head optional noindex) trace directly to spec Requirements 1, 5, and 14 and plan Slice 1 scope, while file paths appear only in plan-mandated verification commands and scope assertions from A18-A19 (for example apps/dierkens.dev/dist and pnpm --filter commands in lines 54, 59-70). Out of Scope (line 82) matches spec Non-goals and plan Out of scope: no catch-all route, middleware, redirect table, static 404.html, old-URL redirects, search, recent-post list, tag links, new navigation, shared Header/Footer/Main/Body/Html/global styles/config/constants/RSS/sitemap/content/layout/existing-page edits, canonical suppression, robots changes on existing pages, other candidate tracks, analytics/UTM, new JS/fonts/dependencies, Cloudflare email or resume changes, dated-record rewrites, tracker writes, deployment, push, or PR."
+    },
+    {
+      "id": "tickets-template",
+      "status": "pass",
+      "evidence": "The draft follows .github/ISSUE_TEMPLATE/feature_request.md: 'Feature Request' title heading (line 8), Spec and plan link plus slice title (line 10), What to build (line 12), Blocked by (line 14), and all template sections Summary, Problem Statement, Proposed Solution, Use Cases, Acceptance Criteria, Verification, Additional Context, Potential Challenges, Out of Scope, plus footer fields Priority Medium, Estimated Impact Moderate, and Related Issues None (lines 16-88). Template footer allowed values match (Priority Low/Medium/High; Estimated Impact Small/Moderate/Significant). Draft links the active spec and plan (lines 3-4), gives a clear outcome (line 12), proposes no unconfigured tracker labels per docs/agents/issue-tracker.md, and states Status: draft awaiting fresh challenge and H3 approval with no GitHub issues created (line 6), so it does not assume approval to create issues."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The split-tickets workflow and docs/agents/issue-tracker.md do not use HITL or AFK turn labels, so none are missing or mislabeled. Verification steps are executable by an implementer: pnpm install --frozen-lockfile if needed, baseline capture from HEAD d5a1685, rm -rf apps/dierkens.dev/dist, pnpm --filter @dierkens.dev/dierkens.dev check, build, Wrangler pages dev on port 8788 with curl checks, dev server draft preview on 127.0.0.1:4321, headless browser checks at 1280x900 and 375x812, scope diff checks, and local commit without push or PR. Human-only gates are limited to the fresh challenge and H3 issue-creation approval; H2 copy review is a spec decision already recorded and not turned into an extra ticket step."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The worktree lacks installed node_modules and the draft's setup step to run pnpm install --frozen-lockfile is expected to leave node_modules untracked because dependencies and generated output are not part of the implementation diff.",
+      "impact": "low",
+      "validation": "Implementation verification should confirm app-scoped git status stays within 404.astro, minimal BaseHead.astro changes, and optional verification/test files after install and build."
+    },
+    {
+      "text": "The baseline capture step assumes the working tree starts from commit d5a1685, which matches current HEAD and the plan's baseline commit before any implementation edits.",
+      "impact": "low",
+      "validation": "Producer should capture baseline before editing 404.astro or BaseHead.astro; if HEAD advances first, capture from the recorded d5a1685 commit as written."
+    },
+    {
+      "text": "No tracker labels were requested for this issue, so the draft proposes none, consistent with docs/agents/issue-tracker.md which restricts label use to configured labels when requested.",
+      "impact": "low",
+      "validation": "H3 approver may request a configured label before issue creation; issue creation itself remains gated on explicit approval."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the full ticket draft, tickets checklist, active spec, active plan, passing plan challenge round 1 report, docs/agents/issue-tracker.md, repo feature request and bug report templates, producer split-tickets report, prior ticket challenge conventions, and cited repo files (BaseHead.astro, Header.astro, Main.astro, Footer.astro, consts.ts, blog/[...slug].astro, package.json, public assets, content listing, git HEAD d5a1685). Verified requirement and A1-A20 mapping, template fields and allowed footer values, dependency consistency, dash safety and link scope against repo sources. No earlier tickets challenge report exists for artifact type tickets and key 2026-12-20-dossier-404-page, so this is round 1. Skill version is the SHA-256 of challenge-artifact/SKILL.md. No documented calibration records exist for this exact skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0,
+    "tickets.drafts": 1,
+    "tickets.plan_slices": 1
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "skill": "integrate-change",
+  "skillVersion": "3f69b6af88a9805e030f526ecbf9a29f3cc2f0f2cb6092d8c9faa3b751b9ea20",
+  "subject": "cdierkens/dierkens.dev#61 Replace default Astro 404 with dossier recovery page (closes #56)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, and configured PR read, PR checks, merge with --match-head-commit, issue read, and issue close operations."
+    },
+    {
+      "id": "h4-approval",
+      "status": "pass",
+      "evidence": "After verification and review round 1 passed and H4 decision brief was presented for issue #56, user explicitly replied approved on 2026-12-20, approving push, PR creation, pinned squash merge, and issue closure."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "69ed047fc7c8590001897cc25b1dd5a292274aa4"
+    },
+    {
+      "id": "verification-pass",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-56.report.json has outcome pass, recommendation proceed, humanReview.required false, 20/20 criteria verified, 106 production assertions, 30 CDP assertions, and head-match evidence 69ed047fc7c8590001897cc25b1dd5a292274aa4 matching PR #61 headRefOid."
+    },
+    {
+      "id": "review-pass",
+      "status": "pass",
+      "evidence": "docs/reports/review-change-56-round-1.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match 69ed047fc7c8590001897cc25b1dd5a292274aa4, verification-gate pass, and no findings."
+    },
+    {
+      "id": "review-gates",
+      "status": "pass",
+      "evidence": "Latest review round 1 has humanReview.required false and openQuestions empty; no unresolved review gates or waivers needed."
+    },
+    {
+      "id": "checks-green",
+      "status": "pass",
+      "evidence": "PR #61 Cloudflare Pages check state SUCCESS after initial IN_PROGRESS wait; required local check and build passed in verify-change-56."
+    },
+    {
+      "id": "mergeable",
+      "status": "pass",
+      "evidence": "Immediately before merge, PR #61 was OPEN with headRefOid 69ed047fc7c8590001897cc25b1dd5a292274aa4, mergeable MERGEABLE, mergeStateStatus CLEAN, and closingIssuesReferences containing #56."
+    },
+    {
+      "id": "merge",
+      "status": "pass",
+      "evidence": "Ran configured merge operation once: gh pr merge 61 --squash --delete-branch --match-head-commit 69ed047fc7c8590001897cc25b1dd5a292274aa4. Exited 0; remote branch deleted; local worktree branch retained with gh note because it is checked out in this worktree."
+    },
+    {
+      "id": "issues-closed",
+      "status": "pass",
+      "evidence": "Linked issue cdierkens/dierkens.dev#56 belongs to closingIssuesReferences; read-back shows state CLOSED at 2026-12-20T16:06:18Z. One linked issue closed."
+    },
+    {
+      "id": "post-state",
+      "status": "pass",
+      "evidence": "PR #61 read-back shows state MERGED, mergedAt 2026-12-20T16:06:17Z, mergeCommit.oid eaa81eb6d23b5ebbabdcf3de0b5d4f06cc37eb0a, headRefOid equal to reviewed SHA 69ed047fc7c8590001897cc25b1dd5a292274aa4. Issue #56 is CLOSED."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Local worktree branch candidate-3-dossier-404 was not deleted by gh pr merge --delete-branch because it is checked out in the active worktree; remote branch deletion succeeded and merge succeeded.",
+      "impact": "low",
+      "validation": "gh pr merge exited 0 and post-state read-back confirms PR MERGED at reviewed head and issue CLOSED."
+    },
+    {
+      "text": "No board, release, deployment, label, milestone, or unrelated tracker operation was configured or explicitly covered by H4 approval, so none was performed.",
+      "impact": "low",
+      "validation": "PR and issue read-backs show only merge and linked issue closure."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "H4 approval, passing verification and review reports at the reviewed head, green Cloudflare Pages check, clean mergeable PR state, successful pinned squash merge, merged PR read-back, and linked issue CLOSED state were verified directly. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "integrate.issues_closed": 1,
+    "integrate.review_round": 1
+  }
+}

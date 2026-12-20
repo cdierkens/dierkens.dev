@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "GitHub issue #56 / branch candidate-3-dossier-404: Replace the default Astro 404 with a dossier recovery page",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "69ed047fc7c8590001897cc25b1dd5a292274aa4"
+    },
+    {
+      "id": "command-remove-dist",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist exited 0 before check."
+    },
+    {
+      "id": "command-check",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev check exited 0; Result (29 files): 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev build exited 0; server built in 9.81s; build complete."
+    },
+    {
+      "id": "command-prod-http",
+      "status": "pass",
+      "evidence": "Fresh Wrangler Pages worker served apps/dierkens.dev/dist at 127.0.0.1:8788; verify_prod.py exited 0 with 106/106 assertions passing across status codes, custom markup, copy, six links, noindex, canonical, identity metadata, baseline metadata on eight routes, seven assets, sitemap response, draft 302, scope copy constraints."
+    },
+    {
+      "id": "command-cdp",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP script exited 0 with 30/30 assertions passing at 1280x900 and 375x812: landmarks, visible copy/h1/h2, six links, hit areas, focus outlines, contrast, overflow, script bundles, JS-disabled content."
+    },
+    {
+      "id": "command-dev-preview",
+      "status": "pass",
+      "evidence": "Astro dev server at 127.0.0.1:4321 served /blog/options-object-pattern/ with HTTP 200 and exactly one h1 'The Options Object Pattern'."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "A1: 404.astro imports/renders Html, Body, BaseHead, Header, Main, Footer, does not import BlogPost.astro; rendered /404 had one .site-header, one main, one .site-footer."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "A2: fresh worker /does-not-exist and /does-not-exist/ returned HTTP 404 with custom title 'Page not found | dierkens.dev' and markup, not stock 404: Not Found."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "A3: fresh worker /404 and /404/ returned HTTP 404 with custom title and markup."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "A4: parallel main 0c963ac replaced static sitemap output with dynamic /sitemap-0.xml endpoint; fresh production-like /sitemap-0.xml returned HTTP 200 with no URL ending /404 or /404/ and kept existing public entries. No static dist/sitemap-0.xml exists after that parallel change."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "A5: BaseHead.astro has optional noindex default false and conditional <meta name=\"robots\" content=\"noindex, follow\" />; rendered 404 HTML contained exactly one robots meta with content noindex, follow."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "A6: /does-not-exist and /404 contain noindex, follow; /, /work/, /about/, /blog/, and four published posts contain no robots meta."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "A7: /does-not-exist?utm_source=test canonical https://dierkens.dev/does-not-exist; /404 canonical https://dierkens.dev/404; author Christopher Dierkens, og:site_name Christopher Dierkens, Person JSON-LD, OG/Twitter tags present."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "A8: rendered 404 title 'Page not found | dierkens.dev' and meta description matches SITE_DESCRIPTION."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "A9: rendered 404 shows visible eyebrow '404 · Page not found', one visible h1 'That page isn't here.', exact body copy, and visible h2 'Where to go next' (CDP 30/30 checks)."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "A10: rendered 404 main contains six anchors with exact text/href pairs Home /, Work /work/, About /about/, Blog /blog/, Email mailto:cjdierkens@gmail.com, Resume /resume.pdf."
+    },
+    {
+      "id": "criterion-11",
+      "status": "pass",
+      "evidence": "A11: six recovery anchors have no target; 404-authored markup has no target=_blank or external new-tab link; shared Footer keeps target=_blank rel=noopener noreferrer on LinkedIn, GitHub, Bluesky; internal recovery links return 200."
+    },
+    {
+      "id": "criterion-12",
+      "status": "pass",
+      "evidence": "A12: CDP desktop/mobile verified one visible h1, header/nav/main/footer landmarks, recovery section labelled by h2, accessible link names, tab order reaching all six recovery links with 2px solid cobalt outline at 2px offset, contrast >=4.5:1, 44x44 CSS px hit areas."
+    },
+    {
+      "id": "criterion-13",
+      "status": "pass",
+      "evidence": "A13: CDP at 375x812 verified no horizontal overflow (scrollWidth 375), all header/footer/recovery links visible without clipping, >=44x44 hit areas for header nav and recovery links."
+    },
+    {
+      "id": "criterion-14",
+      "status": "pass",
+      "evidence": "A14: 404 uses existing tokens/primitives with scoped styles; no new font/webfont request, no script src/module bundle, no dependency, no hr, content visible with JavaScript disabled."
+    },
+    {
+      "id": "criterion-15",
+      "status": "pass",
+      "evidence": "A15: grep/copy review of 404.astro, BaseHead.astro, rendered 404 HTML found no em dash, no double-hyphen punctuation, no Spanilla, no new proof/private data, no analytics/UTM/tracking terms."
+    },
+    {
+      "id": "criterion-16",
+      "status": "pass",
+      "evidence": "A16: git diff for blog/[...slug].astro empty; worker request /blog/options-object-pattern/ returned HTTP 302 with Location ending /404; dev preview returned HTTP 200 with one h1."
+    },
+    {
+      "id": "criterion-17",
+      "status": "pass",
+      "evidence": "A17: all eight existing routes and /rss.xml plus /resume.pdf, /favicon.svg, /images/og-default.png, /images/pulumi-interpolate-hero.png, /fonts/atkinson-regular.woff, /fonts/atkinson-bold.woff returned HTTP 200; existing page titles, descriptions, canonicals, author, og:site_name, Person JSON-LD, preview tags matched d5a1685 baseline; existing pages contain no robots meta."
+    },
+    {
+      "id": "criterion-18",
+      "status": "pass",
+      "evidence": "A18: app-scoped git status clean and git diff --name-only main...HEAD -- apps/dierkens.dev lists only apps/dierkens.dev/src/components/BaseHead.astro and apps/dierkens.dev/src/pages/404.astro; all listed unchanged app files have empty diff. Branch commit also records lifecycle docs under docs/."
+    },
+    {
+      "id": "criterion-19",
+      "status": "pass",
+      "evidence": "A19: check exited 0 after dist removal and build exited 0."
+    },
+    {
+      "id": "criterion-20",
+      "status": "pass",
+      "evidence": "A20: fresh local verification artifacts captured outside repo at /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/dossier-404-after/ (prod-assertions.json 106/106, cdp-results.json 30/30, dev-draft.json) and implement-ticket-56.report.json records them; post-deploy live confirmation remains separate."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Branch was rebased onto current main 0c963ac before verification to include parallel post-discovery/sitemap/RSS changes; baseline metadata comparison still checks the spec's listed fields (title, description, canonical, author, og:site_name, Person JSON-LD, preview tags) against d5a1685 and passed on all eight routes.",
+      "impact": "low",
+      "validation": "Fresh production-like metadata comparison matched baseline fields on all eight routes; main's RSS alternate link is additive and not part of the compared baseline fields."
+    },
+    {
+      "text": "Main replaced the static sitemap file with dynamic /sitemap-0.xml and /sitemap-index.xml endpoints; criterion A4 intent verified through fresh production-like /sitemap-0.xml response with no /404 URL and existing entries, since no static dist/sitemap-0.xml exists.",
+      "impact": "low",
+      "validation": "Fresh /sitemap-0.xml returned HTTP 200 and excluded /404; existing public page entries present."
+    },
+    {
+      "text": "Working tree clean check ignores untracked docs/reports/*.report.json report outputs as allowed by verify-change; branch commit includes lifecycle docs under docs/ while app files remain limited to 404.astro and BaseHead.astro.",
+      "impact": "low",
+      "validation": "git status excluding docs/reports/*.report.json is clean; app-scoped diff lists only the two app files."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Verified branch candidate-3-dossier-404 at exact commit 69ed047fc7c8590001897cc25b1dd5a292274aa4 with check, build, fresh production-like HTTP/HTML assertions (106/106), headless Chrome desktop/mobile assertions (30/30), dev draft preview, baseline metadata comparison, sitemap response, copy/link-safety checks, and scope diff. Remaining post-deploy live confirmation is a separate rollout follow-up per spec A20. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 6,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 20,
+    "verify.criteria_verified": 20,
+    "verify.prod_assertions": 106,
+    "verify.cdp_assertions": 30
+  }
+}

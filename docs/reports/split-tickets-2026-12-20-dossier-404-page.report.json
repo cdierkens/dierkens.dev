@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "skill": "split-tickets",
+  "skillVersion": "5f68d8692a2fb425245dfecd42719b57bd3505970643f60d2208761f459ba0c5",
+  "subject": "docs/specs/2026-12-20-dossier-404-page.md; docs/plans/2026-12-20-dossier-404-page.md; created issue cdierkens/dierkens.dev#56",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-prerequisite",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-20-dossier-404-page.md is status: active after H2 approval on 2026-12-20; no blocking open questions."
+    },
+    {
+      "id": "plan-prerequisite",
+      "status": "pass",
+      "evidence": "docs/plans/2026-12-20-dossier-404-page.md is status: active after challenge round 1 pass at docs/reports/challenge-artifact-plan-2026-12-20-dossier-404-page-round-1.report.json with outcome pass and recommendation proceed."
+    },
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with gh CLI provider, labels config, issue/PR operations, and tracker config version 1. No labels, milestones, or assignments were created or applied."
+    },
+    {
+      "id": "ticket-drafts",
+      "status": "pass",
+      "evidence": "One approved draft ticket in docs/tickets/2026-12-20-dossier-404-page.md covered the single plan slice and all 20 spec requirements/A1-A20 with template fields and Blocked by None."
+    },
+    {
+      "id": "challenge-tickets",
+      "status": "pass",
+      "evidence": "Fresh tickets challenge round 1 returned pass/proceed with all 8 tickets checklist ids passed and no findings at docs/reports/challenge-artifact-tickets-2026-12-20-dossier-404-page-round-1.report.json."
+    },
+    {
+      "id": "h3-approval",
+      "status": "pass",
+      "evidence": "H3 decision brief presented on 2026-12-20; user replied approve."
+    },
+    {
+      "id": "issue-creation",
+      "status": "pass",
+      "evidence": "Created cdierkens/dierkens.dev#56 at https://github.com/cdierkens/dierkens.dev/issues/56 from the approved draft body via gh issue create --body-file - with no labels, milestones, or assignments. Ticket record updated to record creation; draft text preserved."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "One ticket is sufficient for the single plan slice; splitting the route and noindex would create an intermediate indexable 404 page that violates Requirement 6.",
+      "impact": "low",
+      "validation": "Ticket challenge and H3 approval accepted the one-ticket split."
+    },
+    {
+      "text": "No labels, milestones, assignments, code, branches, or PRs were included in H3 approval scope beyond creating the approved draft issue.",
+      "impact": "low",
+      "validation": "Issue #56 created with no labels/milestones/assignments; implementation not started in split-tickets."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Ticket draft passed fresh tickets challenge round 1 and H3 approval, and issue #56 creation was verified by gh output URL. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "split-tickets.tickets": 1,
+    "split-tickets.issues_created": 1
+  }
+}

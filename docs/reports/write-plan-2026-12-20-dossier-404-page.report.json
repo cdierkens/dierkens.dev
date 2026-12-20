@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-plan",
+  "skillVersion": "f01ac33af5cfe72a81d690ad05d0b1dcc56ed3485a5f5558c29d5f22728a9ac3",
+  "subject": "docs/plans/2026-12-20-dossier-404-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-prerequisites",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-20-dossier-404-page.md is status: active after H2 approval on 2026-12-20 and spec challenge round 3 pass; docs/briefs/2026-12-20-dossier-404-page.md is status: active after brief challenge round 3 pass; neither has blocking open questions."
+    },
+    {
+      "id": "repo-research",
+      "status": "pass",
+      "evidence": "Plan cites current repo facts: no src/pages/404.astro; shared Header/Footer/Main/Body/Html structure; BaseHead props and metadata lines; global.css tokens/primitives/focus; blog/[...slug].astro redirect to /404; astro.config.mjs server/cloudflare; package scripts and no test script; installed Astro 4.16.9, Cloudflare adapter, and sitemap status-page handling; public assets; IDEAS.md:16 check OOM caveat; active design and canonical specs; baseline commit d5a1685."
+    },
+    {
+      "id": "plan-structure",
+      "status": "pass",
+      "evidence": "Plan has frontmatter status draft, Source, Approach and decisions, Rejected alternatives, Repo facts, one vertical Slice with value/scope/touches/acceptance criteria mapped to A1-A20/verification/docs/depends/rollback, Risks and stop points, and Out of scope. One slice is the smallest useful atomic delivery because splitting route and noindex would ship indexable pages."
+    },
+    {
+      "id": "plan-artifact",
+      "status": "pass",
+      "evidence": "Plan written to docs/plans/2026-12-20-dossier-404-page.md, then set active after fresh plan challenge round 1 passed all 10 plan checklist ids with no findings at docs/reports/challenge-artifact-plan-2026-12-20-dossier-404-page-round-1.report.json. No spec, code, ticket, tracker, branch, commit, or configuration state changed by write-plan."
+    },
+    {
+      "id": "challenge-plan",
+      "status": "pass",
+      "evidence": "Fresh challenge-artifact plan round 1 returned pass/proceed with all 10 checklist ids passed and no findings; artifact is clear for its gate and plan status set active before split-tickets."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "One vertical slice is sufficient for this small change; splitting route and noindex would ship an intermediate violating Requirement 6.",
+      "impact": "low",
+      "validation": "Plan challenge and H3 ticket review confirm slice/ticket count."
+    },
+    {
+      "text": "Verification baseline metadata is captured from baseline commit d5a1685 before edits into a temp directory outside the repo.",
+      "impact": "medium",
+      "validation": "Implementation verification compares fresh output against captured baseline."
+    },
+    {
+      "text": "The candidate worktree lacks installed node_modules; dependencies must be installed for local check, build, and Wrangler verification without committing them.",
+      "impact": "low",
+      "validation": "Run pnpm install --frozen-lockfile before check/build and keep node_modules untracked/ignored."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Plan is grounded in the active brief and spec, direct source reads, live HTTP checks, installed package files, active prior specs, and three passed challenge rounds for brief and spec. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "plan.slices": 1
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/briefs/2026-12-20-dossier-404-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Reread docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md in full: status active at line 3, candidate 3 at lines 154-164, H1 selection of all five candidates at lines 228-230. The brief covers candidate 3 only, keeps the outcome of a 404 inside the shared dossier shell with links to Home, Work, About, Blog, Email, and Resume, keeps impact medium and unmeasured frequency from discovery lines 19 and 158-161, keeps the risk and unknowns from lines 161-163, keeps the draft redirect target /404 per supplied H1 scope, and keeps tag routes and site search as non-goals per line 214. No dropped or broadened candidate scope found."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "Round 2 finding F1 citation ranges are resolved and independently verified. Brief line 32 now cites index.astro:88-104 and about.astro:89-97,167-186 with target and rel at index.astro:95-104 and about.astro:176-186; source matches. Line 28 separates work.astro:62-215 as shared-primitive and Tailwind utility markup without a scoped style block; work.astro has no <style> element. Line 34 includes BaseHead.astro:62-66 for Person JSON-LD alongside :13,53-54,60,69-81; source matches. Lines 33 and 45 cite docs/specs/2026-12-19-site-design-direction.md:190,211 for no tag routes and discovery line 214 for tag routes and search non-goals; both sources match. All other design spec citations resolve to the stated facts: Requirements 9-12 at :45-48, Requirements 50-55 at :104-109, Requirement 56 at :110, A10-A12 at :129-131, A50-A56 at :169-175, token and primitive lines global.css:18-54,126-194, page scoped style ranges index.astro:166-332, about.astro:196-371, blog/index.astro:76-124, component and shell ranges Header.astro:6-16, Footer.astro:5-36, Main.astro:4-8, Body.astro:5-7, Html.astro:5-7, BaseHead.astro:7-19,47-81, consts.ts:4-5, blog/[...slug].astro:9-13, astro.config.mjs:15-22, package.json:5-11, IDEAS.md:16, canonical spec :43,46,90, discovery lines 19, 68-72, 84, 94, 154-164, 163, 214, 228-230. Installed package line citations match Astro 4.16.9 in the same-commit installed tree: astro/dist/core/app/index.js:206-209,277-328,359-371, astro-designed-error-pages.js:29-45, @astrojs/sitemap/dist/index.js:14-28,48-59, and @astrojs/cloudflare/dist/entrypoints/server.js:4-47 with app.render at line 41. Live checks confirm brief line 23 and line 35 claims. No unsupported material claim or unresolved citation defect found."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Fresh live checks on 2026-12-20: https://dierkens.dev/does-not-exist returns HTTP 404 with content-type text/html; charset=utf-8, 4,308 bytes, <title>404: Not Found</title>, and no site-header, site-footer, or site-nav markup; https://dierkens.dev/404 returns HTTP 404; https://dierkens.dev/blog/options-object-pattern/ returns HTTP 302 with location /404. find apps/dierkens.dev/src/pages lists only about.astro, blog/[...slug].astro, blog/index.astro, index.astro, rss.xml.js, and work.astro; no 404.astro exists. Source matches brief claims for Header, Footer, Main, Body, Html, BaseHead, global.css, index, about, blog index, work, BlogPost, blog route, astro.config.mjs, package.json, and consts.ts. grep for noindex|robots returns no matches, grep for analytics patterns returns no matches, and the only /404 reference under apps/dierkens.dev/src is Astro.redirect(\"/404\") at blog/[...slug].astro:12. gh issue list shows only open issue #2 and gh pr list returns no open pull requests. Docs inventory has tracker config, dated lifecycle records, and IDEAS.md with no ADR, architecture, or glossary docs. Worktree is at d5a1685 and main checkout is at 5a8390d with identical apps/dierkens.dev/src; pnpm-lock.yaml resolves astro 4.16.9. No stale current-state claim found."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "The brief records shared shell callers across Home, Work, About, blog index, and posts; active canonical spec Requirements 2 and 5 and Decision line 90 constraining metadata; explicit page-body recovery link mapping for Home, Work, About, Blog, Email, and Resume with same-tab navigation; Header wordmark and Footer lacking a Home link; parallel candidate overlap on BaseHead.astro, BlogPost.astro, global.css, MermaidLoader.astro, Main.astro, Header.astro, Html.astro, and images; sitemap status-page exclusion; draft redirect and dev preview behavior; no test script and check/build verification with dist removed from IDEAS.md:16; no analytics data; Cloudflare email obfuscation; and supplied user scope. No hidden dependency, caller, prior art, operational constraint, or unknown remains missing."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "Round 1 finding F2 remains resolved. Brief lines 34, 43, 55, 64, 73, and 76 consistently require inherited BaseHead canonical and identity metadata on the requested pathname, name the active canonical-domain spec :43,46,90, keep suppression out of scope unless routed through H5, and limit the noindex choice to noindex versus noindex, follow. Recovery link mapping at line 50 matches discovery line 156 and the copy open question at line 82, which treats the visible Home label as required. Draft redirect target, status behavior, copy, link safety, and H5 statements are internally consistent. No unnamed conflict with a linked spec or accepted decision remains."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, architecture, or domain glossary exists in the repo. Terms such as dossier shell, candidate 3, recovery page, draft redirect, noindex, H1, H2, and H5 align with the selected discovery and lifecycle vocabulary; no new term duplicates or redefines an existing one."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "The brief keeps status draft and routes no implementation or docs edit at this stage. Adding src/pages/404.astro within the existing shared shell changes no accepted decision, architecture rule, or glossary term. The brief explicitly addresses design spec Requirement 56 at line 110 and A56 at line 175 as dated-track implementation boundaries rather than a durable prohibition on a later optional BaseHead noindex prop, and it preserves the active canonical spec requirements rather than changing them. No durable change is silently applied."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter title matches the brief focus, status: draft matches the brief-stage convention, and date: 2026-12-20 matches the discovery selection date and filename. Selected discovery remains status: active at line 3. Existing reports round 1 (partial) and round 2 (fail) exist, so this is round 3 and does not overwrite an earlier report. git status shows only untracked docs under the worktree; no tracked file or dated record was modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The candidate worktree has no installed node_modules, so installed-package behavior line citations were verified against /Users/chris/Code/Personal/dierkens.dev at commit 5a8390d, whose apps/dierkens.dev/src matches this worktree at d5a1685, and against pnpm-lock.yaml.",
+      "impact": "low",
+      "validation": "Run pnpm install in the candidate worktree if exact worktree-local node_modules line numbers are required; lockfile resolution and installed Astro 4.16.9 line checks confirm the claims."
+    },
+    {
+      "text": "The H1 user scope quoted in brief lines 49 and 66, including the noindex requirement and keeping the draft redirect target at /404, is not stored as a transcript in the repo and was treated as supplied H1 context consistent with the selected discovery candidate.",
+      "impact": "low",
+      "validation": "Confirm the H1 scope text if draft-target or noindex scope is challenged at the spec gate."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the full revised brief, selected discovery, round 1 and round 2 reports, both cited specs, IDEAS.md, tracker config, site source/config/package files, lockfile, same-commit installed Astro/Cloudflare/sitemap runtime files, live curl responses on 2026-12-20, gh issue and PR lists, find inventories, and git status. Skill version is SHA-256 of challenge-artifact/SKILL.md. No calibration records exist for this skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}

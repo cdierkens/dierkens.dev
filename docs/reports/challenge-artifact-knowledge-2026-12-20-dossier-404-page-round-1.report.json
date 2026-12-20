@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/knowledge/2026-12-20-dossier-404-page.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "knowledge-shipped-change",
+      "status": "pass",
+      "evidence": "gh pr view 61 -R cdierkens/dierkens.dev returns state MERGED, mergedAt 2026-12-20T16:06:17Z, mergeCommit.oid eaa81eb6d23b5ebbabdcf3de0b5d4f06cc37eb0a, headRefOid 69ed047fc7c8590001897cc25b1dd5a292274aa4 (full 40-character SHA), closingIssuesReferences #56, and issue #56 is CLOSED. git branch -a --contains eaa81eb confirms the merge commit is on origin/main. The merged 404.astro and BaseHead.astro match branch head 69ed047. integrate-change-56 reports pass with merge and post-state pass; verify-change-56 reports pass with 20/20 criteria, 106 production assertions and 30 CDP assertions; review-change-56-round-1 and implement-ticket-56 report pass at the same head."
+    },
+    {
+      "id": "knowledge-citations",
+      "status": "fail",
+      "evidence": "Most material claims resolve to cited code, reports, or specs, but four citation defects remain: line 21 attributes the dynamic sitemap replacement to 0c963ac while git shows 0c963ac only adds RSS autodiscovery in BaseHead.astro and 36a2cd6 adds sitemap-0.xml.ts/sitemap-index.xml.ts plus astro.config.mjs edits; line 19 cites styles at lines 84-194 in a 192-line file whose style block is 84-192; lines 26 and 44 cite README.md at root where no README exists and the actual Astro starter file is apps/dierkens.dev/README.md; line 45 says the merged PR commit recorded this candidate's discovery although docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md was already present in parent 623fd16 from a9efa55."
+    },
+    {
+      "id": "knowledge-current-state",
+      "status": "pass",
+      "evidence": "No architecture, glossary, or ADR docs exist in the working tree or on origin/main eaa81eb; docs/ contains tracker config, dated lifecycle records, knowledge, and reports only. The only README is apps/dierkens.dev/README.md, which is the Astro Starter Kit template and was already stale before this change, unrelated to 404 behavior. No current-state doc made a claim about 404 behavior that this change invalidated, so Current-state updates None is accurate."
+    },
+    {
+      "id": "knowledge-source-of-truth",
+      "status": "pass",
+      "evidence": "The record links to code, reports, and specs instead of duplicating decisions, creates no second glossary or decision record, and copies no session notes into knowledge docs. Its citations are summarized verified facts rather than copied spec or discovery narrative. The missing discovery link is recorded under the knowledge-citations finding."
+    },
+    {
+      "id": "knowledge-supersession",
+      "status": "pass",
+      "evidence": "git show --name-status eaa81eb relative to parent 623fd16 lists only M BaseHead.astro, A 404.astro, and eight added docs lifecycle files; no existing dated record or ADR body was modified and no status field changed. The knowledge record correctly states Supersession None and that no accepted ADR or dated record was superseded or rewritten."
+    },
+    {
+      "id": "knowledge-durable",
+      "status": "pass",
+      "evidence": "The change adds only a custom 404 route using the existing shared shell and dossier tokens plus an optional noindex prop on BaseHead. Canonical and identity metadata requirements at docs/specs/2026-12-19-canonical-domain-link-previews.md:43,46,90 are preserved, not changed. No accepted decision, architecture rule, glossary term, or ADR changed, and the brief/spec/plan record no durable change requiring H5 routing."
+    },
+    {
+      "id": "knowledge-evals",
+      "status": "pass",
+      "evidence": "git ls-tree -r --name-only eaa81eb has no evals directory, promoted skill eval fixtures, or experiment records. No required eval or fixture updates exist for this change, so Eval updates None is accurate."
+    },
+    {
+      "id": "knowledge-status",
+      "status": "pass",
+      "evidence": "The record frontmatter is title, status: draft, date: 2026-12-20, matching the required initial draft state before challenge pass. docs/knowledge contains only this record, so no earlier record is superseded or marked, and the record is not marked active or shipped prematurely."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: docs/knowledge/2026-12-20-dossier-404-page.md:21 (Verified facts). Trigger: the record says the parallel main change at 0c963ac replaced the static sitemap file with dynamic sitemap endpoints, repeating verify-change-56 criterion 4, but git show --stat 0c963ac touches only apps/dierkens.dev/src/components/BaseHead.astro (+9/-1, RSS autodiscovery) while git show --stat 36a2cd6 adds apps/dierkens.dev/src/pages/sitemap-0.xml.ts and sitemap-index.xml.ts and edits astro.config.mjs. Consequence: a verified fact in the knowledge record misattributes repository history and would persist into an active record, misleading later readers about which commit introduced dynamic sitemaps. Fix direction: attribute the dynamic sitemap replacement to commit 36a2cd6 (#57) and note that 0c963ac only added the RSS autodiscovery link, or remove the SHA attribution entirely.",
+      "evidence": "docs/knowledge/2026-12-20-dossier-404-page.md:21; docs/reports/verify-change-56.report.json criterion-4 evidence; git show --stat --oneline 0c963ac (BaseHead.astro only, Add RSS autodiscovery link to shared page head #58); git show --stat --oneline 36a2cd6 (astro.config.mjs, sitemap-0.xml.ts, sitemap-index.xml.ts, Publish every published post in the sitemap #57); apps/dierkens.dev/src/pages/sitemap-0.xml.ts exists in the current tree.",
+      "location": "docs/knowledge/2026-12-20-dossier-404-page.md:21"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: docs/knowledge/2026-12-20-dossier-404-page.md:19 (Verified facts). Trigger: the record cites page-scoped styles at lines 84-194 of apps/dierkens.dev/src/pages/404.astro, but the file is 192 lines and the style block spans lines 84-192. Consequence: the line citation does not resolve as claimed and fails a direct source check. Fix direction: change the style range citation to lines 84-192.",
+      "evidence": "wc -l apps/dierkens.dev/src/pages/404.astro returns 192; sed shows <style> at line 84 and </style> at line 192; git show eaa81eb:apps/dierkens.dev/src/pages/404.astro also ends at line 192.",
+      "location": "docs/knowledge/2026-12-20-dossier-404-page.md:19"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Location: docs/knowledge/2026-12-20-dossier-404-page.md:26 and :44 (Current-state updates and Left out and unverified). Trigger: both lines cite README.md as stale Astro starter content, but no root README.md exists in the repository; the actual file is apps/dierkens.dev/README.md. Consequence: the citation path does not resolve and a reader following it finds no file or the wrong repo root path. Fix direction: cite apps/dierkens.dev/README.md explicitly in both places.",
+      "evidence": "git ls-files | grep -i readme lists only apps/dierkens.dev/README.md; ls README.md reports no such file; apps/dierkens.dev/README.md starts with '# Astro Starter Kit: Blog'; IDEAS.md:13 and docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md:211 also name apps/dierkens.dev/README.md as the starter template.",
+      "location": "docs/knowledge/2026-12-20-dossier-404-page.md:26,44"
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "summary": "Location: docs/knowledge/2026-12-20-dossier-404-page.md:13 and :45 (Source change and Left out and unverified). Trigger: the Lifecycle records list omits the source discovery path, and line 45 says the merged PR commit records this candidate's discovery, brief, spec, plan, and tickets plus pre-existing design-track records, but git show --name-status eaa81eb relative to parent 623fd16 adds only design brief/discovery/plan/tickets and dossier brief/plan/spec/tickets; docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md was already in parent 623fd16 from a9efa55 and the design spec already existed before the merge. Consequence: the record overstates what the PR commit added and leaves the discovery source unlinked even though update-knowledge's record format asks for a discovery link, weakening traceability. Fix direction: add the discovery path docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md to Lifecycle records and reword line 45 to say the merged commit recorded the dossier brief/spec/plan/tickets and design-direction brief/discovery/plan/tickets while the dossier discovery and design spec predated it, with no dated record body rewritten.",
+      "evidence": "docs/knowledge/2026-12-20-dossier-404-page.md:13,45; git show --name-status eaa81eb (adds design brief/discovery/plan/tickets and dossier brief/plan/spec/tickets plus M BaseHead.astro/A 404.astro); git ls-tree -r --name-only parent 623fd16 includes docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md and docs/specs/2026-12-19-site-design-direction.md; git log -1 623fd16 -- docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md shows a9efa55.",
+      "location": "docs/knowledge/2026-12-20-dossier-404-page.md:13,45"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Rendered production-like HTTP, accessibility, and CDP behavior in the record relies on verify-change-56 and implement-ticket-56 reports at reviewed head 69ed047; this challenge independently checked source and report contents against the merged tree but did not rerun build, CDP, or post-deploy live checks.",
+      "impact": "low",
+      "validation": "Rerun the documented check/build and production-like verification commands if fresh rendered evidence is required, and perform the post-deploy live checks recorded as unverified."
+    },
+    {
+      "text": "origin/main is the authoritative default-branch ref for merge containment; local main is stale at 0c963ac while origin/main points at the merged PR commit eaa81eb.",
+      "impact": "low",
+      "validation": "gh pr view 61 reports baseRefName main and state MERGED, and git branch -a --contains eaa81eb lists origin/main."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context review of the knowledge record, knowledge checklist, challenge-artifact skill, live PR #61 read-back through docs/agents/issue-tracker.md, integrate-change-56, verify-change-56, review-change-56-round-1 and implement-ticket-56 reports, dossier brief/spec/plan/tickets, canonical-domain spec, source files 404.astro, BaseHead.astro, blog/[...slug].astro, sitemap endpoints, README, IDEAS, and git history through origin/main eaa81eb. All findings rest on direct file or git evidence. No earlier knowledge challenge report exists for this artifact, so this is round 1. No documented calibration records exist for this skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 1,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 4,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

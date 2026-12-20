@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/plans/2026-12-20-dossier-404-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "Every active spec requirement 1-20 and acceptance criterion A1-A20 is represented in the single slice: plan lines 18-24 and 57-74 cover shared-shell 404 route, statuses for unmatched and direct /404 plus trailing-slash variants, sitemap exclusion, optional BaseHead noindex default false, preserved canonical and identity metadata on requested pathname, exact title/description/eyebrow/h1/body/h2 copy, six exact Main links with same-tab navigation, accessibility and 375px behavior, token-scoped styling with no new JS/font/dependency/hr, copy constraints, unchanged draft redirect and dev preview, existing route and metadata preservation against baseline d5a1685, changed-file scope, check with dist removed plus build, and the pre-merge verification record. No required scope is dropped."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Verified against current repo and live checks on 2026-12-20. find apps/dierkens.dev/src/pages lists only about.astro, blog/[...slug].astro, blog/index.astro, index.astro, rss.xml.js, and work.astro, with no 404.astro. Header.astro:6-16, Footer.astro:5-36, Main.astro:4-8, Body.astro:5-7, Html.astro:5-7, BaseHead.astro:7-19,13,53-54,60,62-66,69-81, global.css:18-54,126-194, consts.ts:4-5, blog/[...slug].astro:9-13, astro.config.mjs:15-22, and package.json:5-11 match the plan citations; grep for noindex or robots in src, public, and astro.config.mjs returns no matches; public assets exist; IDEAS.md:16 records the dist/astro check OOM caveat; HEAD is d5a1685. Live curl confirms /does-not-exist and /404 return 404 with stock 404: Not Found, and /blog/options-object-pattern/ returns 302 with location /404. Astro 4.16.9 and integration source citations were checked against the published package files and match the claimed status and sitemap behavior. In a temporary copy outside the repo, pnpm install --frozen-lockfile, astro check with dist removed, astro build, the exact node_modules/.pnpm/wrangler@*/node_modules/wrangler/bin/wrangler.js pages dev command, and the plan's curl status and metadata checks all worked; a temporary minimal 404.astro plus BaseHead noindex simulation returned 404 for /does-not-exist, /does-not-exist/, /404, and /404/, emitted noindex, follow only on 404, stripped the query from canonical, and kept /404 out of dist/sitemap-0.xml. Google Chrome exists for the rendered checks."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Plan lines 16, 23, and 55-95 define one vertical slice delivering the full observable outcome: HTTP 404 on unmatched and direct /404 routes inside the shared dossier shell with the six recovery links and 404-only noindex, while preserving existing routes and the draft redirect. The rejected split into route and noindex slices is justified because an intermediate slice would violate Requirement 6 and risk indexing. The slice ships independently and has no horizontal layer phasing."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Single slice with Depends on: None (plan line 94). Verification order is coherent: install dependencies if absent, capture baseline from d5a1685 before edits, remove dist, run check, run build, serve fresh output through Wrangler, run HTTP and metadata assertions, run dev draft preview, run rendered checks, and verify changed-file scope. No cycles or missing dependencies."
+    },
+    {
+      "id": "plan-verification",
+      "status": "pass",
+      "evidence": "Plan lines 75-92 give exact setup, baseline, check, build, Wrangler, curl, sitemap, grep, dev preview, rendered browser, scope, and commit checks with expected outcomes. Edge and failure cases are covered: trailing slash variants /does-not-exist/ and /404/, query string canonical stripping, draft 302 and dev 200 preview, existing route and asset 200 checks, baseline metadata comparison for existing pages, no robots meta on existing pages, sitemap exclusion, same-tab links versus shared Footer target=_blank preservation, JS-disabled visibility, 375px overflow and hit areas, focus outlines, AA contrast, copy punctuation/name/analytics constraints, stop conditions, and A1-A18 evidence record. The commands were exercised successfully against a temporary copy of the current baseline."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "Plan line 93 sets Docs updates: None. The repo docs inventory contains only docs/agents/issue-tracker.md, dated lifecycle records under discoveries, briefs, specs, plans, tickets, and reports, and IDEAS.md; there is no ADR, architecture, glossary, migration, or generated tracked file describing 404 behavior. The verification record belongs in docs/reports and dated records are not rewritten. Spec scope also limits implementation changes to 404.astro, BaseHead.astro, and optional verification files."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Plan lines 95-105 and 97-105 list concrete risks and stop points for status regression, metadata regression, shared-file merge conflicts with parallel candidate tracks, missing node_modules or local Wrangler, astro check OOM with dist present, copy or accessibility drift, and dirty verification tree, each with mitigation and stop behavior. Slice Rollback or stop at line 95 gives concrete reversal by deleting 404.astro and reverting the additive BaseHead change, and stopping on non-404 status, draft or preview regression, metadata or asset regression, robots leakage, lost canonical or identity metadata, copy/accessibility failure, or check/build environment failure."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Plan lines 18-24, 58-59, 72, and 107-109 keep changes to new 404.astro and an additive BaseHead.astro noindex prop, with no changes to global.css, shared shell components, blog/[...slug].astro, astro.config.mjs, consts.ts, existing pages, content, RSS, sitemap generation, canonical or identity metadata, analytics, JS, dependencies, fonts, deployment, push, or PR. Out of scope explicitly excludes catch-all routes, middleware, redirects, static 404.html, old-URL redirects, search, recent posts, tag links, other candidate tracks, tracker writes, and dated-record rewrites. Rejected alternatives explain why broader approaches are excluded."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan lines 16-35 and 26-35 record the material choices and reasons: single 404.astro route, shared shell components, six explicit page-body recovery links, preserved BaseHead canonical and identity metadata, additive noindex prop default false, scoped token styling, fixed copy strings, unchanged draft redirect target, check-before-build with dist removed, no test framework, and parallel-track coordination. These match the active spec decisions and brief constraints at docs/specs/2026-12-20-dossier-404-page.md lines 97-110, docs/specs/2026-12-19-canonical-domain-link-previews.md lines 43,46,90, and docs/specs/2026-12-19-site-design-direction.md lines 45-48,104-110,169-175,190,211. No material decision is missing or contradicted."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter lines 1-5 has matching title, status: draft as required by write-plan before a passing challenge, and date 2026-12-20 matching the filename and spec date. Source lines 11-12 accurately cite active spec and brief challenge round 3 reports; both reports have outcome pass and recommendation proceed, and both source artifacts have status: active. The plan is new and untracked with no prior plan for this key; no dated record was rewritten. Round 1 report writes a new round-specific path and does not overwrite an earlier report."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The candidate worktree has no installed node_modules, so the plan's setup step to run pnpm install --frozen-lockfile before local verification is required; it is expected to remain untracked because node_modules and dist are gitignored.",
+      "impact": "low",
+      "validation": "Implementation verification should run install, check with dist removed, build, and the Wrangler checks as written and confirm git status under apps/dierkens.dev stays within the allowed files."
+    },
+    {
+      "text": "Installed package line citations for Astro 4.16.9, @astrojs/cloudflare, and @astrojs/sitemap were verified against published package source for the pinned versions because the candidate worktree lacks node_modules; a temporary copy with the frozen lockfile installed, built, and ran the plan's Wrangler checks successfully.",
+      "impact": "low",
+      "validation": "No further validation needed beyond the implementation verification run in the worktree."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh full reads of the plan, active spec, active brief, selected discovery, linked canonical and design specs, prior challenge reports, repo source and config files, git state, and live HTTP checks on 2026-12-20. Package citations were checked against pinned published package files, and plan verification commands were exercised in a temporary copy outside the repo including a minimal 404 and noindex simulation. No documented calibration records exist for this exact skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise": 0,
+    "plan.slices": 1
+  }
+}

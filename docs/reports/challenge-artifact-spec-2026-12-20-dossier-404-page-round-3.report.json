@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/specs/2026-12-20-dossier-404-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Spec lines 11-15 are grounded in current live and repository evidence checked on 2026-12-20: fresh curl returned HTTP 404 with <title>404: Not Found</title> for https://dierkens.dev/does-not-exist and https://dierkens.dev/404, and HTTP 302 with location /404 for https://dierkens.dev/blog/options-object-pattern/. find apps/dierkens.dev/src/pages lists about.astro, blog/[...slug].astro, blog/index.astro, index.astro, rss.xml.js, and work.astro with no 404.astro. Header.astro:8 links / only through the dierkens.dev wordmark, Footer.astro:10-34 has no Home link, and blog/[...slug].astro:10-13 calls Astro.redirect(\"/404\"). Discovery lines 19, 30, 58-60, and 158-161 support the unmeasured 404 frequency, medium impact, affected hiring readers, and off-brand dead-end workaround."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Goals and success signals at spec lines 19-29 are observable and test whether the change worked: HTTP 404 on unmatched and direct /404 paths inside the shared dossier shell, six exact visible recovery links, robots noindex follow only on 404, sitemap exclusion of /404, preserved canonical and identity metadata, unchanged draft 302 and dev 200 preview, unchanged existing routes and metadata, check with dist removed plus build, and desktop and 375px focus, contrast, copy, and overflow checks. The named assets and routes exist in apps/dierkens.dev/public and src/pages, and live sitemap-0.xml is present."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-20 at spec lines 40-59 are concrete, observable, and testable: shared shell composition with no BlogPost import, unmatched and /404 statuses, sitemap exclusion, optional BaseHead noindex prop defaulting false with conditional exact meta tag, inherited canonical on the requested pathname with query stripped plus identity and preview metadata, exact title and description, exact visible copy and h2 recovery heading, six exact Main recovery links with no target, Footer's preserved target=_blank rel=noopener noreferrer links, landmarks and accessibility, 375px behavior, token-scoped styling with no new JS, font, dependency, or hr, copy constraints, unchanged draft route, existing route and metadata preservation, changed-file scope, check/build commands, and pre-merge verification record. Chosen mechanisms are stated as decided constraints with reasons in Decisions lines 99-110."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "A1-A20 at spec lines 63-82 map to Requirements 1-20 with testable checks. Round-2 F1 is resolved: A9 (line 71) now requires the visible recovery heading `<h2>Where to go next</h2>`, matching Requirement 9 (line 48), and A12 (line 74) requires the named recovery section headed by that h2. Round-2 F2 is resolved: A17 (line 79) now names implementation baseline commit `d5a1685` for the pre-change metadata baseline, and `git log` confirms d5a1685 is the worktree HEAD and discovery line 31 records it as the synced main baseline. A17 also lists all 15 existing routes and assets and all Requirement 17 metadata fields, and A20 (line 82) requires fresh pre-merge evidence for A2 through A18 including desktop and 375px rendered checks."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals at spec lines 84-95 bound the work: no catch-all route, middleware, redirect table, static 404.html, route logic or dev preview change; no search, recent-post list, tag links, or new top-level navigation; no Header, Footer, Main, Body, Html, global.css, token, or existing page changes; no suppression of canonical or identity metadata; no config, RSS, sitemap-generation, preview-art, content, or named component changes beyond the stated list; no dark-mode, skip-link, metadata, image, or analytics candidate work; no new JS, animation, framework, font, dependency, or deployment; no Cloudflare email, resume, or contact changes; no dated-record rewrites or tracker writes. Requirement 18 at line 57 mirrors the changed-file boundary."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions at spec lines 99-110 give reasons and rejected alternatives for 404.astro routing, shared shell composition, page-body recovery links, no search or recent posts, optional BaseHead noindex prop, inherited canonical and identity metadata, scoped token styles, fixed copy strings, untouched draft redirect, check-before-build with dist removed, and parallel-track coordination. Risks and rollback at lines 116-126 cover status, metadata regression, indexing and sitemap, draft redirect, merge conflicts, copy, mobile and accessibility, check OOM, and overall rollback. IDEAS.md:16 supports the dist-before-check constraint and apps/dierkens.dev/package.json:5-11 confirms no test script. Installed Astro 4.16.9 and integration line citations match the installed packages in the same-lockfile main checkout at /Users/chris/Code/Personal/dierkens.dev: app/index.js:206-209,277-328,359-371, astro-designed-error-pages.js:29-45, @astrojs/cloudflare server.js:4-47, and @astrojs/sitemap dist/index.js:14-28,48-59."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Spec lines 112-114 record no blocking open questions and explicitly leave H2 review of the exact copy strings, the noindex follow value, and visual composition within stated token and claim constraints. Brief open questions on title and copy wording, noindex only versus noindex follow, and search or recent-post links are settled by Requirements 5 and 7-10 and Decisions 102-106. Unmeasured 404 frequency and post-deploy live confirmation remain recorded assumptions and follow-up rather than settled facts."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Round-1 contradiction remains fixed: Requirement 11 (line 50) and A11 (line 73) require target-free recovery links and no external new-tab links authored by 404.astro while preserving the unchanged shared Footer's LinkedIn, GitHub, and Bluesky target=_blank rel=noopener noreferrer attributes (Footer.astro:13-31), aligning with design spec lines 109 and 174. Requirement 7 and A7 preserve BaseHead canonical and identity metadata on the requested pathname with query stripped, matching canonical spec lines 43, 46, and 90 and BaseHead.astro:13,54,60,71, Person JSON-LD 21-44, and preview tags 69-81. A9 and A12 now agree with Requirement 9's h2 heading. Non-goals align with the active canonical no-suppression decision and design spec constraints at lines 45-48, 104-109, 169-175. No internal requirement, criterion, brief, or linked-spec contradiction remains."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec separates requirements from design rationale and leaves exact spacing and arrangement to implementation within existing tokens and primitives (Decisions lines 105-106). Cited source details match the worktree: BaseHead.astro has only title, description, and optional image props at lines 7-19, emits canonical from Astro.url.pathname at lines 13 and 53-54, author at line 60, og:site_name at line 71, Person JSON-LD at lines 21-44 and 62-66, and Open Graph and Twitter tags at lines 69-81, with no robots or noindex match; global.css:18-54 and 126-194 define the palette, type, and layout tokens and dossier primitives; index.astro:1-11,65-75,162-166, about.astro:1-8,11-21,190-196, and blog/index.astro:1-15,24-31,72-76 show the shared shell and scoped style pattern; astro.config.mjs:15-22 sets site, server output, Cloudflare adapter, sitemap, and Tailwind; blog/[...slug].astro:10-13 redirects to /404. Implementation detail does not exceed what the requirements need."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter at spec lines 1-5 has matching title, status: draft appropriate before H2 per write-spec, and date 2026-12-20 matching the filename and selection date. Brief docs/briefs/2026-12-20-dossier-404-page.md is active at line 3, and selected discovery docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md is active at line 3 with candidate 3 at lines 154-164 and H1 selection at lines 228-230. Existing round-1 (partial) and round-2 (fail, escalate, challenge-round-cap) reports remain unchanged, so this round 3 report writes a new round-specific path without overwriting either. Worktree git status shows only untracked docs plus this report and no tracked modifications; no dated record was rewritten."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The candidate worktree has no installed node_modules, so installed Astro 4.16.9 and @astrojs integration runtime line citations were verified against the same-lockfile main checkout at /Users/chris/Code/Personal/dierkens.dev.",
+      "impact": "low",
+      "validation": "Run pnpm install in the candidate worktree if worktree-local node_modules line checks are required during implementation verification."
+    },
+    {
+      "text": "The candidate scope recorded in the active brief, including keeping the draft redirect target at /404 and settling noindex, follow for 404, was treated as prior accepted input consistent with the active discovery selection.",
+      "impact": "low",
+      "validation": "Confirm H1 scope if the draft redirect target or noindex value is challenged at H2."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh reads of the full spec, active brief, selected discovery, linked canonical and design specs, repo source and config files, pnpm-lock.yaml, IDEAS.md, package.json, tracker config, prior round reports, worktree git state, same-lockfile installed Astro 4.16.9 and integration runtime files, and live HTTP checks on 2026-12-20. No calibration records exist for this exact skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise": 0
+  }
+}
