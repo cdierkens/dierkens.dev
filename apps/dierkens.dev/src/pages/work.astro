@@ -9,6 +9,36 @@ import { SITE_TITLE } from "../consts";
 
 const description =
   "Staff-level case studies from Christopher Dierkens: Rise deposits and withdrawals outcomes, and PokeDojo card search architecture.";
+
+const riseStats = [
+  { value: "$2B+", label: "completed withdrawals" },
+  { value: "146", label: "bank-account countries" },
+  { value: "<0.01%", label: "external errors, down from 0.94%" },
+];
+
+const pokedojoStats = [
+  { value: "2", label: "search halves" },
+  { value: "4", label: "ranking signals" },
+  { value: "24", label: "verbs in the vocabulary" },
+];
+
+const riseMeta = [
+  { label: "Role", value: "Staff Software Engineer" },
+  {
+    label: "Team",
+    value: "Deposits and withdrawals, four engineers and three direct reports",
+  },
+  {
+    label: "Scope",
+    value: "5M+ requests a month; 350k+ active withdrawal accounts",
+  },
+];
+
+const pokedojoMeta = [
+  { label: "Role", value: "Builder" },
+  { label: "Scope", value: "Offline classifier and online search" },
+  { label: "Signals", value: "Dense, sparse, structured, and usage" },
+];
 ---
 
 <!doctype html>
@@ -19,76 +49,171 @@ const description =
   <Body>
     <Header />
     <Main>
-      <h1>Work</h1>
-      <p>
-        I am a Staff Software Engineer at Rise. I lead the deposits and
-        withdrawals team: four engineers and three direct reports. Across my
-        career, I have 17 years of experience.
-      </p>
-      <hr />
-      <section>
-        <h2>Rise: deposits and withdrawals</h2>
-        <p>
-          The deposits and withdrawals systems handle 5M+ requests a month. Rise
-          has completed $2B+ in withdrawals across 146 bank-account countries,
-          with 350k+ active withdrawal accounts. The platform supports direct
-          deposits and three payout rails, two state-regulated.
-        </p>
-        <p>
-          External errors dropped from 0.94% to under 0.01%, and the v2
-          requirements service is at $120M+ a month. The team built an internal
-          MCP server for company-wide account and operations questions, and the
-          work includes 204 agent co-authored merged PRs.
-        </p>
-      </section>
-      <hr />
-      <section>
-        <h2>PokeDojo: card search</h2>
-        <p>
-          PokeDojo is a live multi-signal search over Standard-legal Pokémon TCG
-          cards, combining an LLM query parser, embeddings, keywords, and
-          tournament deck data.
-        </p>
-        <p>
-          Search has two halves. An offline classifier labels every legal card
-          with what it does, using a function relation (function × target ×
-          source × scope) built on a 24-verb vocabulary with written
-          definitions, and every card also gets an embedding. Online search
-          parses a query into structured filters and ranks candidates across
-          four signals: dense, sparse, structured, and usage.
-        </p>
-        <p>
-          Code validates model output and overrides it with deterministic rules.
-          Hard filters run over the whole legal pool, not only top retrieval
-          results. Vectors live in a JSON file scanned with brute-force cosine
-          similarity instead of a vector database, which keeps infrastructure
-          simple at this card-pool size. Each parse result is baked into a
-          shareable URL, so reloading or sharing a link skips the model call.
-        </p>
-        <p>
-          Read the full architecture and bug write-up in
-          <a href="/blog/pokedojo-card-search/"
-            >Searching Pokémon cards by what they do</a
-          >, or try the
-          <a
-            href="https://pokedojo.pro/toolbelt/card-search"
-            target="_blank"
-            rel="noopener noreferrer">live PokeDojo card search</a
-          >.
-        </p>
-      </section>
-      <hr />
-      <section>
-        <h2>Supporting writing: AI developer tooling</h2>
-        <p>
-          On AI developer tooling,
-          <a href="/blog/unix-principles-for-ai-agents/"
-            >Unix principles for AI agents</a
+      <div class="flex flex-col gap-8 py-8 md:gap-12 md:py-12">
+        <header class="flex flex-col gap-4">
+          <h1>Work</h1>
+          <p class="measure">
+            I am a Staff Software Engineer at Rise. I lead the deposits and
+            withdrawals team: four engineers and three direct reports. Across my
+            career, I have 17 years of experience.
+          </p>
+        </header>
+
+        <section
+          id="rise"
+          aria-labelledby="rise-heading"
+          class="card grid-12"
+        >
+          <div class="md:col-span-12">
+            <p class="eyebrow text-muted">Rise · Case study</p>
+            <h2 id="rise-heading" class="mt-2">
+              Rise: deposits and withdrawals
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 md:col-span-12 md:grid-cols-3">
+            {
+              riseStats.map((stat) => (
+                <div class="rounded-card border border-border bg-paper p-4">
+                  <p class="stat-value text-ink">{stat.value}</p>
+                  <p class="text-small text-muted">{stat.label}</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="measure flex flex-col gap-4 md:col-span-8">
+            <p>
+              The deposits and withdrawals systems handle 5M+ requests a month.
+              Rise has completed $2B+ in withdrawals across 146 bank-account
+              countries, with 350k+ active withdrawal accounts. The platform
+              supports direct deposits and three payout rails, two
+              state-regulated.
+            </p>
+            <p>
+              External errors dropped from 0.94% to under 0.01%, and the v2
+              requirements service is at $120M+ a month. The team built an
+              internal MCP server for company-wide account and operations
+              questions, and the work includes 204 agent co-authored merged PRs.
+            </p>
+          </div>
+
+          <aside class="md:col-span-4" aria-label="Rise role, team, and scope">
+            <dl class="flex flex-col gap-4">
+              {
+                riseMeta.map((item) => (
+                  <div>
+                    <dt class="mono-label text-muted">{item.label}</dt>
+                    <dd class="text-small text-ink">{item.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </aside>
+        </section>
+
+        <section
+          id="pokedojo"
+          aria-labelledby="pokedojo-heading"
+          class="card grid-12"
+        >
+          <div class="md:col-span-12">
+            <p class="eyebrow text-muted">PokeDojo · Case study</p>
+            <h2 id="pokedojo-heading" class="mt-2">PokeDojo: card search</h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 md:col-span-12 md:grid-cols-3">
+            {
+              pokedojoStats.map((stat) => (
+                <div class="rounded-card border border-border bg-paper p-4">
+                  <p class="stat-value text-ink">{stat.value}</p>
+                  <p class="text-small text-muted">{stat.label}</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="measure flex flex-col gap-4 md:col-span-8">
+            <p>
+              PokeDojo is a live multi-signal search over Standard-legal Pokémon
+              TCG cards, combining an LLM query parser, embeddings, keywords,
+              and tournament deck data.
+            </p>
+            <p>
+              Search has two halves. An offline classifier labels every legal
+              card with what it does, using a function relation (function ×
+              target × source × scope) built on a 24-verb vocabulary with
+              written definitions, and every card also gets an embedding.
+              Online search parses a query into structured filters and ranks
+              candidates across four signals: dense, sparse, structured, and
+              usage.
+            </p>
+            <p>
+              Code validates model output and overrides it with deterministic
+              rules. Hard filters run over the whole legal pool, not only top
+              retrieval results. Vectors live in a JSON file scanned with
+              brute-force cosine similarity instead of a vector database, which
+              keeps infrastructure simple at this card-pool size. Each parse
+              result is baked into a shareable URL, so reloading or sharing a
+              link skips the model call.
+            </p>
+          </div>
+
+          <aside class="md:col-span-4" aria-label="PokeDojo role, scope, and signals">
+            <dl class="flex flex-col gap-4">
+              {
+                pokedojoMeta.map((item) => (
+                  <div>
+                    <dt class="mono-label text-muted">{item.label}</dt>
+                    <dd class="text-small text-ink">{item.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </aside>
+
+          <div
+            class="band flex flex-col gap-4 md:col-span-12 md:flex-row md:flex-wrap md:items-center"
+            role="group"
+            aria-label="PokeDojo actions"
           >
-          maps the Unix philosophy onto composable AI skills and the
-          audit-to-review pipeline they run.
-        </p>
-      </section>
+            <a
+              href="https://pokedojo.pro/toolbelt/card-search"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center justify-center rounded-card bg-lilac-soft px-5 py-3 font-bold text-navy hover:underline">Try live card search</a
+            >
+            <a
+              href="/blog/pokedojo-card-search/"
+              class="inline-flex min-h-11 items-center justify-center rounded-card border border-on-navy-muted px-5 py-3 font-bold text-on-navy hover:underline">Read the write-up</a
+            >
+          </div>
+        </section>
+
+        <section
+          id="ai-developer-tooling"
+          aria-labelledby="ai-developer-tooling-heading"
+          class="card grid-12"
+        >
+          <div class="md:col-span-12">
+            <p class="eyebrow text-muted">Supporting writing</p>
+            <h2 id="ai-developer-tooling-heading" class="mt-2">
+              AI developer tooling
+            </h2>
+          </div>
+
+          <div class="measure md:col-span-8">
+            <p>
+              On AI developer tooling,
+              <a href="/blog/unix-principles-for-ai-agents/"
+                >Unix principles for AI agents</a
+              >
+              maps the Unix philosophy onto composable AI skills and the
+              audit-to-review pipeline they run.
+            </p>
+          </div>
+        </section>
+      </div>
     </Main>
     <Footer />
   </Body>
