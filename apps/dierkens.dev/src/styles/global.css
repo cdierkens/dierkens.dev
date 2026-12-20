@@ -267,6 +267,7 @@ pre {
   gap: 0.25rem 0.75rem;
   margin: 0;
   color: var(--color-muted);
+  font-family: var(--font-mono);
   font-size: var(--text-small);
 }
 
