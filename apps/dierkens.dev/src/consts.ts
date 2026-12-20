@@ -3,4 +3,4 @@
 
 export const SITE_TITLE = "dierkens.dev";
 export const SITE_DESCRIPTION =
-  "👋 Hi I'm Chris. Checkout my website for software engineering content.";
+  "Christopher Dierkens: Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling.";
