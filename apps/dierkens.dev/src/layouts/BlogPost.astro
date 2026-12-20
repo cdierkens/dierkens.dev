@@ -8,13 +8,13 @@ import Html from "../components/Html.astro";
 import Main from "../components/Main.astro";
 import MermaidLoader from "../components/MermaidLoader.astro";
 import type { PublishedBlog } from "../components/blog.lib";
-import { SITE_TITLE } from "../consts";
+import { SITE_AUTHOR, SITE_TITLE } from "../consts";
 
 type Props = Pick<
   PublishedBlog["data"],
   "title" | "description" | "published" | "hero"
 > &
-  Partial<Pick<PublishedBlog["data"], "updated">> & {
+  Partial<Pick<PublishedBlog["data"], "updated" | "tags">> & {
     readingTime?: string;
     showPostMeta?: boolean;
   };
@@ -26,6 +26,7 @@ const {
   hero,
   updated,
   readingTime,
+  tags = [],
   showPostMeta = true,
 } = Astro.props;
 ---
@@ -57,6 +58,22 @@ const {
             {
               showPostMeta && (
                 <>
+                  <p class="mb-2">
+                    By <a href="/about">{SITE_AUTHOR}</a>
+                  </p>
+                  {tags.length > 0 && (
+                    <p
+                      class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0 mb-2 text-sm"
+                      data-blog-tags
+                    >
+                      {tags.map((tag, index) => (
+                        <>
+                          {index > 0 && <span aria-hidden="true">·</span>}
+                          <span>{tag}</span>
+                        </>
+                      ))}
+                    </p>
+                  )}
                   <p class="flex justify-between mb-2">
                     <span>
                       Published on <FormattedDate date={published} />
@@ -76,6 +93,19 @@ const {
           </div>
           <slot />
         </div>
+
+        {
+          showPostMeta && (
+            <section data-post-hiring>
+              <h2>Hiring</h2>
+              <p>
+                If you think I’d fit well on your team, learn more on{" "}
+                <a href="/about">About</a> or see the hiring and contact links on{" "}
+                <a href="/">Home</a>.
+              </p>
+            </section>
+          )
+        }
       </article>
     </Main>
     <Footer />
