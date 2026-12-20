@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/plans/2026-12-19-canonical-domain-link-previews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "Both slices trace to active spec Requirements 1-15 and acceptance criteria lines 60-74. Slice 1 covers the real og-default.png asset (Req 6, AC 65), BaseHead default path change (Req 7, AC 66), default preview and override behavior with Astro.site absolute URLs (Req 8, AC 67), asset HTTP responses (Req 12, AC 71), preserve-host and #14 regression checks (Reqs 1-5, AC 60-64), check/build (Req 13, AC 72), changed-file scope (Req 15, AC 74), and pre-merge evidence (Req 14, AC 73). Slice 2 covers the Pulumi hero asset (Req 9, AC 68), frontmatter path with root-relative hero and absolute previews (Req 10, AC 69), cross-surface placeholder and example.com absence (Req 11, AC 70), and repeats all slice 1 regression and scope checks. No required scope is dropped."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Independent reads on main 7913958 confirm cited files and touched lines: astro.config.mjs:16 sets site https://dierkens.dev with mdx, sitemap, tailwind, output server, and cloudflare adapter; BaseHead.astro:5 imports SITE_AUTHOR, :13 builds canonical from Astro.site, :18 still defaults image to /placeholder-link-preview.png, :21-44 and :62-66 emit Person JSON-LD, :54,60,69,71 emit canonical/author/og:type/og:site_name, and :74,81 resolve both preview tags against Astro.url; consts.ts:5-7 holds Christopher Dierkens and the approved role wording; index.astro:25, blog/index.astro:23, and BlogPost.astro:36-40 mount BaseHead without image unless hero is set; BlogPost.astro:48-50 renders hero verbatim; pulumi-interpolate.md:5 sets hero /blog-placeholder-3.jpg; the other four posts set no hero and options-object-pattern.md has no published date; rss.xml.js:5-15 uses getCollection without isPublishedBlog and context.site; public/ has no images directory and the two starter assets are 960x480; package.json:5-10 has dev/start/check/build with no test script; IDEAS.md:16, tsconfig inheritance allowing JS with no dist exclusion, existing gitignored dist with example.com sitemaps, .github issue templates only, no repo AGENTS.md, and docs/agents/issue-tracker.md are all accurate. Adapter source registers serverEntrypoint without previewEntrypoint and astro/dist/core/preview/index.js throws when previewEntrypoint is absent, matching the plan's use of astro dev plus a local static server. new URL(image, Astro.site) supports root-relative and absolute overrides and matches existing JSON-LD use of Astro.site."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Slice 1 is a vertical visitor-facing outcome: every default-preview surface, including Home, About, blog index, and heroless posts, gets real 1200x630 art through BaseHead with host and identity regression proof. Slice 2 is a second vertical outcome for the Pulumi post: visible hero and preview art plus complete cross-surface verification. Each slice has observable value, bounded scope, touched files, acceptance criteria, verification commands, docs updates, dependencies, and rollback or stop conditions, and each can ship on its own in order."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slice 1 has no dependency. Slice 2 explicitly depends on Slice 1 for the BaseHead default and Astro.site preview resolution, so the dependency is acyclic and the critical path is linear Slice 1 then Slice 2. Parallel RSS candidate coordination is called out in Risks, including rerunning RSS host and baseline membership checks after any conflict."
+    },
+    {
+      "id": "plan-verification",
+      "status": "pass",
+      "evidence": "Each slice includes concrete tests with expected outcomes: asset existence, file and sips dimension checks, config source grep checks, rm -rf dist before check and then build, dist asset existence, sitemap loc and example.com scans, fresh dev responses for canonical pages including /?utm_source=test, default and Pulumi preview tags, author and og:site_name and og:type greps, parseable Person JSON-LD field checks with exact expected values, RSS host and pre-change baseline membership comparison, combined rendered-output and RSS scans for placeholders and example.com, built and dev image HTTP 200 content-type checks, changed-file diff scope, and recorded human review of both PNGs. Edge and failure cases cover query stripping, explicit hero override, known dist OOM, unsupported astro preview, local Astro.url origin, and placeholder or metadata regressions. Spec AC 73 evidence recording is explicit in Slice 2 line 107 and approach line 25."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "Repo has no ADRs, glossary, or current-state architecture docs; brief line 75 records no current-state doc updates. Plan sets Docs updates None for both slices and uses the verify-change verification record for fresh local evidence, matching spec Requirement 14. Spec Requirement 15 limits implementation files and the slice changed-file checks exclude IDEAS.md, README.md, and header CSS, so deferred IDEAS status cleanup is consistent with the approved scope."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points cover BaseHead regression of #14 metadata with exact preservation lines and rollback; astro check dist OOM with mandatory dist removal and no tsconfig edit; unsupported astro preview with dev plus static server alternative and no adapter change; local preview origin trap with stop if og:url or twitter:url changes; art copy, dimensions, compatibility constraints, and required human review before merge with byte replacement rollback; starter placeholders remaining in public/ copied to dist with reference-only scanning; parallel candidate 2 RSS or deployment conflicts with rerun guidance; post-deploy cache behavior separated into a rollout follow-up; and automated checks not judging art quality. Both slices have explicit rollback and stop conditions, and overall rollback is a commit revert with no migration."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Plan keeps changes within BaseHead.astro, two new public/images PNGs, pulumi-interpolate.md hero frontmatter, and verification files. Approach and Out of scope explicitly preserve astro.config.mjs site, consts.ts, #14 page metadata, Person JSON-LD, RSS logic and draft behavior, og:type, page layout outside hero, starter placeholder files, README and header CSS cleanup, tsconfig OOM cleanup, analytics/UTM, DNS/deployment settings, and other posts' art. Changing preview URL resolution from Astro.url to Astro.site is within BaseHead scope, preserves explicit hero and image overrides, and is necessary to satisfy spec acceptance criteria 67, 69, and 73 in fresh local output; it does not touch canonical, og:url, twitter:url, or #14 tags. Rejected alternatives correctly match spec Non-goals and Decisions lines 81-97."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan carries forward every material spec decision: keep apex https://dierkens.dev config unchanged, preserve #14 metadata and JSON-LD, use new public/images paths instead of overwriting starters, default 1200x630 at /images/og-default.png and 1200x600 at /images/pulumi-interpolate-hero.png, use approved name and role wording with no em dashes, leave exact composition to implementation with human review before merge, give Pulumi a dedicated hero, leave RSS behavior untouched while coordinating candidate 2, run check with dist absent then build, separate post-deploy confirmation from pre-merge acceptance, and leave og:type and starter asset deletion out of scope. No plan decision contradicts the spec."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Artifact frontmatter has title 'Fix canonical domain and link previews', status: draft, and date: 2026-12-19. Source records spec and brief active after H2 and challenge round 2 pass, discovery active with candidate 1 selected under H1, and current main 7913958. No prior challenge-artifact-plan-2026-12-19-canonical-domain-link-previews report exists, so this is round 1 and no dated record was rewritten. This challenge wrote only this report; artifact, code, docs, and tracker state were not modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The two PNG assets will be created during implementation as static files under public/images/ with approved name and role wording, no starter or placeholder text, no em dashes, and 1200x630 and 1200x600 dimensions; a human reviews both actual PNGs during implementation and before merge.",
+      "impact": "medium",
+      "validation": "Run the file and sips checks, inspect both rendered images and copy against consts.ts:5-7 and Home copy, and record reviewer approval before merge; replace image bytes at the same paths if visual changes are requested."
+    },
+    {
+      "text": "Resolving og:image and twitter:image against Astro.site in BaseHead.astro satisfies the absolute https://dierkens.dev preview expectations in fresh local output while preserving explicit image and hero overrides and leaving canonical, og:url, twitter:url, og:type, and #14 metadata unchanged.",
+      "impact": "low",
+      "validation": "Run slice 1 and slice 2 rendered output checks for default and Pulumi preview tags and compare canonical, og:url, twitter:url, author, og:site_name, og:type, and Person JSON-LD against preserved expected values."
+    },
+    {
+      "text": "Existing starter placeholders remain in public/ and are copied into dist by build, so acceptance checks reference absence in rendered pages, RSS, and sitemap metadata rather than file existence in public or dist.",
+      "impact": "low",
+      "validation": "Scan the listed rendered routes, RSS, and sitemap files for forbidden references and do not delete starter assets."
+    },
+    {
+      "text": "Post-deploy live confirmation and social preview cache refresh occur in a separate rollout follow-up after merge and are not part of pre-merge acceptance.",
+      "impact": "low",
+      "validation": "Record fresh local pre-merge evidence and track live confirmation separately after deployment."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh independent reads of the plan, active spec, active brief, active discovery, producer report, and cited main 7913958 source files, assets, package and tsconfig files, existing gitignored dist output, adapter and Astro preview code, and prior lifecycle challenge reports. Artifact-touched files and line numbers are accurate, every spec requirement and acceptance criterion maps to a slice check, and remaining unknowns are implementation-time visual review and post-deploy cache behavior, which the spec explicitly separates from plan readiness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.findings": 0,
+    "plan.slices": 2,
+    "plan.checks_passed": 10
+  }
+}

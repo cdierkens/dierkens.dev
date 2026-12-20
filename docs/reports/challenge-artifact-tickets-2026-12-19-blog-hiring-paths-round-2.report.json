@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/tickets/2026-12-19-blog-hiring-paths.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "Three drafts map one-to-one to the three active plan slices and each delivers an independently observable reader-facing outcome: Ticket 1 gives /blog/ approved positioning and an ordered topic overview, Ticket 2 shows exact frontmatter tags on list entries on /blog/ and Home Recent Blog Posts, and Ticket 3 adds post-page byline, tags, and hiring handoff while keeping About clean. Ticket 1 combines intro copy and topic overview from the same plan slice on the same page; Ticket 3 adds post-only chrome from slice 3 with its planned cross-surface verification. No ticket is a horizontal layer or bundles unrelated work."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria are concrete and testable and trace to the active spec: Ticket 1 covers Requirements 1, 2, 4, 5, 6, 7, 13, and 14 with the exact 13-tag order verified against the four published posts and content config, plus accessibility semantics matching clarified Requirement 13. Ticket 2 covers Requirements 3, 4, 6, 7, 13, and 14, with exact per-post frontmatter tag lists verified against pokedojo-card-search.md, unix-principles-for-ai-agents.md, success-job.md, and pulumi-interpolate.md. Ticket 3 covers Requirements 2, 4, 7, 8, 9, 10, 11, 12, 13, 14, and 15, with baseline hiring copy free of em dashes and matching plan copy. Verification steps correspond to the plan slices and include clean-state check/build, rendered HTML, draft redirect, scope scans, fixture cleanup, and browser accessibility checks."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "All 15 spec requirements and all three plan slices are covered without separate overlapping implementation work. Slice 1 maps to Ticket 1, Slice 2 maps to Ticket 2, and Slice 3 maps to Ticket 3. Ticket 3 repeats cross-surface checks as assigned by plan Slice 3 Depends on, not as duplicate implementation. No spec requirement or plan slice is uncovered or assigned to two tickets as new work."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Dependencies match the active plan and are acyclic: Ticket 1 Blocked by None, Ticket 2 Blocked by None with explicit parallel note, and Ticket 3 Blocked by Ticket 1 and Ticket 2 because its final cross-surface verification depends on both prior slices and its layout change uses the existing post route data. Critical path is clear: Tickets 1 and 2 in parallel, then Ticket 3."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each draft links the active spec and the specific plan slice, states Feature Request context sections plus What to build, Blocked by, Acceptance Criteria, Verification, and Out of Scope, and names concrete routes, labels, and copy. Ticket 2 can be picked up alone and names the shared blog list behavior and both rendered surfaces. Ticket 3 names its blockers and references the existing route data and About behavior without relying on conversation-only context. Repo facts such as slugs, frontmatter tags, routes, and baseline commit 7913958 are discoverable in the linked artifacts and repository."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "Drafts describe outcomes and constraints rather than implementation file paths, code, or prescribed internals. The byline constant mention, options-object-pattern.md identifier, and tabindex exclusions trace directly to active spec Requirements 7, 8, 13, and 14 and the clarified accessibility decision. Out of Scope sections exclude tag routes, filters, feeds, Home/About/Header/Footer/SocialLinks/RSS/consts/head/config edits, Work or Projects links, copy drift, publishing the draft, analytics, tsconfig or package changes, and visual redesign, matching spec Requirements 2, 6, 7, 11, 12, 14, and 15 and spec Non-goals."
+    },
+    {
+      "id": "tickets-template",
+      "status": "pass",
+      "evidence": "Round 1 F1 is resolved. docs/agents/issue-tracker.md:34 requires using repo issue templates when available, and .github/ISSUE_TEMPLATE/feature_request.md defines the Feature Request title prefix, sections Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, and Potential Challenges, plus footer fields Priority, Estimated Impact, and Related Issues. All three drafts now use the Feature Request title prefix and include every one of those sections and footer fields, verified at lines 8-74, 76-142, and 144-220, while keeping Spec and plan, What to build, Blocked by, Verification, and Out of Scope. Each draft links the spec and plan, gives a clear outcome, and states drafts are not issues and a fresh challenge is required before H3, so it does not assume approval to create issues."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The split-tickets workflow used here does not define HITL or AFK turn labels, so no turn labels are missing or wrong. Verification steps are written for the implementer, including clean check/build, dev and production-like server checks, and browser checks. The only human gate is H3 approval before issue creation, preserved by the draft status line saying no GitHub issues were created and a fresh challenge is required before H3."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The challenge treats the repo feature request template as the applicable template for these feature tickets because .github/ISSUE_TEMPLATE/feature_request.md exists and issue-tracker.md requires using available repo issue templates; all three drafts now match its title prefix, sections, and footer fields.",
+      "impact": "low",
+      "validation": "Confirmed directly against the template file and draft headings before H3."
+    },
+    {
+      "text": "The implementation-time manual checks and temporary fixture checks were not executed during this read-only artifact challenge; only artifact traceability and repo source facts were verified.",
+      "impact": "low",
+      "validation": "Run the listed check, build, dev-server, production worker, and browser verification steps during implementation."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full revised ticket drafts, active spec, active plan, round 2 passing plan challenge report, docs/agents/issue-tracker.md, .github/ISSUE_TEMPLATE/feature_request.md, split-tickets skill, producer split-tickets report, round 1 tickets challenge report, and cited app source and content files on main 7913958. Verified that round 1 F1 is fixed for all three drafts while split-tickets fields remain, and rechecked tag order, per-post tags, routes, author constant, About isolation, Header/Footer behavior, dependency order, and all 15 spec requirements against the three tickets.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-rss-draft-filtering.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "The Problem (lines 9-15) is grounded in current repo and live evidence: rss.xml.js:5-15 calls getCollection('blog') and maps every entry with relative /blog/<slug>/ links, no isPublishedBlog filter, no sort, and no pubDate; options-object-pattern.md has no published date; blog/[...slug].astro:11 redirects it to /404 outside DEV; blog/index.astro:13-17 and index.astro:14-19 filter via isPublishedBlog and sort by published descending; BlogList.astro:20-26 displays updated with published fallback. Fresh live checks on 2026-12-20 01:45 UTC confirmed /rss.xml returns HTTP 200 with five items in slug order, The Options Object Pattern first, no pubDate, and https://dierkens.dev/... links, while /blog/options-object-pattern/ returns 302 to https://dierkens.dev/404 and the four published routes return 200. astro.config.mjs:16 sets site to https://dierkens.dev (commit 7913958), and live Home/blog canonical tags and sitemap use that host. Users (feed readers/subscribers) and the dead-link consequence are named."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Goals and success signals (lines 19-23) are observable: published-only feed set under isPublishedBlog, descending published order with deterministic tie-breaker, pubDate from published not updated/created, relative links resolving through context.site with no /404 redirects, preserved channel metadata and dev/production behavior, plus check/build pass. Each signal maps to concrete acceptance checks at lines 46-57."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "fail",
+      "evidence": "Requirements 1-10 (lines 33-42) are singular and testable for filtering, all-environment behavior, ordering, slug tie-break, pubDate mapping, relative links/site resolution, channel metadata preservation, file scope, HTTP/XML response, and check/build. However the requirement set preserves channel metadata and item pubDate/link but never requires emitted items to keep their existing frontmatter title and description, which the current feed emits. See finding F1."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "Acceptance criteria lines 46-57 cover all 10 explicit requirements, including draft absence, exact four-post published set, missing/future dates, expected order, equal-date tie-break, Pulumi published-vs-updated pubDate, relative links and no host literal, deployed link HTTP 200, channel title/description, RSS response, file scope, and check/build commands. They do not assert that each item retains its existing title and description, so an implementation that rewrites the item mapper and drops either field can satisfy every acceptance item while regressing current feed content. See finding F1. The same criteria include edge cases not present in current content (future date, equal published dates) and the spec allows feed-specific tests or fixtures without defining a test runner; non-blocking given code inspection or temporary fixtures can verify them."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals lines 59-69 and Requirement 8/acceptance line 56 bound work to rss.xml.js plus optional feed tests or fixtures and exclude site config, canonical URLs, sitemap, preview art, blog index, Home, BlogList, BlogPost, post routes, content frontmatter, publishing the draft, channel copy, and added feed metadata. Decisions lines 77-79 repeat the same boundaries, matching the active brief candidate-2 scope and the already-shipped host fix in 7913958."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions lines 73-79 state choices and reasons: reuse shared isPublishedBlog with one request-time now, filter in all environments because only the post route has a dev preview exception, sort by published descending with slug ascending tie-break, map pubDate from published rather than updated (noting blog list/post pages keep updated visible), retain relative links and context.site without editing astro.config.mjs, preserve channel metadata, and limit diff. Risks lines 87-92 name concrete failure modes, mitigations, and rollback, including the pre-existing astro check dist OOM recorded in IDEAS.md:16. Rationale wording for the brief's date-source scope is inaccurate; see finding F2."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions line 83 states none. The brief left two non-blocking choices for the spec: published versus updated for item dates (brief lines 61-65) and astro dev feed behavior (brief line 65). Decisions lines 74 and 76 resolve both with stated rationale, so neither remains an unresolved product question; absent subscriber/traffic data is noted in the brief and does not block the local correctness change. F2 is a citation/rationale accuracy issue, not an unresolved question."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "fail",
+      "evidence": "Requirements, criteria, decisions, and non-goals otherwise align with each other and with the active brief/discovery and current main 7913958 (host fix already in place, host-edit dependency removed). Decision line 76 claims 'the brief scope names published dates in RSS', but the active brief explicitly says the date field for RSS items is not settled and the spec should confirm the published-versus-updated choice (brief lines 61-65); only mapping item dates is in brief scope line 54. See finding F2."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec states observable behavior and constraints rather than prescribing a layout or helper structure: it requires reusing shared isPublishedBlog, sorting/ties, pubDate mapping, relative links through context.site, metadata preservation, and file boundaries. Relative path /blog/<slug>/ and site: context.site reflect existing route behavior (rss.xml.js:10,13) needed to preserve configured-host resolution, not incidental over-design; no implementation sketch is smuggled into requirements."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching filename and brief, status: draft pending H2 approval, and date: 2026-12-19. docs/reports has no prior challenge report for spec key 2026-12-19-rss-draft-filtering, so this fresh check is round 1 and writes only the new round report. Active brief status: active and active discovery status: active with candidate 2 selection at lines 168-170 are present. Existing brief/discovery/spec records were not rewritten by this check, and tracked site source/tracker state is unchanged."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Location: Requirements 5-7 (lines 37-39) and acceptance criteria lines 47, 52, 54-55. Trigger: the spec explicitly preserves channel metadata and requires each item's pubDate, link, and GUID, but never requires each emitted item to keep its existing frontmatter title and description. A fresh implementer can rewrite the item mapper to emit only title/link/pubDate or link/pubDate and still satisfy every requirement and acceptance criterion while dropping current <description> or <title> output. Consequence: public feed item content can regress while all listed checks pass, causing review rework or silent loss of item summaries. Fix direction: add a requirement and acceptance criterion that each emitted item retains its frontmatter title and description, and assert the four current item titles and descriptions on /rss.xml (or in a feed fixture check).",
+      "evidence": "Live https://dierkens.dev/rss.xml on 2026-12-20 01:45 UTC emits <title> and <description> for all five current items; apps/dierkens.dev/src/pages/rss.xml.js:11-14 spreads ...post.data, which carries title and description; node_modules/.pnpm/@astrojs+rss@4.0.9/node_modules/@astrojs/rss/dist/index.js:132-139 emits item.title and item.description when present; docs/specs/2026-12-19-rss-draft-filtering.md:37-39,47,52,54-55 specifies channel metadata and item pubDate/link/GUID only.",
+      "location": "docs/specs/2026-12-19-rss-draft-filtering.md Requirements 5-7; Acceptance criteria lines 47, 52, 54-55"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: Decisions line 76. Trigger: the decision rationale says 'the brief scope names published dates in RSS', but the active brief explicitly leaves the item date source unsettled and says the spec should confirm the published-versus-updated choice (brief lines 61-65); only mapping item dates is recorded in brief scope (line 54). Consequence: the decision record misstates decision provenance and overstates brief support for a user-visible date choice. Fix direction: rephrase the rationale to say the spec is confirming the brief's open date-source choice in favor of published based on the blog sort key and pubDate semantics, or cite discovery line 109 without attributing the choice to the brief.",
+      "evidence": "docs/specs/2026-12-19-rss-draft-filtering.md:76 'the brief scope names published dates in RSS'; docs/briefs/2026-12-19-rss-draft-filtering.md:54 'map item dates'; :61-65 says 'The date field for RSS items is not settled by repo documentation... the spec should confirm the choice'; docs/discoveries/2026-12-19-hiring-surface-followups.md:109 lists whether items emit pubDate from published or updated as an unknown.",
+      "location": "docs/specs/2026-12-19-rss-draft-filtering.md Decisions line 76"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Live feed, route, canonical, sitemap, and blog-index checks were re-run on 2026-12-20 01:45 UTC and reflect current main 7913958; the feed is dynamically served and can change after deployment.",
+      "impact": "low",
+      "validation": "Re-fetch https://dierkens.dev/rss.xml and the published/draft blog routes after the implementation deploys."
+    },
+    {
+      "text": "Edge-case acceptance criteria (future-dated exclusion, equal-date slug tie-break) are treated as verifiable by code inspection, temporary fixtures, or focused feed tests if added; the app has no test script (apps/dierkens.dev/package.json:5-11).",
+      "impact": "low",
+      "validation": "During implementation, exercise a future-dated and an equal-date fixture or inspect the shared predicate/comparator and resulting order, then remove any temporary fixture before commit."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full spec, active brief, active discovery, producer write-spec report, all cited source files (rss.xml.js, blog.lib.ts, content config and all five post frontmatters, blog index, Home, BlogList, BlogPost, post route, consts.ts, astro.config.mjs, package.json, tsconfig, IDEAS.md), installed @astrojs/rss 4.0.9 schema/index/util files, git history and commit 7913958 diff, prior brief challenge report, and fresh live HTTP checks of /rss.xml, blog routes, canonical tags, sitemap, and blog index. Remaining uncertainty is limited to post-deploy behavior and unavailable subscription data; it does not affect these findings.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 2
+  }
+}

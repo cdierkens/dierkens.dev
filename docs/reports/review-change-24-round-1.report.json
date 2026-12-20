@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-24-work-links at f81effe10a8eef836b4e35f5e197d2e326f58ec0 (cdierkens/dierkens.dev#24) against origin/main 93319e2",
+  "outcome": "blocked",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "f81effe10a8eef836b4e35f5e197d2e326f58ec0 matches requested commit and branch ticket-24-work-links; git status --porcelain --untracked-files=all is clean."
+    },
+    {
+      "id": "verification-gate",
+      "status": "fail",
+      "evidence": "docs/reports/verify-change-24.report.json has outcome pass, recommendation proceed, and head-match f81effe10a8eef836b4e35f5e197d2e326f58ec0 matching reviewed HEAD, but humanReview.required is true (reason: non-blocking H2 copy review of selected-work link wording). Per the review-change contract, a present verification report with humanReview.required true blocks an otherwise passing gate, so review returns blocked/escalate."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "git diff origin/main...HEAD shows only a 4-line added li inside Selected work on apps/dierkens.dev/src/pages/about.astro:62-65 and apps/dierkens.dev/src/pages/index.astro:97-100, each with same-tab <a href=\"/work/\">Work</a>: staff-level case studies of Rise deposits and withdrawals and PokeDojo card search. All other About and Home copy, headings, and links are unchanged."
+    },
+    {
+      "id": "accessibility-link-safety",
+      "status": "pass",
+      "evidence": "Both added anchors have visible text Work, no target attribute, and point to /work/. /work/ exists unchanged on origin/main at 93319e2. No new external links are added by this diff; the existing PokeDojo live link on work.astro keeps target=_blank with rel=noopener noreferrer. verify-change-24 records CDP keyboard focus and 375px no-overflow checks on all three pages."
+    },
+    {
+      "id": "copy-safety",
+      "status": "pass",
+      "evidence": "Added copy contains no em dash and no private job-search terms or paths; grep over about.astro, index.astro, and work.astro found no em dash, Spanilla, excluded Rise terms, or private terms. work.astro is unchanged relative to origin/main."
+    },
+    {
+      "id": "scope-integration",
+      "status": "pass",
+      "evidence": "git diff --name-only origin/main...HEAD lists only apps/dierkens.dev/src/pages/about.astro and apps/dierkens.dev/src/pages/index.astro (8 insertions). Shared Header, Footer, SocialLinks, layouts, consts, astro.config.mjs, rss.xml.js, blog content/pages, and public have no diff; work.astro has no branch diff."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The verification report's humanReview.required true reflects only the non-blocking H2 copy review noted in the spec, with all checks passing at the reviewed HEAD.",
+      "impact": "low",
+      "validation": "Read docs/reports/verify-change-24.report.json and compared its checks and reasons against HEAD and the scratch diff. Contract still treats humanReview.required true on a passing verification report as a gate failure until that flag is cleared or resolved at the human gate."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the complete branch diff against origin/main, read issue #24, spec, plan Slice 3, brief, ticket, implementation report, and verification report, checked clean tree and HEAD match, and ran source greps. The blocked verdict follows directly from the verification report's humanReview.required flag under the review-change contract.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "verification-gate",
+      "verification report humanReview.required is true (non-blocking H2 copy review of selected-work link wording)"
+    ]
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 6,
+    "review.files_reviewed": 2,
+    "review.insertions": 8,
+    "review.deletions": 0
+  }
+}

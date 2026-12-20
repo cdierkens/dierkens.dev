@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-rss-draft-filtering.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Active discovery docs/discoveries/2026-12-19-hiring-surface-followups.md has status: active and Selection lines 168-170 record H1 parallel selection of all four candidates on 2026-12-19, including candidate 2 at lines 100-110. The brief covers candidate 2 only (published-only filtering, clear order, item dates, relative links ready for candidate 1's host fix), leaves site config, canonical URLs, preview art, and feed host to candidate 1 per discovery lines 88-98 and 138-139, and keeps candidates 3 and 4 out of scope per discovery lines 140-141. It matches the discovery outcome at lines 102-103 without broadening or dropping it."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "All material citations resolve to the cited facts: rss.xml.js:5-15 (getCollection, context.site, map with no isPublishedBlog, sort, or pubDate); blog.lib.ts:9-14 (published required and now > published); content/config.ts:7-10 (published optional, created and updated required); all five post frontmatters (options-object-pattern has no published; published dates match pokedojo 2026-11-10, unix 2026-11-03, success-job 2024-12-03 with same-day updated, pulumi 2024-07-17 with updated 2024-11-10T18:35); blog/[...slug].astro:9-12 (redirect unless DEV or published); blog/index.astro:13-17, index.astro:14-19, and BlogList.astro:10-11,20-26 (shared filter and descending published sort, updated shown when present); @astrojs/rss 4.0.9 dist/schema.js:2-18 and dist/index.js:127,134-149 and dist/util.js:1-11 (pubDate only, toUTCString, createCanonicalURL with site); astro.config.mjs:15-19; package.json:5-11,17,21; IDEAS.md:12,27. The rss.xml.js:2-3,8-9 citation for consts includes line 2 harmlessly while resolving to the import at line 3 and uses at lines 8-9. Live checks on 2026-12-20 UTC (still 2026-12-19 local) confirm /rss.xml returns HTTP 200, five items in draft-first slug order, example.com channel/item/guid links, and no pubDate; /blog/options-object-pattern/ returns 302 to https://dierkens.dev/404 and the four published routes return 200; /blog/ shows Pokedojo Nov 10 2026, Unix Nov 3 2026, success-job Dec 3 2024, Pulumi Nov 10 2024. Git confirms rss.xml.js only in 4ea101c, 216106c touched Home, blog index, BlogList, and blog.lib.ts but not RSS, and a94a8c7 added the DEV exception in blog/[...slug].astro. gh confirms only open issue #2 and no open PRs."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Direct reads confirm current repo state matches every claim: rss.xml.js has no filter, sort, or pubDate mapping; options-object-pattern.md has no published field; published posts and routes match; blog index and Home filter with isPublishedBlog and sort by published descending; BlogList applies the filter again and displays updated with published fallback; astro.config.mjs site is still https://example.com and output is server with cloudflare adapter; package.json has no test script; dist/ contains no rss.xml and live rss.xml carries cf-cache-status: DYNAMIC; IDEAS.md:12 and :27 record the RSS defect and parked draft. No stale current-state doc describes different feed behavior."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "Brief records feed readers and subscribers as callers, the consts.ts channel metadata dependency, all isPublishedBlog callers (blog index, Home, BlogList, post route), @astrojs/rss pubDate-only behavior, installed version 4.0.9, candidate 1's ownership of site config and feed host, the relative-link constraint to avoid hardcoding a host, server output with Cloudflare adapter, absence of an app test script, no analytics or subscription data, and non-blocking unknowns for published versus updated and dev feed behavior. It notes no changes to code, config, existing docs, or tracker state."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "No linked spec or prior accepted decision exists for this candidate. Internal claims are consistent: candidate 2 owns filtering, ordering, date mapping, and relative links while candidate 1 owns host configuration; the unknown published versus updated choice and dev behavior are consistently marked non-blocking for the spec. Candidate 1's parallel brief also assigns rss.xml.js edits to candidate 2 and only the host correction to candidate 1, so the two briefs agree."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or docs/knowledge directory exists in the repo. Terms used (candidate 2, isPublishedBlog, published, updated, pubDate, candidate 1, H1, H5, spec) match the discovery, brief, and lifecycle vocabulary without redefinition or duplicate terms."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. Reusing the existing isPublishedBlog predicate and keeping relative item links that resolve through context.site follows existing repo patterns and changes no accepted decision, architecture rule, or glossary term. The brief does not silently apply any durable change."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft, and date: 2026-12-19, matching the brief filename and discovery selection date. The active discovery remains status: active with Selection at lines 168-170. No existing round report exists for this artifact key, and this round writes only the new round 1 challenge report. No shipped or superseded dated record was rewritten, and no tracked files were modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The live HTTP evidence was re-checked on 2026-12-20 UTC (local 2026-12-19) and still matches the brief's dated 2026-12-19 fetch; the feed and routes are dynamically served and can change after deploys.",
+      "impact": "low",
+      "validation": "Re-fetch https://dierkens.dev/rss.xml and the blog routes after candidate 1 and candidate 2 deploy."
+    },
+    {
+      "text": "The brief treats published versus updated for item pubDate and draft visibility in astro dev as non-blocking unknowns for the spec; this challenge accepts that deferral because the brief documents current state accurately and the discovery lists the same uncertainties.",
+      "impact": "low",
+      "validation": "Resolve both choices in the spec before implementation."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full brief, active discovery, producer document report, all cited repo source files and post frontmatters, installed @astrojs/rss 4.0.9 implementation, git history and show output, IDEAS.md, issue-tracker config, read-only gh queries, and fresh live HTTP checks of /rss.xml, the blog index, and blog routes. Remaining uncertainty is limited to post-deploy behavior, future agent choice, and unavailable subscription data, none of which affect current-state claims.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}

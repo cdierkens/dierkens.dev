@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-work-projects-page.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-19-hiring-surface-followups.md has status: active (line 3), records H1 selection of all four candidates for parallel tracks in Selection (lines 168-170), and defines candidate 4 at lines 124-134. The brief owns candidate 4 only (lines 11, 15-17, 49), matches its outcome (Rise outcomes, PokeDojo architecture, only publicly approved additional work), records medium impact/confidence/effort/risk, and keeps Spanilla excluded; linking the recent posts was already approved in prior brief line 56. No scope drop or broadening found."
+    },
+    {
+      "id": "brief-citations",
+      "status": "fail",
+      "evidence": "Most citations resolve: about.astro:2-9,11-36,38-61,63-77; index.astro:28,30-67,70-95; Header.astro:8-15; HeaderLink.astro:8-10; BlogPost.astro:13-30,44-84; astro.config.mjs:16-19; pokedojo-card-search.md:2-7,14,26-51,55-82,84-125,153-213,215-261 (261 lines); unix-principles-for-ai-agents.md:2-7,10-53; pulumi-interpolate.md:2-8,19-160; success-job.md:5-8,16-58; packages/spanilla/package.json:2-3 (no README, no Spanilla in src/pages); IDEAS.md:7,14,28,29; prior brief 52-57; resume.md:3,7,11-28; discovery 19,39-83,124-134,145-150,152-157,161-162,168-170; gh open issue #2 and no open PRs; live 404/200 and pokedojo 200 checks; npm version 0.1.0-rc.14; commits b8290d0, bed2c24, ff99131. However line 40 marks additional resume lines as explicitly approved for public publication beyond the approved list in prior brief line 52 and brief line 64. See F2."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "fail",
+      "evidence": "Current-state claims check out against sources: no work/projects page in src/pages; live /work/ and /projects/ return 404, / and /about/ return 200, /pokedojo 200; Header renders only /blog and /about; Home and About duplicate the three selected-work links; BaseHead builds canonical from Astro.site and defaults image to /placeholder-link-preview.png; live header matches; open issue #2 only, no open PRs. But the evidence line 45 inventory claim about `find docs` is inaccurate: docs holds two active discoveries and multiple dated briefs for parallel tracks, not only one active discovery and a prior brief. See F4."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "fail",
+      "evidence": "Shared Header/HeaderLink, BlogPost.astro layout sharing, Home/About/Pulumi independence, RSS independence, issue #2 out of scope, and candidate 1 canonical-host inheritance are documented. Missing: a new Work route built like Home/blog index or with BlogPost and no image also inherits BaseHead.astro:17's /placeholder-link-preview.png for og:image and twitter:image, and preview art belongs to candidate 1; brief line 57 notes only the canonical host. See F3."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "fail",
+      "evidence": "Two supported conflicts remain. First, brief lines 55 and 85-87 assume a Work/Projects link will be added to shared Header.astro while stating no new accepted decision and Durable changes (H5): None, contradicting the active prior spec's decision at docs/specs/2026-12-19-staff-backend-platform-interviews.md:82 (header navigation stays Blog and About, no new top-level nav item), repeated in the plan and tickets and kept by the parallel blog brief line 53; the conflict is not named. See F1. Second, lines 40 and 64 disagree on the approved Rise claim set and line 40 exceeds prior brief line 52. See F2."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or domain glossary exists in the repo. Terms such as Work or Projects page, case study, proof, public proof, candidate 4, H1, H5, and hiring surface match the active discovery and lifecycle vocabulary without redefinition or duplicate terms."
+    },
+    {
+      "id": "brief-durable",
+      "status": "fail",
+      "evidence": "Brief lines 85-87 state Durable changes (H5): None and say no accepted decision changes, but adding a Work/Projects link to shared Header.astro changes the accepted header-navigation decision in active spec line 82 (and plan lines 24, 31, 124; tickets 54, 111, 119) without naming the conflict or routing it to H5 or explicit user approval. See F1."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching the filename, status: draft, and date: 2026-12-19. Discovery remains status: active. Git status shows only untracked lifecycle artifacts and no tracked edits, so no shipped or superseded dated record was rewritten. No earlier challenge report exists for docs/briefs/2026-12-19-work-projects-page.md, so this is round 1."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "summary": "Location: docs/briefs/2026-12-19-work-projects-page.md lines 55 and 85-87 (also line 29). Trigger: the brief assumes adding a Work or Projects link to shared Header.astro (\"Adding a Work or Projects link there mutates a file every other track renders; keep the nav edit minimal\") while stating \"no new accepted decision\" and \"Durable changes (H5): None\", but the active prior spec decided \"Keep the header navigation at Blog and About; the hiring path lives in page content, shared contact links, and calls to action instead of a new top-level nav item\". Consequence: accepting the brief would silently override an accepted decision in an active spec, the H5 None claim would be false, and implementation would change global navigation without the H5 or user decision the lifecycle requires; the parallel blog track also keeps header nav at Blog and About. Fix direction: name the conflict with spec line 82 (and plan/tickets), decide explicitly whether candidate 4's \"navigation\" mention supersedes that decision or is track-scoped, and route the nav change to H5/user approval or keep Header unchanged and link the Work page from page content or footer.",
+      "evidence": "docs/specs/2026-12-19-staff-backend-platform-interviews.md:82; docs/plans/2026-12-19-staff-backend-platform-interviews.md:24,31 (new top-level header nav item rejected),124 (guardrail: do not touch header navigation); docs/tickets/2026-12-19-staff-backend-platform-interviews.md:54,111,119; docs/briefs/2026-12-19-blog-hiring-paths.md:53 (header navigation stays Blog and About); discovery line 130 mentions navigation in candidate 4 effort but never overrides the accepted spec decision; apps/dierkens.dev/src/components/Header.astro:10-13 is mounted on every page.",
+      "location": "docs/briefs/2026-12-19-work-projects-page.md lines 55, 85-87"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: docs/briefs/2026-12-19-work-projects-page.md line 40 (Verified evidence) versus line 64 (Constraints and accepted decisions). Trigger: line 40 says resume.md lines 13-28 hold Rise metrics and architecture claims explicitly approved for public site publication and lists Node/Fastify/Cloud Run/GCP/MySQL/Inngest, 15 currencies and 10 networks, agent skills, and evals; line 64 defines allowed public Rise facts as About/Home facts plus a narrower enumerated list that matches prior brief line 52 and omits those items. Consequence: an implementer could publish Rise architecture or metrics outside the stated approved claim set, which is candidate 4's stated medium risk (exposing confidential Rise architecture or metrics), or copy review could stall over which list governs. Fix direction: reconcile line 40 and line 64 to one verified approved claim list; either record explicit approval for the additional resume items and include them in the constraints/H5 routing, or narrow line 40 to the prior brief's enumerated claims plus About/Home facts.",
+      "evidence": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md:52 enumerates approved claims: 5M+ requests a month, $2B+ completed withdrawals across 146 bank-account countries, errors 0.94% to under 0.01%, v2 requirements service at $120M+ a month, 350k+ active withdrawal accounts, three payout rails with two state-regulated, direct deposits, internal MCP server details, and 204 agent co-authored merged PRs. Brief line 64 repeats that identical narrower set. Brief line 40 adds Node/Fastify/Cloud Run/GCP/MySQL/Inngest (resume.md:15), 15 currencies and 10 networks (resume.md:23), agent skills (resume.md:24), and evals (resume.md:25) as explicitly approved; no approval transcript exists in the repo.",
+      "location": "docs/briefs/2026-12-19-work-projects-page.md lines 40, 64"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-19-work-projects-page.md line 57 (Parallelization constraints, Canonical metadata and previews). Trigger: the brief records that a new Work route inherits the example.com canonical from astro.config.mjs:16 until candidate 1 ships but omits that a route built like Home/blog index, or with BlogPost and no hero, also inherits BaseHead.astro:17's default /placeholder-link-preview.png for og:image and twitter:image. Consequence: the intended shareable Work page could ship with starter preview art or the Work track could add image/metadata edits in BaseHead or public assets that candidate 1 owns, causing rework or overlap. Fix direction: state in the candidate 1 coordination constraint that the Work route also inherits the placeholder preview and must not edit BaseHead/preview assets, and note whether it waits for candidate 1's site-wide art or records a Work-specific image decision for the spec.",
+      "evidence": "apps/dierkens.dev/src/components/BaseHead.astro:14-18 defaults image to /placeholder-link-preview.png; apps/dierkens.dev/src/pages/index.astro:25 and apps/dierkens.dev/src/pages/blog/index.astro:23 pass no image; apps/dierkens.dev/src/layouts/BlogPost.astro:36-40 passes hero as image; docs/briefs/2026-12-19-canonical-domain-link-previews.md:48,57 owns preview art and keeps Work page out of candidate 1 scope.",
+      "location": "docs/briefs/2026-12-19-work-projects-page.md line 57"
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-19-work-projects-page.md line 45 (Verified evidence). Trigger: the brief says `find docs -type f | sort` shows only the active dated discovery, prior brief, spec, plan, tickets, and reports, but docs holds two active discoveries and dated briefs for all parallel tracks. Consequence: minor traceability defect in the current-state evidence inventory; the governing conclusion that there are no current-state architecture, glossary, or ADR docs is still true. Fix direction: describe the actual dated lifecycle record types (discoveries, briefs, spec, plan, tickets, reports) or drop the singular \"only\" phrasing while keeping the no-current-state-docs conclusion.",
+      "evidence": "find docs -type f lists docs/discoveries/2026-12-19-hiring-surface-followups.md and docs/discoveries/2026-12-19-staff-backend-platform-interviews.md (both status: active), plus five briefs under docs/briefs/ including parallel-track briefs, one spec, one plan, one tickets file, and reports; no architecture, glossary, or ADR docs exist.",
+      "location": "docs/briefs/2026-12-19-work-projects-page.md line 45"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The active prior spec decision at docs/specs/2026-12-19-staff-backend-platform-interviews.md:82 is binding across lifecycle tracks unless explicitly superseded; the parallel blog-hiring-paths brief also treats it as binding.",
+      "impact": "high",
+      "validation": "Confirm with the user or H5 gate whether candidate 4's work supersedes the header-nav decision and whether adding a Work nav item requires explicit approval."
+    },
+    {
+      "text": "The prior brief line 52 enumerated approved Rise claim list is the authoritative public approval scope because no user approval transcript exists in the repo.",
+      "impact": "medium",
+      "validation": "Confirm whether resume.md lines 15 and 23-25 (tech stack, 15 currencies and 10 networks, agent skills, evals) were also explicitly approved for public site copy."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full brief, active discovery, parallel briefs, prior brief, active spec, plan, and tickets, IDEAS.md, all cited repo sources, resume.md, and live/gh/npm/git checks on 2026-12-19. Skill version is the SHA-256 of challenge-artifact/SKILL.md. Remaining uncertainty is only about the off-repo user approval scope and whether the header-nav decision is intended to bind the Work track, both recorded as assumptions.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "high-severity-finding"
+    ]
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 5,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 4
+  }
+}

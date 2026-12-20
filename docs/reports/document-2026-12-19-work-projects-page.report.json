@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "740b20e6c6478711eb40e1f400000e6132666bc3552bc26e416c03838b0d3f00",
+  "subject": "docs/briefs/2026-12-19-work-projects-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-19-hiring-surface-followups.md has status: active (line 3), defines candidate 4 at lines 124-134, and records under Selection at lines 168-170 that H1 selected all four candidates on 2026-12-19 for parallel tracks, including the Work or Projects page. This brief owns candidate 4 only."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Every material claim cites repo paths and line numbers, command output, live HTTP checks, the active discovery, the prior active brief, the active spec, plan, tickets, parallel blog brief, or approved sibling job-search resume lines. Current state refreshed for main commit 7913958. Verified directly: current src/pages listing, current about.astro, index.astro, Header.astro, HeaderLink.astro, BlogPost.astro, BaseHead.astro, consts.ts, astro.config.mjs, blog frontmatter and PokeDojo post sections, Spanilla package metadata, IDEAS.md, open issue/PR scan via gh, live /work and /projects 404 responses, live About and Home HTML, PokeDojo 200, and npm Spanilla version. Approved Rise claims are narrowed to the conservative prior-brief list, with extra resume items recorded as not approved."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No current-state architecture, glossary, or ADR docs exist beyond dated lifecycle records (two active discoveries, parallel-track briefs, one spec, plan, tickets, reports). The brief records Current-state doc updates as None and rewrote no dated records. IDEAS.md was left untouched."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "Brief revised at docs/briefs/2026-12-19-work-projects-page.md with status draft. Resolved challenge round 1 and round 2 findings, and refreshed current state and line references for main commit 7913958: header navigation stays Blog and About per active spec line 82 with Work page linked from About and Home Selected work sections; Rise claims narrowed to the conservative approved list; correct https://dierkens.dev canonical host and shared Person metadata inherited, with placeholder preview inheritance still documented for candidate 1; docs inventory corrected. Pulumi copy stays independent. Ready for a fresh challenge-artifact brief run."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "Accepted header navigation stays Blog and About per docs/specs/2026-12-19-staff-backend-platform-interviews.md:82, so no decision is overridden. No new accepted decision, architecture rule, or glossary term changes. Durable changes (H5) is None and no H5 approval is required."
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-1",
+      "severity": "low",
+      "summary": "A new Work route inherits the correct https://dierkens.dev canonical host and shared Person metadata on main 7913958, but still inherits /placeholder-link-preview.png for og:image and twitter:image until candidate 1 ships site-wide preview art; discoverability relies on links added to the About and Home Selected work sections because the accepted header navigation stays Blog and About.",
+      "evidence": "apps/dierkens.dev/astro.config.mjs:16 sets site to https://dierkens.dev, which BaseHead.astro:13 uses for canonicals. apps/dierkens.dev/src/components/BaseHead.astro:15-19,74,81 defaults image to /placeholder-link-preview.png. docs/specs/2026-12-19-staff-backend-platform-interviews.md:82 keeps header navigation at Blog and About. The brief keeps Header.astro unchanged and scopes Work page links to apps/dierkens.dev/src/pages/about.astro:39-62 and index.astro:73-98.",
+      "location": "apps/dierkens.dev/src/components/BaseHead.astro; docs/briefs/2026-12-19-work-projects-page.md"
+    },
+    {
+      "id": "finding-2",
+      "severity": "low",
+      "summary": "Spanilla is publicly published on npm at 0.1.0-rc.14 but remains unapproved as public site proof and must stay unlinked.",
+      "evidence": "packages/spanilla/package.json:2-3 sets version 0.1.0-rc.14, npm registry latest is 0.1.0-rc.14, and no site page links Spanilla. docs/briefs/2026-12-19-staff-backend-platform-interviews.md:56 and docs/discoveries/2026-12-19-hiring-surface-followups.md:131 require approved public proof before linking.",
+      "location": "docs/briefs/2026-12-19-work-projects-page.md; packages/spanilla/package.json"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "dierkens.dev is a candidate-facing portfolio and hiring surface for staff or senior full-stack/backend/platform roles, and a dedicated Work or Projects page should turn scattered proof into one shareable artifact.",
+      "impact": "high",
+      "validation": "Confirm with the user where referrals and applications land, and add analytics or collect recruiter feedback after launch."
+    },
+    {
+      "text": "Public Rise case-study copy uses only facts already on About and Home plus the master resume claims explicitly approved for public site publication on 2026-12-19, limited to the conservative prior-brief list; extra resume items such as Node/Fastify/Cloud Run/GCP/MySQL/Inngest, 15 currencies and 10 networks, agent skills, and evals are not approved unless separately approved.",
+      "impact": "high",
+      "validation": "Review case-study copy against the prior brief approved claim list and master resume before publishing."
+    },
+    {
+      "text": "PokeDojo is approved as proof while still being polished, and Spanilla stays unlinked until a human approves public proof.",
+      "impact": "medium",
+      "validation": "Confirm Spanilla public proof status separately; omit it from the Work page until approved."
+    },
+    {
+      "text": "Accepted header navigation stays Blog and About per the active spec; the Work page is linked from About and Home Selected work content, and the rest of their copy plus the Pulumi post stay independent.",
+      "impact": "medium",
+      "validation": "Confirm in spec the route name, page-content link label, and preview image decision without changing header navigation."
+    },
+    {
+      "text": "The Work page's preview image may rely on candidate 1's site-wide art or need its own image decision in the spec; this track must not edit BaseHead.astro or public preview assets.",
+      "impact": "low",
+      "validation": "Record the preview image choice in the spec and coordinate with candidate 1."
+    }
+  ],
+  "openQuestions": [
+    "Which route and page-content link label should be used, /work/ or /projects/, Work or Projects?",
+    "Has Spanilla public proof been approved? Until then the Work page covers Rise and PokeDojo and links no Spanilla material.",
+    "Which specific approved Rise claims and architecture details belong in each case study, and should existing recent posts be linked as supporting proof?",
+    "Does the Work page rely on candidate 1's site-wide preview art or need its own image decision in the spec?"
+  ],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Current-state claims come from direct source reads, live HTTP checks on 2026-12-19, a read-only gh issue and PR scan, the active discovery, the active spec, plan, tickets, and parallel blog brief. Public proof constraints and the conservative approved Rise claim set come from the active prior brief and sibling job-search resume. Remaining uncertainty is about conversion impact, exact case-study wording, route naming, preview art choice, and future Spanilla approval, not about the current state or constraints.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 27
+  }
+}

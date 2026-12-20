@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-plan",
+  "skillVersion": "814f9b8025ecc045e7eb195a1cce0bc8ab393c34fc9859c5ba521c6681846e5e",
+  "subject": "docs/plans/2026-12-19-blog-hiring-paths.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-prerequisites",
+      "status": "pass",
+      "evidence": "Re-read the updated active docs/specs/2026-12-19-blog-hiring-paths.md and active brief. Requirement 13, its acceptance criterion, and the Decisions bullet now clarify that new links are keyboard focusable with discernible accessible names, while static tag labels are readable text labels that are not focus stops and do not get tabindex. The plan and report cite and match that approved wording. No existing plan targets this spec; docs/plans/2026-12-19-staff-backend-platform-interviews.md covers the prior About/Home track and was not edited."
+    },
+    {
+      "id": "repo-research",
+      "status": "pass",
+      "evidence": "Direct reads on main 7913958 confirmed blog/index.astro:13-17 filter and sort, :29 generic sentence, :32 BlogList; BlogList.astro:10-11 defensive isPublishedBlog filter and :14-37 single-anchor entries without tags; content/config.ts:12 tags default []; all four published posts and their 15 tags across 13 unique values with ai and TypeScript repeated; options-object-pattern.md lacks published; blog/[...slug].astro:10-13 draft redirect and :17-21 page.data spread; BlogPost.astro:13-30 props and :46-79 article without byline, tags, or hiring block; About :2-10 calls BlogPost with showPostMeta={false}; consts.ts:5 SITE_AUTHOR and :6-7 positioning; Header.astro:9-14 nav; Home index.astro:108 mounts BlogList; package.json has check and build with no test script; astro.config.mjs server and Cloudflare adapter; IDEAS.md:16 records astro check OOM with generated dist; wrangler binary is available in the installed pnpm store for production-like preview checks."
+    },
+    {
+      "id": "plan-structure",
+      "status": "pass",
+      "evidence": "Plan at docs/plans/2026-12-19-blog-hiring-paths.md has status draft, all required template sections, Source, Approach and decisions, Rejected alternatives, Repo facts, Slices, Risks and stop points, and Out of scope. Three vertical slices each deliver observable outcome with Value, Scope, Touches, Acceptance criteria, Verification, Docs updates None, Depends on, and Rollback or stop. Slices cover blog index intro and ordered topic overview, shared BlogList tags on index and Home, and post byline, tags, and hiring handoff with About isolation plus final cross-surface checks."
+    },
+    {
+      "id": "plan-artifact",
+      "status": "pass",
+      "evidence": "Plan includes exact verification commands and outcomes for clean check/build with dist absent, one-off Node helper assertion covering missing, future, empty, and duplicate tags, rendered dev checks for index, Home, four published posts, About, and draft absence, production-like wrangler draft 302 to /404 check, internal link resolution, copy and scope scans, and mobile, focus, and accessibility checks. Round 1 findings F1 and F2 are addressed: Approach, Slice 1/2/3 verification and acceptance, and Risks match the clarified spec Requirement 13 and acceptance criterion for keyboard-focusable links with discernible names and non-focusable readable static tag labels without tabindex, and the stale focusable-labels escalation is removed. Empty/missing tag rendering is exercised with a temporary published fixture (no tags, then explicit tags: []) for both BlogList and post pages using a data-blog-tags container count, with fixture removal asserted via test ! -e and git status. Exact allowed and excluded file sets are cited, SITE_AUTHOR import is required, no tag routes are added, header navigation and Home/About source stay unchanged, and the track remains independent of the Work page. Only the plan and this report were written; no code, specs, briefs, discovery, existing plans, tickets, or tracker state changed."
+    },
+    {
+      "id": "plan-challenge-activation",
+      "status": "pass",
+      "evidence": "Fresh plan challenge docs/reports/challenge-artifact-plan-2026-12-19-blog-hiring-paths-round-2.report.json passed; challenge path recorded under Source and plan status set active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "astro-check-dist-oom",
+      "severity": "low",
+      "summary": "Pre-existing astro check scans generated dist JS and runs out of memory when apps/dierkens.dev/dist exists because tsconfig allows JS and does not exclude dist.",
+      "evidence": "IDEAS.md:16 and docs/reports/implement-ticket-7.report.json record check OOM with dist present and success after moving ignored dist aside; the plan requires removing dist before check and leaves tsconfig unchanged.",
+      "location": "apps/dierkens.dev/tsconfig.json, IDEAS.md:16"
+    },
+    {
+      "id": "brief-tag-count-correction",
+      "severity": "low",
+      "summary": "The active brief line 28 says only ai appears on more than one post, while TypeScript also appears twice; the spec corrects the count and the plan uses the corrected 13-label overview.",
+      "evidence": "pokedojo-card-search.md:7 and pulumi-interpolate.md:8-13 both include TypeScript; pokedojo-card-search.md:7 and unix-principles-for-ai-agents.md:7 both include ai. The brief was left untouched as required.",
+      "location": "docs/briefs/2026-12-19-blog-hiring-paths.md:28"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The plan proposes exact intro copy and post hiring block copy within the approved positioning and spec copy constraints; copy review may adjust wording only within those constraints.",
+      "impact": "low",
+      "validation": "Run the plan's em dash, Spanilla, Work route, private detail, and metric scans and manual added-line review before merge."
+    },
+    {
+      "text": "Per clarified spec Requirement 13 and its acceptance criterion, new links are keyboard focusable with discernible accessible names, while static tag labels are readable text in the accessibility tree, are not Tab focus stops, and do not receive tabindex.",
+      "impact": "low",
+      "validation": "Use browser Tab and accessibility-tree checks on index, Home, posts, and About to confirm links focus correctly and tag labels are readable static text with no tabindex."
+    },
+    {
+      "text": "Shared BlogList tags intentionally appear on Home Recent Blog Posts without editing Home source, as the spec accepts.",
+      "impact": "low",
+      "validation": "Check Home layout and tag readability at about 375px and desktop; stop if fixing Home requires a Home edit or scope change."
+    },
+    {
+      "text": "No committed app test file is added because the app has no test script and package.json edits are outside the allowed changed-file set; helper behavior is verified with a one-off Node assertion plus rendered checks.",
+      "impact": "low",
+      "validation": "Run the exact helper Node command and rendered page checks in the plan; optional related test files remain allowed only if they do not add out-of-scope config."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the updated active spec and brief, the round 1 plan challenge report, prior plan and reports, IDEAS.md, package.json, tsconfig, astro.config.mjs, all cited blog pages, components, layout, helpers, content posts, and current main at 7913958. Both round 1 findings were verified resolved in the revised plan against the approved Requirement 13 clarification and the temporary published empty-tags fixture checks. Remaining uncertainty is human judgment on final approved copy wording and manual mobile, focus, and accessibility checks during implementation.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "plan.slices": 3,
+    "plan.requirements_covered": 15,
+    "plan.acceptance_criteria_covered": 15,
+    "plan.findings": 2,
+    "plan.files_written": 2,
+    "plan.challenge_round_1_findings_addressed": 2
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "740b20e6c6478711eb40e1f400000e6132666bc3552bc26e416c03838b0d3f00",
+  "subject": "docs/briefs/2026-12-19-canonical-domain-link-previews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-19-hiring-surface-followups.md has status: active (line 3). Selection (lines 168-170) records H1 selecting all four candidates on 2026-12-19 for parallel tracks, including candidate 1, Fix canonical domain and link previews (lines 88-98). This brief covers candidate 1 only."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "All material claims cite current repo paths and lines, git history (e98c843), built sitemap files, or live checks on 2026-12-19. Verified astro.config.mjs:15-19 site: example.com; BaseHead.astro:12,14-18,28,36-47 canonical/default-image/og behavior; index.astro:25, blog/index.astro:23, about.astro:5-10, BlogPost.astro:36-40,48-50; pulumi-interpolate.md:5 and other post frontmatter; rss.xml.js:5-15; live canonical, og:image, twitter:image, hero, RSS, sitemap-index and sitemap-0 responses; DNS for apex and www; 960x480 asset dimensions; read-only gh scan showing only issue #2 and no open PRs."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No ADRs, glossary entries, or current-state architecture docs exist. No existing docs were edited because this run may write only the brief and report. IDEAS.md stale items at lines 6, 10, 14, and 24 are recorded as proposed later cleanup not applied and outside candidate 1 scope."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-19-canonical-domain-link-previews.md is written with status: draft and all template sections: Selected discovery, Problem and current state, Verified evidence, Callers/dependencies/prior art, Constraints and accepted decisions, Unknowns and unverified claims, Current-state doc updates, Durable changes (H5), and Open questions. Preview-art direction and dimensions and the confirmed live apex host are recorded explicitly as non-blocking unknowns or constraints."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. Fixing site to the confirmed live apex and replacing placeholder preview art corrects starter configuration and assets; no accepted decision, architecture rule, or glossary term changes."
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "low",
+      "summary": "The active discovery cites BaseHead.astro:8 for the canonical URL, but the current file builds canonicalURL at line 12 and emits the canonical link at line 28.",
+      "evidence": "apps/dierkens.dev/src/components/BaseHead.astro:12,28 versus docs/discoveries/2026-12-19-hiring-surface-followups.md:23. The brief corrects the line references without changing the claim.",
+      "location": "docs/briefs/2026-12-19-canonical-domain-link-previews.md"
+    },
+    {
+      "id": "f2",
+      "severity": "low",
+      "summary": "IDEAS.md still carries stale items for already shipped About/Home and SocialLinks work and says docs/agents/issue-tracker.md is missing.",
+      "evidence": "IDEAS.md:6,10,14,24 versus shipped commits b8290d0, bed2c24, ff99131 and existing docs/agents/issue-tracker.md. Not edited because this run may only write the brief and report; recorded under Current-state doc updates and outside candidate 1 scope.",
+      "location": "IDEAS.md"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The canonical host should be https://dierkens.dev. Live checks confirm the apex resolves and serves the site over Cloudflare while www.dierkens.dev does not resolve.",
+      "impact": "high",
+      "validation": "Confirm Cloudflare custom-domain and redirect settings before deploying; those settings are outside the repository."
+    },
+    {
+      "text": "Preview-art direction is not specified and is non-blocking. One branded site-wide preview image using approved name and role wording is assumed sufficient for Home, blog index, About, and posts without a hero, with a dedicated real hero and preview image for the Pulumi post; per-post preview images for all posts are optional.",
+      "impact": "medium",
+      "validation": "Choose and review the art, copy, and dimensions in the spec or implementation, then inspect fresh link previews and the Pulumi hero after deployment."
+    },
+    {
+      "text": "Generated preview art should align with the approved role wording in consts.ts and Home, and public copy avoids em dashes per the active discovery.",
+      "impact": "low",
+      "validation": "Review preview-art copy against consts.ts:4-6 and index.astro:32-37 before deployment."
+    },
+    {
+      "text": "The repository has no analytics or traffic data, so candidate impact is inferred from public page evidence and comparable sites rather than measured.",
+      "impact": "low",
+      "validation": "Add analytics or UTM tracking in separately parked work if inbound source data is needed."
+    },
+    {
+      "text": "RSS draft filtering and item dates belong to candidate 2; candidate 1 fixes only the example.com host in feed links and guids.",
+      "impact": "low",
+      "validation": "Coordinate edits to src/pages/rss.xml.js when planning and merging the two candidates."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Current-state claims come from direct source reads with current line numbers, git history, built sitemap artifacts, and live HTTP/DNS checks on 2026-12-19. Remaining unknowns are non-blocking: preview-art direction and dimensions, Cloudflare dashboard and deployment pipeline settings outside the repo, and preview cache refresh after deploy.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 17
+  }
+}

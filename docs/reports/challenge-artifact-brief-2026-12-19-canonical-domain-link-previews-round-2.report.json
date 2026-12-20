@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-canonical-domain-link-previews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Active discovery docs/discoveries/2026-12-19-hiring-surface-followups.md has status: active at line 3, selection at lines 168-170 records H1 selecting all four candidates for parallel tracks, candidate 1 is lines 88-98 and ranked first at lines 136-138. The brief owns candidate 1 only, keeps RSS draft filtering in candidate 2, blog/tag/hiring paths in candidate 3, and Work page in candidate 4, and preserves the discovery constraints on public copy (no em dashes, approved role wording, apex host validation via Cloudflare). No scope dropped, contradicted, or broadened."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "Independently checked every material citation against current files and live sources. astro.config.mjs:15-19 (site example.com, mdx/sitemap/tailwind, server, cloudflare); BaseHead.astro:12,14-18,28,36-47 (canonicalURL from Astro.site, default placeholder image, canonical link, og/twitter tags with og:type website and live-host URLs); index.astro:25, blog/index.astro:23, about.astro:5-10 (no image/hero passed); BlogPost.astro:36-40,48-50 (hero passed as image and rendered in 1020x510 box); pulumi-interpolate.md:5 hero and the other four posts lacking hero; rss.xml.js:5-15 (context.site, no draft filter); dist/sitemap-index.xml and sitemap-0.xml (example.com, three URLs, dist gitignored via apps/dierkens.dev/.gitignore:2); local assets 960x480 via sips/file; live pages, RSS, sitemap, DNS, and Cloudflare headers all match the brief. Round-1 findings F1 and F2 are fixed: lines 39 and 50 now state e98c843 changed the default share image and wired hero while OG/Twitter tags existed since 4ea101c, confirmed by git show e98c843 and git blame at BaseHead.astro:35-47; line 40 now cites docs/agents/issue-tracker.md:42,48,54-55 for gh operations and says the scan used read-only gh issue list and gh pr list commands, confirmed against issue-tracker.md and current gh output (only open issue #2, no open PRs). Later commits 304226b, b8290d0, bed2c24, ff99131 and main at ff99131 are confirmed. Minor non-material note: the proposed-cleanup parenthetical cites IDEAS.md line 24 while the unchecked hiring-path item sits on line 23 and line 24 is blank; the underlying statement is true and the item was not edited."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Fresh live checks on 2026-12-20 confirmed https://dierkens.dev/, /about/, /blog/, and /blog/pulumi-interpolate/ return canonical https://example.com/... and og:url on https://dierkens.dev/...; Home, About, and blog index emit placeholder-link-preview.png for og:image and twitter:image; Pulumi emits blog-placeholder-3.jpg for both preview tags and the visible img src. Live sitemap-index.xml points at example.com/sitemap-0.xml and sitemap-0.xml lists /, /about/, /blog/ on example.com. Live rss.xml has channel link https://example.com/ and five item links/guids on example.com with The Options Object Pattern first, matching the unpublished options-object-pattern.md frontmatter (lines 1-7 lack published). dig shows Cloudflare A records for apex and no www A record; curl -I apex returns HTTP 200. Git history confirms the corrected e98c843/4ea101c attribution and later commits leaving site, preview default, and Pulumi hero unchanged."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "Callers and dependencies verified: BaseHead is imported only by index.astro:3, blog/index.astro:3, and BlogPost.astro:2; BlogPost serves about.astro:5 and blog/[...slug].astro. astro.config.mjs site feeds canonical, @astrojs/sitemap, and rss.xml.js context.site; rss.xml.js is shared with candidate 2 and coordination is noted. .github contains only ISSUE_TEMPLATE, no deployment workflow exists, and dist is gitignored generated output. Preview art consumers (BaseHead and visible BlogPost hero) are recorded. Constraints cover Astro 4 server output with Cloudflare adapter, apex-only live host with Cloudflare dashboard validation, approved role wording in consts.ts:4-6 and index.astro:32-37, no-analytics limitation, cache/deploy unknowns, optional og:type=article and unused-asset cleanup, and scope boundaries. No missing material dependency or constraint found."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "No linked spec or accepted decision exists for this candidate. Internal scope, candidate boundaries, constraints, unknowns, and H5 statement are consistent with the active discovery selection. The revised e98c843 and issue-tracker claims agree with git history and docs/agents/issue-tracker.md."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary or ADR files exist in the repo. Terms used (canonical host, preview art, hero, candidate 1, H1, H5, selected discovery) match the discovery and report vocabulary without duplicating or redefining an existing term."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Brief states Durable changes (H5): None. Correcting the starter Astro site URL to the live apex and replacing starter placeholder art fixes starter configuration and assets; no accepted decision, architecture rule, or glossary term exists or changes. The apex host is kept as a deployment constraint with Cloudflare validation noted."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Brief frontmatter has title, status: draft, and date: 2026-12-19 matching its filename and active discovery. No shipped or superseded dated record was rewritten; the active discovery remains active and prior reports/commits are unchanged."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The four external comparable-site observations in the brief match the active discovery audit (lines 39-83); external sites were not re-fetched during this challenge.",
+      "impact": "low",
+      "validation": "Re-fetch the four comparable sites if their current metadata affects later scope or ranking decisions."
+    },
+    {
+      "text": "Cloudflare custom-domain, redirect, and deployment build settings remain outside the repository and are not directly verified; live DNS and HTTP confirm current apex-only serving behavior.",
+      "impact": "low",
+      "validation": "Inspect Cloudflare dashboard settings before deployment, as the brief records."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the brief, active discovery, producer report, round-1 report, cited repo files, git history, built dist sitemap, local assets, and fresh live HTTP/DNS checks on 2026-12-20. External comparable sites were not re-fetched and Cloudflare dashboard settings are unavailable.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}

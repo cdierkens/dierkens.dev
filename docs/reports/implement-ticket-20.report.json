@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "da7d35e5bbcb056bcfe033a1fe981f2b2e9843bc7f2c3f07f7f81294cb6a91f6",
+  "subject": "cdierkens/dierkens.dev#20 Feature Request: Show frontmatter tags on published blog list entries",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "ticket-prerequisites",
+      "status": "pass",
+      "evidence": "Read issue #20 with gh issue view 20, spec docs/specs/2026-12-19-blog-hiring-paths.md including clarified accessibility wording, plan slice 2, and ticket section 2. Worked in prepared worktree /Users/chris/.local/share/opencode/worktree/24902c/ticket-20-blog-tags on branch ticket-20-blog-tags with a clean tree before edits. No repo AGENTS.md was present in the worktree; used package scripts and ticket commands."
+    },
+    {
+      "id": "clean-check-and-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist before check, then ran pnpm --filter @dierkens.dev/dierkens.dev check followed by pnpm --filter @dierkens.dev/dierkens.dev build. astro check reported 0 errors, 0 warnings, 0 hints across 25 files; astro build completed successfully. Re-ran after fixture cleanup with the same passing result."
+    },
+    {
+      "id": "rendered-tags",
+      "status": "pass",
+      "evidence": "Dev server on isolated port 4540 served /blog/ and / from the ticket worktree. Both pages rendered four [data-blog-tags] groups with exact frontmatter labels in order: Searching Pokémon cards by what they do -> ai, search, embeddings, pokemon, TypeScript; Unix principles for AI agents -> ai, agents, unix; Who decides your build is green? -> CI/CD, quick-tip; Pulumi in Python: Translating Interpolation -> pulumi, iac, python, TypeScript, JavaScript. No post had missing or extra labels; The Options Object Pattern and options-object-pattern were absent from both pages."
+    },
+    {
+      "id": "markup-semantics",
+      "status": "pass",
+      "evidence": "Rendered DOM on /blog/ and / shows each tag label as a span inside a p[data-blog-tags] placed after the post-title </a> within the list item. Post-title anchors contain no tag labels; no tag label is inside an anchor; tag subtrees contain no a, button, or tabindex elements; no href matches tag, topic, or tags patterns; no tag/topic route was added and apps/dierkens.dev/src/pages/blog contains only [...slug].astro and index.astro."
+    },
+    {
+      "id": "accessibility-and-keyboard",
+      "status": "pass",
+      "evidence": "Chrome CDP accessibility tree on /blog/ and / at mobile and desktop showed tag labels as StaticText nodes and post-title links with unchanged names equal to title, date, and reading time only (for example 'Searching Pokémon cards by what they do Nov 9, 2026 12 min read'). Tab traversal reached all four post-title links with visible focus outline (auto, 1px); tag labels were never Tab stops, had no tabindex attribute, and were never inside links or buttons."
+    },
+    {
+      "id": "mobile-and-desktop-layout",
+      "status": "pass",
+      "evidence": "Chrome CDP emulation at 375x812 and 1280x900 on /blog/ and / reported innerWidth, documentElement.scrollWidth, and body.scrollWidth equal with zero overflow elements. Screenshots of the blog list and Home Recent Blog Posts confirmed labels wrap readably beside dates and reading times with no Home layout break."
+    },
+    {
+      "id": "empty-and-missing-tags-fixtures",
+      "status": "pass",
+      "evidence": "Added temporary published post apps/dierkens.dev/src/content/blog/zz-empty-tags-check.md with no tags: /blog/ and / showed the entry title, date, and reading time (Empty tags check Nov 30, 2026 1 min read) while [data-blog-tags] count stayed 4 with no empty group or stray separator. Repeated with explicit tags: [] with the same result. Removed the fixture, confirmed the path was absent and git status --short apps/dierkens.dev/src/content/blog was empty; refetched /blog/ and / and confirmed four tag groups and no fixture title. Draft stayed absent throughout."
+    },
+    {
+      "id": "scope-and-source-unchanged",
+      "status": "pass",
+      "evidence": "git diff 7913958 --name-only lists only apps/dierkens.dev/src/components/BlogList.astro. Protected source diff for index.astro, about.astro, Header.astro, Footer.astro, SocialLinks.astro, rss.xml.js, consts.ts, BaseHead.astro, and astro.config.mjs is empty. Added-line copy scan returned copy ok with no em dashes, Spanilla, /work, /projects, or redefined SITE_AUTHOR. No tag, topic, or tags navigation item or route was added."
+    },
+    {
+      "id": "commit-and-handoff",
+      "status": "pass",
+      "evidence": "Committed only apps/dierkens.dev/src/components/BlogList.astro as 5b5c35d (Show frontmatter tags on blog list entries). Did not commit docs or the report, push, open a PR, close the issue, change labels, or edit main worktree source."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No repository AGENTS.md exists in the worktree, so repository guidance came from the ticket, spec, plan, issue-tracker doc, and package scripts.",
+      "impact": "low",
+      "validation": "Verified package scripts and ran the ticket commands directly; no policy conflict observed."
+    },
+    {
+      "text": "Port 4321 was already occupied by other running dev servers on the machine, so verification used an isolated dev server on port 4540 and checked that rendered source-file attributes pointed at the ticket worktree.",
+      "impact": "low",
+      "validation": "Confirmed dev response source paths referenced /Users/chris/.local/share/opencode/worktree/24902c/ticket-20-blog-tags, then stopped the isolated server after verification."
+    },
+    {
+      "text": "Tag labels are separated visually by aria-hidden middle-dot spans inside the single data-blog-tags container, matching the plan's instruction to keep any separator inside the container and omit both group and separator when tags are empty.",
+      "impact": "low",
+      "validation": "Fixture checks confirmed no container or separator for missing and explicit empty tags; accessibility check confirmed only tag labels appear as static text."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All eight acceptance criteria were verified directly against clean check/build output, rendered /blog/ and / markup, rendered DOM and accessibility tree at mobile and desktop widths, keyboard Tab traversal, missing and empty tags fixtures with cleanup, and diff scope checks against 7913958.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.acceptance_criteria": 8,
+    "implement-ticket.files_changed": 1,
+    "implement-ticket.checks_passed": 9
+  }
+}

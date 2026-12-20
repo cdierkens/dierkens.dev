@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "740b20e6c6478711eb40e1f400000e6132666bc3552bc26e416c03838b0d3f00",
+  "subject": "docs/briefs/2026-12-19-rss-draft-filtering.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-19-hiring-surface-followups.md is status: active and lines 168-170 record H1 selection of all four candidates on 2026-12-19 in parallel, including candidate 2, Keep unpublished drafts out of the RSS feed. Only candidate 2 is covered; candidate details are at lines 100-110."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Brief cites current repo source (rss.xml.js, blog.lib.ts, content config and all five post frontmatters, blog route, blog index, Home, BlogList, BlogPost, astro.config.mjs, package.json), installed @astrojs/rss 4.0.9 implementation files, git history, IDEAS.md, live /rss.xml and route checks on 2026-12-19, and read-only gh issue/PR queries. Verified the draft has no published date, draft route returns 302 to /404, four published routes return 200, live feed has five items with draft first and no pubDate, and relative links resolve through configured site."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No in-place current-state doc updates were made or proposed because no current-state doc contains a stale claim: IDEAS.md:12 already records the RSS draft filtering and example.com defects. Dated discovery and lifecycle records were not modified."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "Brief written at docs/briefs/2026-12-19-rss-draft-filtering.md with status: draft and all required sections, 18 cited material evidence bullets, scope limited to draft filtering, feed ordering, item dates, and links after candidate 1's host fix, plus non-blocking unknowns. Ready for a fresh challenge-artifact brief run."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. Reusing isPublishedBlog and relative context.site links follows existing repo patterns and changes no accepted decision, architecture rule, or glossary term."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "The public RSS feed advertises the unpublished Options Object Pattern draft, omits pubDate, and uses collection order rather than the chronological order used by blog surfaces.",
+      "evidence": "rss.xml.js:5-15 maps getCollection('blog') with no filter, sort, or pubDate; options-object-pattern.md:1-7 has no published date; live /rss.xml lists it first of five items and links to example.com with no pubDate; live /blog/options-object-pattern/ returns 302 to /404; the four published routes return 200.",
+      "location": "apps/dierkens.dev/src/pages/rss.xml.js"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The feed should use the existing isPublishedBlog predicate and current time to match Home, the blog index, BlogList, and the post route.",
+      "impact": "medium",
+      "validation": "Confirm the shared predicate in the spec and verify the feed item set matches the live published post set."
+    },
+    {
+      "text": "Candidate 1 will fix astro.config.mjs site and therefore the feed host; candidate 2 keeps relative item links and does not hardcode https://dierkens.dev.",
+      "impact": "medium",
+      "validation": "After candidate 1 lands, fetch deployed /rss.xml and follow each item link to confirm dierkens.dev URLs resolve."
+    },
+    {
+      "text": "Using published for chronological ordering and RSS pubDate is the likely fit, but updated remains an alternative because BlogList displays updated when present and the discovery records the date source as unknown.",
+      "impact": "low",
+      "validation": "Resolve the published versus updated date source in the spec before implementation."
+    },
+    {
+      "text": "No subscriber or traffic data is available, so impact is inferred from the observable feed correctness defect rather than measured feed usage.",
+      "impact": "low",
+      "validation": "Check server or feed-reader logs outside the repo if subscription evidence is needed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Current-state claims come from direct source reads, installed @astrojs/rss implementation files, git history, live HTTP response and route checks on 2026-12-19, and read-only tracker queries. Remaining ambiguity is limited to non-blocking planning choices (published versus updated for pubDate and astro dev feed behavior) and unavailable subscription data.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 18
+  }
+}

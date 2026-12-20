@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/tickets/2026-12-19-rss-draft-filtering.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "Two ticket drafts map one-to-one to plan Slice 1 and Slice 2, each with an independently observable `/rss.xml` outcome: Ticket 1 removes the unpublished draft and future-dated entries through the shared publication rule while keeping a valid feed, and Ticket 2 adds newest-first ordering, deterministic slug tie-break, `<pubDate>` from `published`, and preserved metadata and links. Neither ticket is a horizontal layer or bundles unrelated work; each leaves a valid shippable feed."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria are testable and trace explicitly to spec requirements and plan slices. Ticket 1 covers Requirements 1 and 2 plus preservation of route behavior, channel metadata, and relative links (spec acceptance criteria 1, 2, 3, 7, 9, 10, 11; plan Slice 1). Ticket 2 covers Requirements 3, 4, 5, 6, 7, 8, 9, and 10 with exact order, tie-break, Pulumi date 2024-07-17 not updated 2024-11-10, exact frontmatter title/description, no host literal, HTTP 200 well-formed RSS 2.0, and allowed changed files (spec acceptance criteria 4, 5, 6, 7, 8, 9, 10, 11, 12; plan Slice 2). Verification in both tickets includes clean-dist type check and build (spec acceptance criterion 13) and Ticket 2 includes the post-deploy link-status check (spec acceptance criterion 8)."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "All 11 active spec requirements and both plan slices are covered once without overlapping implementation work. Ticket 1 covers filtering, all-environment behavior without a dev bypass, valid feed response, and untouched metadata/links. Ticket 2 covers ordering, slug tie-break, `pubDate` from `published` only, frontmatter item text, host-resolved relative links, metadata preservation, changed-file scope, and deployed verification. Spec acceptance criteria and plan verification steps are represented without uncovered or duplicated slices."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Ticket 1 lists Blocked by: None, matching plan Slice 1 Depends on: None. Ticket 2 lists Blocked by: Feature Request: Filter the RSS feed to published posts only, matching the exact Ticket 1 title and plan Slice 2 dependency on Slice 1. Order is linear and acyclic because sorting and `pubDate` mapping operate on the filtered published set."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each draft names the source spec, source plan slice, stable artifact key, What to build, Blocked by, acceptance criteria, verification, out of scope, and feature-request sections. Ticket 1 can start immediately from repo sources; Ticket 2 can start after Ticket 1 using only repo docs and files. The exact frontmatter title and description strings and required fixture fields are available from the linked active spec and repo content, not from conversation-only context. Ticket 2 refers to verification steps from Ticket 1 only as an already-completed blocker, and repeats the needed fixture schema basis through the repository content schema."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "Drafts state observable behavior and constraints without source implementation file paths, code, or invented internals: they do not name `rss.xml.js`, `blog.lib.ts`, or helpers such as `isPublishedBlog`. The few internal-sounding constraints (one request-time current date, no duplicated date comparison, no dev conditional, locale-independent slug comparison local to the feed, no host literal) trace directly to active spec Requirements 1, 2, 4, and 6 and plan source checks. Out of Scope in both tickets excludes ordering/date mapping in Ticket 1, channel copy changes, item text rewriting, content frontmatter edits, post-route dev preview changes, site configuration, canonical metadata, preview art, blog UI, post routes, extra feed metadata, test framework or package script, and tsconfig/tooling changes. Temporary fixtures have explicit cleanup checks so verification leaves no scope drift."
+    },
+    {
+      "id": "tickets-template",
+      "status": "pass",
+      "evidence": "Each ticket uses the repo `.github/ISSUE_TEMPLATE/feature_request.md` structure: Feature Request title, Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, Potential Challenges, and footer fields Priority, Estimated Impact, Related Issues, plus What to build, Blocked by, Verification, and Out of Scope. Each links the active spec and plan slice and states a clear outcome. The header says Status: draft, awaiting a fresh ticket challenge and H3 approval, No GitHub issues created, so it does not assume approval to create issues. No configured label is invented, matching docs/agents/issue-tracker.md rules."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The split-tickets workflow does not define HITL or AFK turn labels, so none are missing or mislabeled. Verification steps are executable by an implementer for each ticket: clean generated `apps/dierkens.dev/dist`, run `pnpm --filter @dierkens.dev/dierkens.dev check` and `build`, start dev server, parse `/rss.xml` with Python `xml.etree.ElementTree`, run temporary fixture edge checks with explicit cleanup, and for Ticket 2 run scope diff and post-deploy check. The only human-only gate is H3 approval before issue creation and is preserved in the draft status and caller handoff."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The active spec and plan are authoritative companions at ticket pickup, so Ticket 2 does not repeat full exact title and description strings already listed in the linked spec acceptance criteria.",
+      "impact": "low",
+      "validation": "Drafts link `docs/specs/2026-12-19-rss-draft-filtering.md` and `docs/plans/2026-12-19-rss-draft-filtering.md` in each ticket and reference exact values there; spec lines 56-60 list the four post strings and plan line 46 confirms frontmatter schema."
+    },
+    {
+      "text": "H3 remains a human approval step before any GitHub issue is created; this challenge does not authorize issue creation or a gate.",
+      "impact": "low",
+      "validation": "Ticket drafts header states draft awaiting challenge and H3 approval and no GitHub issues created; docs/agents/issue-tracker.md requires tracker operations only after an explicit request."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Read the full ticket drafts, tickets checklist, active spec, active plan, passing plan challenge round 2, docs/agents/issue-tracker.md, split-tickets producer report, repo feature request template, and cited repo sources at main 7913958 including rss.xml.js, blog.lib.ts, consts.ts, content/config.ts, all five blog post frontmatters, blog/index.astro, index.astro, blog/[...slug].astro, astro.config.mjs, and package.json. Verified no prior tickets challenge report exists for artifact key 2026-12-19-rss-draft-filtering, so this is round 1. Hash of the skill SKILL.md used as skillVersion. This read-only challenge did not run check/build or dev server; those remain implementation-time verification requirements already in the drafts.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

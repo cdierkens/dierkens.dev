@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "skill": "integrate-change",
+  "skillVersion": "3f69b6af88a9805e030f526ecbf9a29f3cc2f0f2cb6092d8c9faa3b751b9ea20",
+  "subject": "cdierkens/dierkens.dev#34 Link About and Home Selected work sections to Work page (closes #24)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Config includes PR read, PR checks, merge with --match-head-commit, issue read, and issue close operations."
+    },
+    {
+      "id": "h4-approval",
+      "status": "pass",
+      "evidence": "The user was shown the pending selected-work copy approval summary and H4 merge request for #16/#24, replied 'Approved' approving the copy and H4, then reconfirmed after review."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "f81effe10a8eef836b4e35f5e197d2e326f58ec0"
+    },
+    {
+      "id": "verification-pass",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-24.report.json has outcome pass, recommendation proceed, humanReview.required false, all required checks and criteria verified, and head-match evidence f81effe10a8eef836b4e35f5e197d2e326f58ec0 matching PR #34 headRefOid."
+    },
+    {
+      "id": "review-pass",
+      "status": "pass",
+      "evidence": "docs/reports/review-change-24-round-2.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match f81effe10a8eef836b4e35f5e197d2e326f58ec0, and verification-gate pass."
+    },
+    {
+      "id": "review-gates",
+      "status": "pass",
+      "evidence": "Latest review round 2 has humanReview.required false and openQuestions empty; no unresolved review gates or waivers needed."
+    },
+    {
+      "id": "checks-green",
+      "status": "pass",
+      "evidence": "PR #34 check Cloudflare Pages state SUCCESS; required local check and build passed in docs/reports/verify-change-24.report.json."
+    },
+    {
+      "id": "mergeable",
+      "status": "pass",
+      "evidence": "Immediately before merge, PR #34 was OPEN with headRefOid f81effe10a8eef836b4e35f5e197d2e326f58ec0, mergeable MERGEABLE, mergeStateStatus CLEAN, and closingIssuesReferences containing issue #24."
+    },
+    {
+      "id": "merge",
+      "status": "pass",
+      "evidence": "Ran configured merge operation once: gh pr merge 34 --squash --delete-branch --match-head-commit f81effe10a8eef836b4e35f5e197d2e326f58ec0. Succeeded with exit 0; remote branch deleted."
+    },
+    {
+      "id": "issues-closed",
+      "status": "pass",
+      "evidence": "Linked issue cdierkens/dierkens.dev#24 belongs to closingIssuesReferences; read-back shows state CLOSED at 2026-12-20T04:01:29Z, verified after merge. One linked issue closed."
+    },
+    {
+      "id": "post-state",
+      "status": "pass",
+      "evidence": "PR #34 read-back shows state MERGED, mergedAt 2026-12-20T04:01:28Z, mergeCommit.oid 28802c7f5a7f792c1ed0493821c0db0021ce96dc, headRefOid f81effe10a8eef836b4e35f5e197d2e326f58ec0 equal to reviewed SHA. Issue #24 is CLOSED. Local main was fast-forwarded to include both final merged PRs through 28802c7."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No board, release, deployment, or label operation was configured or explicitly covered by the approval, so none was performed.",
+      "impact": "low",
+      "validation": "None needed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "H4 approval, passing verification and review reports at the reviewed head, green Cloudflare Pages PR check, clean mergeable PR state, successful pinned squash merge, merged PR read-back, and linked issue CLOSED state were verified directly.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "integrate.issues_closed": 1,
+    "integrate.review_round": 2
+  }
+}

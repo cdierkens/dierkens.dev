@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "skill": "integrate-change",
+  "skillVersion": "6ac2fe060ec3201b9b84a04185cfa39dfb0889b42063a13ac492ed68dc5248c5",
+  "subject": "cdierkens/dierkens.dev#11 Give Home a role-led hero and hiring call to action (closes #8)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Config includes PR read, PR checks, merge with --match-head-commit, issue read, and issue close operations."
+    },
+    {
+      "id": "h4-approval",
+      "status": "pass",
+      "evidence": "After review-change-8-round-1 passed and H4 was reported for #8, the user explicitly replied 'keep going' to push the branch, open a PR closing #8, merge it, and move on to #9. PR #11 closes #8."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "2a5ba8e9219876b2bca0d76edb08d7d78087e646"
+    },
+    {
+      "id": "verification-pass",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-8.report.json has outcome pass, recommendation proceed, humanReview.required false, and head-match evidence 2a5ba8e9219876b2bca0d76edb08d7d78087e646 matching PR #11 headRefOid."
+    },
+    {
+      "id": "review-pass",
+      "status": "pass",
+      "evidence": "docs/reports/review-change-8-round-1.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match 2a5ba8e9219876b2bca0d76edb08d7d78087e646, and verification-gate pass."
+    },
+    {
+      "id": "review-gates",
+      "status": "pass",
+      "evidence": "Latest review round 1 has humanReview.required false and openQuestions empty; no unresolved review gates or waivers needed."
+    },
+    {
+      "id": "checks-green",
+      "status": "pass",
+      "evidence": "PR #11 reported check Cloudflare Pages SUCCESS. Plan-required local checks pnpm --filter @dierkens.dev/dierkens.dev check and build passed in verify-change-8 round 1."
+    },
+    {
+      "id": "mergeable",
+      "status": "pass",
+      "evidence": "Before merge, PR #11 was OPEN with headRefOid 2a5ba8e9219876b2bca0d76edb08d7d78087e646, mergeable MERGEABLE, mergeStateStatus CLEAN, and closingIssuesReferences containing issue #8."
+    },
+    {
+      "id": "merge",
+      "status": "pass",
+      "evidence": "Ran configured merge operation once: gh pr merge 11 --squash --delete-branch --match-head-commit 2a5ba8e9219876b2bca0d76edb08d7d78087e646. Succeeded; remote branch deleted; local main fast-forwarded to merge commit bed2c2445920d8abd3feb526f18edf560d926794."
+    },
+    {
+      "id": "issues-closed",
+      "status": "pass",
+      "evidence": "Linked issue cdierkens/dierkens.dev#8 belongs to closingIssuesReferences; read-back shows state CLOSED at 2026-12-20T01:10:18Z, verified after merge. One linked issue closed."
+    },
+    {
+      "id": "post-state",
+      "status": "pass",
+      "evidence": "PR #11 read-back shows state MERGED, mergedAt 2026-12-20T01:10:17Z, mergeCommit.oid bed2c2445920d8abd3feb526f18edf560d926794, headRefOid 2a5ba8e9219876b2bca0d76edb08d7d78087e646 equal to reviewed SHA. Local main is at bed2c24 and tracks origin/main. Issue #8 is CLOSED."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No board, release, deployment, or label operation was configured or explicitly covered by the approval, so none was performed.",
+      "impact": "low",
+      "validation": "None needed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "H4 approval, passing verification and review reports at the reviewed head, green Cloudflare Pages PR check, clean mergeable PR state, successful pinned squash merge, merged PR read-back, and linked issue #8 CLOSED state were verified directly.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "integrate.issues_closed": 1,
+    "integrate.review_round": 1
+  }
+}

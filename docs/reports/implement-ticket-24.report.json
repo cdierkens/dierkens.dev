@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "sha256:da7d35e5bbcb056bcfe033a1fe981f2b2e9843bc7f2c3f07f7f81294cb6a91f6",
+  "subject": "cdierkens/dierkens.dev#24: Link About and Home Selected work sections to /work/",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "about-diff-single-work-link",
+      "status": "pass",
+      "evidence": "git diff -- apps/dierkens.dev/src/pages/about.astro shows only a 4-line added li with <a href=\"/work/\">Work</a>: staff-level case studies of Rise deposits and withdrawals and PokeDojo card search. inside the existing Selected work list."
+    },
+    {
+      "id": "home-diff-single-work-link",
+      "status": "pass",
+      "evidence": "git diff -- apps/dierkens.dev/src/pages/index.astro shows only a 4-line added li with <a href=\"/work/\">Work</a>: staff-level case studies of Rise deposits and withdrawals and PokeDojo card search. inside the existing Selected work list."
+    },
+    {
+      "id": "rendered-selected-work-links",
+      "status": "pass",
+      "evidence": "Dev server at 127.0.0.1:4391 returned 200 for /work/, /about/, and /. Rendered /about/ and / each contain exactly one /work/ anchor with visible text Work, no target attribute, and four Selected work list items with the new copy last."
+    },
+    {
+      "id": "header-internal-links",
+      "status": "pass",
+      "evidence": "Rendered Header .internal-links on /work/, /about/, and / contains only /blog and /about. git diff for Header.astro and shared components/layouts/config/blog/public paths is empty."
+    },
+    {
+      "id": "changed-file-scope",
+      "status": "pass",
+      "evidence": "Pre-commit scoped status listed only apps/dierkens.dev/src/pages/about.astro and apps/dierkens.dev/src/pages/index.astro; work.astro was already committed on main at 93319e2. No diff to Header, Footer, SocialLinks, layouts, BaseHead, consts, astro.config.mjs, rss.xml.js, blog content/pages, or public."
+    },
+    {
+      "id": "links-resolve",
+      "status": "pass",
+      "evidence": "All 18 unique local href/src references across the three captured pages returned HTTP 200. Explicitly verified /work/, /about/, /blog/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, and /resume.pdf at HTTP 200. Live https://pokedojo.pro/toolbelt/card-search returned HTTP 200."
+    },
+    {
+      "id": "link-attributes-accessibility",
+      "status": "pass",
+      "evidence": "All anchors on the three pages have non-empty accessible names. About and Home Work links are same-tab internal links with no target=_blank. Work page main links: /blog/pokedojo-card-search/ and /blog/unix-principles-for-ai-agents/ are same-tab, and https://pokedojo.pro/toolbelt/card-search has target=_blank with rel=noopener noreferrer. Every target=_blank anchor carries rel=noopener noreferrer."
+    },
+    {
+      "id": "mobile-375-overflow",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP at 375x812 reported innerWidth 375 and documentElement.scrollWidth and body.scrollWidth both 375 on /work/, /about/, and /."
+    },
+    {
+      "id": "keyboard-focus",
+      "status": "pass",
+      "evidence": "CDP Tab traversal reached About Work link, Home Work link, and all three Work main-content links. Each focused link had a non-zero box and computed outline auto 1px rgb(0, 95, 204)."
+    },
+    {
+      "id": "copy-constraints",
+      "status": "pass",
+      "evidence": "Source and rendered grep found no em dash, no Spanilla (case-insensitive), no excluded Rise terms on Work, and no private job-search terms or paths in new copy. Added Selected work items read: staff-level case studies of Rise deposits and withdrawals and PokeDojo card search."
+    },
+    {
+      "id": "preview-image-parity",
+      "status": "pass",
+      "evidence": "Rendered og:image and twitter:image on /work/, /about/, and / all equal https://dierkens.dev/images/og-default.png. BaseHead.astro and public have no diff."
+    },
+    {
+      "id": "earlier-slice-regressions",
+      "status": "pass",
+      "evidence": "Rendered /work/ still has canonical https://dierkens.dev/work/, title Work | dierkens.dev, visible h1 Work, author meta Christopher Dierkens, og:site_name Christopher Dierkens, and no Published on/Updated on/reading time text."
+    },
+    {
+      "id": "astro-check",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist, then pnpm --filter @dierkens.dev/dierkens.dev check exited 0 with 0 errors, 0 warnings, 0 hints across 26 files."
+    },
+    {
+      "id": "astro-build",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev build exited 0 and completed the server build and sitemap generation."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Selected work link copy follows the plan wording: <a href=\"/work/\">Work</a>: staff-level case studies of Rise deposits and withdrawals and PokeDojo card search.",
+      "impact": "low",
+      "validation": "Matches plan Slice 3 wording and Requirement 15 copy constraints; final H2 copy review remains non-blocking per spec."
+    },
+    {
+      "text": "The worktree required pnpm install --frozen-lockfile because node_modules was absent; this changed no tracked files.",
+      "impact": "low",
+      "validation": "git status --porcelain showed only the two edited page files before commit and clean after commit."
+    },
+    {
+      "text": "Verification used isolated dev port 4391 because another worktree's dev server already owned 127.0.0.1:4321.",
+      "impact": "low",
+      "validation": "Confirmed rendered source-map paths pointed to the ticket-24-work-links worktree on port 4391."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All ticket acceptance criteria were checked against the rendered site with HTTP, HTML, and headless Chrome CDP checks, plus check and build.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "selected-work link copy remains subject to H2 copy review per the active spec (non-blocking)"
+    ]
+  },
+  "metrics": {
+    "files_changed": 2,
+    "lines_added": 8,
+    "local_links_checked": 18,
+    "pages_checked_with_cdp": 3,
+    "acceptance_checks_passed": 14,
+    "acceptance_checks_failed": 0
+  }
+}

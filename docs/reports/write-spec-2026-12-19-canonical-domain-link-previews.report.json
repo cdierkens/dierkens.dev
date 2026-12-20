@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "7d6df3bb595b7a99d8f4278e011216f87a5b450aa0052d77e942b0b5dcbcee09",
+  "subject": "docs/specs/2026-12-19-canonical-domain-link-previews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-19-canonical-domain-link-previews.md is status: active, and challenge-artifact brief round 2 passed all 8 checks with no findings. Selected discovery docs/discoveries/2026-12-19-hiring-surface-followups.md is active and selects candidate 1. The spec is updated to reflect main 7913958, which postdates the brief."
+    },
+    {
+      "id": "existing-spec-check",
+      "status": "pass",
+      "evidence": "No prior spec covers canonical domain and link previews. The other spec in docs/specs is 2026-12-19-staff-backend-platform-interviews.md for a different track and remains active. No shipped or superseded spec was rewritten."
+    },
+    {
+      "id": "evidence-grounded",
+      "status": "pass",
+      "evidence": "Re-read current main at 7913958. astro.config.mjs:16 now sets site https://dierkens.dev. BaseHead.astro:5,13,18,21-44,54,60,62-66,71 shows canonical from Astro.site, SITE_AUTHOR meta author and og:site_name, Person JSON-LD, and default image still /placeholder-link-preview.png. consts.ts:5 defines SITE_AUTHOR. index.astro and about.astro use full-name titles. pulumi-interpolate.md:5 still sets hero /blog-placeholder-3.jpg. Both starter assets remain 960x480. Fresh live checks on 2026-12-20 UTC confirm canonical, sitemap, RSS, author, og:site_name, and Person JSON-LD match 7913958 while preview tags and Pulumi hero still use placeholders."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "Spec contains 15 numbered, singular, testable requirements covering preserved site config, canonical links, sitemap host, RSS host, preserved #14 metadata and JSON-LD, default real preview asset, BaseHead default, inherited preview tags, Pulumi hero asset, Pulumi frontmatter and tags, placeholder and example.com absence, asset responses, check and build, verification evidence, and changed-file scope."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "15 acceptance criteria map to the requirements with observable checks for config preservation, rendered canonical URLs with query stripping, fresh sitemap and RSS output, preserved author and og:site_name and parseable Person JSON-LD, asset dimensions and copy, preview and hero tags, placeholder and example.com absence, asset HTTP responses, check and build, verification record, and scope boundaries."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "pass",
+      "evidence": "Non-goals exclude reverting canonical host config or #14 metadata and JSON-LD, RSS draft filtering and feed metadata changes, blog index and tag work, Work page, per-post previews beyond Pulumi, og:type=article, unused placeholder deletion, README/CSS/tsconfig cleanup, visual redesign, Cloudflare config, and analytics. Requirements keep feed item set and draft inclusion unchanged."
+    },
+    {
+      "id": "decisions-assumptions",
+      "status": "pass",
+      "evidence": "Decisions preserve #14 as shipped, keep site config unchanged and verified as a regression guard, use new public/images asset paths, set 1200x630 default and 1200x600 Pulumi dimensions, align art copy with approved wording and no em dashes, keep one default plus dedicated Pulumi art, leave RSS behavior untouched, and verify fresh output including preserved metadata and JSON-LD."
+    },
+    {
+      "id": "spec-artifact",
+      "status": "pass",
+      "evidence": "Spec updated at docs/specs/2026-12-19-canonical-domain-link-previews.md with title, status: draft, date: 2026-12-19 and all required sections. No source, config, existing docs, briefs, discoveries, specs outside this file, plans, tickets, or tracker state were changed."
+    },
+    {
+      "id": "challenge-round-1-fixes",
+      "status": "pass",
+      "evidence": "F1 fixed: Requirement 10, Requirement 14, and its acceptance criteria now expect the Pulumi visible hero img src to stay root-relative /images/pulumi-interpolate-hero.png through BlogPost.astro while og:image and twitter:image are absolute https://dierkens.dev/images/pulumi-interpolate-hero.png, keeping BlogPost.astro out of scope. F2 fixed: pre-merge acceptance relies only on fresh local built and rendered output evidence, and post-deploy live confirmation moved to a separate rollout or follow-up record after merge. F3 fixed: H2 approves art constraints (paths, dimensions, approved name and role wording, no em dashes), while a separate human review of the actual generated PNG files occurs during implementation and before merge."
+    },
+    {
+      "id": "h2-approval",
+      "status": "pass",
+      "evidence": "User replied Approve all for H2 on 2026-12-19; spec status is active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "low",
+      "summary": "The active brief predates main commit 7913958, so its current-state claim that astro.config.mjs still uses example.com is outdated; the remaining implementation scope is preview art and Pulumi hero cleanup plus host and metadata preservation.",
+      "evidence": "Current main is 7913958 (Lead with full name in home metadata and add Person schema (#14)), with astro.config.mjs:16 set to https://dierkens.dev, SITE_AUTHOR in consts.ts:5 added, and BaseHead.astro meta author, og:site_name, and Person JSON-LD at lines 21-44,60-71. Fresh live curl on 2026-12-20 UTC confirms canonical, sitemap, RSS, author, og:site_name, and Person JSON-LD match 7913958. BaseHead.astro:18 still defaults image to /placeholder-link-preview.png and pulumi-interpolate.md:5 still sets hero /blog-placeholder-3.jpg. The spec now treats host and #14 metadata as preservation checks and focuses changes on real preview art and the Pulumi hero.",
+      "location": "docs/briefs/2026-12-19-canonical-domain-link-previews.md and docs/specs/2026-12-19-canonical-domain-link-previews.md"
+    },
+    {
+      "id": "f2",
+      "severity": "low",
+      "summary": "astro check is known to OOM when generated dist exists, so verification must remove dist before running check.",
+      "evidence": "IDEAS.md:16 records that astro check scans generated dist JS and OOMs when dist exists because site tsconfig allows JS and does not exclude dist, and recommends excluding dist or running check before build. apps/dierkens.dev/dist exists from a prior build (gitignored). The spec requires running check with dist absent and then build, and leaves the tsconfig cleanup out of scope.",
+      "location": "IDEAS.md:16 and apps/dierkens.dev/tsconfig.json"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The canonical host remains the apex https://dierkens.dev as set in main 7913958; www.dierkens.dev does not resolve and the apex serves the site over Cloudflare.",
+      "impact": "low",
+      "validation": "Confirm Cloudflare custom-domain and redirect settings if deployment changes them, since those settings are outside the repository."
+    },
+    {
+      "text": "The #14 author metadata, og:site_name, Person JSON-LD, and Home/About naming stay unchanged; edits to BaseHead.astro only change the default preview image path.",
+      "impact": "medium",
+      "validation": "Compare rendered head metadata and JSON-LD fields on Home, About, blog index, and Pulumi post against BaseHead.astro:21-44,60,71 before and after implementation."
+    },
+    {
+      "text": "One 1200x630 PNG site-wide default preview at /images/og-default.png plus a dedicated 1200x600 PNG Pulumi hero at /images/pulumi-interpolate-hero.png is enough for this track; per-post preview images for the other posts are deferred.",
+      "impact": "medium",
+      "validation": "Approve asset constraints at H2, then have a human review the actual generated PNG files during implementation and before merge; inspect live previews in the separate post-deploy follow-up."
+    },
+    {
+      "text": "New asset paths under public/images/ are used rather than overwriting starter placeholder files, and the old placeholder files remain in public/.",
+      "impact": "low",
+      "validation": "Confirm implementation does not reference old placeholder paths in output and leaves unused-asset cleanup out of scope."
+    },
+    {
+      "text": "Preview and hero copy follows the approved name and role wording in src/consts.ts and Home, with no em dashes, per the active brief and discovery.",
+      "impact": "low",
+      "validation": "H2 approves the copy constraints, and a human reviews the actual generated images against consts.ts:5-7 and index.astro:34-40 during implementation and before merge."
+    },
+    {
+      "text": "RSS host correctness already comes from the shared site config and does not change feed membership, so draft filtering remains candidate 2 work.",
+      "impact": "low",
+      "validation": "Compare feed item set before and after implementation and coordinate merges if candidate 2 also changes rss.xml.js."
+    },
+    {
+      "text": "Social platforms and browsers may cache old placeholder preview images after deployment.",
+      "impact": "low",
+      "validation": "Re-fetch previews with a platform debugger or fresh URL after deployment."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the active brief, active discovery selection, current repo files and assets at main 7913958, commit diff for #14, challenge round 1 report, read-only open issue and PR checks, and fresh live HTTP, DNS, sitemap, RSS, metadata, and Person JSON-LD checks on 2026-12-20 UTC. Challenge round 1 findings F1-F3 were addressed by aligning Pulumi hero and preview URL expectations, keeping pre-merge verification local and moving post-deploy checks to rollout follow-up, and separating H2 art constraint approval from later review of generated files. Cloudflare dashboard settings and platform preview caches are outside the repository.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write-spec.requirements": 15,
+    "write-spec.acceptance_criteria": 15,
+    "write-spec.findings": 2,
+    "write-spec.assumptions": 7
+  }
+}

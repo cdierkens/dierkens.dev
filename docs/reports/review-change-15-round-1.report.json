@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-15-canonical-preview at e2482edbf87150da5404aed00f671eda67df4f1f (cdierkens/dierkens.dev#15) against base 7913958a38edb4e2aa28393ba904c5f947960b54",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "e2482edbf87150da5404aed00f671eda67df4f1f"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-15.report.json: outcome pass, recommendation proceed, humanReview.required false, head-match evidence e2482edbf87150da5404aed00f671eda67df4f1f matches reviewed HEAD; all 12 acceptance criteria and 12 command checks pass, including recorded human PNG approval."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/public/images/og-default.png exists as a valid PNG 1200x630 (464519 bytes, sha256 4d49048f06f5a03fbca92241fbb3e262a64addddb7b5cc8a794aed19949dec8f); direct inspection shows copy 'Christopher Dierkens', 'Staff Software Engineer', and 'full-stack with backend and platform depth, payments infrastructure, and AI developer tooling', matching approved wording in src/consts.ts:5-7 and src/pages/index.astro:32-36 with no starter/placeholder text and no em dashes. BaseHead.astro:18 defaults image to /images/og-default.png and no placeholder default remains. Lines 74 and 81 resolve og:image and twitter:image against Astro.site, so default pages emit https://dierkens.dev/images/og-default.png and explicit overrides such as the Pulumi hero resolve to absolute apex URLs. Verification report covers fresh pages/routes, sitemap, RSS, preserved #14 metadata and Person JSON-LD, asset HTTP responses, check/build, and scope for slice 1."
+    },
+    {
+      "id": "metadata-link-safety",
+      "status": "pass",
+      "evidence": "git diff 7913958a38edb4e2aa28393ba904c5f947960b54..e2482edbf87150da5404aed00f671eda67df4f1f on BaseHead.astro changes only the default image literal (line 18) and the URL base for og:image and twitter:image (lines 74, 81) from Astro.url to Astro.site. canonicalURL (line 13, emitted line 54), og:url/twitter:url (lines 70, 78), og:type (line 69), author meta (line 60), og:site_name (line 71), Person JSON-LD (lines 21-44, 62-66), and twitter:card (line 77) are unchanged. new URL(image, Astro.site) keeps absolute overrides intact and produces apex absolute URLs for root-relative overrides; astro.config.mjs:16 still sets site: \"https://dierkens.dev\" with no example.com or www.dierkens.dev."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "BlogPost.astro passes image={hero}; when hero is undefined the destructuring default in BaseHead.astro:18 applies, so heroless posts inherit /images/og-default.png, while a defined hero (currently /blog-placeholder-3.jpg on the Pulumi post, out of scope for slice 2) overrides it and resolves to https://dierkens.dev/... via Astro.site. Home, blog index, and About pass no image and inherit the default. No new code paths, dependencies, scripts, or generators were added."
+    },
+    {
+      "id": "tests",
+      "status": "pass",
+      "evidence": "The app defines no test script and the ticket/plan do not require one. Verification report exercises fresh dev HTML for all listed pages plus query stripping, fresh RSS byte-for-byte against the pre-change baseline, built sitemap assertions, image HTTP responses from dev and static server over dist, check with dist absent, and build with the new asset in output."
+    },
+    {
+      "id": "scope-integration",
+      "status": "pass",
+      "evidence": "git diff --name-status 7913958a38edb4e2aa28393ba904c5f947960b54..e2482edbf87150da5404aed00f671eda67df4f1f lists only A apps/dierkens.dev/public/images/og-default.png and M apps/dierkens.dev/src/components/BaseHead.astro. astro.config.mjs, consts.ts, index.astro, about.astro, blog/index.astro, LAYOUT BlogPost.astro, rss.xml.js, pulumi-interpolate.md, and tsconfig.json are unchanged. Worktree git status --porcelain --untracked-files=all is clean; HEAD, branch ticket-15-canonical-preview, and its ref all equal e2482edbf87150da5404aed00f671eda67df4f1f."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Human approval of apps/dierkens.dev/public/images/og-default.png recorded in the verification report ('go for it' after the H4 summary naming the PNG) satisfies the ticket's pre-merge human review criterion for copy and composition.",
+      "impact": "low",
+      "validation": "docs/reports/verify-change-15.report.json criterion-12 and command-png-copy-inspection entries; direct image inspection in this review confirmed the rendered copy matches approved wording with no em dashes or placeholder text."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the full two-file diff at the requested commit, the full BaseHead.astro and consumer files (index.astro, about.astro, blog/index.astro, BlogPost.astro, rss.xml.js, astro.config.mjs, consts.ts), the actual PNG at 1200x630, issue #15, spec, plan Slice 1, ticket section 1, and the passing verification report with matching head-match. No code or runtime commands were rerun beyond git state, diff inspection, file metadata, and image inspection.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 7,
+    "review.files_reviewed": 2,
+    "review.insertions": 3,
+    "review.deletions": 3
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#17 Feature Request: Filter the RSS feed to published posts only",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "e54b2915ecea23b9618d0cde57f4b77864729994"
+    },
+    {
+      "id": "command-type-check",
+      "status": "pass",
+      "evidence": "Removed gitignored apps/dierkens.dev/dist (`rm -rf apps/dierkens.dev/dist`; confirmed absent), then ran `pnpm --filter @dierkens.dev/dierkens.dev check`. Exit code 0. astro check reported 0 errors, 0 warnings, 0 hints across 25 files."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "Ran `pnpm --filter @dierkens.dev/dierkens.dev build`. Exit code 0. astro build completed with the Cloudflare server adapter and regenerated dist; verified apps/dierkens.dev/dist/_worker.js/pages/rss.xml.astro.mjs exists."
+    },
+    {
+      "id": "command-dev-server-rss",
+      "status": "pass",
+      "evidence": "Port 4321 was already occupied by an unrelated local node process (PID 72556), so started the same dev command on an available port: `pnpm --filter @dierkens.dev/dierkens.dev dev --host 127.0.0.1 --port 4399`, waited for `/` to return, then ran `curl -sS -D ... -o ... http://127.0.0.1:4399/rss.xml`. Response was `HTTP/1.1 200 OK` with `content-type: application/xml`."
+    },
+    {
+      "id": "command-xml-assertions",
+      "status": "pass",
+      "evidence": "Parsed /rss.xml with Python xml.etree.ElementTree: well-formed `<rss version=\"2.0\">`; channel title `dierkens.dev`; channel description equals the exact SITE_DESCRIPTION from apps/dierkens.dev/src/consts.ts; channel link `https://dierkens.dev/`; exactly four items with links and GUIDs matching `https://dierkens.dev/blog/<slug>/` for pokedojo-card-search, unix-principles-for-ai-agents, success-job, and pulumi-interpolate. `options-object-pattern` and `The Options Object Pattern` are absent from raw XML. No item pubDate is present (ordering, tie-breaking, and pubDate are ticket #18 scope)."
+    },
+    {
+      "id": "command-surface-parity",
+      "status": "pass",
+      "evidence": "Fetched `/` and `/blog/` from the same dev server and extracted `/blog/<slug>/` links. Both contained the same four slugs as the feed: pokedojo-card-search, pulumi-interpolate, success-job, unix-principles-for-ai-agents."
+    },
+    {
+      "id": "command-future-fixture",
+      "status": "pass",
+      "evidence": "Temporarily created apps/dierkens.dev/src/content/blog/future-rss-fixture.md with required title, description, created, updated, and `published: 2099-01-01`, waited for the dev server to reload, and fetched /rss.xml. Asserted `future-rss-fixture` and `Future RSS Fixture` absent, `options-object-pattern` still absent, and exactly four items. Removed the fixture; confirmed `test ! -e` passed and `git status --short apps/dierkens.dev/src/content/blog` was empty. Post-cleanup fetch returned HTTP 200 with four expected items and no draft or fixture."
+    },
+    {
+      "id": "command-source-check",
+      "status": "pass",
+      "evidence": "Read apps/dierkens.dev/src/pages/rss.xml.js: imports `isPublishedBlog` from `../components/blog.lib`, creates one `const now = new Date()` in GET, filters with `.filter((post) => isPublishedBlog(post, now))`, maps `{ ...post.data, link: `/blog/${post.slug}/` }`, and keeps `title: SITE_TITLE`, `description: SITE_DESCRIPTION`, and `site: context.site`. `grep -nE 'example\\.com|dierkens\\.dev|DEV' apps/dierkens.dev/src/pages/rss.xml.js` returned no matches. No duplicated date comparison exists."
+    },
+    {
+      "id": "command-scope-check",
+      "status": "pass",
+      "evidence": "`git diff --name-only main...HEAD` and HEAD commit e54b2915ecea23b9618d0cde57f4b77864729994 changed only apps/dierkens.dev/src/pages/rss.xml.js (8 insertions, 4 deletions). Final `git status --porcelain --untracked-files=all` was empty with no temporary fixtures left."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Parsed dev /rss.xml asserts `options-object-pattern` and `The Options Object Pattern` are absent from raw XML, item titles, links, and GUIDs; all four emitted links and GUIDs point to published slugs only."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Dev /rss.xml contains exactly four items with slugs pokedojo-card-search, unix-principles-for-ai-agents, success-job, and pulumi-interpolate; `/` and `/blog/` from the same dev server expose the same four published slugs."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "rss.xml.js filters through shared `isPublishedBlog(post, now)` with one request-time `now` and no duplicated date comparison; grep found no DEV conditional. Undated options-object-pattern.md stayed absent without frontmatter edits, and temporary 2099-01-01 future fixture was absent from /rss.xml before cleanup."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "`curl` to dev /rss.xml returned HTTP/1.1 200 OK and `content-type: application/xml`; Python xml.etree.ElementTree parsed well-formed `<rss version=\"2.0\">` with channel metadata and four items."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Parsed XML channel title `dierkens.dev`, channel description equal to SITE_DESCRIPTION from consts.ts, channel link `https://dierkens.dev/`; every item link and GUID is `https://dierkens.dev/blog/<slug>/`. Source keeps relative `/blog/${post.slug}/` links and `site: context.site`."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Source check of apps/dierkens.dev/src/pages/rss.xml.js confirms shared `isPublishedBlog` import, single `const now = new Date()` in GET, no DEV conditional or duplicated comparison, and unchanged `SITE_TITLE`, `SITE_DESCRIPTION`, `site: context.site`, and relative item link expression."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Dev server verification used port 4399 instead of 4321 because 4321 was already occupied by an unrelated local node process.",
+      "impact": "low",
+      "validation": "The same dev command and route assertions ran against 127.0.0.1:4399; behavior does not depend on the port."
+    },
+    {
+      "text": "Issue #17 and plan slice 1 intentionally exclude ordering, equal-date tie-breaking, and pubDate mapping, so the feed has no pubDate and remains in collection order.",
+      "impact": "low",
+      "validation": "Confirmed rss.xml.js only adds the shared published filter; those items belong to ticket #18 and spec slice 2."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct source inspection, clean-checkout HEAD match, successful astro check and build, and dev-server HTTP/XML/fixture assertions on the committed worktree. Dev server used port 4399 due to an unrelated listener on 4321.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 8,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 6,
+    "verify.criteria_verified": 6
+  }
+}

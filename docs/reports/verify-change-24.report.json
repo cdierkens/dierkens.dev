@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "sha256:d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#24: Link About and Home Selected work sections to /work/",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "command-astro-check",
+      "status": "pass",
+      "evidence": "`rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check` exited 0: Astro check across 26 files with 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "command-astro-build",
+      "status": "pass",
+      "evidence": "`pnpm --filter @dierkens.dev/dierkens.dev build` exited 0: server build completed and @astrojs/sitemap created sitemap-index.xml."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Rendered /about/ Selected work list has 4 items and exactly one /work/ anchor with visible text `Work` and no target attribute. `git diff origin/main...HEAD -- apps/dierkens.dev/src/pages/about.astro` shows only the 4-line added li inside Selected work containing `<a href=\"/work/\">Work</a>` and the case-study copy."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Rendered / Selected work list has 4 items and exactly one /work/ anchor with visible text `Work` and no target attribute. `git diff origin/main...HEAD -- apps/dierkens.dev/src/pages/index.astro` shows only the 4-line added li inside Selected work containing `<a href=\"/work/\">Work</a>` and the case-study copy."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Parsed header `.internal-links` on rendered /work/, /about/, and / contains only (/blog, Blog) and (/about, About); the separate site-title brand link points to /. `git diff` for Header.astro output nothing, and `git diff --name-status origin/main...HEAD -- apps/dierkens.dev` touches no shared header file."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "All 18 unique local href/src references across captured /work/, /about/, and / returned HTTP 200, including /work/, /about/, /blog/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, and /resume.pdf. `curl -sS -A 'Mozilla/5.0' https://pokedojo.pro/toolbelt/card-search` returned HTTP 200."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Work main links: /blog/pokedojo-card-search/ and /blog/unix-principles-for-ai-agents/ are same-tab internal links with no target; https://pokedojo.pro/toolbelt/card-search has target=\"_blank\" and rel=\"noopener noreferrer\"; About and Home Work links to /work/ have no target. CDP Accessibility.getFullAXTree reported 0 empty link names and names for all added links (`Work`, `Searching Pokémon cards by what they do`, `live PokeDojo card search`, `Unix principles for AI agents`). CDP Tab traversal reached all five added links with non-zero boxes and computed outlineStyle auto, outlineWidth 1px, outlineColor rgb(0, 95, 204)."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Headless Chrome 159 CDP at 375x812 reported innerWidth 375, documentElement.scrollWidth 375, and body.scrollWidth 375 on /work/, /about/, and /. Tab traversal reached all three Work main links and the About and Home Work links with visible focus (outline auto 1px rgb(0, 95, 204))."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Source greps on work.astro, about.astro, and index.astro for em dash and private terms (`criteria|applications|targets|evidence ledger|internal notes|\\.\\./job-search|/Users/`) returned no matches. Visible rendered text extraction on /work/, /about/, and / has no em dash or private terms, and both added items read `Work: staff-level case studies of Rise deposits and withdrawals and PokeDojo card search.` Work source and rendered output also have no Spanilla or excluded Rise term matches. The user was shown the pending approval summary naming that exact Selected work link copy and replied `Approved`, explicitly approving the copy for merge."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Rendered `og:image` and `twitter:image` meta values on /work/, /about/, and / all equal `https://dierkens.dev/images/og-default.png`. work.astro calls BaseHead with only title and description; BaseHead.astro and public/ have no diff."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "`git status --porcelain --untracked-files=all -- apps/dierkens.dev` is empty on the clean committed branch. `git diff --name-status origin/main...HEAD -- apps/dierkens.dev` reports only M apps/dierkens.dev/src/pages/about.astro and M apps/dierkens.dev/src/pages/index.astro (8 insertions total). work.astro already exists unchanged on origin/main at 93319e2 and no related test files changed. The shared diff command for Header, Footer, SocialLinks, layouts, consts, astro.config.mjs, rss.xml.js, blog content/pages, and public outputs nothing."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "`rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check` exited 0 (26 files, 0 errors, 0 warnings, 0 hints); `pnpm --filter @dierkens.dev/dierkens.dev build` exited 0 (server build and sitemap complete)."
+    },
+    {
+      "id": "earlier-slice-regressions",
+      "status": "pass",
+      "evidence": "Rendered /work/ still has canonical `https://dierkens.dev/work/`, title `Work | dierkens.dev`, h1 `Work`, author meta `Christopher Dierkens`, `og:site_name` `Christopher Dierkens`, matching Person JSON-LD, and no `Published on`, `Updated on`, or reading-time text. work.astro has no diff on this branch."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "f81effe10a8eef836b4e35f5e197d2e326f58ec0"
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Rendered private-job-search path checks were evaluated against visible page copy and source rather than raw Astro dev HTML, because Astro dev injects absolute `data-astro-source-file` paths under `/Users/` into served HTML.",
+      "impact": "low",
+      "validation": "Extracted visible rendered text for /work/, /about/, and / has no em dash or private terms, and source greps are clean; dev source annotations are tooling metadata, not page copy."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All required commands, rendered markup checks, local and external link resolution, preview metadata parity, scope checks, and 375x812 overflow and keyboard focus checks passed on a clean checkout at the verified HEAD.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 2,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 10,
+    "verify.criteria_verified": 10,
+    "verify.local_links_checked": 18,
+    "verify.added_links_focus_verified": 5,
+    "verify.cdp_pages_checked": 3
+  }
+}

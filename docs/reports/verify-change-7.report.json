@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "3de152cfbbc21884e4bac2a8a39dfdff864a98e7883c278facd61727f9a17cd7",
+  "subject": "cdierkens/dierkens.dev#7 Make About a complete hiring page (branch discovery/hiring-path)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "ca3cb04f9767ffbc07983dad4be7c1d77b69a687"
+    },
+    {
+      "id": "command-check",
+      "status": "pass",
+      "evidence": "Exit 0: pnpm --filter @dierkens.dev/dierkens.dev check -> Result (25 files): 0 errors, 0 warnings, 0 hints. Pre-existing ignored apps/dierkens.dev/dist was moved aside before check to avoid the repo's dist-scan OOM; no tracked state changed."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "Exit 0: pnpm --filter @dierkens.dev/dierkens.dev build -> Server built in 7.65s, Complete; dist/resume.pdf exists."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Rendered /about/ at commit ca3cb04 contains 'Staff Software Engineer, full-stack with backend and platform depth', payments infrastructure, AI developer tooling, remote in the United States, and authorized to work in the US without sponsorship."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Rendered /about/ meta name=description and og:description both equal 'Christopher Dierkens: Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling.'; the pre-H2 backend-only meta wording is absent."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Rendered /about/ preserves Rise scope ($2B+ across 146 countries, four engineers, three direct reports) and Thangs search facts, removes the generic 'I thrive in environments' closing paragraph, and replaces it with team-fit preferences and next-step copy ('If you think I’d fit well on your team, email me or connect on LinkedIn.'). Uses only approved public claims."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Rendered /about/ anchors include https://pokedojo.pro/toolbelt/card-search, /blog/pokedojo-card-search/, and /blog/unix-principles-for-ai-agents/; 'Spanilla' is absent from About and shared ticket files."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Rendered /about/ has no 'Published on' or readingTime metadata. Blog index retains time datetime and min read output; /blog/pokedojo-card-search/ retains Published on, Updated on, and min read. BlogPost layout defaults showPostMeta to true so blog posts keep existing metadata."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Rendered /about/ links mailto:cjdierkens@gmail.com, https://www.linkedin.com/in/cjdierkens, https://github.com/cdierkens, and /resume.pdf using approved public contact values; /resume.pdf returned HTTP 200 application/pdf."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Shared contact links include email and LinkedIn while retaining Bluesky and GitHub with sr-only accessible names. Every external new-tab anchor has rel=noopener noreferrer; internal, /resume.pdf, and mailto anchors omit target=_blank. Chrome CDP at 375px reported innerWidth 375, document scrollWidth 375, body scrollWidth 375; all 14 visible anchors were focusable with discernible names."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "cmp confirms apps/dierkens.dev/public/resume.pdf and apps/dierkens.dev/dist/resume.pdf match ../job-search/profile/resume.pdf exactly; /resume.pdf returned 200 with 99755 bytes and %PDF header. Source/public scan for private job-search paths and non-public data strings found none."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The pre-existing astro check OOM with ignored dist/ was avoided by moving generated dist aside before running the exact check command; no tracked files or config were changed.",
+      "impact": "low",
+      "validation": "Follow-up dist/check issue is logged in IDEAS.md Inbox."
+    },
+    {
+      "text": "External LinkedIn and GitHub URLs use the approved public profile links and were not fetched over the network during verification; mailto and /resume.pdf resolution were verified locally.",
+      "impact": "low",
+      "validation": "Manual link click in dev preview or network check if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout and branch/HEAD match were verified at ca3cb04f9767ffbc07983dad4be7c1d77b69a687. Both required commands passed, all eight acceptance criteria map to concrete rendered output, byte comparisons, privacy scan, and Chrome 375px/focus evidence. External profile URLs were checked against approved values rather than fetched over network.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 2,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 8,
+    "verify.criteria_verified": 8
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-blog-hiring-paths.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Lines 9-17 ground the problem in verified current main 7913958: blog/index.astro:29 still renders 'I write about software development.', BlogList.astro:14-37 never reads blog.data.tags, BlogPost.astro:13-30 has no tag or author props, src/pages has no tag route, and about.astro:10 uses showPostMeta={false}. Frontmatter tags on the four published posts are verified as 15 assignments and 13 unique tags with ai and TypeScript each occurring twice and 11 once (pokedojo-card-search.md:7, unix-principles-for-ai-agents.md:7, pulumi-interpolate.md:8-13, success-job.md:8-10), matching the corrected page math of 11 one-post plus 2 two-post pages at line 13. Line 15 now describes 7913958 accurately: SITE_AUTHOR at consts.ts:5, meta author, og:site_name, and Person JSON-LD in BaseHead.astro, site https://dierkens.dev at astro.config.mjs:16, Home title at index.astro:26, Home hero at index.astro:34, About title at about.astro:7, and visible footer copyright at Footer.astro:10. Impact medium matches discovery line 116 and the no-analytics constraint."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Success signals at lines 25-29 are observable from rendered pages and checks: blog index replaces the generic line with approved topic copy and shows tags, published post pages show a visible byline, tags, and /about and / links, About renders no post-only chrome and keeps showPostMeta={false}, no tag route is added, Home source is unchanged, and check/build pass. Line 17 states no analytics exists so success is judged from pages and checks."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-15 at lines 39-53 are single, testable outcomes covering approved intro copy and copy constraints, visible tags in shared BlogList on blog index and Home, exact frontmatter display text with no slug/URL generation, Requirement 5's fixed topic overview (every unique published tag ordered by first appearance in the published date-descending index order using exact display text as non-link labels), no tag routes, isPublishedBlog filtering with options-object-pattern.md excluded, visible post byline from SITE_AUTHOR linked to /about, post tags, hiring block to /about and /, About isolation, Requirement 12's header internal-links list remaining Blog and About while preserving the existing site-title link to / and social links, accessible same-tab links, Requirement 14's changed-file set with related test files only, and check/build plus link resolution. Prior ambiguities under F2, F3, and F4 are resolved."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "The 15 acceptance criteria at lines 57-71 map one-to-one to the 15 requirements. Line 61 now requires every unique published tag in first-appearance date-descending order with exact frontmatter display text and no link targets. Line 68 now scopes the header check to the internal-links list while requiring the site-title link to / and social links stay unchanged, matching Header.astro:9-14. Line 69 covers keyboard reachability, accessible names, and same-tab /about and / links. Line 70 drops the style-file allowance and allows related test files only with SITE_AUTHOR imported not redefined. Line 63 covers draft exclusion from index, Home recent posts, topic overview, and the draft redirect. Failure and edge cases (unpublished draft, shared layout on About, missing tag routes, Home unchanged, jobs/punctuation tags) are covered."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals at lines 75-81 exclude tag/topic routes, client filters, tag RSS, canonical/preview/og:type/sitemap/head metadata and Home hero/title changes already shipped in 7913958 or owned by other tracks, RSS draft filtering, Work/Projects pages, publishing options-object-pattern.md, edits to Home/About/Header/Footer/SocialLinks/RSS/consts/BaseHead/config, analytics, Spanilla, and new claims. Scope matches discovery candidate 3 (lines 112-122) and brief constraints, with no work beyond the problem."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions at lines 85-93 give reasons and rejected alternatives: no thin tag routes based on corrected 13-tag distribution (discovery risk note line 119), display labels instead of invented slugs, accepted shared BlogList impact on Home without Home edits, questionnaire-free topic overview fixed by Requirement 5 independent of intro wording, SITE_AUTHOR import instead of duplicate name or head metadata edit, /about and / handoff without adding a Home #hiring anchor, showPostMeta gating for About, unchanged header nav per prior spec line 82 (verified), and isPublishedBlog reuse. Risks at lines 101-105 name concrete failure modes, mitigations, and rollback."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions at line 97 declares none blocking and delegates only exact wording of blog intro and post hiring block to H2 within approved positioning and copy constraints. The topic overview content is settled by Requirement 5 rather than left open, matching brief line 78 and the brief's non-blocking unknowns. Status draft does not present unresolved product intent as settled."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Spec matches the active brief and active discovery on scope, copy constraints, draft exclusion, and positioning from consts.ts:5-7, index.astro:35-45, and about.astro:12-21. Header decision cites prior spec docs/specs/2026-12-19-staff-backend-platform-interviews.md:82, verified as the line keeping header navigation at Blog and About; line 68 is the prior blog-tag exclusion. F1's count is corrected in Problem line 13 and Decision line 85. F2's header criterion now matches Header.astro:9-14. F3's overview is consistently defined in Requirement 5, criterion line 61, and Decisions lines 85 and 88. F4 is consistent across Requirement 14, criterion line 70, and non-goal line 81. F5's current-state description matches git show 7913958 and Footer.astro:10."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "Requirements stay at outcome level (copy constraints, visible labels, byline, hiring links, published filtering, unchanged files). Implementation-shaping choices are kept in Decisions at lines 85-93 (shared BlogList, optional tags prop on BlogPost, showPostMeta gating, SITE_AUTHOR import, no route additions), tied to preserving About/Home and avoiding new routes rather than prescribing markup, CSS, or exact final copy beyond approved constraints."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter lines 1-5 has title matching the active brief, status draft pending H2, and date 2026-12-19. Spec is new and untracked at main 7913958; git status shows no tracked source edits, and the prior spec is separate and not rewritten. Required sources exist and are active: brief docs/briefs/2026-12-19-blog-hiring-paths.md status active and discovery docs/discoveries/2026-12-19-hiring-surface-followups.md status active with selection at lines 168-170. Only round 1 existed for this artifact key, so this is round 2 and round 1 was not overwritten."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Final exact wording of the blog intro and post hiring block is confirmed at H2 within Requirements 1 and 2; the topic overview content is already fixed by Requirement 5.",
+      "impact": "low",
+      "validation": "H2 copy review checks approved public facts only, no em dashes, no new Rise metrics, no private job-search details, and no Spanilla name or link."
+    },
+    {
+      "text": "Rendering tags in shared BlogList changing Home's Recent Blog Posts is intended and acceptable, as recorded in Decision line 87 and Risk line 101.",
+      "impact": "low",
+      "validation": "Verify rendered Home recent posts keep layout and show tag labels only; use a prop if Home becomes noisy."
+    },
+    {
+      "text": "No analytics or traffic data exists, so success remains judged from rendered public pages and the existing Astro check/build.",
+      "impact": "low",
+      "validation": "Confirm no analytics or UTM is added in changed files during implementation and review."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh direct reads of the revised spec in full, active brief, active discovery, producer report, round 1 challenge report, prior About/Home spec, all cited source files (blog index, BlogList, BlogPost, [...slug], blog.lib, content config, all five blog posts, Home, About, Header, Footer, BaseHead, consts, astro config, RSS, package.json), git show and status at 7913958, and grep checks for tags, analytics, tests, and tag routes. All five round 1 findings F1-F5 were independently verified as addressed with no remaining supported finding.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

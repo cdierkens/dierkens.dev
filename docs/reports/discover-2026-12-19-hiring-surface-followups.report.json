@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "skill": "discover",
+  "skillVersion": "40ab0f5adf164df4857c231e502c61ed61f2b6badd05bb3037207b5e3dce7f70",
+  "subject": "docs/discoveries/2026-12-19-hiring-surface-followups.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "repo-context",
+      "status": "pass",
+      "evidence": "Read current Astro config, BaseHead, BlogPost, BlogList, Header, SocialLinks, all pages, blog content and config, global styles, package files, README, IDEAS.md, the prior discovery, and recent git history. No repo AGENTS.md exists; docs/agents/issue-tracker.md exists."
+    },
+    {
+      "id": "issue-scan",
+      "status": "pass",
+      "evidence": "Read-only scan through docs/agents/issue-tracker.md: gh issue list --state open returned only issue #2, Automatic light/dark mode, unrelated to the hiring goal; gh pr list --state open returned no open pull requests."
+    },
+    {
+      "id": "pattern-matching",
+      "status": "pass",
+      "evidence": "Audited four public comparable sites on 2026-12-19: https://brittanychiang.com/, https://simonwillison.net/about/, https://lethain.com/about/, and https://leerob.com/. Discovery records URLs, access dates, observed metadata and table stakes, what works, gaps here, non-examples, differentiation, and pages not audited."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Each candidate cites file paths and lines, live HTTP responses on 2026-12-19, built sitemap output, DNS checks, or commit references. Canonical example.com, placeholder preview images, the draft item in live RSS, the /404 redirect, and the unresolved www host were verified directly."
+    },
+    {
+      "id": "ranking",
+      "status": "pass",
+      "evidence": "Four candidates ranked by impact, confidence, effort, risk, and reversibility, with short reasons, unknowns, and evidence that would change the order. Already-solved work from issues #7-#9, closed issue #3 coverage, and stale IDEAS lines are excluded with evidence."
+    },
+    {
+      "id": "artifact",
+      "status": "pass",
+      "evidence": "Discovery written with frontmatter status: draft at docs/discoveries/2026-12-19-hiring-surface-followups.md, selection pending H1, and the prior active discovery left unchanged."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "summary": "Canonical URLs, sitemap entries, and RSS links use example.com, and default share art is still a starter placeholder.",
+      "evidence": "astro.config.mjs:16 sets site to https://example.com; live Home, blog, and Pulumi pages returned canonical https://example.com/... while dierkens.dev is live; dist/sitemap-0.xml contains only example.com URLs; live /rss.xml links to example.com; BaseHead.astro:17 defaults image to /placeholder-link-preview.png; pulumi-interpolate.md sets hero: /blog-placeholder-3.jpg and live og:image and hero serve that placeholder.",
+      "location": "apps/dierkens.dev/astro.config.mjs, apps/dierkens.dev/src/components/BaseHead.astro, apps/dierkens.dev/src/content/blog/pulumi-interpolate.md"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "The public RSS feed advertises the unpublished Options Object Pattern draft with a dead link.",
+      "evidence": "rss.xml.js maps getCollection('blog') without isPublishedBlog; live /rss.xml lists The Options Object Pattern first; options-object-pattern.md has no published date; live /blog/options-object-pattern/ returns 302 to /404. Live feed items also lack dates.",
+      "location": "apps/dierkens.dev/src/pages/rss.xml.js, apps/dierkens.dev/src/content/blog/options-object-pattern.md"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "The blog index and post layout do not guide hiring readers to topics or a contact path.",
+      "evidence": "blog/index.astro:32 uses generic copy; content/config.ts defines tags and four posts populate them; BlogList.astro ignores tags and no tag route exists; BlogPost.astro has no author or hire block beyond the global header. Comparable sites use tag pages, topic hubs, or curated lists.",
+      "location": "apps/dierkens.dev/src/pages/blog/index.astro, apps/dierkens.dev/src/components/BlogList.astro, apps/dierkens.dev/src/layouts/BlogPost.astro, apps/dierkens.dev/src/content/config.ts"
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "summary": "No dedicated Work or Projects page exists, so staff-level proof is split between About copy and blog posts.",
+      "evidence": "src/pages has no work or projects route; about.astro has a short Rise paragraph and three selected-work links; PokeDojo architecture lives in pokedojo-card-search.md; packages/spanilla is at 0.1.0-rc.14 and absent from the site. Comparable sites link projects or a curated proof surface.",
+      "location": "apps/dierkens.dev/src/pages/, apps/dierkens.dev/src/pages/about.astro, apps/dierkens.dev/src/content/blog/pokedojo-card-search.md, packages/spanilla/package.json"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "dierkens.dev is a candidate-facing portfolio and hiring surface for staff or senior full-stack/backend/platform roles.",
+      "impact": "high",
+      "validation": "Confirm where recruiters, referrals, and applications currently land."
+    },
+    {
+      "text": "Impact is inferred from visible site gaps and comparable public sites because the repo has no traffic or conversion data.",
+      "impact": "medium",
+      "validation": "Add analytics or UTM tracking and compare inbound sources with interview conversion."
+    },
+    {
+      "text": "The live apex https://dierkens.dev is the intended canonical host because it serves the site and www.dierkens.dev does not resolve.",
+      "impact": "medium",
+      "validation": "Check Cloudflare Pages custom-domain settings before changing astro.config.mjs."
+    },
+    {
+      "text": "The prior active discovery's selected candidate shipped in #7-#9, so this new draft compares only the remaining surfaces without rewriting the older record.",
+      "impact": "low",
+      "validation": "Confirmed by merged PRs #10-#12 and closed issues #7-#9."
+    }
+  ],
+  "openQuestions": [
+    "What preview art should replace /placeholder-link-preview.png and /blog-placeholder-3.jpg, and should posts get individual images?",
+    "Is Spanilla public proof yet for a future Work page?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Direct source reads, live HTTP checks, built sitemap output, DNS checks, and four fetched comparable pages support every candidate gap, and the issue scan ran. Interview impact is still inferred without traffic or conversion data.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "H1 focus selection",
+      "high finding: F1"
+    ]
+  },
+  "metrics": {
+    "discover.candidates": 4,
+    "discover.comparables": 4
+  }
+}

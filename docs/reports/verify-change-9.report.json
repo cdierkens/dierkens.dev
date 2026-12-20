@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "3de152cfbbc21884e4bac2a8a39dfdff864a98e7883c278facd61727f9a17cd7",
+  "subject": "cdierkens/dierkens.dev#9 Make site description role-targeted across Home, blog, and RSS (branch ticket-9-site-description)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "eec53099b3aa7c6e106eaa6126a8ef0804b3f615"
+    },
+    {
+      "id": "command-check",
+      "status": "pass",
+      "evidence": "Exit 0: pnpm --filter @dierkens.dev/dierkens.dev check -> Result (25 files): 0 errors, 0 warnings, 0 hints. Pre-existing ignored dist moved aside before check; no tracked state changed."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "Exit 0: pnpm --filter @dierkens.dev/dierkens.dev build -> Server built in 7.98s, Complete."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Rendered Home and blog index meta description, og:description, and twitter:description all equal 'Christopher Dierkens: Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling.' RSS channel description contains the same copy."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev check and build both exited 0 on committed branch ticket-9-site-description at eec53099b3aa7c6e106eaa6126a8ef0804b3f615."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Every internal link on rendered Home and About returned HTTP 200. External proof/contact links returned HTTP 200: https://pokedojo.pro/toolbelt/card-search, https://github.com/cdierkens, https://www.linkedin.com/in/cjdierkens."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "git diff --name-only main..HEAD lists only apps/dierkens.dev/src/consts.ts. Merged Home, About, shared contact/layout files, resume asset, and blog post date/updated/reading-time presentation are unchanged; no canonical/link-preview config or unrelated pages changed."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Chrome CDP at 375px on Home and About reported innerWidth 375, document scrollWidth 375, body scrollWidth 375 with no horizontal overflow and all visible anchors focusable with discernible names (24 on Home, 14 on About)."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Pre-existing astro check OOM with ignored dist was avoided by moving generated dist aside before running the exact check command; no tracked files or config changed.",
+      "impact": "low",
+      "validation": "Follow-up remains logged in IDEAS.md Inbox."
+    },
+    {
+      "text": "Internal link resolution was verified on dev routes from Home and About; external proof/contact URLs returned HTTP 200 via curl, with LinkedIn requested using a browser user agent.",
+      "impact": "low",
+      "validation": "Manual browser check if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout, branch ticket-9-site-description and HEAD match at eec53099b3aa7c6e106eaa6126a8ef0804b3f615 were verified. Both required commands passed; all five criteria map to rendered Home/blog/RSS output, linked response checks, scope diff, and Chrome 375px/focus checks.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 2,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 5,
+    "verify.criteria_verified": 5
+  }
+}

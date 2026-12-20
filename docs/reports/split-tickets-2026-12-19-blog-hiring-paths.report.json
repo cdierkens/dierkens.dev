@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "skill": "split-tickets",
+  "skillVersion": "d5f71f9bd2f0407f3542659eb84e1b15fc14abbc0384b027168ccdd01d504214",
+  "subject": "docs/specs/2026-12-19-blog-hiring-paths.md, docs/plans/2026-12-19-blog-hiring-paths.md, docs/tickets/2026-12-19-blog-hiring-paths.md, issues cdierkens/dierkens.dev#19, cdierkens/dierkens.dev#20, cdierkens/dierkens.dev#21",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Issue creation used gh issue create with bodies passed through stdin; no labels applied or created."
+    },
+    {
+      "id": "spec-active",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-19-blog-hiring-paths.md is status: active after H2 approval on 2026-12-19 and passed fresh spec challenge with no blocking open questions."
+    },
+    {
+      "id": "plan-active-challenge",
+      "status": "pass",
+      "evidence": "docs/plans/2026-12-19-blog-hiring-paths.md is status: active with a passing challenge report recorded under Source."
+    },
+    {
+      "id": "ticket-drafts",
+      "status": "pass",
+      "evidence": "3 vertical ticket drafts at docs/tickets/2026-12-19-blog-hiring-paths.md, traced to plan slices and spec requirements, in dependency order, with repo Feature Request template structure and no implementation file paths or code."
+    },
+    {
+      "id": "tickets-challenge",
+      "status": "pass",
+      "evidence": "Fresh ticket challenge docs/reports/challenge-artifact-tickets-2026-12-19-blog-hiring-paths-round-2.report.json passed all eight checks with no findings and recommendation proceed."
+    },
+    {
+      "id": "h3-approval",
+      "status": "pass",
+      "evidence": "Full drafts and dependency order were shown to the user, and the user explicitly replied \"keep going\" to approve creating the GitHub issues."
+    },
+    {
+      "id": "issue-creation",
+      "status": "pass",
+      "evidence": "Created in dependency order with gh issue create and bodies passed through stdin, no labels applied. Issue #19 blog index copy and topic overview at https://github.com/cdierkens/dierkens.dev/issues/19; issue #20 frontmatter tags in shared blog list at https://github.com/cdierkens/dierkens.dev/issues/20 parallel with #19; issue #21 post byline, tags, and hiring block at https://github.com/cdierkens/dierkens.dev/issues/21 blocked by #19 and #20."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No labels were requested for the issues, so none were applied and no labels were created or modified.",
+      "impact": "low",
+      "validation": "User can ask to add configured labels later if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Tracker config, active spec, active plan with passing challenge, 3 drafted tickets, passing tickets challenge, explicit H3 approval, and sequential GitHub issue creation for cdierkens/dierkens.dev#19, cdierkens/dierkens.dev#20, cdierkens/dierkens.dev#21 were verified.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "split-tickets.tickets_drafted": 3,
+    "split-tickets.issues_created": 3,
+    "split-tickets.challenge_rounds": 2,
+    "split-tickets.slice_count": 3
+  }
+}

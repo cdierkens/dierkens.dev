@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "1fe93145b3bec0c5be37fd562ae1ca8449f3008e3fdcf9dfb833aaec986d53d8",
+  "subject": "branch ticket-8-home-hiring at 2a5ba8e9219876b2bca0d76edb08d7d78087e646 (cdierkens/dierkens.dev#8) against base b8290d0aec41b616ad11d5002f5ac9b6b78e768d",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "2a5ba8e9219876b2bca0d76edb08d7d78087e646"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-8.report.json: outcome pass, recommendation proceed, humanReview.required false, head-match evidence 2a5ba8e9219876b2bca0d76edb08d7d78087e646 matches reviewed HEAD; check and build pass, four criteria verified."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "index.astro:32-42 hero names Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling, 17 years of experience, remote in the United States, US work authorization without sponsorship, plus approved Rise ($2B+ across 146 countries) and Thangs.com proof; computed years constant removed at index.astro:14; hiring CTA at index.astro:46-67 links email, LinkedIn, GitHub, /resume.pdf, and /about; selected work at index.astro:70-95 links PokeDojo card search and the Pokedojo and Unix principles posts; no Spanilla link."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "External new-tab anchors (LinkedIn index.astro:53-58, GitHub index.astro:59-63, PokeDojo index.astro:74-78) carry target=_blank and rel=noopener noreferrer; mailto, /resume.pdf, /about, and blog links use standard navigation; all anchors have visible discernible text. Internal targets match existing routes/assets: about.astro, public/resume.pdf, content/blog/pokedojo-card-search.md, content/blog/unix-principles-for-ai-agents.md; PokeDojo URL matches the one linked in the PokeDojo post."
+    },
+    {
+      "id": "scope-and-integration",
+      "status": "pass",
+      "evidence": "Diff b8290d0..2a5ba8e touches only apps/dierkens.dev/src/pages/index.astro (61 insertions, 5 deletions). No other page, header, layout, site description, or asset changed; slice 1 artifacts (SocialLinks, about.astro, resume.pdf) present at base."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Hero wording adds an Oxford comma before 'and AI developer tooling' compared with the spec sentence; all role, positioning, remote, and sponsorship terms match Requirement 5 and the plan's approved wording.",
+      "impact": "low",
+      "validation": "Compare against plan Approach wording and about.astro meta description; both use the comma form."
+    },
+    {
+      "text": "Contact links on Home are written inline in the Hiring CTA and also render through the existing SocialLinks component, so contact URLs now live in index.astro, about.astro, and SocialLinks.astro.",
+      "impact": "low",
+      "validation": "No shared contact-link data source exists in the repo; a future URL change would need edits in all three places."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Branch and HEAD match the requested commit, working tree is clean apart from allowed report files, verification report passes with matching head, and the full single-file diff was reviewed against issue #8, the spec, the plan slice, the brief, and surrounding pages/components.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 5,
+    "review.files_reviewed": 1,
+    "review.insertions": 61,
+    "review.deletions": 5
+  }
+}

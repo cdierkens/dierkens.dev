@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "7d6df3bb595b7a99d8f4278e011216f87a5b450aa0052d77e942b0b5dcbcee09",
+  "subject": "docs/specs/2026-12-19-blog-hiring-paths.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-19-blog-hiring-paths.md is status: active, its fresh challenge round 1 passed all 8 checks with no findings, and the active discovery docs/discoveries/2026-12-19-hiring-surface-followups.md records candidate 3 selected at lines 168-170. The active brief is not edited; its line 28 tag-count error is corrected in the spec and logged as a low finding."
+    },
+    {
+      "id": "existing-spec-check",
+      "status": "pass",
+      "evidence": "docs/specs/ contains only 2026-12-19-staff-backend-platform-interviews.md (status active). It covers the prior About/Home hiring path and excluded blog tag work as track scope, so this new spec does not duplicate or rewrite it. No shipped or superseded spec was touched."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "Spec has 15 numbered, singular, testable requirements covering blog index copy, copy constraints, visible tags in shared BlogList, tag display preservation, a deterministic topic overview of every unique published tag in date-descending index order using frontmatter display text, no tag routes, draft exclusion, visible post author byline using SITE_AUTHOR linked to About, post tags, post hiring block to About and Home, About isolation via showPostMeta, unchanged header internal-links list with existing title and social links untouched, accessibility and same-tab internal links, changed-file scope with test files only, and check/build plus link resolution."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "15 acceptance criteria map one-to-one to the 15 requirements with observable page, link, markup, scope, draft, accessibility, and build checks. Criteria now cover the exact topic overview order and labels, the header internal-links list while preserving the title link to / and social links, test-only file scope with no style-file allowance, and the visible article byline distinct from head meta author and footer copyright."
+    },
+    {
+      "id": "repo-evidence",
+      "status": "pass",
+      "evidence": "Verified current main at 7913958: blog/index.astro:29 still has the generic line, :13-17 filters isPublishedBlog and sorts descending, :32 mounts BlogList; BlogList.astro:14-37 renders title, date, and reading time without tags and is mounted on index.astro:108 and blog/index.astro:32; content/config.ts:12 defines tags defaulting to []; the four published posts carry 15 tag assignments and 13 unique tags with ai and TypeScript each appearing twice and 11 tags appearing once; options-object-pattern.md has no published field and [...slug].astro:11-13 redirects drafts outside dev; BlogPost.astro:13-30 omits tags and :46-79 has no visible byline, tags, or hiring block; About uses showPostMeta={false} at about.astro:10; no tag routes exist under src/pages/blog/; Header.astro:9 links site title to /, :10-13 render Blog and About internal links, and :14 mounts social links; Home Hiring section is index.astro:49-70 with no anchor id; Footer.astro:10 visibly renders Christopher Dierkens; consts.ts:5 defines SITE_AUTHOR; BaseHead.astro:18-82 has Person JSON-LD, meta author at :60, and og:site_name at :71; astro.config.mjs:16 sets site to https://dierkens.dev; index.astro:26,34 and about.astro:7 use SITE_AUTHOR in titles and Home hero; grep found no analytics and no test files; git status shows no tracked source edits."
+    },
+    {
+      "id": "live-evidence",
+      "status": "pass",
+      "evidence": "Live curl on 2026-12-19 returned 200 for https://dierkens.dev/blog/ with canonical https://dierkens.dev/blog/, meta author Christopher Dierkens, the exact generic line, links to the four published posts, no tag links, and only header /about. https://dierkens.dev/blog/pokedojo-card-search/ returned 200 with canonical https://dierkens.dev/blog/pokedojo-card-search/, meta author Christopher Dierkens, and visible footer copyright, while the article body contains no visible author byline or /about byline link, no tag markup or tag links, and no hiring, hire, or resume text; /about appears only in the shared header. This confirms commit 7913958 shipped head metadata and visible Home/About/footer name updates while article byline, tags, blog index copy, and post hiring paths remain missing."
+    },
+    {
+      "id": "challenge-round-1-revisions",
+      "status": "pass",
+      "evidence": "F1 corrected: spec Problem and Decisions now state ai and TypeScript each appear twice with 11 single-occurrence tags and page math of 11 one-post plus 2 two-post pages, noting the brief's line 28 count is not rewritten. F2 corrected: Requirement 12 and its criterion scope the header internal-links list to Blog and About with no topic item, preserving the existing title link to / and social links. F3 corrected: Requirement 5, its criterion, and Decisions define the overview as every unique published tag ordered by first appearance in date-descending index order, using exact frontmatter display text as non-link labels. F4 corrected: style-file allowance removed from the criterion and Requirement 14/AC both allow related test files only. F5 corrected: Problem and Current workaround describe 7913958's visible Home hero, Home/About titles, and Footer.astro:10 copyright accurately and scope the remaining gap to article byline, tags, blog index copy, and post hiring path."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "pass",
+      "evidence": "Spec scopes to blog index copy, ordered unique published tag overview without thin routes, tags in BlogList, post visible article byline/tags/hiring block to existing About and Home, and About isolation. Non-goals exclude canonical/preview/head metadata/Home hero/title changes already shipped or owned elsewhere, RSS draft filtering, Work page, publishing the parked draft, Home/About/Header/Footer/SocialLinks/RSS/consts/BaseHead/config edits, style files, analytics, Spanilla, and new claims."
+    },
+    {
+      "id": "decisions-open-questions",
+      "status": "pass",
+      "evidence": "Decisions settle tag handling as display labels with no tag routes, shared BlogList tags rendered on Home without Home edits, deterministic topic overview content independent of intro copy wording, post handoff to /about and / without a Home anchor edit, SITE_AUTHOR reuse for the visible byline without changing head metadata, showPostMeta gating for About, unchanged header internal-links list, and isPublishedBlog reuse. Open questions is None blocking; final copy wording is checked at H2 within approved constraints."
+    },
+    {
+      "id": "h2-approval",
+      "status": "pass",
+      "evidence": "User replied Approve all for H2 on 2026-12-19; spec status is active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "brief-repeated-tag-count",
+      "severity": "low",
+      "summary": "The active brief at line 28 says only ai appears on more than one post, but TypeScript also appears twice; 15 assignments and 13 unique tags include ai and TypeScript each twice and 11 single tags.",
+      "evidence": "pokedojo-card-search.md:7 and unix-principles-for-ai-agents.md:7 include ai; pokedojo-card-search.md:7 and pulumi-interpolate.md:8-13 include TypeScript. The spec corrects the count and notes the brief is left untouched per instructions.",
+      "location": "docs/briefs/2026-12-19-blog-hiring-paths.md:28"
+    },
+    {
+      "id": "discovery-line-drift",
+      "severity": "low",
+      "summary": "The discovery cites apps/dierkens.dev/src/pages/blog/index.astro:32 for the generic copy, but the line is 29; line 32 is the BlogList component.",
+      "evidence": "blog/index.astro line 29 is '<p>I write about software development.</p>' and line 32 is '<BlogList blogs={blogs} />'; live /blog/ contains the same generic sentence.",
+      "location": "docs/discoveries/2026-12-19-hiring-surface-followups.md:115"
+    },
+    {
+      "id": "thin-tag-surface-risk",
+      "severity": "low",
+      "summary": "Per-tag routes would be sparse: 13 unique tags across 4 published posts create 11 one-post pages and 2 two-post pages, duplicating most of the blog index.",
+      "evidence": "Published frontmatter tags: pokedojo-card-search.md:7 (ai, search, embeddings, pokemon, TypeScript), unix-principles-for-ai-agents.md:7 (ai, agents, unix), pulumi-interpolate.md:8-13 (pulumi, iac, python, TypeScript, JavaScript), success-job.md:8-10 (CI/CD, quick-tip). Discovery risk note at docs/discoveries/2026-12-19-hiring-surface-followups.md:119.",
+      "location": "apps/dierkens.dev/src/content/blog/*.md"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Final exact wording of the blog intro and post hiring block reuses approved positioning from consts.ts, Home, and About and is confirmed at H2 within the spec's copy constraints; topic overview content is fixed by Requirement 5 rather than left to copy review.",
+      "impact": "low",
+      "validation": "H2 copy review checks no em dashes, approved facts only, and no Spanilla or Work page link."
+    },
+    {
+      "text": "The visible post byline imports existing SITE_AUTHOR from consts.ts and renders independently of the existing head meta author and footer copyright; no metadata, footer, or Home/About edits are needed.",
+      "impact": "low",
+      "validation": "Verify rendered post article shows the visible byline linked to /about while head meta author, Person JSON-LD, Home hero, About title, and footer remain unchanged."
+    },
+    {
+      "text": "Rendering tags in shared BlogList also shows tags on Home's Recent Blog Posts, which is acceptable and avoids editing Home page source.",
+      "impact": "low",
+      "validation": "Verify Home render keeps layout and shows only tag labels; adjust with a prop only if Home display proves noisy."
+    },
+    {
+      "text": "Post hiring next step links to /about and / without adding a #hiring anchor id to Home, keeping Home files untouched.",
+      "impact": "low",
+      "validation": "Verify both links resolve and land on pages with the existing hiring content and contact links."
+    },
+    {
+      "text": "No per-tag routes or client-side filter are needed; visible tags on posts and lists plus the ordered unique published-tag overview satisfy scanning by topic without inventing slug rules or thin pages.",
+      "impact": "low",
+      "validation": "Review the rendered blog index and post pages for topic scanning at H2."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Every material current-state claim and all five challenge findings were verified directly against current main at 7913958, including changed astro.config.mjs, consts.ts, BaseHead.astro, Home, About, Header, Footer, tag counts, grep and file-listing outputs, git status and log, live HTTP responses for the blog index and PokeDojo post on 2026-12-19, and challenge round 1 report. Non-blocking wording is delegated to H2 within explicit copy constraints.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write-spec.requirements": 15,
+    "write-spec.acceptance_criteria": 15,
+    "write-spec.findings": 3,
+    "write-spec.files_written": 2,
+    "write-spec.challenge_round_1_findings_addressed": 5
+  }
+}

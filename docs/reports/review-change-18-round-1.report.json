@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-18-rss-order at a54b1389bd7bb15c2688492cb882af741c1a10cc (cdierkens/dierkens.dev#18) against base c18b93426e56cc2cf629d958de4e5a83a31b5319",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "a54b1389bd7bb15c2688492cb882af741c1a10cc"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-18.report.json: outcome pass, recommendation proceed, humanReview.required false, head-match evidence a54b1389bd7bb15c2688492cb882af741c1a10cc matches reviewed HEAD; type check, build, dev-server fetch, XML assertions, tie/future fixtures, cleanup, source, and scope checks all pass with 8/8 criteria verified."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/pages/rss.xml.js:9-23 filters with the shared isPublishedBlog(post, now), sorts by published descending with a plain string slug-ascending tie-breaker local to the feed, and lines 28-33 map title, description, pubDate from post.data.published only, and relative /blog/${post.slug}/ links. Channel title, description, site: context.site are preserved; issue #18 and plan Slice 2 are fully met."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "PublishedBlog type guard in apps/dierkens.dev/src/components/blog.lib.ts:9-15 narrows post.data.published to a defined Date, so valueOf() subtraction and pubDate mapping are safe with no created/updated fallback. Plain < and > comparisons on slugs are locale-independent and deterministic. @astrojs/rss schema accepts z.union([string, number, date]) for pubDate and resolves relative links through context.site. Verification observed the required order and UTC pubDates, with aaa-rss-tie-fixture before zzz-rss-tie-fixture and Pulumi at 2024-07-17."
+    },
+    {
+      "id": "tests",
+      "status": "pass",
+      "evidence": "The app has no test script and ticket scope forbids adding one. Verification exercised the served /rss.xml route with equal-date and future-dated temporary fixtures, asserted ordering, dates, copy, links, and absence of the draft/future items, and confirmed clean fixture removal."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "grep for example.com or dierkens.dev in rss.xml.js returns no match; item links remain relative /blog/${post.slug}/ with site: context.site. Verification parsed the XML and confirmed channel link https://dierkens.dev/ and every item link and GUID https://dierkens.dev/blog/<slug>/."
+    },
+    {
+      "id": "integration",
+      "status": "pass",
+      "evidence": "Ordering matches Home (apps/dierkens.dev/src/pages/index.astro:16-19) and blog index via getPublishedBlogs. No callers, config, content frontmatter, blog UI, or post routes change; explicit item mapping drops only unrecognized frontmatter fields that @astrojs/rss ignored."
+    },
+    {
+      "id": "scope",
+      "status": "pass",
+      "evidence": "git diff --name-status main..HEAD lists only apps/dierkens.dev/src/pages/rss.xml.js (21 insertions, 6 deletions) against base c18b93426e56cc2cf629d958de4e5a83a31b5319. Working tree has no non-report changes and no leftover fixtures."
+    }
+  ],
+  "findings": [],
+  "assumptions": [],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the full one-file diff against main at the requested commit, the shared isPublishedBlog implementation, content schema, Astro RSS schema, Home and blog index ordering, issue #18, spec, plan Slice 2, ticket section 2, and the passing verification report with matching head-match. No code or runtime checks were rerun beyond source inspection and the verification gate.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 8,
+    "review.files_reviewed": 1,
+    "review.insertions": 21,
+    "review.deletions": 6
+  }
+}

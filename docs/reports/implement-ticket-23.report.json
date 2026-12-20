@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "da7d35e5bbcb056bcfe033a1fe981f2b2e9843bc7f2c3f07f7f81294cb6a91f6",
+  "subject": "cdierkens/dierkens.dev#23 Feature Request: Add PokeDojo and supporting AI developer tooling proof to /work/",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "prerequisites-and-scope",
+      "status": "pass",
+      "evidence": "Read issue #23 via gh issue view, spec docs/specs/2026-12-19-work-projects-page.md, plan slice 2, ticket section 2, issue tracker config, work.astro, pokedojo-card-search.md, unix-principles-for-ai-agents.md, and About/Home selected-work copy. Branch was ticket-23-work-pokedojo at c18b934 with a clean working tree; only apps/dierkens.dev/src/pages/work.astro was modified."
+    },
+    {
+      "id": "astro-check",
+      "status": "pass",
+      "evidence": "Removed gitignored apps/dierkens.dev/dist, then pnpm --filter @dierkens.dev/dierkens.dev check exited 0 with 0 errors, 0 warnings, 0 hints across 26 files."
+    },
+    {
+      "id": "astro-build",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev build exited 0 and generated dist/_worker.js/pages/work.astro.mjs."
+    },
+    {
+      "id": "local-routes",
+      "status": "pass",
+      "evidence": "Dev server on free local port 4399 returned HTTP 200 for /work/, /, /about/, /blog/, /blog/pokedojo-card-search/, and /blog/unix-principles-for-ai-agents/. Built Cloudflare worker fetch returned HTTP 200 for /work/, /, and /about/."
+    },
+    {
+      "id": "slice-1-metadata-shell-preview-regression",
+      "status": "pass",
+      "evidence": "Built worker /tmp/prod-work23.html contains <link rel=\"canonical\" href=\"https://dierkens.dev/work/\">, <title>Work | dierkens.dev</title>, exact <h1>Work</h1>, <meta name=\"author\" content=\"Christopher Dierkens\">, <meta property=\"og:site_name\" content=\"Christopher Dierkens\">, shared Header with only /blog and /about internal links, Footer, social links, Person JSON-LD matching BaseHead.astro:21-44, and no Published on, Updated on, or reading-time text. og:image and twitter:image equal https://dierkens.dev/placeholder-link-preview.png on /work/, /, and /about/. Dev server also returned HTTP 200 for /work/ with matching metadata."
+    },
+    {
+      "id": "pokedojo-public-facts",
+      "status": "pass",
+      "evidence": "Reviewed new PokeDojo copy sentence by sentence against pokedojo-card-search.md and About/Home selected-work copy: multi-signal search over Standard-legal Pokemon TCG cards combining LLM query parser, embeddings, keywords, and tournament deck data (About/Home); offline classifier labels every legal card with what it does using function x target x source x scope on a 24-verb vocabulary with written definitions and an embedding per card (post lines 28, 57-82, 113); online search parses a query into structured filters and ranks four signals dense, sparse, structured, usage (post lines 129-185); code validates and overrides model output deterministically (post lines 88-107, 140-151); hard filters run over the whole legal pool (post line 195); brute-force cosine similarity over a JSON vector file instead of a vector database (post lines 115-125); parse results baked into shareable URLs so reloads and shared links skip the model call (post lines 197-213, 255). No unsupported fact added and full post not duplicated."
+    },
+    {
+      "id": "supporting-writing-no-rise-claims",
+      "status": "pass",
+      "evidence": "Supporting writing section says only: On AI developer tooling, Unix principles for AI agents maps the Unix philosophy onto composable AI skills and the audit-to-review pipeline they run. This matches the existing public post description and About/Home selected-work copy and contains no Rise claims."
+    },
+    {
+      "id": "anchor-safety-and-new-tab",
+      "status": "pass",
+      "evidence": "Rendered Work main content contains exactly three anchors. Live tool anchor is focused:<a href=\"https://pokedojo.pro/toolbelt/card-search\" target=\"_blank\" rel=\"noopener noreferrer\"> with visible text live PokeDojo card search. PokeDojo post link href=/blog/pokedojo-card-search/ and Unix principles link href=/blog/unix-principles-for-ai-agents/ are same-tab with no target and visible text. Every new link has non-empty text. The live tool is the only new-tab link in Work main content; all internal links omit target=_blank; every target=_blank in main includes rel=noopener noreferrer."
+    },
+    {
+      "id": "internal-and-external-links-resolve",
+      "status": "pass",
+      "evidence": "Local dev server returned HTTP 200 for /blog/pokedojo-card-search/ and /blog/unix-principles-for-ai-agents/. curl -fsSL -A 'Mozilla/5.0' https://pokedojo.pro/toolbelt/card-search returned HTTP 200."
+    },
+    {
+      "id": "spanilla-excluded-terms-emdash-private-terms",
+      "status": "pass",
+      "evidence": "Case-insensitive grep for spanilla|fastify|cloud run|gcp|mysql|inngest|15 currencies|10 networks|agent skills|evals|escape hatch|provider data|bigquery kysely, whole-word Node, em dash, and criteria|applications|targets|evidence ledger|internal notes|../job-search|/Users/ returned no matches on work.astro and built worker /tmp/prod-work23.html. On dev HTML /Users/ appears only in Astro dev-injected source-map, stylesheet, script, and toolbar paths, not page copy."
+    },
+    {
+      "id": "scoped-changes",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all -- apps/dierkens.dev before commit listed only M apps/dierkens.dev/src/pages/work.astro. git diff for Header, Footer, SocialLinks, layouts, consts, astro.config.mjs, rss.xml.js, content/blog, pages/blog, and public was empty. No About or Home changes were made."
+    },
+    {
+      "id": "mobile-overflow-375",
+      "status": "pass",
+      "evidence": "Chrome CDP at 375x812 on http://127.0.0.1:4399/work/ reported window.innerWidth 375, document.documentElement.scrollWidth 375, and document.body.scrollWidth 375, with no horizontal overflow. Exactly one h1 with text Work."
+    },
+    {
+      "id": "keyboard-focus-375",
+      "status": "pass",
+      "evidence": "Chrome CDP Tab traversal at 375x812 reached all ten visible page links in order: brand, Blog, About, PokeDojo post, live PokeDojo card search, Unix principles post, footer Bluesky, GitHub, LinkedIn, email. Each had a non-empty accessible name and computed outline-style auto, outline-width 1px, outline-color rgb(0, 95, 204). Header responsive social links stayed hidden at 375px as designed."
+    },
+    {
+      "id": "commit",
+      "status": "pass",
+      "evidence": "Committed only apps/dierkens.dev/src/pages/work.astro on branch ticket-23-work-pokedojo as 65fa569 (Add PokeDojo case study and supporting writing to Work page). App-scoped working tree is clean. No push, PR, issue update, or main branch edit was performed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Verification used free local port 4399 because sibling worktree dev servers occupied 127.0.0.1:4321 and 127.0.0.1:4322; the first capture on 4321 hit another worktree server and was discarded and replaced with the port 4399 capture from this worktree.",
+      "impact": "low",
+      "validation": "Captured dev HTML contained only ticket-23-work-pokedojo source paths, and built worker output independently confirmed production-equivalent HTML and HTTP 200 responses."
+    },
+    {
+      "text": "The Cloudflare adapter does not support astro preview, so production-equivalent HTML was verified by invoking the built worker fetch directly; layout and keyboard checks used the Astro dev server at 375px via Chrome CDP.",
+      "impact": "low",
+      "validation": "Built dist/_worker.js fetch returned HTTP 200 for /work/, /, and /about/ and passed exact h1, metadata preview, anchor, excluded-term, em dash, and private-term checks."
+    },
+    {
+      "text": "The local commit was created with commit.gpgsign disabled for this command because the configured 1Password SSH signing failed in the non-interactive shell; the commit is local and was not pushed.",
+      "impact": "low",
+      "validation": "Commit 65fa569 exists on ticket-23-work-pokedojo with only work.astro changed; pushing and any remote signing policy remain for the authorized integration stage."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All seven ticket acceptance criteria were checked directly against source, astro check and build results, built-worker and dev-server rendered HTML, HTTP status for internal routes and the live external tool, copy review against public source material, scoped git status and diff, and Chrome CDP at 375px for overflow and keyboard focus.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.acceptance_criteria": 7,
+    "implement-ticket.files_changed": 1,
+    "implement-ticket.checks_passed": 14,
+    "implement-ticket.new_main_content_links": 3,
+    "implement-ticket.new_tab_links_in_main": 1
+  }
+}

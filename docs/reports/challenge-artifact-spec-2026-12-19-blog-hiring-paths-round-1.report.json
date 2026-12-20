@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-blog-hiring-paths.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "fail",
+      "evidence": "The problem at lines 9-17 is tied to hiring managers, recruiters, and referrers, names the current workaround, cites repo gaps that verify against current main 7913958 (blog/index.astro:29 generic line, BlogList.astro:14-37 no tags, BlogPost.astro:13-30 no tag/author props, no tag route under src/pages/blog/, About showPostMeta={false}), and states impact medium consistent with discovery line 116 and no analytics in repo. However, the tag distribution used as evidence is wrong (see F1), and the claim that PR #14's changes are 'metadata only' omits visible Home/About name updates and the visible footer copyright (see F5)."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Success signals at lines 25-29 are observable on rendered pages and via checks: blog index replaces the generic line with approved topic copy and shows tags, post pages show visible byline/tags/hiring links, About renders no post-only chrome while keeping showPostMeta={false}, no tag route is added, Home source is unchanged, and check/build pass. The no-analytics constraint is stated at line 17 so success is correctly judged from page and check evidence."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "fail",
+      "evidence": "Requirements 1-15 at lines 39-53 are mostly singular, testable outcomes tied to the problem: approved copy constraints, frontmatter display text, published-only tag collection, visible byline and hiring block, About isolation, unchanged header nav, accessible same-tab links, changed-file scope, and check/build. Requirement 5 and its topic-overview counterpart remain underspecified about whether every published tag must appear or approved curated copy may be arbitrary (see F3). Requirement 14's changed-file set is contradicted by AC line 70's added 'style files' allowance (see F4)."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "Acceptance criteria lines 57-71 map to the 15 requirements and cover copy, tags, no routes, draft exclusion, byline, hiring links, About isolation, header nav, keyboard access, changed-file scope, and check/build, including the distinction between visible byline and head meta author. However AC line 68 literally requires the header to render only Blog and About as internal links while Header.astro:9 also renders the site-title link to '/', making the criterion unpassable against the unchanged header (see F2). AC line 61 inherits the topic-overview ambiguity (F3), and AC line 70 allows style files not allowed by Requirement 14 (F4)."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals at lines 75-81 explicitly exclude tag/topic routes, client filters, tag RSS, canonical/preview/og:type/sitemap/head metadata changes (correctly noting 7913958 already shipped the site domain and metadata author), RSS draft filtering, Work/Projects pages, publishing options-object-pattern.md, edits to Home/About/Header/Footer/SocialLinks/RSS/consts/BaseHead/config, analytics, Spanilla, and new claims. Scope stays within the discovery candidate 3 outcome and brief constraints, with the style-file criterion inconsistency logged under F4 rather than as missing boundaries."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions at lines 85-93 state reasons and alternatives: no thin tag routes given sparse tag distribution, display labels over invented slugs, shared BlogList tag rendering accepting Home display, approved-positioning copy reuse, SITE_AUTHOR byline reuse instead of hard-coding or editing head metadata, About/Home post handoff without editing Home or adding a #hiring anchor, showPostMeta gating for About, unchanged header nav, and isPublishedBlog reuse. Risks at lines 101-105 name concrete failure modes, mitigations, and rollback. F1's incorrect repeated-tag count does not overturn the no-thin-route decision, since 11 one-post pages plus two two-post pages would still be thin."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions at lines 95-97 declares none blocking and delegates only exact wording of blog intro and post hiring block to H2 within approved positioning and copy constraints, matching the brief's non-blocking unknowns and copy constraints. Spec status draft does not present unresolved product intent as settled; however the topic overview content ambiguity in F3 is a requirement defect rather than an omitted product question."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "fail",
+      "evidence": "The spec matches the active brief and discovery on scope, copy constraints, draft exclusion, header nav decision from docs/specs/2026-12-19-staff-backend-platform-interviews.md:82, and approved positioning from consts.ts:5-7, index.astro, and about.astro. Independent source verification nevertheless shows internal contradictions: AC line 68's 'only Blog and About as internal navigation links' contradicts Requirement 12's intent and Header.astro:9's Home title link (F2); AC line 70's 'or style files' contradicts Requirement 14's file set and non-goal line 81 no visual redesign (F4). F1 also contradicts frontmatter sources while matching the brief's same erroneous count."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec keeps requirements at outcome level (copy, visible labels, byline, hiring paths, published filtering, unchanged files) and separates design choices into Decisions at lines 85-93: shared BlogList, optional tags prop on BlogPost, showPostMeta gating, SITE_AUTHOR import, and no route additions. Mentioning existing prop/flag boundaries is tied to avoiding edits to About/Home and does not prescribe layout, markup structure, CSS, or exact copy beyond approved constraints."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter lines 1-5 has title matching the brief, status draft pending H2, and date 2026-12-19. The spec is new and untracked on main 7913958 with no tracked source modifications; the prior spec docs/specs/2026-12-19-staff-backend-platform-interviews.md is separate and not rewritten. Required sources exist and are active: brief docs/briefs/2026-12-19-blog-hiring-paths.md (status active, brief challenge round 1 passed) and discovery docs/discoveries/2026-12-19-hiring-surface-followups.md (status active, candidate 3 at lines 112-122 with selection at 168-170). No prior challenge report exists for this spec key, so this is round 1; write-spec report marks pass with H2 approval still required."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: Problem line 13 and Decisions line 85. Trigger: count the frontmatter tags on the four published posts; the spec says 15 assignments and 13 unique tags with only 'ai' repeated, but 'TypeScript' also appears on two published posts. Consequence: the spec's evidence is factually wrong, understates the repeated topic, and misstates the tag-page shape as 12 one-post plus 1 two-post page when the actual 13 pages would be 11 one-post plus 2 two-post pages; it can mislead topic-overview grouping and fails evidence-backed review even though the no-thin-route conclusion survives. Fix direction: correct both locations to state that 'ai' and 'TypeScript' each appear twice and 11 tags appear once, state the 11 one-post plus 2 two-post page math, and keep the no-thin-routes decision; note the active brief line 28 and write-spec report carry the same erroneous count.",
+      "evidence": "apps/dierkens.dev/src/content/blog/pokedojo-card-search.md:7 has [ai, search, embeddings, pokemon, TypeScript]; unix-principles-for-ai-agents.md:7 has [ai, agents, unix]; pulumi-interpolate.md:8-13 has [pulumi, iac, python, TypeScript, JavaScript]; success-job.md:8-10 has [CI/CD, quick-tip]. That is 5+3+5+2=15 assignments and 13 unique tags; ai and TypeScript each occur twice, and 11 tags occur once. Spec line 13 says 'with only `ai` repeated'; line 85 repeats 'with only `ai` repeated'.",
+      "location": "docs/specs/2026-12-19-blog-hiring-paths.md lines 13 and 85"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: Acceptance criterion line 68 and Requirement 12 line 50. Trigger: test the criterion 'The header renders only Blog and About as internal navigation links' against current Header.astro, whose title heading is a link to '/' and whose nav also mounts SocialLinks. Consequence: the criterion cannot pass against the unchanged header the spec forbids editing, so an implementer could either remove or alter the existing Home title link (out of scope) or report a false failure in verification, causing rework. Fix direction: rewrite the criterion and requirement to say the header's internal-links list remains Blog and About with no new topic/tag navigation item, while the existing site-title link to '/' and social links remain unchanged.",
+      "evidence": "apps/dierkens.dev/src/components/Header.astro:9 has <h2><a href=\"/\">{SITE_TITLE}</a></h2>, lines 10-13 render HeaderLink for /blog and /about, and line 14 mounts SocialLinks. Spec line 68 says 'The header renders only Blog and About as internal navigation links, and no topic or tags nav item is added.' Spec line 50 bounds edits to Header.astro, and non-goals line 80 excludes Header edits.",
+      "location": "docs/specs/2026-12-19-blog-hiring-paths.md Requirement 12; Acceptance criteria line 68"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "Location: Requirement 5 line 43, Acceptance criterion line 61, and Decisions lines 85 and 88. Trigger: an implementer must add a 'topic overview drawn from the published posts' tags or approved topic copy' but the spec never defines whether the overview must list all unique published tags, a subset, or curated labels, nor whether labels must match frontmatter text or derive from published tags. Consequence: two reasonable implementations (one listing all 13 tags as non-link labels, one showing short curated positioning copy) both satisfy the literal requirement and criterion, but reviewers cannot objectively verify coverage, risking rework or an overbuilt topic list. Fix direction: define the overview contract in Requirement 5 and AC line 61, for example render ordered unique tag labels from published posts using the same display-text rule as Requirement 4, or name the approved curated topic labels and require they come only from published tags; state published-only filtering in the criterion.",
+      "evidence": "docs/specs/2026-12-19-blog-hiring-paths.md:43 'shows a topic overview drawn from the published posts' tags or approved topic copy'; :61 'displays a topic overview covering the published tags or approved topic labels before the dated post list'; :88 leaves only 'exact final wording' to H2, not the overview content contract. Requirement 4 line 42 preserves frontmatter display text for tags, and Requirement 7 line 45 requires published-only aggregation, but neither bounds the overview's labels.",
+      "location": "docs/specs/2026-12-19-blog-hiring-paths.md Requirement 5; Acceptance criteria line 61; Decisions lines 85 and 88"
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "summary": "Location: Requirement 14 line 52 versus Acceptance criterion line 70 and non-goal line 81. Trigger: Requirement 14 allows the changed-file set within listed blog files 'and related tests', while AC line 70 allows 'related test or style files' and the non-goals exclude visual redesign. Consequence: an implementer could edit or add style files that satisfy the AC but violate Requirement 14 and the non-goal, creating scope ambiguity in review. Fix direction: remove 'or style files' from AC line 70 to match Requirement 14, or explicitly add the allowed style scope to Requirement 14 and the changed-file allowlist while keeping it consistent with the no-visual-redesign non-goal.",
+      "evidence": "docs/specs/2026-12-19-blog-hiring-paths.md:52 'blog helper modules, and related tests'; :70 'blog helper, and related test or style files'; :81 'No analytics or UTM tracking, no visual redesign'. No test files exist and package.json has no test script, so any style-file allowance is new scope beyond the stated changed-file set.",
+      "location": "docs/specs/2026-12-19-blog-hiring-paths.md Requirement 14; Acceptance criteria line 70; Non-goals line 81"
+    },
+    {
+      "id": "F5",
+      "severity": "low",
+      "summary": "Location: Problem line 15 and Current workaround line 35. Trigger: inspect commit 7913958 and rendered site; the spec says 'That is metadata only' and that the author name appears only in page head metadata, but the commit also changed the visible Home hero heading to '👋 I'm {SITE_AUTHOR}' and updated Home/About titles, and the shared footer visibly renders 'Christopher Dierkens' on post pages. Consequence: the current-state narrative understates what already shipped and where the name is visible, which could confuse a reviewer checking whether visible bylines exist; the core gap (no visible article byline, tags, or hiring path on posts) remains true. Fix direction: describe 7913958 accurately as adding SITE_AUTHOR, head metadata and Person schema, site config, and Home/About title/hero name updates, and state that on post pages the author name appears only in head metadata and shared footer copyright, not as the article byline required here.",
+      "evidence": "git show 7913958 shows apps/dierkens.dev/src/pages/index.astro changing <h1>👋 I'm Chris</h1> to <h1>👋 I'm {SITE_AUTHOR}</h1> and title to `${SITE_AUTHOR} | Staff Software Engineer`; apps/dierkens.dev/src/pages/about.astro changes title to `About ${SITE_AUTHOR}`; apps/dierkens.dev/src/components/Footer.astro:10 renders '&copy; {today.getFullYear()} Christopher Dierkens. All rights reserved.'; live https://dierkens.dev/blog/pokedojo-card-search/ shows footer copyright and head meta author but no article byline. Spec line 15 says 'That is metadata only'; line 35 says 'The author name appears only in page head metadata'.",
+      "location": "docs/specs/2026-12-19-blog-hiring-paths.md lines 15 and 35"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The approved positioning copy in consts.ts:5-7 and Home/About may be reused for blog intro and post hiring block without additional claim review; only exact wording is confirmed at H2 within the stated constraints.",
+      "impact": "low",
+      "validation": "H2 copy review checks approved facts only, no em dashes, no new Rise metrics, no private job-search details, and no Spanilla name or link."
+    },
+    {
+      "text": "No analytics or traffic data exists, so impact remains judged from rendered page evidence and existing Astro checks, as the active discovery and brief state.",
+      "impact": "low",
+      "validation": "Confirm no analytics or UTM was added in changed files during implementation and review."
+    },
+    {
+      "text": "Commit 7913958 is deployed live on 2026-12-19: live blog index and PokeDojo post serve canonical https://dierkens.dev URLs and meta author Christopher Dierkens while visible article byline, tag labels, and hiring block remain absent.",
+      "impact": "low",
+      "validation": "Re-run curl checks after deployment if the production build changes before implementation begins."
+    },
+    {
+      "text": "The shared BlogList tag change appearing on Home recent posts is intended and acceptable, as settled in Decision line 87, despite Home source being out of scope.",
+      "impact": "low",
+      "validation": "Verify rendered Home recent posts show only tag labels without layout break; use a prop only if H2 finds Home noisy."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full spec, active brief, active discovery, producer report, prior About/Home spec and challenge reports, complete cited source files (blog index, BlogList, BlogPost, [...slug], blog.lib, content config, all five blog posts, Home, About, Header, Footer, BaseHead, consts, astro config, RSS, package.json), git show 7913958, git status/log, tag counts, grep for analytics/tests/tags, and live curl checks of /blog/ and /blog/pokedojo-card-search/ on 2026-12-19. Findings cite exact line comparisons and source contradictions; no material source was unavailable.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 4,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 5,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

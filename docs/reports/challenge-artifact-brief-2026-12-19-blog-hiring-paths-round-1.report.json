@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-blog-hiring-paths.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Discovery docs/discoveries/2026-12-19-hiring-surface-followups.md is status active, Selection lines 168-170 records H1 selecting all four candidates on 2026-12-19 for parallel tracks, and candidate 3 at lines 112-122 matches the brief's owned focus and outcome. The brief covers candidate 3 only, records the medium impact from line 116, and keeps the post handoff on existing About/Home surfaces rather than candidate 4's future Work page, which is an explicit independence constraint in Constraints line 54 and Open questions line 78."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "Material citations resolve to the cited facts: blog/index.astro:13-17,23,29,32; BlogList.astro:14-37; index.astro:105; content/config.ts:5-13; all four published posts' published and tags lines plus options-object-pattern.md:2-3; blog/[...slug].astro:10-13,17-23; BlogPost.astro:13-20,43-82; Header.astro:9-15; Footer.astro:7-12; SocialLinks.astro:5-59; index.astro:46-67; about.astro:38-77,11-36; about.astro:2-10; consts.ts:4-6; astro.config.mjs:15-22; package.json:5-12; BaseHead.astro:12,17; rss.xml.js:6-14; spec lines 68 and 82; discovery lines 19,49-77,79-84,119. Tag count is verified as 15 assignments and 13 unique tags with only ai repeated. Live curl on 2026-12-19 confirmed blog index 200, generic line, four post links, only header /about, and PokeDojo post with no hiring/author/resume text and example.com canonical. gh read-only scan confirmed only open issue #2 and no open PRs; commit hashes 304226b, b1a181c, 878037a, b8290d0, bed2c24, ff99131 resolve. The brief transparently notes the discovery's line 32 drift for the generic line."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Current repo matches the brief: blog/index.astro:29 has the generic copy; BlogList renders title link, date, and reading time with no tag read; all four published posts have tags per the stated lines; options-object-pattern.md has no published field and [...]slug.astro redirects drafts outside DEV; BlogPost.astro touches no author/tag/hiring markup and About uses showPostMeta={false}; no tag route exists; src/pages contains only the five listed files; grep found no tag handling in the four blog files, no analytics references, and no test files; Home Hiring section has no id; Header/Footer/SocialLinks, Home, About, and consts.ts match the quoted links, sections, and copy. No current-state doc exists that contradicts the brief."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "Callers and dependencies are recorded: shared BlogList on Home (index.astro:105), shared BlogPost layout on About (about.astro:2-10), draft filtering needed on any tag route, Home Hiring section lacking an anchor id, and the option of a prop or list variant. Constraints include no em dashes, approved positioning only, no Spanilla, header nav stays Blog/About, existing About/Home handoff, and out-of-scope candidate 1/2/4 work. Open implementation choices and the absence of analytics are stated in Unknowns and Open questions."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "Internal claims are consistent: the brief narrows the discovery's post CTA unknown (future Work page) to existing About/Home as an explicit track-independence constraint, keeps the header nav decision from spec line 82, and explains that spec line 68's blog-tag non-goal was track-scoped rather than a durable rule. No conflict with the prior brief at docs/briefs/2026-12-19-staff-backend-platform-interviews.md, whose line 17 also excluded blog tag pages."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary or current-state terminology doc exists in the repo. Terms used (hiring reader, topic surface, tag route, selected work, H1/H5, candidate 1-4) match the active discovery and existing lifecycle docs without redefining a domain term."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. The brief proposes no accepted decision, architecture rule, or glossary change; implementation shape (tag pages vs filters vs curated topics), slug normalization, Home tag display, and exact CTA target are left as non-blocking spec choices. Current-state doc updates is None and no dated record was rewritten."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft matching the other new 2026-12-19 briefs, and date: 2026-12-19. The brief file and producer report are untracked; git status shows no tracked modifications, so no shipped or superseded dated record was rewritten."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The discovery's non-blocking spec choices (tag pages vs filters vs curated topics, tag slug/display normalization, whether tags appear on Home's shared BlogList, and whether the post CTA targets About, Home, or both) remain open for the spec stage and do not block the brief.",
+      "impact": "low",
+      "validation": "Settle these in the spec along with copy review against the approved Home/About positioning."
+    },
+    {
+      "text": "Candidate 4's future Work page is intentionally excluded from the post handoff to keep parallel tracks independent, narrowing the discovery's CTA unknown at line 121.",
+      "impact": "low",
+      "validation": "Revisit only if H1 decides the Work page should become the post CTA after candidate 4 ships."
+    },
+    {
+      "text": "Live-site checks reflect the site state on 2026-12-19 and were limited to the blog index and PokeDojo post, matching the brief's own scope; other live pages were not re-fetched.",
+      "impact": "low",
+      "validation": "Repository sources cover all four published posts and the shared layouts."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Every material current-state claim was verified directly against repo sources, line ranges, tag counts, grep outputs, git log, read-only gh scan, and live HTTP responses for the blog index and PokeDojo post on 2026-12-19. No required source is missing and no supported finding remains.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks": 8,
+    "challenge.findings": 0
+  }
+}

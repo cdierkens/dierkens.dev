@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "skill": "integrate-change",
+  "skillVersion": "6ac2fe060ec3201b9b84a04185cfa39dfb0889b42063a13ac492ed68dc5248c5",
+  "subject": "cdierkens/dierkens.dev#12 Make site description role-targeted across Home, blog, and RSS (closes #9)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Config includes PR read, PR checks, merge with --match-head-commit, issue read, and issue close operations."
+    },
+    {
+      "id": "h4-approval",
+      "status": "pass",
+      "evidence": "After review-change-9-round-1 passed and H4 was reported for #9, the user explicitly replied 'ok ship it' to push the branch, open a PR closing #9, and merge it. PR #12 closes #9."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "eec53099b3aa7c6e106eaa6126a8ef0804b3f615"
+    },
+    {
+      "id": "verification-pass",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-9.report.json has outcome pass, recommendation proceed, humanReview.required false, and head-match evidence eec53099b3aa7c6e106eaa6126a8ef0804b3f615 matching PR #12 headRefOid."
+    },
+    {
+      "id": "review-pass",
+      "status": "pass",
+      "evidence": "docs/reports/review-change-9-round-1.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match eec53099b3aa7c6e106eaa6126a8ef0804b3f615, and verification-gate pass."
+    },
+    {
+      "id": "review-gates",
+      "status": "pass",
+      "evidence": "Latest review round 1 has humanReview.required false and openQuestions empty; no unresolved review gates or waivers needed."
+    },
+    {
+      "id": "checks-green",
+      "status": "pass",
+      "evidence": "PR #12 reported check Cloudflare Pages SUCCESS. Plan-required local checks pnpm --filter @dierkens.dev/dierkens.dev check and build passed in verify-change-9 round 1."
+    },
+    {
+      "id": "mergeable",
+      "status": "pass",
+      "evidence": "Before merge, PR #12 was OPEN with headRefOid eec53099b3aa7c6e106eaa6126a8ef0804b3f615, mergeable MERGEABLE, mergeStateStatus CLEAN, and closingIssuesReferences containing issue #9."
+    },
+    {
+      "id": "merge",
+      "status": "pass",
+      "evidence": "Ran configured merge operation once: gh pr merge 12 --squash --delete-branch --match-head-commit eec53099b3aa7c6e106eaa6126a8ef0804b3f615. Succeeded; remote branch deleted; local main fast-forwarded to merge commit ff99131114b18ad23d625c96d5843714e6d1507a."
+    },
+    {
+      "id": "issues-closed",
+      "status": "pass",
+      "evidence": "Linked issue cdierkens/dierkens.dev#9 belongs to closingIssuesReferences; read-back shows state CLOSED at 2026-12-20T01:15:45Z, verified after merge. One linked issue closed."
+    },
+    {
+      "id": "post-state",
+      "status": "pass",
+      "evidence": "PR #12 read-back shows state MERGED, mergedAt 2026-12-20T01:15:44Z, mergeCommit.oid ff99131114b18ad23d625c96d5843714e6d1507a, headRefOid eec53099b3aa7c6e106eaa6126a8ef0804b3f615 equal to reviewed SHA. Local main is at ff99131 and tracks origin/main. Issue #9 is CLOSED."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No board, release, deployment, or label operation was configured or explicitly covered by the approval, so none was performed by integrate-change.",
+      "impact": "low",
+      "validation": "None needed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "H4 approval, passing verification and review reports at the reviewed head, green Cloudflare Pages PR check, clean mergeable PR state, successful pinned squash merge, merged PR read-back, and linked issue #9 CLOSED state were verified directly.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "integrate.issues_closed": 1,
+    "integrate.review_round": 1
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#18 Feature Request: Order RSS items newest first and date them from published (branch ticket-18-rss-order)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "a54b1389bd7bb15c2688492cb882af741c1a10cc"
+    },
+    {
+      "id": "command-clean-dist",
+      "status": "pass",
+      "evidence": "Exact command: `rm -rf apps/dierkens.dev/dist && test ! -e apps/dierkens.dev/dist && echo DIST_REMOVED`. Exit 0; printed DIST_REMOVED. `git check-ignore -v` confirmed apps/dierkens.dev/dist is gitignored build output."
+    },
+    {
+      "id": "command-check",
+      "status": "pass",
+      "evidence": "Exact command: `pnpm --filter @dierkens.dev/dierkens.dev check`. Exit 0. astro check reported `Result (26 files): 0 errors, 0 warnings, 0 hints`."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "Exact command: `pnpm --filter @dierkens.dev/dierkens.dev build`. Exit 0. astro build completed with the Cloudflare server adapter (`[build] Complete!`) and regenerated apps/dierkens.dev/dist. No tooling or site configuration file changed."
+    },
+    {
+      "id": "command-build-output-exists",
+      "status": "pass",
+      "evidence": "Exact command: `test -f apps/dierkens.dev/dist/_worker.js/pages/rss.xml.astro.mjs`. Exit 0; printed RSS_BUILD_OUTPUT_EXISTS and later `ls` confirmed the route output exists."
+    },
+    {
+      "id": "command-source-host-grep",
+      "status": "pass",
+      "evidence": "Exact command: `grep -nE 'example\\.com|dierkens\\.dev' apps/dierkens.dev/src/pages/rss.xml.js`. Exit 1 with no output, matching the required no-match result. Source inspection confirms relative `/blog/${post.slug}/` item links, `site: context.site`, `title: SITE_TITLE`, `description: SITE_DESCRIPTION`, one `const now = new Date()`, filter through `isPublishedBlog(post, now)`, published-descending sort with local plain-string slug ascending tie-breaker, and `pubDate: post.data.published`."
+    },
+    {
+      "id": "command-rss-fetch",
+      "status": "pass",
+      "evidence": "Started `pnpm --filter @dierkens.dev/dierkens.dev dev --host 127.0.0.1 --port 4321`, waited for `/` HTTP 200, then ran exact command: `curl -sS -D /tmp/verify18-rss.headers -o /tmp/verify18-rss.xml http://127.0.0.1:4321/rss.xml`. Exit 0; response `HTTP/1.1 200 OK` with `content-type: application/xml`."
+    },
+    {
+      "id": "command-xml-assertions",
+      "status": "pass",
+      "evidence": "Parsed /tmp/verify18-rss.xml with Python `xml.etree.ElementTree` plus `email.utils.parsedate_to_datetime` and asserted RSS 2.0 root, channel metadata, four items in order, pubDates, titles, descriptions, links, GUIDs, and absence of options-object-pattern. Exit 0; printed XML_ASSERTIONS_PASS and ORDER: pokedojo-card-search, unix-principles-for-ai-agents, success-job, pulumi-interpolate. PUBDATES: pokedojo-card-search Tue, 10 Nov 2026 00:00:00 GMT; unix-principles-for-ai-agents Tue, 03 Nov 2026 00:00:00 GMT; success-job Tue, 03 Dec 2024 00:00:00 GMT; pulumi-interpolate Wed, 17 Jul 2024 00:00:00 GMT."
+    },
+    {
+      "id": "command-fixture-reload-edge",
+      "status": "pass",
+      "evidence": "Created temporary apps/dierkens.dev/src/content/blog/aaa-rss-tie-fixture.md and zzz-rss-tie-fixture.md with `published: 2026-10-01` plus future-rss-fixture.md with `published: 2099-01-01`, waited for the dev server reload, fetched /rss.xml, and parsed with ElementTree. Exit 0; printed EDGE_ASSERTIONS_PASS. Observed order: pokedojo-card-search, unix-principles-for-ai-agents, aaa-rss-tie-fixture, zzz-rss-tie-fixture, success-job, pulumi-interpolate; future-rss-fixture absent; tie fixtures pubDate 2026-10-01 UTC."
+    },
+    {
+      "id": "command-fixture-cleanup",
+      "status": "pass",
+      "evidence": "Removed all three temporary fixture files. Exact checks `test ! -e` for aaa-rss-tie-fixture.md, zzz-rss-tie-fixture.md, and future-rss-fixture.md passed (printed CLEANUP_FILES_ABSENT). `git status --short apps/dierkens.dev/src/content/blog` produced 0 lines."
+    },
+    {
+      "id": "command-post-cleanup-fetch",
+      "status": "pass",
+      "evidence": "After fixture removal fetched `curl -sS -D /tmp/verify18-rss-clean.headers -o /tmp/verify18-rss-clean.xml http://127.0.0.1:4321/rss.xml` and parsed the XML. Exit 0; `HTTP/1.1 200 OK`, `content-type: application/xml`, printed POST_CLEANUP_SLUGS: pokedojo-card-search, unix-principles-for-ai-agents, success-job, pulumi-interpolate and POST_CLEANUP_ASSERTIONS_PASS. Dev server was then stopped and confirmed unreachable."
+    },
+    {
+      "id": "command-scope-check",
+      "status": "pass",
+      "evidence": "Exact commands: `git diff --name-only HEAD~1 HEAD`, `git diff --name-status HEAD~1 HEAD`, `git status --porcelain --untracked-files=all`. Changed file is only `apps/dierkens.dev/src/pages/rss.xml.js` (M; commit stat 1 file changed, 21 insertions, 6 deletions). Worktree status output empty; no leftover fixtures and no changes to astro.config.mjs, canonical metadata, preview art, blog UI components, content frontmatter, or post routes."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "command-xml-assertions and command-post-cleanup-fetch observed item order pokedojo-card-search (2026-11-10), unix-principles-for-ai-agents (2026-11-03), success-job (2024-12-03), pulumi-interpolate (2024-07-17), matching the ticket criterion."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Source in apps/dierkens.dev/src/pages/rss.xml.js sorts equal published dates by plain slug comparison (`a.slug < b.slug` / `a.slug > b.slug`) local to the feed, with no localeCompare; command-fixture-reload-edge observed aaa-rss-tie-fixture before zzz-rss-tie-fixture for equal `published: 2026-10-01`."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "command-xml-assertions parsed every item's pubDate as UTC and matched its published date: 2026-11-10, 2026-11-03, 2024-12-03, 2024-07-17; pulumi-interpolate is 2024-07-17, not updated 2024-11-10. Source maps `pubDate: post.data.published` only with no fallback to updated or created."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "command-xml-assertions asserted exact equality for all four item titles and descriptions against the spec acceptance criteria strings, including Pokémon and Pulumi backtick text. Source maps `title: post.data.title` and `description: post.data.description` unchanged."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "command-xml-assertions confirmed channel title `dierkens.dev`, channel description equals the exact SITE_DESCRIPTION from apps/dierkens.dev/src/consts.ts, and channel link `https://dierkens.dev/`. Source keeps `title: SITE_TITLE`, `description: SITE_DESCRIPTION`, and `site: context.site`."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "command-source-host-grep found no `example.com` or `dierkens.dev` host literal in rss.xml.js. Source keeps relative `/blog/${post.slug}/` links and `site: context.site`. command-xml-assertions confirmed emitted channel link `https://dierkens.dev/` and every item link and GUID is `https://dierkens.dev/blog/<slug>/`."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "command-rss-fetch and command-post-cleanup-fetch returned HTTP 200 with `content-type: application/xml`. command-xml-assertions parsed well-formed `<rss version=\"2.0\">` XML with channel metadata and exactly four items; no options-object-pattern appears."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "command-scope-check showed the only changed file in commit a54b1389bd7bb15c2688492cb882af741c1a10cc and worktree is apps/dierkens.dev/src/pages/rss.xml.js, with no feed test/fixture additions, no leftover temporary fixtures, and no changes to site configuration, canonical metadata, preview art, blog UI components, content frontmatter, or post routes."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The post-deploy live check on https://dierkens.dev/rss.xml is out of scope for pre-merge verification; local source, XML, link-host, and fixture checks cover the pre-merge acceptance criteria.",
+      "impact": "low",
+      "validation": "Run the live fetch/XML parse and item-link HTTP 200 check after merge and deploy."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout verified at full HEAD a54b1389bd7bb15c2688492cb882af741c1a10cc on branch ticket-18-rss-order; type check and production build passed from a clean dist state; dev server HTTP/XML, ordering, pubDate, copy, host-resolution, equal-date and future fixture, cleanup, source, and scope checks all produced direct passing evidence.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 11,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 8,
+    "verify.criteria_verified": 8
+  }
+}

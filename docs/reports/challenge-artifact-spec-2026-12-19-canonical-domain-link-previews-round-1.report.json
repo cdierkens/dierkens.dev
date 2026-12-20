@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-canonical-domain-link-previews.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Spec lines 11-22 match main 7913958 and fresh live checks on 2026-12-20 UTC: astro.config.mjs:16 sets site to https://dierkens.dev; BaseHead.astro:13,21-44,54,60,62-66,71 builds canonical, author, og:site_name, and Person JSON-LD; live /, /about/, /blog/, and /blog/pulumi-interpolate/ return 200 with canonical on https://dierkens.dev, author and og:site_name Christopher Dierkens, and matching Person JSON-LD; live sitemap and RSS links use https://dierkens.dev. Home, About, and blog index still emit /placeholder-link-preview.png and the Pulumi post emits /blog-placeholder-3.jpg for previews and visible hero. Local sips and file confirm both placeholders are 960x480. Affected users and the no-analytics inference are stated."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Goals lines 26-31 give observable signals: preserved canonical, sitemap, RSS, and JSON-LD host and fields; default preview and Pulumi hero paths and dimensions; absence of placeholder references in output; check and build; and recorded verification. Each signal is measurable in built or live output. The post-deploy confirmation clause cannot be satisfied before merge and is recorded as a criterion defect under F2."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "fail",
+      "evidence": "Requirements 1-9 and 11-15 are testable regression guards and constraints, but Requirement 10 line 51 says setting frontmatter hero to root-relative /images/pulumi-interpolate-hero.png makes the visible hero image and both preview tags all use https://dierkens.dev/images/pulumi-interpolate-hero.png. BlogPost.astro:48-50 renders src={hero} verbatim, so the visible img src remains root-relative and only BaseHead preview tags become absolute. See F1."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "The 15 criteria cover every requirement, including query-string canonicalization, host preservation, metadata and JSON-LD, asset dimensions and copy, explicit overrides, placeholder absence, asset responses, check and build, and scope. Two criteria are defective: AC line 69 requires the visible hero img src and both preview tags to use the absolute https:// URL while Requirement 10 fixes a root-relative frontmatter path and scope excludes BlogPost.astro (F1); AC line 73 requires a post-deploy check of live responses matching the updated commit inside verification, which cannot pass verify-change before merge because no deployment workflow exists and production updates after merge (F2)."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals lines 78-86 exclude editing the host config or #14 metadata, RSS filtering/dates/sorting, blog index/tags/post hiring blocks, a Work page, per-post previews, og:type, deleting old placeholder files, README/CSS/tsconfig cleanup, visual redesign, Cloudflare settings, and analytics. Requirements 4, 11, and 15 preserve feed membership and limit changes to BaseHead.astro, public/images assets, and Pulumi frontmatter. No work beyond candidate 1 found."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions lines 90-97 give reasons and rejected alternatives for keeping the apex host and www finding, preserving #14, using new asset paths instead of overwriting starter files, choosing 1200x630 and 1200x600 assets for the summary card and 2:1 hero box, giving Pulumi dedicated art, leaving RSS to candidate 2, and checking with dist absent. Risks lines 105-112 name concrete failure modes, mitigations, and rollbacks. Asset review timing is scored under F3."
+    },
+    {
+      "id": "spec-questions",
+      "status": "fail",
+      "evidence": "Open questions line 101 says preview art visual direction and copy layout are implementation details reviewed at H2, and Decision line 93 and Risk line 106 say both assets are reviewed at H2. H2 is the human approval of the spec after challenge and before write-plan or implementation, and apps/dierkens.dev/public/images does not exist yet. The unresolved art approval has no feasible gate. See F3."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "fail",
+      "evidence": "Requirements, criteria, decisions, and live behavior agree on preserved #14 fields, host output, and feed membership. Requirement 10 line 51 and AC line 69 contradict BlogPost.astro:48-50 rendering and Requirement 15's changed-file limit: with hero set to /images/pulumi-interpolate-hero.png, the visible img src stays root-relative while og:image and twitter:image are absolute. See F1."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec states outcomes, asset constraints, and file boundaries without dictating component internals or exact art composition. Asset paths and dimensions are tied to output URLs and the existing 1020x510 hero box, and exact composition is left open. No unnecessary implementation detail beyond the static-site change found."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter lines 1-5 has title matching the filename, brief, and discovery, status: draft pending H2 approval, and date: 2026-12-19. The spec is a new untracked file and no shipped or superseded record was rewritten. Active brief and discovery are present, no earlier challenge report exists for key 2026-12-19-canonical-domain-link-previews, so this is round 1, and no tracked files were changed by this challenge."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: Requirement 10 line 51 and Acceptance criterion line 69, with Requirement 15 line 56. Trigger: Requirement 10 sets Pulumi frontmatter hero to root-relative /images/pulumi-interpolate-hero.png and scope excludes BlogPost.astro, but BlogPost.astro:49 renders img src={hero} verbatim, so the visible hero src stays root-relative while BaseHead.astro:74,81 makes only og:image and twitter:image absolute. Live Pulumi output already shows this split (<img src=\"/blog-placeholder-3.jpg\"> versus absolute preview tags). AC line 69 nevertheless requires the visible hero img src and both preview tags all to use https://dierkens.dev/images/pulumi-interpolate-hero.png. Consequence: an implementation that obeys Requirement 10 and scope cannot satisfy AC 69 as written; it either fails verification or must change BlogPost.astro or make hero absolute contrary to Requirement 10 and the changed-file limit, causing review rework. Fix direction: change Requirement 10 and AC line 69 to expect visible hero img src /images/pulumi-interpolate-hero.png (resolving on https://dierkens.dev) while og:image and twitter:image are absolute https://dierkens.dev/images/pulumi-interpolate-hero.png, or explicitly add BlogPost.astro handling to scope if an absolute hero src attribute is truly required.",
+      "evidence": "docs/specs/2026-12-19-canonical-domain-link-previews.md:51,56,69; apps/dierkens.dev/src/layouts/BlogPost.astro:48-50; apps/dierkens.dev/src/components/BaseHead.astro:18,74,81; live https://dierkens.dev/blog/pulumi-interpolate/ returns <img class=\"rounded\" width=\"1020\" height=\"510\" src=\"/blog-placeholder-3.jpg\" alt=\"\"> with og:image https://dierkens.dev/blog-placeholder-3.jpg.",
+      "location": "docs/specs/2026-12-19-canonical-domain-link-previews.md Requirement 10 line 51, Requirement 15 line 56, Acceptance criterion line 69"
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "summary": "Location: Goal line 31, Requirement 14 line 55, and Acceptance criterion line 73. Trigger: AC line 73 requires the verification record to capture a post-deploy check that live canonical, sitemap, RSS, author, site name, Person JSON-LD, default preview, and Pulumi hero values match the updated commit. The repository has no deployment workflow and production https://dierkens.dev updates only after merge and external deployment. verify-change must map every acceptance criterion before merge and treats unproducible evidence as not_run, producing partial/escalate; review-change and integrate-change then require a passing verification gate before H4 merge. Consequence: the criterion cannot honestly pass at the implementation verification gate, creating a merge deadlock unless the criterion is ignored or unreviewed code is deployed early. Fix direction: keep pre-merge acceptance on fresh local build and rendered output evidence, move post-deploy confirmation to a separate rollout checklist or follow-up record outside the merge-blocking acceptance criteria, and revise Requirement 14 and Goal line 31 accordingly; if post-deploy confirmation must stay in the spec, name its owner, gate, and how verify-change should handle it before merge.",
+      "evidence": "docs/specs/2026-12-19-canonical-domain-link-previews.md:31,55,73; docs/briefs/2026-12-19-canonical-domain-link-previews.md:47,67; repository .github contains only issue templates and no deployment workflow; the verify-change contract maps every acceptance criterion pre-merge and maps not_run evidence to partial/escalate, while review-change requires a passing verification gate and integrate-change requires explicit H4 approval after that gate.",
+      "location": "docs/specs/2026-12-19-canonical-domain-link-previews.md Goal line 31, Requirement 14 line 55, Acceptance criterion line 73"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "Location: Decision line 93, Open questions line 101, and Risk line 106. Trigger: the spec leaves exact visual composition to implementation and H2 review, says preview art direction and copy layout are reviewed at H2, and mitigates art wording risk by reviewing both assets at H2. H2 is the human approval of the spec after challenge and before write-plan, planning, or implementation; apps/dierkens.dev/public/images does not exist yet and the assets cannot be reviewed at H2. Consequence: the unresolved art direction and generated copy have no feasible human approval point, so an implementer may treat unseen art as pre-approved or merge public art without explicit human review, causing rework or unreviewed content. Fix direction: decide the review point explicitly. Either have H2 approve art constraints and copy requirements now while naming a later human review step during implementation or at H4 for the actual files, or include concrete mockups and exact copy in the spec for H2 approval; update lines 93, 101, and 106 consistently and remove the claim that both PNGs are reviewed at H2.",
+      "evidence": "docs/specs/2026-12-19-canonical-domain-link-previews.md:93,101,106; challenge-artifact spec checklist states H2 approval follows challenge pass and precedes planning or ticketing; docs/reports/write-spec-2026-12-19-canonical-domain-link-previews.report.json sets humanReview reason H2 approval for this draft spec; apps/dierkens.dev/public/images is absent.",
+      "location": "docs/specs/2026-12-19-canonical-domain-link-previews.md Decision line 93, Open questions line 101, Risks line 106"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Current main 7913958 and production already contain the canonical host and #14 metadata; active brief lines 15 and 25 predate #14 and remain stale, so the spec's treatment of those changes as regression guards is appropriate.",
+      "impact": "low",
+      "validation": "Brief refresh remains separate from this spec; no brief rewrite occurred in this run."
+    },
+    {
+      "text": "Production deployment to https://dierkens.dev occurs outside the repository after merge, with no configured deployment workflow in the repo.",
+      "impact": "medium",
+      "validation": "Inspect Cloudflare build and deploy settings; deployment after merge still leaves no way to satisfy a post-deploy acceptance criterion before verify-change."
+    },
+    {
+      "text": "The generated preview and hero assets do not exist yet and their visual direction is intentionally open beyond dimensions, approved wording, no placeholder text, and no em dashes.",
+      "impact": "medium",
+      "validation": "Approve constraints at H2 and name a later human review step for the actual files, or supply mockups and exact copy in the spec before H2."
+    },
+    {
+      "text": "External comparable-site observations cited from the active discovery were not re-fetched; the spec makes no new claims that depend on them.",
+      "impact": "low",
+      "validation": "Re-fetch the comparables if art direction relies on them."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full spec, active brief, active discovery, producer report, all cited repository source files, package and content config, git history and commit 7913958, local asset dimensions, and fresh live HTTP, DNS, sitemap, RSS, metadata, JSON-LD, and asset checks on 2026-12-20 UTC. Cloudflare build and deploy settings were not available in the repo, and no external comparable sites were re-fetched.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "high-severity finding (F2)"
+    ]
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 4,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 3,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "ticket-19-blog-index (cdierkens/dierkens.dev#19)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "c58a473ebe90b4fd29998520a4e5ba245ef4395c. Clean checkout: `git status --porcelain --untracked-files=all` returned empty; current branch `git rev-parse --abbrev-ref HEAD` is `ticket-19-blog-index`; `git rev-parse HEAD` and `git rev-parse ticket-19-blog-index` both returned c58a473ebe90b4fd29998520a4e5ba245ef4395c."
+    },
+    {
+      "id": "command-clean-check-and-build",
+      "status": "pass",
+      "evidence": "`rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check && pnpm --filter @dierkens.dev/dierkens.dev build` exited 0. Astro check reported Result (25 files): 0 errors, 0 warnings, 0 hints. Astro build completed with server output and `[build] Complete!`."
+    },
+    {
+      "id": "command-helper-assertion",
+      "status": "pass",
+      "evidence": "`node --input-type=module -e 'import { getPublishedBlogs, uniqueTagsInOrder } from \"./apps/dierkens.dev/src/components/blog.lib.ts\"; ...'` (exact plan Slice 1 assertion with fixtures for duplicates `ai` and `TypeScript`, an empty-tags published post, a missing-published draft, and a future-dated post) exited 0 and printed `topic order ok` for the exact 13-tag expected order."
+    },
+    {
+      "id": "command-rendered-blog-inspection",
+      "status": "pass",
+      "evidence": "Started dev server with `pnpm --dir apps/dierkens.dev exec astro dev --host 127.0.0.1 --port 4350` and fetched with `curl -fsS http://127.0.0.1:4350/blog/`; parsed HTML with Python. Confirmed generic sentence `I write about software development.` absent; approved intro present (`I'm a Staff Software Engineer. I write about full-stack engineering: backend and platform depth, payments infrastructure, and AI developer tooling.`); Topics heading and 13 labels exact and in order (`ai`, `search`, `embeddings`, `pokemon`, `TypeScript`, `agents`, `unix`, `CI/CD`, `quick-tip`, `pulumi`, `iac`, `python`, `JavaScript`); overview precedes the `<ol>` post list; no anchors inside overview; `options-object-pattern` and `The Options Object Pattern` absent; no `tabindex` in overview; only the four published post links rendered."
+    },
+    {
+      "id": "command-tag-link-scan",
+      "status": "pass",
+      "evidence": "`curl -fsS http://127.0.0.1:4350/blog/ | grep -E 'href=\"[^\"]*(tag|topic|tags)'` returned exit 1 with no matches, as expected for no tag/topic/tags URLs."
+    },
+    {
+      "id": "command-blog-route-files",
+      "status": "pass",
+      "evidence": "`find apps/dierkens.dev/src/pages/blog -type f | sort` exited 0 and listed only `apps/dierkens.dev/src/pages/blog/[...slug].astro` and `apps/dierkens.dev/src/pages/blog/index.astro`."
+    },
+    {
+      "id": "command-copy-scan",
+      "status": "pass",
+      "evidence": "`git diff 7913958 -- apps/dierkens.dev/src/pages/blog/index.astro apps/dierkens.dev/src/components/blog.lib.ts | python3 -c 'import sys; bad=[l for l in sys.stdin if \"\\u2014\" in l or \"Spanilla\" in l or \"/work\" in l or \"/projects\" in l]; print(\"copy ok\" if not bad else \"\".join(bad)); sys.exit(bool(bad))'` exited 0 and printed `copy ok`. Added-line scan also found no `SITE_AUTHOR =`; manual review of added lines confirms only the approved positioning sentence and helper/overview code, with no new Rise metric or private job-search detail."
+    },
+    {
+      "id": "command-scope-diff",
+      "status": "pass",
+      "evidence": "`git diff 7913958 --name-only` exited 0 and listed only `apps/dierkens.dev/src/components/blog.lib.ts` and `apps/dierkens.dev/src/pages/blog/index.astro`. `git diff 7913958 --name-only -- apps/dierkens.dev/src/pages/index.astro apps/dierkens.dev/src/pages/about.astro apps/dierkens.dev/src/components/Header.astro apps/dierkens.dev/src/components/Footer.astro apps/dierkens.dev/src/components/SocialLinks.astro apps/dierkens.dev/src/pages/rss.xml.js apps/dierkens.dev/src/consts.ts apps/dierkens.dev/src/components/BaseHead.astro apps/dierkens.dev/astro.config.mjs` returned empty."
+    },
+    {
+      "id": "command-cdp-accessibility",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP script on `http://127.0.0.1:4350/blog/` at 375px and 1280px exited 0. Both widths: no horizontal overflow (document and body scrollWidth <= innerWidth, no link overflow); all 13 labels exact, inside viewport, not inside anchors; topic labels wrap across 4 rows at 375px and 2 rows at 1280px; headings and post list remain in DOM reading order with Topics section preceding list; topic labels never become Tab stops and no element has `tabindex`; labels appear in the accessibility tree as non-focusable StaticText; every visible link has a discernible accessible name and is reached by Tab. Desktop link count is 15 and all anchor hrefs were reached; at 375px header social links are hidden by existing responsive CSS while all rendered links (including footer social and post links) were reached and named."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Rendered `/blog/` (curl inspection) replaces the generic sentence with the approved intro naming Staff Software Engineer and full-stack engineering with backend and platform depth, payments infrastructure, and AI developer tooling. Source diff at `apps/dierkens.dev/src/pages/blog/index.astro:29-34` uses the approved positioning already present on Home, About, and `consts.ts`, with no new claims."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Copy scan on added lines exited 0 with `copy ok`; manual added-line review found no em dash, Spanilla name or link, new Rise metric, or private job-search detail. Rendered intro matches the approved copy."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Rendered `/blog/` parse confirmed the Topics overview appears before the `<ol>` post list and contains exactly the 13 tags in order: `ai`, `search`, `embeddings`, `pokemon`, `TypeScript`, `agents`, `unix`, `CI/CD`, `quick-tip`, `pulumi`, `iac`, `python`, `JavaScript`. Helper assertion exited 0 with `topic order ok` using date-descending published fixtures and duplicates."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Rendered labels preserve exact frontmatter text including `TypeScript` and `CI/CD`; overview HTML contains 13 `<li>` static text labels with no `<a>` inside the overview and no `tabindex`; rendered link scan for tag/topic/tags URL patterns returned no matches."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Plan Slice 1 Node assertion exited 0 (`topic order ok`) with fixtures containing duplicate tags (`ai`, `TypeScript`), a published empty-tags post, a missing-published draft, and a future-dated post; only published posts contributed tags and duplicates collapsed. Rendered `/blog/` shows each tag once. Source `blog.lib.ts` `uniqueTagsInOrder` skips existing tags and iterates `blog.data.tags`; `index.astro` `tags.length > 0 && (...)` omits the section entirely when no tags exist, so an empty published post contributes nothing and no empty overview group is rendered. Actual draft has no published date and is excluded by `isPublishedBlog` used inside `getPublishedBlogs`."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Rendered `/blog/` contains neither `options-object-pattern` nor `The Options Object Pattern`; `apps/dierkens.dev/src/content/blog/options-object-pattern.md` has no `published` frontmatter field; `getPublishedBlogs` filters through `isPublishedBlog`, which requires `published`."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "`find apps/dierkens.dev/src/pages/blog -type f | sort` lists only `[...slug].astro` and `index.astro`; rendered `/blog/` link scan for `href` matching tag/topic/tags returned no matches; diff touches only `blog.lib.ts` and `blog/index.astro`."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Chrome CDP checks at 375px and 1280px: all 13 topic labels appear as accessible StaticText nodes, are not focusable, never become Tab stops, have no `tabindex` (no element on `/blog/` has `tabindex`), and are not nested inside anchors. All visible links have discernible accessible names and are reached by Tab; every anchor href on the page was reached (desktop link count 15, mobile visible-link traversal covers all rendered links; header social links are hidden by pre-existing responsive CSS on mobile while footer links remain reachable)."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "`git diff 7913958 --name-only` lists only `apps/dierkens.dev/src/components/blog.lib.ts` and `apps/dierkens.dev/src/pages/blog/index.astro`; targeted diff for Home, About, Header, Footer, SocialLinks, RSS, `consts.ts`, `BaseHead.astro`, and `astro.config.mjs` is empty. No redefined `SITE_AUTHOR`; copy scan found no author constant redefinition."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "AGENTS.md is not present at the worktree root or main repo root; verification used the verify-change skill contract, package scripts, issue-tracker docs, spec, plan Slice 1, and ticket section 1.",
+      "impact": "low",
+      "validation": "Checked both worktree `/Users/chris/.local/share/opencode/worktree/24902c/ticket-19-blog-index/AGENTS.md` and main `/Users/chris/Code/Personal/dierkens.dev/AGENTS.md`; neither exists."
+    },
+    {
+      "text": "Plan's dev server port 4321 was already occupied by another worktree's astro dev process (`ticket-15-canonical-preview`), so verification started the ticket worktree dev server on 127.0.0.1:4350 and inspected that server.",
+      "impact": "low",
+      "validation": "Rendered HTML `data-astro-source-file` paths point to `/Users/chris/.local/share/opencode/worktree/24902c/ticket-19-blog-index`, confirming the correct worktree was inspected; port 4321 listener belonged to ticket-15."
+    },
+    {
+      "text": "No automated site test runner exists in the repo, so helper behavior and rendered/browser behavior were verified with the plan's one-off Node assertion, rendered HTML fetch/parse, and headless Chrome CDP checks.",
+      "impact": "low",
+      "validation": "`apps/dierkens.dev/package.json` defines no test script; worktree remained clean after checks (`git status --porcelain --untracked-files=all` empty)."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout at c58a473ebe90b4fd29998520a4e5ba245ef4395c; required check/build, helper assertion, rendered `/blog/` inspection, scope diff, copy scan, route file check, and Chrome CDP mobile/desktop accessibility checks all passed. Ticket 2 and 3 remain out of scope.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 8,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 9,
+    "verify.criteria_verified": 9
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-canonical-domain-link-previews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Spec lines 11-22 match current main 7913958 and fresh independent checks. Local reads confirm astro.config.mjs:16 sets site https://dierkens.dev; BaseHead.astro:13,21-44,54,60,62-66,71 emits canonical from Astro.site, author meta, og:site_name, and Person JSON-LD from SITE_AUTHOR at consts.ts:5; index.astro and about.astro use the full name. Live curl on 2026-12-19 confirmed canonical on https://dierkens.dev for /, /about/, /blog/, and /blog/pulumi-interpolate/, author and og:site_name Christopher Dierkens, matching Person JSON-LD fields, sitemap-index and sitemap-0 on https://dierkens.dev, and RSS channel and item links/guids on https://dierkens.dev (draft still present, out of scope). Live pages still emit /placeholder-link-preview.png for Home, About, and blog index and /blog-placeholder-3.jpg for Pulumi previews and visible hero <img src=\"/blog-placeholder-3.jpg\">. sips confirms both placeholders are 960x480. Affected users and the no-analytics inference are stated."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Goals lines 26-31 give observable outcomes: preserved canonical, sitemap, RSS, and #14 identity metadata; default preview and Pulumi hero paths, dimensions, and copy; absence of placeholder and example.com references in output; check and build; and recorded fresh local verification. Post-deploy live confirmation is explicitly separated from pre-merge success, so no goal requires evidence unavailable before merge."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-15 are numbered, singular enough to verify, and tied to observable output or file state. Requirement 10 line 51 now distinguishes the Pulumi visible hero src as root-relative /images/pulumi-interpolate-hero.png from absolute og:image and twitter:image, matching BlogPost.astro:48-50 rendering src={hero} verbatim and BaseHead.astro:74,81. Requirements keep changed files within BaseHead.astro, public/images assets, Pulumi frontmatter, and verification files, with host, #14 metadata, JSON-LD, RSS logic, og:type, and unrelated presentation preserved. No untestable compound claim or smuggled redesign found."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria lines 60-74 cover all 15 requirements: config preservation, local canonical responses including query stripping, fresh sitemap and RSS output, preserved author/og:site_name and parseable Person JSON-LD matching BaseHead.astro:21-44, asset existence and dimensions and copy checks, BaseHead default change, default preview tags and explicit overrides, Pulumi root-relative hero src and absolute preview tags, placeholder/example.com absence, HTTP 200 image asset responses, check with dist absent and build, pre-merge verification record, and changed-file scope. Round 1 F1 and F2 defects are resolved: AC line 69 now expects root-relative visible hero src while preview tags are absolute, and AC line 73 explicitly excludes post-deploy confirmation from pre-merge acceptance."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals lines 78-86 exclude reverting the host config or #14 metadata and JSON-LD, RSS draft filtering/dates/sorting/content, blog index/tag/post hiring work, a Work or Projects page, per-post previews beyond Pulumi, og:type changes, deleting unused starter placeholders, README/CSS/tsconfig cleanup, visual redesign, Cloudflare/deployment-pipeline changes, and analytics. Requirement 4 keeps feed membership, ordering, and item metadata unchanged; Requirement 15 limits code changes to BaseHead.astro, new public/images files, Pulumi frontmatter, and verification files. Scope matches candidate 1 and does not absorb parallel candidates."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions lines 90-97 give reasons and rejected alternatives for keeping the apex host as a regression guard, preserving #14, using new asset paths instead of overwriting starter files, choosing 1200x630 and 1200x600 dimensions for summary_large_image and the 2:1 1020x510 hero box, dedicating art to Pulumi while deferring other posts, leaving RSS behavior to candidate 2, and checking with dist absent per IDEAS.md:16. Risks lines 105-112 state concrete failure modes with mitigations and rollbacks. Round 1 F3 is resolved: Decision line 93, Open questions line 101, and Risk line 106 consistently separate H2 approval of art constraints from a later human review of the actual generated PNG files during implementation and before merge."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions line 101 declares none blocking and records the feasible review split: H2 approves asset paths, dimensions, copy constraints, and no em dashes before implementation; a human reviews the actual generated PNGs during implementation and before merge; post-deploy live confirmation and preview caching sit in a rollout follow-up after merge. Unresolved art composition is explicitly non-blocking and assigned to human review before merge, not presented as settled at H2."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Requirements, acceptance criteria, decisions, risks, and repo behavior agree. Requirement 10 line 51 and AC line 69 match BlogPost.astro:48-50 and BaseHead.astro:74,81 for root-relative hero src versus absolute preview tags. Requirement 14 and AC line 73 match Goal line 31 and Decision line 96 in keeping post-deploy confirmation outside pre-merge verification. H2 and post-H2 art review language is consistent across Decision line 93, Open questions line 101, and Risk line 106. Live host and metadata claims match the repository at 7913958 and production."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec states outcomes, asset constraints, and file boundaries without dictating component internals or exact visual composition. Asset paths, dimensions, and copy requirements are tied to output behavior and existing display box; visual composition is left to implementation and human review. No unnecessary implementation detail beyond the static-site change found."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter lines 1-5 has title matching the filename, brief, discovery candidate, and README heading, status: draft pending H2 approval, and date: 2026-12-19. The spec is a new untracked file and no shipped or superseded record was rewritten. Active brief docs/briefs/2026-12-19-canonical-domain-link-previews.md and active discovery docs/discoveries/2026-12-19-hiring-surface-followups.md are present. Only prior report is round 1, so this report is round 2 and does not overwrite it. No artifact, code, docs outside this report, branch, commit, or tracker state was changed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Current main 7913958 and production already contain the canonical host and #14 metadata; active brief lines 15 and 25 predate #14 and are stale, so the spec correctly treats host and identity behavior as preservation checks.",
+      "impact": "low",
+      "validation": "Fresh local and live output checks against astro.config.mjs, BaseHead.astro, consts.ts, sitemap, and RSS after implementation."
+    },
+    {
+      "text": "BaseHead.astro currently builds og:image and twitter:image with new URL(image, Astro.url), so fresh local preview output carries the request origin (http://localhost:PORT/...) rather than https://dierkens.dev. AC lines 67, 69, and 73 expect absolute https://dierkens.dev preview URLs in fresh local evidence; implementation can satisfy this within the allowed BaseHead.astro scope by resolving preview URLs against Astro.site or by recording host-normalized evidence.",
+      "impact": "low",
+      "validation": "Check fresh local preview tags for /, /about/, /blog/, a heroless post, and the Pulumi post after implementation, confirming preview URLs resolve on https://dierkens.dev while the Pulumi visible hero src stays root-relative."
+    },
+    {
+      "text": "Production deployment and Cloudflare custom-domain settings occur outside the repository; post-deploy live confirmation is recorded in a separate rollout or follow-up record after merge.",
+      "impact": "low",
+      "validation": "Inspect Cloudflare settings if deployment changes; run the post-deploy follow-up after merge."
+    },
+    {
+      "text": "Generated preview and hero PNGs do not exist yet; exact visual composition is open beyond paths, dimensions, approved name and role wording, no placeholder text, and no em dashes.",
+      "impact": "low",
+      "validation": "H2 approves art constraints and a human reviews the actual PNG files during implementation and before merge."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full revised spec, active brief, active discovery, producer report, round 1 challenge report, commit 7913958 diff, BaseHead.astro, BlogPost.astro, astro.config.mjs, consts.ts, pages, rss.xml.js, content config and blog frontmatter, package.json, tsconfig.json, IDEAS.md, local asset dimensions, a fresh local Astro dev render check, and fresh live HTTP, sitemap, RSS, metadata, and Person JSON-LD checks on 2026-12-19. Cloudflare build and deploy settings are outside the repository and were not checked, and generated art does not exist yet.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/plans/2026-12-19-rss-draft-filtering.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "fail",
+      "evidence": "The two slices trace to all 11 spec requirements and the acceptance criteria: shared isPublishedBlog filter with one request-time now and no dev bypass (Slice 1), ordering by published descending with slug ascending tie-breaker (Slice 2), pubDate from published only (Slice 2), preserved frontmatter title and description, preserved channel metadata and relative context.site links, HTTP 200 well-formed XML, check/build, changed-file scope, and deployed dierkens.dev checks. However, Slice 2 acceptance criterion line 87 says the emitted channel link, item links, and GUIDs use `https://dierkens.dev/blog/<slug>/`, which conflates the channel link (spec AC line 53 requires only the configured host; plan verification line 101 correctly requires `https://dierkens.dev/`) with item links and GUIDs. See finding F1."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "fail",
+      "evidence": "All cited files, exports, config, dependencies, and behavior were checked at main 7913958: rss.xml.js:1-16 is unfiltered, unsorted, and has no pubDate mapping, with relative links and site: context.site; blog.lib.ts:5-14 exports PublishedBlog and isPublishedBlog with now > published; content/config.ts:8-10 makes published optional and requires updated and created; all five post frontmatters, dates, titles, and descriptions match the plan; blog/index.astro:13-17 and index.astro:14-19 compute one now, filter through isPublishedBlog, and sort published descending; BlogList.astro:10-11 and 20-26 match; blog/[...slug].astro:10-12 is the only import.meta.env.DEV exception; consts.ts has SITE_TITLE dierkens.dev and the role-targeted SITE_DESCRIPTION; astro.config.mjs:15-19 sets site https://dierkens.dev with server output and Cloudflare adapter; package.json:5-10 defines dev, start, check, build, and astro with no test script and depends on @astrojs/rss ^4.0.9 and astro ^4.16.8; installed @astrojs/rss 4.0.9 schema.js:2-18 accepts pubDate as string, number, or date and has no published, updated, or created; index.js:127,139-149 resolves relative links/guid through site and emits pubDate with toUTCString() only when present; .gitignore:129 ignores dist; IDEAS.md:16 records the astro check dist OOM; tsconfig extends strict with allowJs and no dist exclusion; dist contains no static rss.xml and does contain _worker.js/pages/rss.xml.astro.mjs; current live /rss.xml has dierkens.dev links, five items with the draft first, and no pubDate. One cited line range is wrong: plan Repo facts line 45 cites `dist/index.js:35-43` for the application/xml response, while the Response with Content-Type application/xml is at lines 27-34 and lines 35-43 are getRssString and validateRssOptions. See finding F4."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Both slices deliver observable feed outcomes and can ship independently in order. Slice 1 removes the unpublished draft and future-dated entries from /rss.xml with the shared predicate and keeps the feed valid. Slice 2 adds published-descending order with a slug tie-breaker, pubDate from published, and explicit item field mapping while preserving channel metadata, text, and relative links. Each slice has Value, Scope, Touches, acceptance criteria, Verification, Docs updates, dependency, and Rollback or stop sections."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slice 1 has no dependency. Slice 2 declares dependency on Slice 1, which is the only valid order because Slice 2 sorts the filtered published set and maps published dates after filtering. There are no cycles, and the single critical path through the shared rss.xml.js file is explicit."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Both slices include dist cleanup, pnpm --filter @dierkens.dev/dierkens.dev check and build commands, dev server startup and curl fetch, Python ElementTree XML assertions, source checks, temporary fixture edge cases for future dates and equal-date tie-breaking, blog index comparison, post-deploy deployed-feed checks, and changed-file checks. However Slice 1 verification at lines 67-71 does not check Slice 1 acceptance criterion line 61 for preserved channel metadata, relative links, and site: context.site, nor the Home published set named by spec AC line 48. Also fixture cleanup at Slice 1 line 71 and Slice 2 lines 103-106 has no explicit file-absence or untracked-file check, so a leftover future-rss-fixture.md would remain invisible to both the four-item feed check and `git diff --name-only`. See findings F2 and F3."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "Both slices list Docs updates: None, matching active brief line 71 (Current-state doc updates is None) and spec scope, which limits changes to rss.xml.js and feed tests or fixtures. No migration or generated contract docs are required; repos/documented IDEAS entries are outside this track and spec AC line 62 keeps the changed-file list within the RSS route and feed tests/fixtures. No current-state doc has a contradictory required update."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points cover filter regression with exact four-post and future-fixture assertions, date source confusion with Pulumi 2024-07-17 versus updated 2024-11-10, link host regression with source and XML host checks, astro check OOM with dist cleanup and stop/escalate if clean check fails, no test script with stop before integration if checks cannot run or fixtures cannot be removed cleanly, and parallel-track scope drift. Each slice has a rollback and stop section, and overall rollback is confined to feed generation with no data migration."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Out of scope and Rejected alternatives match spec Non-goals and Requirement 9: no astro.config.mjs, canonical, sitemap, preview art, Home, blog index, BlogList, BlogPost, post route, content frontmatter, isPublishedBlog behavior, channel copy, extra feed metadata, tsconfig, or package script changes. Rejected alternatives justify reuse of isPublishedBlog, published date mapping, relative links, feed-local tie-breaker, no dev bypass, no test framework, and no tsconfig edit. Scope boundaries are explicit in both slices."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "The plan records all material decisions from active spec lines 79-85: reuse shared isPublishedBlog with one request-time Date, apply filtering in every environment with no dev bypass, sort published descending and break ties by slug ascending in the feed only, map pubDate from published rather than updated or created, keep relative /blog/<slug>/ links and site: context.site with no host literal, preserve SITE_TITLE/SITE_DESCRIPTION and frontmatter title/description, and keep changes within the RSS route plus feed tests or fixtures. No plan decision contradicts the spec."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has title 'Keep unpublished drafts out of the RSS feed' matching the spec and brief, status: draft, and date: 2026-12-19. Source spec is active, brief and discovery are active with H1 selection of candidate 2, and the plan links all three. No earlier plan challenge report exists for docs/plans/2026-12-19-rss-draft-filtering.md, so this is round 1 and no earlier round was overwritten. Main is 7913958 and cited repo files match it. No artifact, code, docs, branches, commits, or tracker state were edited by this challenge."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-19-rss-draft-filtering.md Slice 2 acceptance criteria line 87. Trigger: the criterion says 'emitted channel link, item links, and GUIDs use `https://dierkens.dev/blog/<slug>/`'. A channel link is `https://dierkens.dev/` and has no post slug; spec AC line 53 requires channel, item, and GUID links to use the configured host, and the plan's own verification line 101 correctly says channel link is `https://dierkens.dev/` while item links and GUIDs are `https://dierkens.dev/blog/<slug>/`. Consequence: reading the acceptance criterion literally makes it unsatisfiable and contradicts the slice's verification step, creating sign-off ambiguity and avoidable rework. Fix direction: split the criterion into channel link `https://dierkens.dev/` and item links and GUIDs `https://dierkens.dev/blog/<slug>/`.",
+      "evidence": "docs/plans/2026-12-19-rss-draft-filtering.md:87 says channel link, item links, and GUIDs use `https://dierkens.dev/blog/<slug>/`; :101 says 'Channel link is `https://dierkens.dev/`; every item `<link>` and `<guid>` is `https://dierkens.dev/blog/<slug>/`'; :86 already sets channel copy and link expectations elsewhere. docs/specs/2026-12-19-rss-draft-filtering.md:53 requires emitted channel link, item links, and GUIDs to use the host configured by Astro site. Live https://dierkens.dev/rss.xml fetched 2026-12-20 02:16 UTC has `<channel><link>https://dierkens.dev/</link>`.",
+      "location": "docs/plans/2026-12-19-rss-draft-filtering.md Slice 2 acceptance criteria line 87"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-19-rss-draft-filtering.md Slice 1 acceptance criterion line 61 and Slice 1 verification lines 67-71. Trigger: Slice 1's acceptance criterion requires the existing route, HTTP 200, channel metadata, relative item links, and `site: context.site` to remain intact, and spec AC line 48 requires the feed published set to match the blog index and Home. Slice 1 verification checks HTTP 200, application/xml, well-formed XML with four item links, draft absence, source filter shape, and blog index parity, but never asserts channel `<title>`, `<description>`, channel link, item link/GUID host, relative link/source `site: context.site`, or the Home published set. Consequence: an implementation could alter the `rss()` channel options or link handling during Slice 1 and still pass all Slice 1 verification, even though Slice 1 is declared independently shippable; only Slice 2's later checks catch the final state. Fix direction: add Slice 1 XML assertions for channel title, description, and link plus item link/GUID hosts, add a source check for `site: context.site` and `/blog/${post.slug}/`, and compare the feed slugs with Home as well as the blog index or explicitly verify Home uses the same shared filtered collection.",
+      "evidence": "docs/plans/2026-12-19-rss-draft-filtering.md:61 requires existing route, HTTP 200, channel metadata, relative item links, and site: context.site intact; :67 source check covers only import, one new Date, predicate use, and no DEV/duplicated comparison; :68-70 connection checks cover HTTP 200, application/xml, well-formed XML, four published item links, draft absence, and /blog/ parity; no Slice 1 step checks channel title/description/link, item link/GUID hosts, site: context.site, source relative link, or Home. docs/specs/2026-12-19-rss-draft-filtering.md:48 requires the published set match blog index and Home. apps/dierkens.dev/src/pages/rss.xml.js:7-14 currently holds title, description, site, and link mapping, and apps/dierkens.dev/src/pages/index.astro:14-19 renders Home from the same shared collection.",
+      "location": "docs/plans/2026-12-19-rss-draft-filtering.md Slice 1 acceptance criterion line 61 and verification lines 67-71"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "Location: docs/plans/2026-12-19-rss-draft-filtering.md Slice 1 edge check line 71 and Slice 2 fixture checks and scope check lines 103-106. Trigger: verification adds temporary future-rss-fixture.md with published 2099-01-01 and tie fixtures, tells the implementer to remove them, and at line 105 confirms the feed still returns four items. A leftover future fixture is excluded from /rss.xml by design, so the four-item feed check still passes. The scope check at line 106 uses `git diff --name-only`, which omits untracked files, and no step checks that the temporary fixture paths no longer exist or inspects `git status --short` / untracked files. Consequence: a stray future-dated content file can remain in apps/dierkens.dev/src/content/blog and even be committed, polluting the content collection and violating the clean final diff and spec Requirement 9 scope while every listed check passes. Fix direction: after fixture cleanup, explicitly assert each temporary fixture path is absent (for example `test ! -e` for future-rss-fixture.md, aaa-rss-tie-fixture.md, and zzz-rss-tie-fixture.md) and check `git status --short` or `git ls-files --others --exclude-standard apps/dierkens.dev/src/content/blog` for no leftover fixtures before the scope check.",
+      "evidence": "docs/plans/2026-12-19-rss-draft-filtering.md:71 adds future-rss-fixture.md with published 2099-01-01, confirms it is absent from /rss.xml, and says to remove it later without a cleanup assertion; :103-105 adds tie fixtures and future fixture, removes them, and confirms only that the feed has four expected items, which cannot detect a leftover future-dated file; :106 relies on `git diff --name-only`, which reports tracked diffs only and does not list untracked new files; :118 stops if a fixture cannot be removed cleanly but gives no check to prove it. docs/specs/2026-12-19-rss-draft-filtering.md:41 and :62 require changes stay within rss.xml.js and feed tests/fixtures and forbid other content changes. apps/dierkens.dev/src/content/config.ts:5-13 shows any .md file added under the blog collection becomes a collection entry.",
+      "location": "docs/plans/2026-12-19-rss-draft-filtering.md Slice 1 line 71 and Slice 2 lines 103-106"
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-19-rss-draft-filtering.md Repo facts line 45. Trigger: the plan cites `node_modules/.pnpm/@astrojs+rss@4.0.9/node_modules/@astrojs/rss/dist/index.js:35-43` as returning `application/xml`. Actual lines 27-34 build the Response with Content-Type application/xml; lines 35-43 are getRssString and validateRssOptions. Consequence: a reviewer following the cited range sees unrelated code, a traceability defect in repo evidence. Fix direction: change the cited range for the application/xml response to `dist/index.js:27-34` and keep the accurate `:127,139-149` citation for channel/link resolution and pubDate emission.",
+      "evidence": "docs/plans/2026-12-19-rss-draft-filtering.md:45 says 'dist/index.js:35-43 returns `application/xml`; dist/index.js:127,139-149 resolves relative links through site and emits `<pubDate>` with `toUTCString()` only when `pubDate` exists.' Direct read of node_modules/.pnpm/@astrojs+rss@4.0.9/node_modules/@astrojs/rss/dist/index.js shows lines 27-34 are getRssResponse returning a Response with 'Content-Type': 'application/xml', while lines 35-43 are getRssString and validateRssOptions; lines 127 and 139-149 match the plan's second citation.",
+      "location": "docs/plans/2026-12-19-rss-draft-filtering.md Repo facts line 45"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Main 7913958 already sets astro.config.mjs site to https://dierkens.dev and the live feed uses dierkens.dev links, so this track has no host dependency on another candidate and correctly keeps relative links through context.site.",
+      "impact": "low",
+      "validation": "Verified by reading astro.config.mjs:15-19 and fetching https://dierkens.dev/rss.xml on 2026-12-20 02:16 UTC, which returned HTTP 200 with channel https://dierkens.dev/ and item links/GUIDs at https://dierkens.dev/blog/<slug>/."
+    },
+    {
+      "text": "Temporary fixture files can be added under apps/dierkens.dev/src/content/blog and picked up by astro dev when they include the required title, description, created, and updated frontmatter plus the chosen published date, then removed cleanly.",
+      "impact": "low",
+      "validation": "content/config.ts:5-13 requires title, description, updated, and created with published optional and tags default []; Slice 1 future fixture lists the required fields and Slice 2 tie fixtures are described as valid posts. Cleanup needs the explicit absence check described in F3."
+    },
+    {
+      "text": "Post-deploy check on https://dierkens.dev/rss.xml can run after deployment and is the intended place to confirm live host links and HTTP 200 item URLs, since this read-only challenge does not run the implementation, build, or dev server.",
+      "impact": "low",
+      "validation": "Spec acceptance criteria lines 54 and 63 and plan line 107 require the deployed check; upstream live checks in this challenge confirm the host and current feed state are reachable."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full plan, active spec, active brief, active discovery, write-plan report, repo source at main 7913958 including rss.xml.js, blog.lib.ts, content/config.ts, all five blog post frontmatters, blog/index.astro, index.astro, BlogList.astro, blog/[...slug].astro, consts.ts, astro.config.mjs, package.json, tsconfig.json, .gitignore, IDEAS.md, installed @astrojs/rss 4.0.9 schema.js/index.js/util.js, and current dist contents. Fresh live GET of https://dierkens.dev/rss.xml on 2026-12-20 02:16 UTC confirmed HTTP 200, application/xml, dierkens.dev channel/item/GUID links, five items with the draft first, and no pubDate. Read-only challenge did not run pnpm check/build or start the dev server, so clean-state astro check success and fixture watcher behavior remain implementation-time verification items already covered by plan stop points.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 4,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

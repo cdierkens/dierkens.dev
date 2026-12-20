@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "740b20e6c6478711eb40e1f400000e6132666bc3552bc26e416c03838b0d3f00",
+  "subject": "docs/briefs/2026-12-19-blog-hiring-paths.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-19-hiring-surface-followups.md has status: active and Selection (lines 168-170) records H1 selecting all four candidates on 2026-12-19 for parallel tracks. Candidate 3 is Make the blog index and posts work for hiring readers (lines 112-122). Brief owns candidate 3 only; no existing brief covers this focus."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Every material claim cites repo path and line, command output, live HTTP check on 2026-12-19, read-only gh scan (only open issue #2, no open PRs), or the active discovery. Verified source lines for blog/index.astro, BlogList.astro, BlogPost.astro, [...slug].astro, content/config.ts, all five blog posts, header/footer/social components, Home, About, consts.ts, and astro.config.mjs; live checks confirmed generic blog copy, four post links, no tag links, and no post author/hiring/tag markup."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No current-state docs exist beyond dated records and IDEAS.md; brief records Current-state doc updates as None and no existing docs were edited."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "Brief at docs/briefs/2026-12-19-blog-hiring-paths.md includes all contract sections, status draft, cited evidence, callers and dependencies, constraints, assumptions/unknowns, current-state updates, H5 routing, and non-blocking open questions. Ready for fresh challenge-artifact brief run."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "No accepted decision, architecture rule, or glossary term changes; Durable changes (H5) is None, so no H5 approval is required and no edits were applied."
+    }
+  ],
+  "findings": [
+    {
+      "id": "discovery-line-drift",
+      "severity": "low",
+      "summary": "The discovery cites apps/dierkens.dev/src/pages/blog/index.astro:32 for the generic copy, but the line is 29; line 32 is the BlogList component.",
+      "evidence": "nl -ba apps/dierkens.dev/src/pages/blog/index.astro shows line 29 '<p>I write about software development.</p>' and line 32 '<BlogList blogs={blogs} />'; live /blog/ contains the same generic sentence.",
+      "location": "docs/discoveries/2026-12-19-hiring-surface-followups.md:115"
+    },
+    {
+      "id": "thin-tag-surface-risk",
+      "severity": "low",
+      "summary": "Per-tag routes would be sparse: 13 unique tags across 4 published posts, with only 'ai' used more than once, risking thin duplicate pages that the discovery explicitly warns against.",
+      "evidence": "Published frontmatter tags: pokedojo-card-search.md:7 (ai, search, embeddings, pokemon, TypeScript), unix-principles-for-ai-agents.md:7 (ai, agents, unix), pulumi-interpolate.md:8-13 (pulumi, iac, python, TypeScript, JavaScript), success-job.md:8-10 (CI/CD, quick-tip). Discovery risk note at docs/discoveries/2026-12-19-hiring-surface-followups.md:119.",
+      "location": "apps/dierkens.dev/src/content/blog/*.md"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Tag pages versus an index filter or curated topic grouping is an implementation choice for the spec; this brief does not settle it. Given 13 unique tags with only 'ai' repeated, a filter or curated group may avoid 11 one-post pages.",
+      "impact": "medium",
+      "validation": "Confirm preferred browsing pattern with Chris during spec and check tag distribution after any tag edits."
+    },
+    {
+      "text": "Blog intro, topic labels, and post hiring copy will reuse the approved public positioning already on Home, About, and consts.ts (Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, AI developer tooling, remote US, authorized without sponsorship) and will not add new claims or link Spanilla.",
+      "impact": "medium",
+      "validation": "Confirm during spec/copy review that no blog-specific positioning wording needs separate approval; keep the discovery copy constraints (no em dashes, approved claims only)."
+    },
+    {
+      "text": "The post hiring path targets existing About (/about) and/or Home (/) hiring surfaces rather than a future Work page, keeping this track independent of candidate 4.",
+      "impact": "low",
+      "validation": "Pick the exact link target(s) in spec; note Home's Hiring section currently has no anchor id and would need one for a fragment link."
+    },
+    {
+      "text": "Repo has no analytics, so hiring-reader impact is inferred from public page evidence and comparable sites.",
+      "impact": "medium",
+      "validation": "Analytics or UTM tracking remains parked in IDEAS.md; compare inbound sources with interviews if added."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Current-state claims come from direct source reads, live checks of the blog index and PokeDojo post on 2026-12-19, a read-only gh scan, and the active discovery. Remaining unknowns are non-blocking spec choices (tag pages versus filters, tag normalization, shared BlogList impact on Home, post CTA target) recorded explicitly in the brief.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 31
+  }
+}

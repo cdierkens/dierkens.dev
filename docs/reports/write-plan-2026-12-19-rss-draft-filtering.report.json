@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-plan",
+  "skillVersion": "814f9b8025ecc045e7eb195a1cce0bc8ab393c34fc9859c5ba521c6681846e5e",
+  "subject": "docs/plans/2026-12-19-rss-draft-filtering.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-prerequisites",
+      "status": "pass",
+      "evidence": "Spec docs/specs/2026-12-19-rss-draft-filtering.md is status: active after H2 approval on 2026-12-19, with no blocking open questions. Brief docs/briefs/2026-12-19-rss-draft-filtering.md is status: active, linked to active discovery docs/discoveries/2026-12-19-hiring-surface-followups.md with H1 selection of candidate 2. No existing plan covers this spec."
+    },
+    {
+      "id": "repo-research",
+      "status": "pass",
+      "evidence": "Plan cites current repo files and lines: rss.xml.js:1-16 (unfiltered, unsorted, no pubDate, relative links with context.site), blog.lib.ts:5-14 (shared isPublishedBlog predicate and PublishedBlog type), content/config.ts:8-10 (optional published, required updated/created), draft and published post frontmatters including Pulumi updated 2024-11-10T18:35 versus published 2024-07-17, blog/index.astro:13-17 and index.astro:14-19 published-descending sort with no tie-breaker, BlogList.astro:10-11 and 20-26, blog/[...slug].astro:10-12 dev preview exception, consts.ts:4-6, astro.config.mjs:15-19 site dierkens.dev with server output and Cloudflare adapter, package.json:5-10 and 17-21 with no test script and @astrojs/rss ^4.0.9, installed @astrojs/rss 4.0.9 schema/index behavior for pubDate, application/xml, relative link resolution, and toUTCString output, .gitignore:129 and IDEAS.md:16 for the astro check dist OOM, and the existing stale ignored dist worker output."
+    },
+    {
+      "id": "plan-structure",
+      "status": "pass",
+      "evidence": "Plan has two vertical slices. Slice 1 delivers published-only filtering through shared isPublishedBlog with one request-time now and no dev bypass. Slice 2 delivers published-descending ordering with slug ascending tie-breaker, pubDate mapped from published, preserved frontmatter title and description, preserved channel metadata, and relative links resolved through context.site. Each slice includes value, scope, touches, traced acceptance criteria, exact astro check and build commands with dist cleanup, dev-server fetch and XML parsing checks, edge cases using missing-draft and temporary future/equal-date fixtures, source and diff scope checks, post-deploy checks, docs updates None, dependencies, and rollback or stop points. Slice 1 verification now asserts channel title, description, and link, relative link and context.site source checks, item/GUID host resolution, blog index and Home published-set parity, and checks each temporary fixture path with test ! -e plus git status before scope checks. Slice 2 separates the channel link from item links and GUIDs in its acceptance criteria and confirms fixture cleanup with test ! -e and git status. Repo facts cite @astrojs/rss dist/index.js:27-34 for the application/xml response. Approach, rejected alternatives, repo facts, risks and stop points, and out of scope sections are present with a draft frontmatter status."
+    },
+    {
+      "id": "plan-artifact",
+      "status": "pass",
+      "evidence": "Plan written at docs/plans/2026-12-19-rss-draft-filtering.md with status: draft, date 2026-12-19, and no active status before a passing challenge. Round 1 challenge findings F1-F4 were addressed in the draft plan and this report while keeping plan status draft. Report written at docs/reports/write-plan-2026-12-19-rss-draft-filtering.report.json. Only these two permitted files were edited; no code, spec, brief, discovery, existing plan, ticket, tracker, branch, commit, or configuration state changed."
+    },
+    {
+      "id": "plan-challenge-activation",
+      "status": "pass",
+      "evidence": "Fresh plan challenge docs/reports/challenge-artifact-plan-2026-12-19-rss-draft-filtering-round-2.report.json passed; challenge path recorded under Source and plan status set active."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Use published for both feed ordering and pubDate rather than updated or created, as settled by the active spec.",
+      "impact": "medium",
+      "validation": "Verify each feed item pubDate matches published and Pulumi emits 2024-07-17 rather than its updated date 2024-11-10."
+    },
+    {
+      "text": "Apply the shared published-only filter in all environments including astro dev with no dev-only bypass.",
+      "impact": "low",
+      "validation": "Inspect rss.xml.js for absence of dev conditionals and fetch the dev server /rss.xml to confirm the draft is absent."
+    },
+    {
+      "text": "Main 7913958 already configures site as https://dierkens.dev and rss.xml.js already uses relative item links with site: context.site; this track keeps that behavior and does not hardcode a host.",
+      "impact": "low",
+      "validation": "Source grep confirms no example.com or dierkens.dev literal in rss.xml.js; XML checks confirm channel, item, and GUID hosts are dierkens.dev locally and after deploy."
+    },
+    {
+      "text": "No committed test framework or package script is added because the app has no test script and package.json is outside the allowed file scope; verification uses served-route requests, XML parsing, and temporary feed fixtures that are removed after use.",
+      "impact": "low",
+      "validation": "Confirm temporary fixture files are removed and git diff --name-only shows only rss.xml.js or allowed feed test/fixture files."
+    },
+    {
+      "text": "Generated dist/ is removed before astro check to avoid the pre-existing check OOM recorded in IDEAS.md, without editing tsconfig or other configuration.",
+      "impact": "low",
+      "validation": "Run rm -rf apps/dierkens.dev/dist, then pnpm --filter @dierkens.dev/dierkens.dev check, then build; stop and escalate if check still fails with dist absent."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the active spec, active brief, active discovery, current repo source files and line numbers, all blog post frontmatters, package manifest, Installed @astrojs/rss 4.0.9 schema and index implementation, tsconfig, .gitignore, IDEAS.md, existing plan and report examples, and existing ignored dist worker output. Remaining uncertainty is routine implementation and post-deploy verification, with no blocking requirement or approach decision.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "plan.slices": 2,
+    "plan.requirements_covered": 11
+  }
+}

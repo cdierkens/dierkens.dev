@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-17-rss-filter at e54b2915ecea23b9618d0cde57f4b77864729994 (cdierkens/dierkens.dev#17) against base 7913958a38edb4e2aa28393ba904c5f947960b54",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "e54b2915ecea23b9618d0cde57f4b77864729994"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-17.report.json: outcome pass, recommendation proceed, humanReview.required false, head-match evidence e54b2915ecea23b9618d0cde57f4b77864729994 matches reviewed HEAD; type check, build, dev-server RSS, XML assertions, surface parity, future fixture, source check, and scope check all pass with 6/6 criteria verified."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/pages/rss.xml.js:3,10,14 imports the shared isPublishedBlog from ../components/blog.lib, creates one request-time const now = new Date() per GET, and filters posts with isPublishedBlog(post, now). This excludes missing and future published dates in every environment with no DEV conditional and no duplicated date comparison. Channel title, description, site: context.site, and relative /blog/${post.slug}/ item links are unchanged, and ordering/tie-breaking/pubDate remain out of scope for ticket #18."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/components/blog.lib.ts:9-14 requires published to be defined and now.getTime() > published.getTime(), so the undated options-object-pattern.md and any published date at or after now are excluded. now is computed once per request after getCollection and passed unchanged to every filter call. The import path matches the convention used by index.astro, blog/index.astro, BlogList.astro, and blog/[...slug].astro."
+    },
+    {
+      "id": "tests",
+      "status": "pass",
+      "evidence": "The app has no test script and the ticket/plan forbid adding one; verification exercised the served /rss.xml route on a dev server with the undated draft and a temporary 2099-01-01 future fixture, confirming four published items and fixture/draft absence, then cleaned the fixture."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "Item links stay site-relative and resolve through context.site; verification parsed /rss.xml and confirmed channel link https://dierkens.dev/, item links and GUIDs https://dierkens.dev/blog/<slug>/ for the four published slugs, and no options-object-pattern link or GUID."
+    },
+    {
+      "id": "integration",
+      "status": "pass",
+      "evidence": "Feed published set matches Home and blog index (pokedojo-card-search, unix-principles-for-ai-agents, success-job, pulumi-interpolate) per verification surface-parity check. No callers, config, content frontmatter, blog UI, or post routes change."
+    },
+    {
+      "id": "scope",
+      "status": "pass",
+      "evidence": "git diff 7913958a38edb4e2aa28393ba904c5f947960b54..e54b2915ecea23b9618d0cde57f4b77864729994 lists only apps/dierkens.dev/src/pages/rss.xml.js (8 insertions, 4 deletions), within allowed scope. Working tree has no tracked or untracked non-report changes."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Dev verification used port 4399 because port 4321 was occupied by an unrelated local process; the same worktree dev command and RSS assertions were used.",
+      "impact": "low",
+      "validation": "HTTP 200 application/xml and XML assertions were run against 127.0.0.1:4399; behavior does not depend on the port."
+    },
+    {
+      "text": "Ordering, tie-breaking, and pubDate mapping are deliberately absent because they belong to ticket #18 / plan Slice 2.",
+      "impact": "low",
+      "validation": "Issue #17, plan Slice 1, and rss.xml.js all limit this change to the shared publication filter."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the full one-file diff at the requested commit, the shared isPublishedBlog implementation, consumer import conventions, issue #17, spec, plan Slice 1, ticket section 1, and the passing verification report with matching head-match. No code or runtime checks were rerun beyond invoking the verification gate and inspecting matching source.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 8,
+    "review.files_reviewed": 1,
+    "review.insertions": 8,
+    "review.deletions": 4
+  }
+}

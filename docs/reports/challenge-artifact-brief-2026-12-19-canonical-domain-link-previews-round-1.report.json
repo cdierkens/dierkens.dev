@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-canonical-domain-link-previews.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Discovery docs/discoveries/2026-12-19-hiring-surface-followups.md has status: active at line 3, selection at lines 168-170 records H1 selecting all four candidates for parallel tracks, candidate 1 is lines 88-98 and ranked first at lines 136-138. The brief owns candidate 1 only, keeps RSS draft filtering in candidate 2, blog/tag/hiring paths in candidate 3, and Work page in candidate 4, and preserves the discovery mandate to avoid em dashes and align public role wording. No scope was dropped, contradicted, or broadened."
+    },
+    {
+      "id": "brief-citations",
+      "status": "fail",
+      "evidence": "Most citations resolve against current sources: astro.config.mjs:15-19, BaseHead.astro:12,14-18,28,36-47, BlogPost.astro:36-40,48-50, index.astro:25, blog/index.astro:23, about.astro:5-10, pulumi-interpolate.md:5, rss.xml.js:5-15, dist sitemap files, public asset dimensions, live canonical/preview/RSS/sitemap responses, DNS checks, IDEAS.md:8-9,17, and gh results. Two citations do not support their claims: e98c843 is cited as adding Open Graph and Twitter tags when those tags already existed in its parent at BaseHead.astro:35-47 and blame points to 4ea101c; docs/agents/issue-tracker.md:14-55 is cited as configuring read-only gh access while lines 44-52 list create, comment, edit, close, and merge operations. See F1 and F2."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "fail",
+      "evidence": "Current canonical, sitemap, RSS, preview, draft, DNS, and issue/PR state matched live checks on 2026-12-19/20: apex resolves and serves Cloudflare HTTP 200, www does not resolve, Home/About/blog/Pulumi pages return canonical https://example.com/... and live-host og:url, placeholder preview images match local 960x480 assets, rss.xml GET returns 200 application/xml with example.com links and the draft first, dist sitemap uses example.com, and gh shows only open issue #2 and no open PRs. However, the historical current-state claim that e98c843 added OG/Twitter tags contradicts git data, and the read-only gh configuration claim contradicts docs/agents/issue-tracker.md. See F1 and F2."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "The brief records callers and dependencies: BaseHead is imported only by Home, blog index, and BlogPost (which serves About and posts via [...slug].astro), astro.config.mjs site feeds canonical, @astrojs/sitemap, and rss.xml.js context.site, dist is gitignored generated output, .github has only issue templates, and preview art has BaseHead and visible BlogPost hero consumers. It preserves Astro 4 server output with Cloudflare adapter, apex-only live host validation through Cloudflare settings, approved role wording, no-analytics limitation, cache and deployment unknowns, optional og:type/unused-asset cleanup, and scope boundaries. No material hidden dependency or constraint was found."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "No linked spec or accepted decision exists for this candidate. Internal scope, candidate boundaries, constraints, unknowns, and H5 statement are consistent with the active discovery selection; the false commit attribution is a source mismatch captured under brief-citations and brief-current-state rather than an unresolved internal or cross-artifact scope conflict."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary or ADR files exist in the repo. Terms used (canonical host, preview art, hero, candidate 1, H1, H5, selected discovery) match the discovery and report vocabulary without redefining an existing term."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "The brief states Durable changes (H5): None. Correcting the starter Astro site URL to the live apex and replacing starter placeholder art fixes starter configuration and assets; no accepted decision, architecture rule, or glossary term exists or changes. The apex host is kept as a deployment constraint with Cloudflare dashboard validation noted."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Brief frontmatter has title, status: draft, and date: 2026-12-19 matching its filename and the active discovery. No shipped or superseded dated record was rewritten; the active discovery remains active and prior shipped reports/commits remain unchanged."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Location: Verified evidence line 39 and Callers, dependencies, and prior art line 50. Trigger: the brief says commit e98c843 added the Open Graph and Twitter tags and that prior commit e98c843 added the card tags, but the parent of e98c843 already contained all Open Graph and Twitter meta tags at BaseHead.astro:35-47 and git blame traces them to 4ea101c; e98c843 only changed formatting, changed the default image path, removed font preloads, updated titles/site description, and passed hero to BaseHead. Consequence: the evidence and prior-art narrative misattributes already-existing preview tags and may cause a spec or plan to re-investigate or rework tags that are already present, while the producer's git-history verification claim is wrong for this item. Fix direction: revise both lines to say e98c843 changed the default share image and wired post hero into BaseHead, while OG/Twitter tags already existed since 4ea101c; retain the host and starter-art gaps as the actual defects.",
+      "evidence": "git show e98c843 -- apps/dierkens.dev/src/components/BaseHead.astro; git show e98c843^:apps/dierkens.dev/src/components/BaseHead.astro shows OG/Twitter tags at lines 35-47; git blame -L 35,47 -- apps/dierkens.dev/src/components/BaseHead.astro attributes every tag to 4ea101c. The brief and discovery line 148 repeat the e98c843 attribution, and IDEAS.md:37 repeats it as well.",
+      "location": "docs/briefs/2026-12-19-canonical-domain-link-previews.md lines 39 and 50 (Verified evidence; Callers, dependencies, and prior art)"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: Verified evidence line 40. Trigger: the brief says docs/agents/issue-tracker.md:14-55 configures read-only gh access, but that document lists write operations for creating, commenting on, editing, closing issues and merging pull requests at lines 44-52; line 54-55 only asks for non-interactive commands and explicit JSON fields. Consequence: readers or later planning steps could misread tracker access as read-only and misjudge available operations or the meaning of the issue scan evidence. Fix direction: say the 2026-12-19 scan used read-only gh issue list and gh pr list commands per docs/agents/issue-tracker.md, rather than claiming the tracker configuration itself is read-only.",
+      "evidence": "docs/agents/issue-tracker.md:42-52 lists issue create/comment/edit/close and PR merge operations; lines 54-55 say to run commands non-interactively and read only explicit JSON fields. The actual challenge scan confirmed gh issue list returned only issue #2 and gh pr list returned [].",
+      "location": "docs/briefs/2026-12-19-canonical-domain-link-previews.md line 40 (Verified evidence)"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The four external comparable-site observations in the brief match the active discovery audit (lines 39-83); external sites were not re-fetched during this challenge.",
+      "impact": "low",
+      "validation": "Re-fetch the four comparable sites if their current metadata affects later scope or ranking decisions."
+    },
+    {
+      "text": "Cloudflare custom-domain, redirect, and deployment build settings remain outside the repository and are not directly verified; live DNS and HTTP confirm current apex-only serving behavior.",
+      "impact": "low",
+      "validation": "Inspect Cloudflare dashboard settings before deployment, as the brief records."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the brief, active discovery, producer report, cited repo files, git history, built dist sitemap, local assets, and live HTTP/DNS checks on 2026-12-19/20. External comparable sites were not re-fetched and Cloudflare dashboard settings are unavailable.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 2,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 2
+  }
+}

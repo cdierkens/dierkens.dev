@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-work-projects-page.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Problem is grounded in verified current state on main 7913958: apps/dierkens.dev/src/pages/ has only about.astro, index.astro, blog/index.astro, blog/[...slug].astro, and rss.xml.js; live https://dierkens.dev/work/ and /projects/ returned 404 on 2026-12-19 while / and /about/ returned 200; About (lines 12-62) and Home (lines 73-98) carry the duplicated selected-work list; pokedojo-card-search.md is 261 lines; Spanilla is absent from site source. Users, workaround, prior header decision, conservative Rise claim risk, and inferred medium impact without analytics are stated."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Success signals are observable: /work/ HTTP 200 with canonical https://dierkens.dev/work/, title Work | dierkens.dev, visible Work h1, no post date or reading-time metadata; Rise copy constrained to approved claims; PokeDojo copy constrained to public post and About/Home facts; link, accessibility, 375px, keyboard focus, check, and build checks named."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "fail",
+      "evidence": "Requirement 4 line 39 allows 'internal MCP server details' without defining which MCP facts are approved, while Requirement 5 line 40 bars confidential Rise architecture. The resume's MCP bullet (../job-search/profile/resume.md:27) includes specific architecture such as a context-backed escape hatch, provider data, and a BigQuery Kysely adapter. See finding mcp-details-ambiguous."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "Acceptance criterion at line 74 requires `git diff --name-only` to list the new Work page plus about.astro, index.astro, and test files. A newly created Work page is untracked, and `git diff --name-only` omits untracked files, so the criterion cannot verify Requirement 17's changed-file scope as written. See finding ac-changed-file-command."
+    },
+    {
+      "id": "spec-scope",
+      "status": "fail",
+      "evidence": "Non-goal at line 87 forbids 'GitHub issue, pull request, label, branch, or tracker changes' while Requirement 17 line 52 explicitly scopes code changes to a new Work page, about.astro, index.astro, and tests. The repo ships changes through branches and pull requests (current main is PR #14 at 7913958; prior hiring path shipped via PRs #10-#12), so the non-goal conflicts with normal delivery of the scoped changes. See finding non-goal-branch-pr."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions give reasons and alternatives: /work/ and Work label over /projects/; discoverability in About/Home Selected work instead of header nav per docs/specs/2026-12-19-staff-backend-platform-interviews.md:82; two case studies only; conservative approved Rise claim set and Spanilla exclusion per prior brief lines 52-57; shared shell reuse with showPostMeta false or blog/index pattern; inherited candidate 1 preview art without BaseHead/public edits, consistent with docs/specs/2026-12-19-canonical-domain-link-previews.md requirements 6-8; link safety and accessibility; em dash ban. Risks cover claims, Spanilla, About/Home drift, header drift, placeholder art, mobile/focus, astro check dist OOM (IDEAS.md:16), and rollback."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "No unresolved blocking product question is presented as settled: route/label, preview art ownership, case-study set, header navigation, and Spanilla exclusion are decided; remaining wording, link sentence placement, candidate 1 merge timing, and Spanilla approval are explicitly listed as non-blocking review items. The MCP allowlist ambiguity is tracked separately under spec-requirements."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Spec aligns with active brief docs/briefs/2026-12-19-work-projects-page.md and discovery docs/discoveries/2026-12-19-hiring-surface-followups.md candidate 4: /work/ route, About/Home Selected work links, Blog and About header nav unchanged, conservative Rise claim list from docs/briefs/2026-12-19-staff-backend-platform-interviews.md:52, PokeDojo approved, Spanilla unlinked, preview art owned by candidate 1. Verified on main 7913958 that BaseHead.astro:13-44,60-71,74,81 emits canonical on https://dierkens.dev, meta author, og:site_name, Person JSON-LD, and default /placeholder-link-preview.png; Header.astro:10-13 has only Blog and About; BlogPost.astro:22-40,57-75 accepts showPostMeta and suppresses post meta; astro.config.mjs:16 sets dierkens.dev; pokedojo-card-search.md:14 and unix-principles-for-ai-agents.md support the required links; resume claims match the allowlist and exclusions. The branch/PR non-goal conflict is captured under spec-scope."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "Requirements stay at observable page, copy, link, metadata, accessibility, and file-scope constraints, with implementation approach kept mainly in Decisions (shared shell via blog/index pattern or BlogPost showPostMeta false, no BaseHead/public edits, no layout edits). Requirement 3 names the approved shared shell options already present in the repo, and Requirement 16 preserves candidate 1 ownership of preview art."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter is title matching the artifact filename, status: draft, date: 2026-12-19. No shipped or superseded record was rewritten; prior active spec and parallel draft specs remain intact. No existing challenge report for this spec key, so this round is 1."
+    }
+  ],
+  "findings": [
+    {
+      "id": "ac-changed-file-command",
+      "severity": "low",
+      "summary": "Location: Acceptance criteria line 74 (spec-criteria). Trigger: a fresh verifier runs the stated `git diff --name-only` command after adding the new Work page. The new page is untracked, so `git diff --name-only` omits it and also misses any out-of-scope untracked files; the criterion cannot confirm Requirement 17's intended changed-file set as written. Consequence: verification either reports a false failure (new Work page missing from list) or false pass (untracked extras invisible), causing rework during implementation verification. Fix direction: replace the command with `git status --porcelain --untracked-files=all` (or `git diff --cached --name-only` after staging all changes, or `git diff --name-only HEAD` plus `git ls-files --others --exclude-standard`) so the new Work page and any untracked out-of-scope files are listed.",
+      "evidence": "docs/specs/2026-12-19-work-projects-page.md:74 says `git diff --name-only` lists the new Work page, about.astro, index.astro, and related test files. Git's diff against the working tree only covers tracked files; the new Work page does not exist in HEAD and is untracked until added. Requirement 17 at docs/specs/2026-12-19-work-projects-page.md:52 requires the new Work page plus the two edited pages.",
+      "location": "docs/specs/2026-12-19-work-projects-page.md:74 (Acceptance criteria)"
+    },
+    {
+      "id": "non-goal-branch-pr",
+      "severity": "medium",
+      "summary": "Location: Non-goals line 87 (spec-scope). Trigger: planning, ticketing, or implementation follows the non-goal literally. It forbids GitHub issue, pull request, label, branch, or tracker changes while Requirement 17 line 52 requires code changes to add a Work page and edit About and Home. Consequence: the spec's own scope becomes undeliverable through the repository's established branch and pull-request workflow and can block or confuse ticket creation, branch work, and integration. Fix direction: narrow the non-goal to tracker mutations and parked drafts (for example, 'no GitHub issue, label, or other tracker changes, and no publication of parked drafts') and state that normal implementation branch and pull request workflow is expected, or remove branch and pull request from the forbidden list.",
+      "evidence": "docs/specs/2026-12-19-work-projects-page.md:87 says 'No GitHub issue, pull request, label, branch, or tracker changes, and no publication of parked drafts.' Requirement 17 at line 52 expects implementation changes to a new page under apps/dierkens.dev/src/pages/, about.astro, index.astro, and test files. Repo history shows current main 7913958 is PR #14 and prior hiring path shipped via PRs #10-#12 (docs/discoveries/2026-12-19-hiring-surface-followups.md:146).",
+      "location": "docs/specs/2026-12-19-work-projects-page.md:87 (Non-goals)"
+    },
+    {
+      "id": "mcp-details-ambiguous",
+      "severity": "medium",
+      "summary": "Location: Requirements 4 and 5 lines 39-40 and acceptance criteria lines 61-62 (spec-requirements). Trigger: an implementer or H2 copy reviewer decides whether a specific Rise MCP fact is allowed. Requirement 4 permits 'internal MCP server details' without defining them, while Requirement 5 forbids confidential Rise architecture and lists exclusions that do not mention MCP specifics such as the context-backed escape hatch, provider data, or BigQuery Kysely adapter present in the resume bullet. Consequence: copy may publish details the reviewer considers confidential architecture, or safe approved facts may be omitted; acceptance check 61/62 has no clear boundary and will cause copy rework at H2. Fix direction: replace the vague entry with the exact approved public MCP fact set (for example, 'internal MCP server for company-wide account and operations questions' only, listing any additional approved facts explicitly) and state that other MCP implementation details from the resume such as the escape hatch, provider data, and adapter require separate approval.",
+      "evidence": "docs/specs/2026-12-19-work-projects-page.md:39 allows 'internal MCP server details'; lines 40 and 62 exclude Node, Fastify, Cloud Run, GCP, MySQL, Inngest, 15 currencies, 10 networks, agent skills, and evals but still bar 'confidential Rise architecture'. docs/briefs/2026-12-19-staff-backend-platform-interviews.md:52 records approval for 'internal MCP server details' using the same vague phrase. ../job-search/profile/resume.md:27 contains concrete architecture: 'internal MCP server for company-wide account and operations questions: curated use-case queries with a context-backed escape hatch, over provider data and the repo's own patterns through a BigQuery Kysely adapter, so answers matched production.'",
+      "location": "docs/specs/2026-12-19-work-projects-page.md:39-40,61-62 (Requirements and Acceptance criteria)"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Candidate 1 retains ownership of site-wide preview art at /images/og-default.png and the BaseHead default change, so this spec's no-image-prop inheritance boundary is valid.",
+      "impact": "low",
+      "validation": "Confirm candidate 1's BaseHead default change lands separately and Work og:image/twitter:image continue matching Home and About before and after that merge."
+    },
+    {
+      "text": "The prior approval brief's public Rise claim list remains the authoritative conservative allowlist; the Work spec should not infer claims beyond that list plus existing About/Home public facts.",
+      "impact": "medium",
+      "validation": "Human copy review against docs/briefs/2026-12-19-staff-backend-platform-interviews.md:52 after the MCP boundary is clarified."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full spec, matching spec checklist, active brief, active discovery, producer report, prior active spec/brief, candidate 1 spec, parallel specs, IDEAS.md, source files (pages, components, layout, content config, styles, astro config, blog posts), resume, and live HTTP checks on 2026-12-19. All 10 spec checklist checks evaluated against evidence; no check was not_run. Skill version is the SHA-256 of challenge-artifact/SKILL.md. No prior spec challenge report exists for this artifact key, so this is round 1 and the consecutive-revise round cap does not apply.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 3
+  }
+}

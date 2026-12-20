@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "da7d35e5bbcb056bcfe033a1fe981f2b2e9843bc7f2c3f07f7f81294cb6a91f6",
+  "subject": "cdierkens/dierkens.dev#18 Feature Request: Order RSS items newest first and date them from published",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "type-check",
+      "status": "pass",
+      "evidence": "Removed gitignored apps/dierkens.dev/dist, confirmed it was absent, then ran `pnpm --filter @dierkens.dev/dierkens.dev check`: astro check completed with 0 errors, 0 warnings, 0 hints across 26 files. Dependencies were installed in the prepared worktree with `pnpm install --frozen-lockfile` because node_modules was absent."
+    },
+    {
+      "id": "production-build",
+      "status": "pass",
+      "evidence": "Ran `pnpm --filter @dierkens.dev/dierkens.dev build`: astro build completed successfully with the Cloudflare server adapter and regenerated dist; verified apps/dierkens.dev/dist/_worker.js/pages/rss.xml.astro.mjs exists. No tsconfig or site configuration file changed."
+    },
+    {
+      "id": "source-check",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/pages/rss.xml.js imports isPublishedBlog, creates one request-time `const now = new Date()`, filters with `.filter((post) => isPublishedBlog(post, now))`, sorts by `b.data.published.valueOf() - a.data.published.valueOf()` with a local plain string slug comparison (`a.slug < b.slug` / `a.slug > b.slug`) for equal dates, and explicitly maps `title`, `description`, `pubDate: post.data.published`, and relative `link: `/blog/${post.slug}/``. `title: SITE_TITLE`, `description: SITE_DESCRIPTION`, and `site: context.site` remain unchanged. `grep -nE 'example\\.com|dierkens\\.dev'` returned no host literal matches."
+    },
+    {
+      "id": "dev-server-response",
+      "status": "pass",
+      "evidence": "Started `pnpm --filter @dierkens.dev/dierkens.dev dev --host 127.0.0.1 --port 4321`, waited for `/` to respond, and fetched `/rss.xml`. Response was HTTP/1.1 200 OK with `content-type: application/xml`."
+    },
+    {
+      "id": "xml-assertions",
+      "status": "pass",
+      "evidence": "Parsed /rss.xml with Python xml.etree.ElementTree: well-formed `<rss version=\"2.0\">`; channel title `dierkens.dev`; channel description equals exact SITE_DESCRIPTION from apps/dierkens.dev/src/consts.ts; channel link `https://dierkens.dev/`; exactly four items in order pokedojo-card-search, unix-principles-for-ai-agents, success-job, pulumi-interpolate. Each item pubDate parsed as UTC matches published date (2026-11-10, 2026-11-03, 2024-12-03, 2024-07-17); Pulumi is 2024-07-17, not updated 2024-11-10. Each item title and description exactly matched frontmatter/spec strings, including Pokémon and Pulumi backtick text. Every item link and GUID is `https://dierkens.dev/blog/<slug>/` and options-object-pattern is absent."
+    },
+    {
+      "id": "tie-fixtures-and-cleanup",
+      "status": "pass",
+      "evidence": "Temporarily added apps/dierkens.dev/src/content/blog/aaa-rss-tie-fixture.md and zzz-rss-tie-fixture.md with `published: 2026-10-01` plus future-rss-fixture.md with `published: 2099-01-01`, waited for dev reload, fetched /rss.xml, and asserted future-rss-fixture was absent while both tie fixtures appeared between unix-principles-for-ai-agents and success-job with aaa before zzz. Removed all three fixtures; `test ! -e` passed for each and `git status --short apps/dierkens.dev/src/content/blog` was empty. Post-cleanup fetch returned HTTP 200 application/xml with the exact four-item order."
+    },
+    {
+      "id": "scope-check",
+      "status": "pass",
+      "evidence": "`git diff --name-only` and `git status --short` showed only apps/dierkens.dev/src/pages/rss.xml.js changed, with no leftover temporary fixtures. Commit a54b1389bd7bb15c2688492cb882af741c1a10cc contains only apps/dierkens.dev/src/pages/rss.xml.js (1 file changed, 21 insertions, 6 deletions). No changes to astro.config.mjs, canonical metadata, preview art, blog UI components, content frontmatter, or post routes."
+    },
+    {
+      "id": "post-deploy-check",
+      "status": "not_run",
+      "evidence": "Requires merging and deploying this branch to https://dierkens.dev; deploy/push/PR actions were not authorized for this run. Run the live XML, host, and item-link HTTP 200 checks after deploy."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Dev /rss.xml item order is pokedojo-card-search (2026-11-10), unix-principles-for-ai-agents (2026-11-03), success-job (2024-12-03), pulumi-interpolate (2024-07-17)."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Ticket 18 fixture check with two equal-published posts showed aaa-rss-tie-fixture before zzz-rss-tie-fixture using local plain string slug comparison, and cleanup restored the four-item feed."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Every emitted item contains a pubDate mapped only from post.data.published; UTC dates match each published frontmatter date and Pulumi emits 2024-07-17 rather than its updated date 2024-11-10."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "XML assertions confirmed exact frontmatter titles and descriptions for all four published posts, including Pokémon and Pulumi backtick text."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Channel title remains `dierkens.dev`, channel description equals SITE_DESCRIPTION, channel link is `https://dierkens.dev/`, and `site: context.site` remains on the rss() call."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Source keeps relative `/blog/${post.slug}/` links and contains no example.com or dierkens.dev host literal; emitted channel link, item links, and GUIDs use `https://dierkens.dev/...`."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "GET /rss.xml returned HTTP 200, `application/xml`, and well-formed RSS 2.0 XML with channel metadata and four items."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Changed-file list is limited to apps/dierkens.dev/src/pages/rss.xml.js; no site configuration, canonical metadata, preview art, blog UI, content frontmatter, or post-route edits."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Post-deploy verification of https://dierkens.dev/rss.xml remains to be run after the branch is merged and deployed; it was not part of the local branch implementation and no push, PR, or deploy was authorized.",
+      "impact": "low",
+      "validation": "All local HTTP/XML, ordering, date, fixture, source, build, and scope checks passed; run the live check after deploy."
+    },
+    {
+      "text": "The commit was created with `--no-gpg-sign` because 1Password SSH signing failed in this noninteractive environment (`error: 1Password: failed to fill whole buffer`).",
+      "impact": "low",
+      "validation": "Commit a54b138 exists on ticket-18-rss-order; recent main history commits also show unsigned signatures (`%G?` = N)."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct source inspection, clean type check before build, successful production build, dev-server HTTP/XML assertions with temporary tie and future fixtures, cleanup verification, and scope check on the committed worktree. Live post-deploy verification awaits deployment.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.files_changed": 1,
+    "implement-ticket.checks_passed": 15,
+    "implement-ticket.checks_not_run": 1,
+    "implement-ticket.feed_items": 4
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#22 Feature Request: Render /work/ with the shared shell and Rise case study",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "ddbb227463ccb263efac1f350d39a9b66d237ffc"
+    },
+    {
+      "id": "command-type-check",
+      "status": "pass",
+      "evidence": "Ran `rm -rf apps/dierkens.dev/dist` (confirmed absent) then `pnpm --filter @dierkens.dev/dierkens.dev check`. Exit code 0. astro check reported 0 errors, 0 warnings, 0 hints across 26 files."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "Ran `pnpm --filter @dierkens.dev/dierkens.dev build`. Exit code 0. astro build completed with the Cloudflare server adapter and regenerated dist, including dist/_worker.js/pages/work.astro.mjs."
+    },
+    {
+      "id": "command-dev-server-routes",
+      "status": "pass",
+      "evidence": "Started dev server with `pnpm --filter @dierkens.dev/dierkens.dev dev -- --host 127.0.0.1 --port 4321`. pnpm 9 passed the literal `--` through to Astro, which bound localhost:4321 on ::1 rather than 127.0.0.1. Fetched http://localhost:4321/work/ (200), http://localhost:4321/ (200), and http://localhost:4321/about/ (200), saved as /tmp/work.html, /tmp/home.html, and /tmp/about.html. The built worker fetch also returned 200 for /work/, /, and /about/."
+    },
+    {
+      "id": "command-rendered-metadata",
+      "status": "pass",
+      "evidence": "On dev /tmp/work.html, exact greps matched `<link rel=\"canonical\" href=\"https://dierkens.dev/work/\">`, `<title>Work | dierkens.dev</title>`, `<meta name=\"author\" content=\"Christopher Dierkens\">`, and `<meta property=\"og:site_name\" content=\"Christopher Dierkens\">`. The exact grep for `<h1>Work</h1>` exited 1 on dev HTML because Astro dev injects data-astro-source-file and data-astro-source-loc attributes into the h1; `<h1[^>]*>Work</h1>` matched and built worker output /tmp/prod-work.html matched exact `<h1>Work</h1>` with exit 0. Person JSON-LD parsed and matched BaseHead.astro:21-44 fields and values and was identical to / and /about/ output. Dev and built worker output contained no Published on, Updated on, or reading-time text (grep exit 1)."
+    },
+    {
+      "id": "command-preview-image-parity",
+      "status": "pass",
+      "evidence": "Extracted og:image and twitter:image from /tmp/work.html, /tmp/home.html, and /tmp/about.html: all emitted http://localhost:4321/placeholder-link-preview.png. Built worker output for all three emitted https://dierkens.dev/placeholder-link-preview.png. work.astro passes no image or hero prop; `git diff HEAD~1..HEAD -- apps/dierkens.dev/src/components/BaseHead.astro apps/dierkens.dev/public` was empty."
+    },
+    {
+      "id": "command-rise-allowlist-and-exclusions",
+      "status": "pass",
+      "evidence": "Reviewed every Rise sentence in apps/dierkens.dev/src/pages/work.astro and rendered main content against Requirement 4. Copy covers Staff Software Engineer at Rise, leading deposits and withdrawals with four engineers and three direct reports, 17 years of experience, 5M+ requests a month, $2B+ in completed withdrawals across 146 bank-account countries, 350k+ active withdrawal accounts, direct deposits, three payout rails with two state-regulated, external errors dropping from 0.94% to under 0.01%, v2 requirements service at $120M+ a month, internal MCP server for company-wide account and operations questions, and 204 agent co-authored merged PRs. No Rise fact outside the allowlist. Case-insensitive grep for spanilla|fastify|cloud run|gcp|mysql|inngest|15 currencies|10 networks|agent skills|evals|escape hatch|provider data|bigquery kysely on work.astro and built worker /tmp/prod-work.html returned no matches. Whole-word Node grep returned no matches on source and built worker output."
+    },
+    {
+      "id": "command-copy-policy-greps",
+      "status": "pass",
+      "evidence": "the plan's literal em dash grep on apps/dierkens.dev/src/pages/work.astro and the same grep on built worker /tmp/prod-work.html returned no matches. `grep -Ein 'criteria|applications|targets|evidence ledger|internal notes|\\.\\./job-search|/Users/' apps/dierkens.dev/src/pages/work.astro` returned no matches (exit 1); the same grep on built worker /tmp/prod-work.html returned no matches. On dev /tmp/work.html the private-terms grep matched `/Users/` only in Astro dev-injected source-map, stylesheet, script, and dev-toolbar paths, not in page copy; Spanilla case-insensitive grep returned no matches in source, dev HTML, or built worker HTML."
+    },
+    {
+      "id": "command-scope-check",
+      "status": "pass",
+      "evidence": "`git status --porcelain --untracked-files=all` was empty on clean branch ticket-22-work-page at ddbb227. `git diff HEAD~1..HEAD --stat` showed only apps/dierkens.dev/src/pages/work.astro (47 insertions). `git diff -- apps/dierkens.dev/src/components/Header.astro apps/dierkens.dev/src/components/Footer.astro apps/dierkens.dev/src/components/SocialLinks.astro apps/dierkens.dev/src/layouts apps/dierkens.dev/src/consts.ts apps/dierkens.dev/astro.config.mjs apps/dierkens.dev/src/pages/rss.xml.js apps/dierkens.dev/src/content/blog apps/dierkens.dev/src/pages/blog apps/dierkens.dev/public` was empty."
+    },
+    {
+      "id": "command-mobile-and-focus",
+      "status": "pass",
+      "evidence": "Chrome CDP via headless Chrome 159 at 375x812 on http://localhost:4321/work/ reported window.innerWidth 375, document.documentElement.scrollWidth 375, and document.body.scrollWidth 375, with no horizontal overflow. Tab traversal reached all seven visible page links in order (brand, Blog, About, footer Bluesky, GitHub, LinkedIn, email); each had a non-empty accessible name and computed outline-style auto with 1px outline in rgb(0, 95, 204). Header responsive social links remained hidden at 375px as designed; Astro dev toolbar elements followed page links in dev mode."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "GET http://localhost:4321/work/ returned HTTP 200. Dev /tmp/work.html and built worker /tmp/prod-work.html both contain `<link rel=\"canonical\" href=\"https://dierkens.dev/work/\">` and `<title>Work | dierkens.dev</title>`. Built worker output contains exact `<h1>Work</h1>`; dev HTML contains visible `<h1 data-astro-source-file=... data-astro-source-loc=\"22:11\">Work</h1>`, confirmed as the only h1 with text Work via CDP."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Case-insensitive grep for published on|updated on|reading.?time on dev /tmp/work.html and built worker /tmp/prod-work.html returned no matches. work.astro imports BaseHead directly and uses no BlogPost layout or post metadata props."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Built worker /tmp/prod-work.html and dev /tmp/work.html render shared Header, Footer, and SocialLinks with four shared social links in the footer plus two internal nav links Blog and About. Both contain `<meta name=\"author\" content=\"Christopher Dierkens\">` and `<meta property=\"og:site_name\" content=\"Christopher Dierkens\">`. Parsed application/ld+json Person object on /work/ matches BaseHead.astro:21-44 fields and values and is identical to / and /about/ output."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "og:image and twitter:image on /work/, /, and /about/ all equal http://localhost:4321/placeholder-link-preview.png in dev and https://dierkens.dev/placeholder-link-preview.png in built worker output. work.astro declares no image or hero prop. `git diff HEAD~1..HEAD -- apps/dierkens.dev/src/components/BaseHead.astro apps/dierkens.dev/public` was empty."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "work.astro lines 23-42 state team scope (Staff Software Engineer at Rise; leads deposits and withdrawals team with four engineers and three direct reports; 17 years of experience) and outcomes (5M+ requests a month; $2B+ in completed withdrawals across 146 bank-account countries; 350k+ active withdrawal accounts; direct deposits; three payout rails with two state-regulated; external errors from 0.94% to under 0.01%; v2 requirements service at $120M+ a month; internal MCP server for company-wide account and operations questions; 204 agent co-authored merged PRs). Every Rise fact appears in the Requirement 4 allowlist."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "grep -Ein 'spanilla|fastify|cloud run|gcp|mysql|inngest|15 currencies|10 networks|agent skills|evals|escape hatch|provider data|bigquery kysely' on work.astro and built worker /tmp/prod-work.html returned no matches; whole-word Node grep returned no matches. MCP copy is limited to `The team built an internal MCP server for company-wide account and operations questions` at work.astro:39-40 with no context-backed escape hatch, provider data, BigQuery Kysely adapter, or other implementation details."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Case-insensitive Spanilla grep returned no matches on work.astro, dev /tmp/work.html, and built worker /tmp/prod-work.html. No link targets Spanilla or its package; rendered anchors are only shared header brand, Blog, About, and footer social links."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "the plan's literal em dash grep on apps/dierkens.dev/src/pages/work.astro and the same grep on rendered HTML returned no matches. Private job-search terms/paths grep returned no matches on work.astro and built worker /tmp/prod-work.html; dev HTML only matched `/Users/` in Astro dev-injected source-map and toolbar paths, not in new copy."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "Chrome CDP at 375x812 on /work/ reported window.innerWidth 375, documentElement.scrollWidth 375, and body.scrollWidth 375. Tab order reached all seven visible page links (brand, Blog, About, footer Bluesky, GitHub, LinkedIn, email); each had a non-empty accessible name and computed outline-style auto with 1px outline color rgb(0, 95, 204)."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "Clean branch ticket-22-work-page at ddbb227 with empty `git status --porcelain --untracked-files=all`. HEAD commit changed only apps/dierkens.dev/src/pages/work.astro (47 insertions). Scoped diff for Header, Footer, SocialLinks, layouts, consts, astro.config.mjs, rss.xml.js, blog content and pages, and public was empty; BaseHead and public also had no diff in the commit."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Dev HTML includes Astro dev-only source annotations and toolbar paths, so the plan's exact `<h1>Work</h1>` and private-path greps on /tmp/work.html are affected by framework instrumentation rather than page copy. Production-equivalent HTML was verified by invoking the built Cloudflare worker fetch directly.",
+      "impact": "low",
+      "validation": "Built worker fetch returned HTTP 200 for /work/, /, and /about/; exact `<h1>Work</h1>`, excluded-term, Spanilla, em dash, and private-term checks passed on built worker output and source."
+    },
+    {
+      "text": "pnpm 9 passed the literal `--` through to Astro, so the dev server bound localhost:4321 on ::1 instead of 127.0.0.1. Route checks used http://localhost:4321 for the same dev server.",
+      "impact": "low",
+      "validation": "curl to http://localhost:4321/work/, /, and /about/ returned HTTP 200 and the built worker fetch independently returned HTTP 200 for all three routes."
+    },
+    {
+      "text": "No PokeDojo link is present in slice 1, so the conditional external PokeDojo URL check was not run; slice 1 owns no external link.",
+      "impact": "low",
+      "validation": "Rendered work.astro and /tmp/prod-work.html contain only shared header and footer links; the only external new-tab links are the existing shared social links."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout HEAD match, successful astro check and build, dev-server HTTP 200 responses, built worker rendering for /work/, /, and /about/, metadata and preview parity assertions, source and rendered copy scans, scope diff checks, and Chrome CDP 375px overflow and keyboard focus checks all passed for ticket #22 slice 1.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 9,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 10,
+    "verify.criteria_verified": 10
+  }
+}

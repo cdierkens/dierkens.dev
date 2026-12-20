@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "da7d35e5bbcb056bcfe033a1fe981f2b2e9843bc7f2c3f07f7f81294cb6a91f6",
+  "subject": "cdierkens/dierkens.dev#19 Feature Request: Make the blog index explain focus and show an ordered topic overview",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "ticket-prerequisites",
+      "status": "pass",
+      "evidence": "Read issue #19 with `gh issue view 19`, docs/agents/issue-tracker.md, active spec docs/specs/2026-12-19-blog-hiring-paths.md including the clarified accessibility wording, plan Slice 1, and ticket section 1. Worktree branch ticket-19-blog-index started clean at 7913958 with no unrelated changes."
+    },
+    {
+      "id": "helper-assertions",
+      "status": "pass",
+      "evidence": "One-off Node assertion imported getPublishedBlogs and uniqueTagsInOrder from apps/dierkens.dev/src/components/blog.lib.ts with fixtures covering duplicates (`ai`, `TypeScript`), an empty-tags post, a missing-published draft, and a future-dated post. Output was `topic order ok` and exit code 0 with the exact 13-tag order."
+    },
+    {
+      "id": "empty-overview-failure-check",
+      "status": "pass",
+      "evidence": "Temporarily moved apps/dierkens.dev/src/content/blog/*.md aside, waited for dev reload, and fetched /blog/: the Topics heading and overview container were absent while the BlogList rendered. Restored all 5 markdown files, confirmed the content directory is clean, and confirmed /blog/ renders the Topics overview again."
+    },
+    {
+      "id": "clean-check-and-build",
+      "status": "pass",
+      "evidence": "Ran `rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check && pnpm --filter @dierkens.dev/dierkens.dev build`. Astro check reported 25 files, 0 errors, 0 warnings, 0 hints; build completed successfully."
+    },
+    {
+      "id": "rendered-blog-index",
+      "status": "pass",
+      "evidence": "Dev server on 127.0.0.1:4334 rendered /blog/ with the generic sentence absent and approved copy present: \"I'm a Staff Software Engineer. I write about full-stack engineering: backend and platform depth, payments infrastructure, and AI developer tooling.\" The Topics overview appeared before the post list with exact 13 labels in order: ai, search, embeddings, pokemon, TypeScript, agents, unix, CI/CD, quick-tip, pulumi, iac, python, JavaScript. Overview markup had no anchors, no tabindex, and no label nested in a link. `The Options Object Pattern`, `options-object-pattern`, and draft-only tags were absent. Rendered hrefs contained no tag, topic, or tags URL pattern and only the four published /blog/<slug>/ links."
+    },
+    {
+      "id": "scope-and-routes",
+      "status": "pass",
+      "evidence": "`find apps/dierkens.dev/src/pages/blog -type f | sort` lists only `[...slug].astro` and `index.astro`. `git diff 7913958 --name-only` lists only apps/dierkens.dev/src/components/blog.lib.ts and apps/dierkens.dev/src/pages/blog/index.astro. Diffs against 7913958 for Home, About, Header, Footer, SocialLinks, RSS, consts.ts, BaseHead.astro, astro.config.mjs, and content/blog are empty; options-object-pattern.md has no published date."
+    },
+    {
+      "id": "copy-scan",
+      "status": "pass",
+      "evidence": "Added-lines scan against commit 7913958 for em dashes, Spanilla, /work, /projects, and redefined SITE_AUTHOR printed `copy ok` and exited 0. Manual review confirmed only approved positioning copy already present on Home, About, and consts.ts, with no new Rise metric or private job-search detail."
+    },
+    {
+      "id": "mobile-focus-accessibility",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP checks on /blog/ at 375px and 1280px: document and body scrollWidth matched innerWidth with no horizontal overflow; topic labels stayed within the viewport in a flex-wrap list; labels were not inside anchors, had no tabindex attribute, and were not focusable listitems in the accessibility tree; every link had a discernible accessible name and was reached by Tab; topic labels never became Tab stops; headings, Topics section, and post list stayed in DOM reading order."
+    },
+    {
+      "id": "commit-and-handoff",
+      "status": "pass",
+      "evidence": "Committed implementation as c58a473 (`Show focus and ordered topic overview on blog index`) on ticket-19-blog-index with only the two implementation files. Working tree was clean after commit; no push, PR, issue close, label change, or tracker update was made."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The prepared worktree had no node_modules, so dependencies were installed with `pnpm install --frozen-lockfile`; only ignored node_modules artifacts were created.",
+      "impact": "low",
+      "validation": "`git status --short` after installation listed only the two implementation files."
+    },
+    {
+      "text": "Ports 4321 through 4333 were already occupied by other dev servers, so the ticket dev server bound to 4334 and all rendered-page checks fetched http://127.0.0.1:4334/blog/.",
+      "impact": "low",
+      "validation": "Rendered dev HTML data-astro-source-file paths pointed to the ticket-19-blog-index worktree, confirming the correct server was inspected."
+    },
+    {
+      "text": "No automated site test runner exists in the repo, so helper behavior and empty/future/draft filtering were checked with one-off Node assertions and rendered-page transient fixture checks.",
+      "impact": "low",
+      "validation": "Content directory was restored to its original 5 markdown files and `git status --short apps/dierkens.dev/src/content/blog` was empty."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Issue #19 acceptance criteria were verified against helper assertions, clean check and build, rendered /blog/ markup at dev server, copy and scope scans, and Chrome CDP mobile/focus/accessibility checks. Ticket 2 and ticket 3 remain out of scope.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.acceptance_criteria": 9,
+    "implement-ticket.files_changed": 2,
+    "implement-ticket.checks_passed": 9
+  }
+}

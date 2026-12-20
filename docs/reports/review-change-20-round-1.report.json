@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-20-blog-tags at 5b5c35da11529dd4d0866f34e17d4ac24687916a (cdierkens/dierkens.dev#20) against base 7913958",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "5b5c35da11529dd4d0866f34e17d4ac24687916a"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-20.report.json: outcome pass, recommendation proceed, humanReview.required false, head-match evidence 5b5c35da11529dd4d0866f34e17d4ac24687916a matches reviewed HEAD; all 8 checks pass with 8/8 criteria verified."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Issue #20 and plan Slice 2 ask for exact published frontmatter tags as visible non-link labels on list entries outside the post-title anchor in both /blog/ and Home Recent Blog Posts, omitted when tags are missing or empty. apps/dierkens.dev/src/components/BlogList.astro:34-48 renders a p[data-blog-tags] after the title anchor only when blog.data.tags.length > 0, maps each tag to a span preserving exact frontmatter text and order, and uses an aria-hidden middle-dot separator inside the same container. No copy, intro, post layout, or overview work from Slice 1 or Slice 3 is included."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/content/config.ts:12 defaults tags to an empty array and enforces string entries, so blog.data.tags is always defined and Astro escapes tag text. BlogList keeps its isPublishedBlog filter at line 11, so the undated draft remains excluded. The length guard prevents empty containers or stray separators. The rendered built chunk confirms the same conditional and markup at runtime."
+    },
+    {
+      "id": "tests",
+      "status": "pass",
+      "evidence": "The app has no test script and the plan explicitly rejects adding one. Verification covered both pages with rendered markup assertions, temporary missing-tags and explicit empty-tags fixtures cleaned afterward, and headless browser accessibility, keyboard, and viewport checks."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "Only the existing /blog/${blog.slug}/ post-title anchor remains. Tag labels are plain spans with no href, no button, no tabindex, and no tag, topic, or tags URL, and they sit outside the anchor so the post link accessible name stays title, date, and reading time only. Separators are aria-hidden. no new tag route file exists under apps/dierkens.dev/src/pages/blog/."
+    },
+    {
+      "id": "integration",
+      "status": "pass",
+      "evidence": "BlogList is shared by /blog/ and Home Recent Blog Posts; verification confirmed both pages render four [data-blog-tags] groups with the expected exact labels, no missing or extra labels, no draft title or identifier, and no horizontal overflow at 375px and 1280px. Protected sources (Home, About, Header, Footer, SocialLinks, RSS, consts, BaseHead, astro.config.mjs) have no diff against 7913958, and Header navigation remains Blog and About only."
+    },
+    {
+      "id": "scope",
+      "status": "pass",
+      "evidence": "git diff 7913958 --name-only lists only apps/dierkens.dev/src/components/BlogList.astro (15 insertions, 0 deletions), within the allowed blog surface set. Added-line copy scan found no em dash, Spanilla, /work, /projects, or redefined SITE_AUTHOR. Working tree has no tracked or untracked non-report changes."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Verification used isolated dev server port 4562 and headless Chrome via CDP because port 4321 was occupied and no visible browser was driven; behavior does not depend on port or headless mode.",
+      "impact": "low",
+      "validation": "Verification report records the server port, confirms rendered source paths point at the ticket worktree, and records CDP DOM, accessibility tree, Tab, and viewport geometry results for both /blog/ and /."
+    },
+    {
+      "text": "This review verified source, built output chunks, and the verification report but did not rerun the check, build, or live browser fixtures as part of review-change.",
+      "impact": "low",
+      "validation": "The verification report passes the required gate with matching head-match SHA and full criterion coverage; source and built chunk agree with its behavior claims."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the full one-file diff at the requested commit, BlogList.astro and its content schema and callers, issue #20, spec Requirements 3, 4, 7, 13, 14, plan Slice 2, ticket section 2, the passing verification report with matching head-match, built worker chunk, and clean scope diff. No runtime checks were rerun during review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 8,
+    "review.files_reviewed": 1,
+    "review.insertions": 15,
+    "review.deletions": 0
+  }
+}

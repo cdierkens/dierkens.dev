@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/tickets/2026-12-19-canonical-domain-link-previews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "Ticket 1 delivers one visitor-facing outcome across all default-preview surfaces: Home, About, the blog index, and heroless posts emit real branded 1200x630 preview art at https://dierkens.dev/images/og-default.png while host and #14 identity metadata stay intact (draft lines 7-46). Ticket 2 delivers the Pulumi post's own visible hero and matching preview art plus complete cross-surface placeholder-absence and verification evidence (draft lines 81-117). Each ticket has an independently observable outcome and no horizontal layer or unrelated implementation work."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "pass",
+      "evidence": "All acceptance criteria are testable and trace to active spec Requirements 1-15 and the plan slices: Ticket 1 covers Requirements 6 and 7 (AC 1-2, lines 35-36), Requirement 8 preview tags and overrides (AC 3-4, lines 37-38), Requirements 1-2 host and canonical/query stripping (AC 5, line 39), Requirement 3 sitemap (AC 6, line 40), Requirement 4 RSS host and baseline membership (AC 7, line 41), Requirement 5 author/site/og:type/Person JSON-LD (AC 8, line 42), Requirement 12 asset HTTP response (AC 9, line 43), Requirement 13 check/build (AC 10, line 44), Requirement 15 changed surface (AC 11, line 45), and the spec Decision line 93 human PNG review (AC 12, line 46). Ticket 2 covers Requirements 9, 10, 8, 11, 12, 1-5 and 13 regression, 15, 14, and human review of both PNGs (AC 1-9, lines 109-117). Expected values, URLs, status codes, and preserved fields are stated or linked to the active spec and verified with concrete commands."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "Plan Slice 1 maps to Ticket 1 and plan Slice 2 maps to Ticket 2 with no uncovered or overlapping implementation work. Requirements 1-5 are regression guards repeated as verification under plan Slice 2, not duplicate implementation. Requirement 14 pre-merge evidence is assigned to Ticket 2's cross-surface verification record as in plan Slice 2 line 108. Requirement 15 scope appears in both tickets appropriately for each slice and the cumulative change. Starter placeholders, Pulumi hero art for other posts, og:type, RSS filtering, config, consts, page copy, analytics, deployment, and post-deploy live confirmation all remain explicitly out of scope consistent with spec lines 76-97 and plan Out of scope lines 127-136."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Ticket 1 is Blocked by None (draft line 13), matching plan Slice 1 Depends on None. Ticket 2 is Blocked by Feature Request: Replace the starter default link preview with a real branded image (draft line 87), matching the exact Ticket 1 title and plan Slice 2 dependency on Slice 1 for the default preview and absolute preview URL resolution. The dependency graph is acyclic and the critical path is a clear linear Ticket 1 then Ticket 2. No hidden or missing dependency is present."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Ticket 1 can be picked up with no blockers: it links the active spec and plan slice, includes acceptable source verification values, and names no conversation-only context. Ticket 2 can be picked up after Ticket 1 clears: it links the same active spec and plan, states the Pulumi asset and rendered URL constraints, and restates the cross-surface verification steps. Approved name and role wording lives in repo sources referenced by the active spec (docs/specs/2026-12-19-canonical-domain-link-previews.md lines 47, 50 and src/consts.ts:5-7) rather than only in this conversation. The RSS pre-change baseline is captured in Ticket 1's verification and Ticket 2's baseline membership check remains reproducible from the pre-change feed in repo."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "Drafts describe outcomes, observable URLs, constraints, and verification without source implementation paths, code snippets, or prescriptive internals; grep found no BaseHead.astro, consts.ts, rss.xml.js, BlogPost.astro, tsconfig, or src/public implementation path references. The only repo paths are the required package filter and gitignored build output directory used in verification commands. Each ticket sets clear boundaries: no site host config, shared identity copy, page metadata, RSS logic, layout behavior outside the preview/hero default, TypeScript config, canonical/og:url/twitter:url/og:type changes, placeholder deletion, analytics, deployment, or post-deploy live confirmation, matching spec Requirement 15 and plan out-of-scope lines."
+    },
+    {
+      "id": "tickets-template",
+      "status": "pass",
+      "evidence": "Both tickets use the repo feature request template fields from .github/ISSUE_TEMPLATE/feature_request.md: Feature Request title, Summary, Problem Statement, Proposed Solution, Use Cases, Acceptance Criteria, Additional Context, Potential Challenges, and footer fields Priority, Estimated Impact, Related Issues. Each has Spec and plan link, What to build, and Blocked by. The draft status line says drafts await a fresh challenge and H3 approval and that no GitHub issues were created, so no approval is assumed. The producer split-tickets report confirms zero issues created and labels unchanged, consistent with docs/agents/issue-tracker.md."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The split-tickets workflow and repo issue tracker do not define HITL or AFK turn labels, so no turn labels are missing or wrong. Implementation and verification steps are actionable by an implementer. The only human steps are the spec-mandated pre-merge review of the actual PNG art and the H3 issue-creation approval, both required by spec Decision line 93 and draft status line 5; no needless human-only implementation steps appear. Verification commands respect repo constraints: remove dist before check, use fresh dev server and a static server over build output instead of unsupported astro preview, and fetch image assets with curl."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The two preview PNGs will be created as static assets at the public paths with approved name and role wording from repo sources, no starter or placeholder text, no em dashes, and 1200x630 and 1200x600 dimensions, with both actual images human-reviewed before merge.",
+      "impact": "low",
+      "validation": "Run the file and sips dimension checks, compare rendered preview tags and the Pulumi root-relative hero src, and record human PNG review before merge."
+    },
+    {
+      "text": "Starter placeholder files remain in public/ and are copied to build output, so placeholder absence is verified through rendered page, RSS, and sitemap references rather than file deletion.",
+      "impact": "low",
+      "validation": "Scan the listed rendered routes, /rss.xml, and built sitemap files for placeholder and example.com references without deleting starter assets."
+    },
+    {
+      "text": "Post-deploy live confirmation and social preview cache refresh are separate rollout follow-up work outside pre-merge acceptance.",
+      "impact": "low",
+      "validation": "Record fresh local pre-merge evidence only and track live confirmation after merge separately."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh independent reads of both ticket drafts, active spec, active plan, passing plan challenge report, repo issue tracker config and feature request template, producer split-tickets report, and current main 7913958 source files (astro.config.mjs, BaseHead.astro, consts.ts, BlogPost.astro, pulumi-interpolate.md, rss.xml.js, content/blog posts, .github issue templates, and docs/agents/issue-tracker.md). Every ticket checklist id was evaluated against direct evidence; the only unobservable items are the PNG art produced during implementation, which the spec assigns to human review before merge.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.findings": 0,
+    "challenge.checks_passed": 8,
+    "tickets.drafts": 2
+  }
+}
