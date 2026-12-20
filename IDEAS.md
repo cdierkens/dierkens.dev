@@ -16,7 +16,6 @@
 - [ ] Out of scope: `astro check` scans generated `dist/` JS and OOMs when `dist/` exists because site tsconfig allows JS and does not exclude `dist`; exclude `dist` or run check before build.
 - [ ] Out of scope: `BaseHead.astro` always emits `og:type=website`, including on blog posts.
 - [ ] Out of scope: unused placeholder images remain in `public/` (`blog-placeholder-1.jpg` through `blog-placeholder-5.jpg`, `blog-placeholder-about.jpg`).
-- [ ] Out of scope: `packages/spanilla/package.json` `prepack`/`postpack` scripts mutate `package.json` in place with `sed` and `mv`.
 
 ## Next
 
@@ -26,7 +25,6 @@
 
 - [ ] Finish the draft post `options-object-pattern.md`: it is unpublished (no `published` date), and three sections are "This section will demonstrate" stubs plus an empty conclusion.
 - [ ] Add site analytics or UTM tracking to learn which pages or sources lead to interviews; no analytics exists in the repo today.
-- [ ] Add a Spanilla documentation site once the package leaves `0.1.0-rc.14`.
 
 ## Done
 
