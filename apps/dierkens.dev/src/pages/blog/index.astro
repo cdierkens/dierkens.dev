@@ -7,6 +7,7 @@ import {
 } from "../../components/blog.lib";
 import BlogList from "../../components/BlogList.astro";
 import Body from "../../components/Body.astro";
+import FeaturedPostCard from "../../components/FeaturedPostCard.astro";
 import Footer from "../../components/Footer.astro";
 import Header from "../../components/Header.astro";
 import Html from "../../components/Html.astro";
@@ -17,6 +18,7 @@ const collection = await getCollection("blog");
 const now = new Date();
 const blogs = getPublishedBlogs(collection, now);
 const tags = uniqueTagsInOrder(blogs);
+const [featuredBlog, ...remainingBlogs] = blogs;
 ---
 
 <!doctype html>
@@ -27,29 +29,96 @@ const tags = uniqueTagsInOrder(blogs);
   <Body>
     <Header />
     <Main>
-      <h1>Blog</h1>
-      <p>
-        I'm a Staff Software Engineer. I write about full-stack engineering:
-        backend and platform depth, payments infrastructure, and AI developer
-        tooling.
-      </p>
-      <hr />
-      {
-        tags.length > 0 && (
-          <section>
-            <h2>Topics</h2>
-            <ul class="not-prose flex flex-wrap gap-2 list-none p-0">
-              {tags.map((tag) => (
-                <li class="rounded border px-2 py-1 text-sm">{tag}</li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-      <section>
-        <BlogList blogs={blogs} />
-      </section>
+      <div class="dossier-grid grid-12 blog-index">
+        <header class="blog-intro">
+          <h1>Blog</h1>
+          <p class="measure">
+            I'm a Staff Software Engineer. I write about full-stack engineering:
+            backend and platform depth, payments infrastructure, and AI developer
+            tooling.
+          </p>
+        </header>
+
+        {
+          tags.length > 0 && (
+            <section class="blog-topics" aria-labelledby="topics-heading">
+              <h2 id="topics-heading">Topics</h2>
+              <ul class="topics-list">
+                {tags.map((tag) => (
+                  <li class="tag topic-label">{tag}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          featuredBlog && (
+            <section class="blog-featured" aria-label="Featured post">
+              <FeaturedPostCard blog={featuredBlog} />
+            </section>
+          )
+        }
+
+        {
+          remainingBlogs.length > 0 && (
+            <section class="blog-rows" aria-label="More writing">
+              <BlogList blogs={remainingBlogs} />
+            </section>
+          )
+        }
+      </div>
     </Main>
     <Footer />
   </Body>
 </Html>
+
+<style>
+  .blog-index {
+    padding-block: 2rem 3rem;
+  }
+
+  .blog-index > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .blog-intro h1 {
+    margin: 0 0 0.75rem;
+  }
+
+  .blog-intro p {
+    margin: 0;
+  }
+
+  .blog-topics h2 {
+    margin: 0 0 0.75rem;
+  }
+
+  .topics-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .topic-label {
+    padding: 0.125rem 0.5rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 768px) {
+    .blog-index {
+      padding-block: 3rem 4rem;
+    }
+
+    .blog-topics h2 {
+      margin-bottom: 1rem;
+    }
+  }
+</style>
