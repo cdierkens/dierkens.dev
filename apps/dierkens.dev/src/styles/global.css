@@ -211,6 +211,10 @@ pre {
   border-radius: var(--radius-card);
 }
 
+.post-hero picture {
+  display: block;
+}
+
 .post-hero img {
   display: block;
   width: 100%;
