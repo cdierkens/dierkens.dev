@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "cdierkens/dierkens.dev#63 Feature Request: Honor system dark mode across public routes with color-scheme and theme-color metadata",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "issue-and-prerequisites",
+      "status": "pass",
+      "evidence": "Read issue #63 via gh issue view 63, active spec docs/specs/2026-12-20-system-light-dark-mode.md, active plan docs/plans/2026-12-20-system-light-dark-mode.md Slice 1, and active ticket docs/tickets/2026-12-20-system-light-dark-mode.md. Worked only in isolated worktree /Users/chris/.local/share/opencode/worktree/24902c/candidate-2-system-theme on branch candidate-2-system-theme based on d5a1685. Main worktree was not edited."
+    },
+    {
+      "id": "implementation",
+      "status": "pass",
+      "evidence": "Commit 3558ebe changes only four site files: global.css adds color-scheme light/dark and the fourteen exact dark token overrides in a prefers-color-scheme dark media block; BaseHead.astro adds color-scheme and light/dark theme-color meta tags; index.astro adds dark-only Home Hiring primary action text color var(--color-navy); about.astro adds dark-only About contact primary action background/border var(--color-on-navy) and text var(--color-navy). Light rules, layouts, copy, and behavior unchanged."
+    },
+    {
+      "id": "light-baseline",
+      "status": "pass",
+      "evidence": "5012 browser/source checks passed with 0 failures against baseline captured from d5a1685 in a detached baseline worktree. All eight public routes at 1280x900 and 375x812 match baseline light tokens, computed styles, visible text, links, geometry within 0.5px, and screenshots; only 14 pixels differed by delta 1 on /blog/success-job/ desktop, recorded as anti-aliasing only."
+    },
+    {
+      "id": "dark-theme-surfaces",
+      "status": "pass",
+      "evidence": "All eight public routes and dev draft route at desktop and mobile dark emulation compute color-scheme dark and exact dark tokens. Body #070D1C paper, surfaces #111C37, band #1A2B57, ink #E8EDF8, muted #B6C2DC, border #667BB2, cobalt #8AB4FF, inline code #1C294C, code surface #0B1535 all verified. No large surface computes to light paper/surface/inline-code colors. Home primary action computes #1A2B57 on #8AB4FF (6.58:1); About contact primary computes #1A2B57 on #F6F8FF (12.96:1)."
+    },
+    {
+      "id": "metadata",
+      "status": "pass",
+      "evidence": "Every public route renders exactly one <meta name=\"color-scheme\" content=\"light dark\"> and two theme-color tags (#F6F8FC light media, #070D1C dark media). Original head tags match baseline after removing only those three additive tags."
+    },
+    {
+      "id": "contrast-and-focus",
+      "status": "pass",
+      "evidence": "Dark contrast audit recorded: ink/paper 16.52, ink/surface 14.38, muted/paper 10.84, muted/surface 9.43, on-navy/navy 12.96, on-navy-muted/navy 8.15, cobalt/paper 9.28, cobalt/surface 8.07, cobalt/inline 6.83, navy/lilac-soft 7.68, surface/cobalt 8.07, navy/cobalt 6.58, ink/inline 12.17, borders 3.30-4.65. Accepted light border baseline recorded: #D6DDED on paper 1.28, surface 1.36, inline code 1.18. Code token spans in light and dark all passed 4.5:1 on #0B1535 including comment override #A6B4D6. Keyboard Tab audits on all eight routes at both viewports and preferences passed 32 sweeps with 2px solid outlines at 2px offset, expected cobalt/lilac-soft colors, and >=3:1 contrast."
+    },
+    {
+      "id": "draft-copy-links",
+      "status": "pass",
+      "evidence": "Dev /blog/options-object-pattern/ returned 200 with one h1 and dark/light themes applied; draft slug/title absent from /, /blog/, and /rss.xml. Copy, links, hrefs, target/rel rules match baseline on all public routes. Scoped copy scans and no-toggle/storage/webfont/external-request checks passed; only Mermaid loader remains eligible for matchMedia in later ticket and none exists yet."
+    },
+    {
+      "id": "check-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist; pnpm --filter @dierkens.dev/dierkens.dev check passed 0 errors/warnings/hints across 26 files; pnpm --filter @dierkens.dev/dierkens.dev build passed."
+    },
+    {
+      "id": "scope-and-checksums",
+      "status": "pass",
+      "evidence": "git diff --name-only and git status --porcelain --untracked-files=all -- apps/dierkens.dev show only the four named site files. Protected assets, protected config/package/lockfile/code files, and 191 prior dated docs match baseline SHA-256 checksums. Commit 3558ebe contains only those four files."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Baseline light screenshots used a detached d5a1685 worktree copy with the same built dependencies and headless Chrome, waiting for fonts and images before capture.",
+      "impact": "low",
+      "validation": "Baseline screenshots and geometry captured from detached d5a1685 worktree on port 4422; verification on branch port 4421 normalized only dev origin in head metadata comparison and allowed anti-alias pixel diff <=0.2% with max channel delta <=3."
+    },
+    {
+      "text": "Mermaid diagrams remain on their shipped light theme in dark mode until ticket #64; ticket #63 dark no-light-surface scans cover CSS backgroundColor surfaces and exclude SVG fill across Mermaid nodes.",
+      "impact": "medium",
+      "validation": "Ticket #64 updates MermaidLoader for dark palette and live updates; ticket #66 full verification checks Mermaid dark colors and contrast."
+    },
+    {
+      "text": "Dark computed colors and contrast ratios were validated through CDP computed styles in headless Chrome at desktop and mobile sizes in both emulated preferences.",
+      "impact": "low",
+      "validation": "5012 checks passed with 0 failures saved in temp verification evidence; ticket #66 will rerun full matrix after Mermaid change."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All Slice 1 behaviors and all 5012 automated checks passed against a clean d5a1685 baseline, check and build passed after removing dist, scope and checksums matched, and commit 3558ebe is local on isolated worktree branch candidate-2-system-theme. Mermaid dark theming and full final sweep remain later tickets. Aesthetic preference remains uncalibrated. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.checks_passed": 5012,
+    "implement-ticket.checks_failed": 0,
+    "implement-ticket.files_changed": 4,
+    "implement-ticket.commits": 1,
+    "implement-ticket.screenshot_pixel_diff_max_ratio": 0.0000122
+  }
+}

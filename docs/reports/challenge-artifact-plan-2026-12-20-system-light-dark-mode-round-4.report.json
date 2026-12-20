@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/plans/2026-12-20-system-light-dark-mode.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "All 25 active spec requirements and A1-A25 map to slices: Slice 1 traces Requirements 1-12, 17-19, 21-22, 24-25 and A1-A12, A17-A19, A21-A22, A24-A25; Slice 2 traces Requirements 13-16 and A13-A16; Slice 3 carries final evidence for Requirements 1-25 and A1-A25, including draft Requirement 20/A20 at acceptance line 117 and verification lines 122 and 124. Plan line 66 repeats all fourteen exact dark token values from the spec Decisions table and line 95 repeats all 32 exact dark Mermaid themeVariables; both lists were compared programmatically against docs/specs/2026-12-20-system-light-dark-mode.md with no missing, extra, or mismatched values. The two accent overrides at lines 22 and 68 match Requirements 7-8; five-file scope matches Requirement 22; no required scope is dropped."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Repo claims verified at worktree branch candidate-2-system-theme and HEAD d5a16851a2ca8e70fa33ee737f5ccb0d1144f07a with empty tracked diff and no changes under apps/dierkens.dev: global.css:18-54 defines the fourteen light tokens, 116-124 focus rules, 318-324 blockquote rule, 330-370 inline code, Shiki code frame, and comment override; BaseHead.astro:1-20 imports global.css and computes canonical/default preview, 47-81 has global metadata, canonical, Person JSON-LD, Open Graph/Twitter tags, and no color-scheme or theme-color; index.astro:203-220 and 222-234 match cited hiring styling; about.astro:155-159 has the band/data-surface navy contact section and 326-343 styles contact actions, while about facts primary actions at 89-98 use cobalt/surface and need no override; MermaidLoader.astro:1-24 guards the dynamic import and initializes the six light variables, 26-45 frames diagrams; BlogPost.astro:120 mounts MermaidLoader; work.astro:76-80,127-131 uses variable-backed Tailwind utilities; PokeDojo has four Mermaid fences at lines 29,89,156,198; draft behavior matches [...slug].astro:10-22, blog.lib.ts:9-23, and rss.xml.js; favicon.svg:3-7 already switches fill; package.json exposes dev/start/check/build/astro only; IDEAS.md:16 records the astro check dist OOM risk. Node v26.5.0, pnpm 9.14.4, Chrome at the cited path, and locked Wrangler 3.84.1 and Mermaid 12.3.0 are present; no node_modules or apps/dierkens.dev/dist exists. Independently recomputed ratios match the spec and plan values, including dark pairs, code tokens, Mermaid pairs, and light border baseline 1.28/1.36/1.18. High-priority accent pairings fix A7 at #1A2B57 on #8AB4FF (6.58:1) and A8 at #1A2B57 text on #F6F8FF background (12.96:1)."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Three vertical slices each deliver an observable outcome: Slice 1 gives every public route the dark palette, browser color-scheme and theme-color metadata, and two page-local accent contrast fixes; Slice 2 gives PokeDojo diagrams dark-aware rendering and live preference updates; Slice 3 records complete cross-surface verification evidence and scopes fixes to the five allowed files. Every slice has Value, Scope, Touches, Traces, Acceptance criteria, Verification, Docs updates, Depends on, and Rollback or stop. Slices 1 and 2 are independently shippable on top of prior state, and Slice 3 is the verification gate slice."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slice 1 has no dependency. Slice 2 depends on Slice 1 for dark page and diagram-frame tokens and the theme baseline. Slice 3 depends on Slice 1 and Slice 2 for final A1-A25 evidence. Dependencies are explicit and acyclic, with a linear critical path from Slice 1 through Slice 2 to Slice 3 and no parallel work claimed."
+    },
+    {
+      "id": "plan-verification",
+      "status": "pass",
+      "evidence": "Verification is concrete and covers requirement scope: dist removal before check and build afterward; baseline capture of full rendered HTML, structured copy/link snapshots, head HTML, light tokens, desktop/mobile screenshots, layout geometry, and checksums; dev and built worker route checks; CDP computed tokens, colors, focus, contrast, overflow, containment, screenshots, and console at 1280x900 and 375x812 under both preferences; Mermaid live light-to-dark-to-light transitions and dark initial load; diagram-free post network checks on Pulumi, Unix, and Success Job; exact four-URL unchanged sitemap check; RSS and draft checks; contrast audit including light border baseline. All prior findings are resolved: round 1 diagram-free post, scoped copy scan, no-toggle/storage checks, blockquote line range, four-URL sitemap expectation, and baseline geometry/screenshot capture; round 2 docs tracking state and baseline full HTML plus copy/link snapshot capture; round 3 A8 pairing now text #1A2B57 on background #F6F8FF at line 77, scope commands at line 126 use git diff --name-only d5a1685 plus git status --porcelain --untracked-files=all plus git ls-files --others --exclude-standard, and A21 webfont/external-request checks appear at lines 80, 123, and 126."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "No current-state architecture doc, ADR, glossary, or migration record exists; brief Current-state doc updates is None and spec Non-goals forbid editing prior dated docs under docs/. All three slices list Docs updates None except Slice 3 recording verification evidence later in docs/reports/verify-change-*.report.json at lines 126-127, which matches lifecycle practice."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points cover dark contrast or border failure, semantic token collisions on accent actions, Mermaid live re-render instability with escalation stop, Shiki inline token overrides, astro check OOM with generated dist present, verification environment gaps, untracked lifecycle docs defeating git diff scope checks, and uncalibrated visual preference. Each slice has concrete rollback or stop conditions within the five allowed files, and the Mermaid reload-only limitation requires human decision if live update cannot be met."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Scope is explicit at Approach line 26 and Out of scope lines 142-150: only global.css, BaseHead.astro, MermaidLoader.astro, index.astro, and about.astro may change under apps/dierkens.dev; no manual toggle, stored preference, framework, dependency, manifest, lockfile, asset, content, config, route, remark plugin, Shiki setting, prior dated doc, or tracker state change. Each slice touches only its named allowed files; scope checks combine baseline diff, untracked status, file listing, and prior dated doc checksums."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Approach and Rejected alternatives match the approved spec: CSS-only system preference through one dark media block; additive color-scheme and two media-scoped theme-color metas in BaseHead; two page-local dark rules for Home Hiring and About contact accent collisions; keep Shiki github-dark, code surface #0B1535, and #A6B4D6 comment override; Mermaid theme base with exact dark themeVariables and darkMode true, source preservation, and live re-render inside existing loader; no manual toggle, stored preference, cookie, query parameter, framework, dependency, or committed test harness. No material user decision is missing and no plan decision contradicts the spec."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has matching title Honor system light and dark mode, status draft, and date 2026-12-20. Source lines 11-13 cite the active spec after spec challenge round 3 pass, active brief after brief challenge round 2 pass, active discovery with H1 candidate 2 at lines 142-152 and 228-230, and pending plan challenge. Worktree HEAD is d5a16851a2ca8e70fa33ee737f5ccb0d1144f07a on candidate-2-system-theme with no tracked modifications. Rounds 1-3 plan reports remain unchanged; this fresh round 4 check wrote only this report and did not edit the plan, code, docs, branch, or tracker state."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The H2-approved spec palette, accent overrides, metadata values, Mermaid dark variables, and live re-render choice are authoritative and require no new user decision.",
+      "impact": "low",
+      "validation": "Plan lines 20-26 and 30-37 match the active spec Decisions and Non-goals; spec challenge round 3 report records outcome pass/proceed."
+    },
+    {
+      "text": "Mermaid 12.3.0 supports the planned darkMode/themeVariables configuration and its run API permits source capture, data-processed reset, and re-render inside existing pre.mermaid nodes without a dependency change.",
+      "impact": "medium",
+      "validation": "apps/dierkens.dev/package.json lists mermaid ^12.3.0 and pnpm-lock.yaml pins mermaid 12.3.0; round 1 validated the API in an installed copy; Slice 2 verification requires runtime confirmation of both-direction transitions and dark initial load."
+    },
+    {
+      "text": "The approved dark palette remains an uncalibrated visual preference without reader analytics or research and is to be validated through rendered screenshots at desktop and 375px in both preferences.",
+      "impact": "medium",
+      "validation": "Discovery lines 147 and 193 record uncalibrated confidence; plan line 140 and Slice 3 lines 116-123 require screenshot capture and inspection; H2 approved the palette values."
+    },
+    {
+      "text": "Verification tools and dependency installation remain available in the worktree; no node_modules or dist is present now, and installing the frozen lockfile will not alter tracked manifests.",
+      "impact": "low",
+      "validation": "Worktree has no node_modules or apps/dierkens.dev/dist; Node v26.5.0, pnpm 9.14.4, Chrome path, and lockfile Wrangler 3.84.1 were observed; plan lines 25, 41, 52-53, 74, 99, and 121 sequence install, dist removal, check, and build."
+    },
+    {
+      "text": "Prior dated docs under docs/ are partly tracked in HEAD and partly untracked in this worktree, so scope verification must combine baseline diff, untracked status, and recorded pre-change SHA-256 checksums.",
+      "impact": "low",
+      "validation": "git ls-tree -r --name-only HEAD docs returns 142 paths and git ls-files --others --exclude-standard -- docs returns 63 paths at this round; plan line 55 records 142 tracked and 61 untracked at plan writing plus later challenge reports, and lines 55, 74, 81, 119, and 126 require the combined checks."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All ten plan checklist checks were evaluated in a fresh context against the plan, active spec, active brief, active discovery, prior round 1, 2, and 3 reports, current worktree source at d5a1685, git tracked and untracked docs state, lockfile and local tool availability, programmatic comparison of the fourteen dark tokens and 32 dark Mermaid themeVariables against the spec, and independently recomputed WCAG 2.1 contrast ratios. All 11 prior findings across rounds 1-3 were rechecked and resolved, and no supported finding remains. No required source was unavailable and no blocking open question exists; dark runtime rendering remains future implementation verification, not an artifact unknown. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 4,
+    "challenge.checks_evaluated": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.prior_findings_rechecked": 11,
+    "challenge.requirements_checked": 25,
+    "challenge.acceptance_criteria_checked": 25,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

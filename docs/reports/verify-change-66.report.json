@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "candidate-2-system-theme ticket cdierkens/dierkens.dev#66 rebased on 01e7d7dcb6e8428ede63c16f965e28f5bb2677d3 at ba1abd3e29a6140ca6349934ac5f1127f9a43e5c",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "ba1abd3e29a6140ca6349934ac5f1127f9a43e5c"
+    },
+    {
+      "id": "clean-checkout",
+      "status": "pass",
+      "evidence": "Worktree /Users/chris/.local/share/opencode/worktree/24902c/candidate-2-system-theme is on branch candidate-2-system-theme; git rev-parse HEAD equals git rev-parse candidate-2-system-theme at ba1abd3e29a6140ca6349934ac5f1127f9a43e5c. git merge-base HEAD 01e7d7d is 01e7d7dcb6e8428ede63c16f965e28f5bb2677d3. git status --porcelain --untracked-files=all shows only exact docs/reports/*.report.json lifecycle report paths; generated dist and .wrangler/tmp artifacts were removed after checks."
+    },
+    {
+      "id": "command-check",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev check exited 0: astro check Result (29 files): 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev build exited 0: server and client builds completed and dist/_worker.js plus assets were produced."
+    },
+    {
+      "id": "command-browser-matrix",
+      "status": "pass",
+      "evidence": "node verify-rebase-66.mjs (headless Chrome 159 CDP) exited 0: 7823 checks, 0 failures across 8 public routes x 2 viewports (1280x900, 375x812) x 2 preferences (light, dark), draft dev preview, RSS, 8-entry sitemap and sitemap-index, 404/missing noindex, skip link, Pulumi WebP picture markup, post article metadata and BlogPosting JSON-LD, RSS autodiscovery, Mermaid dark/initial/live transitions, diagram-free Mermaid request absence, reduced motion, scripts disabled, link safety, copy scans, source checks, 64-pair contrast audit, full focus audits, scope, and protected-file and prior-doc checksums. Baseline captured from fresh 01e7d7d archive with matching Chrome."
+    },
+    {
+      "id": "command-worker-http",
+      "status": "pass",
+      "evidence": "TZ=UTC pnpm build output served by existing Wrangler 3.84.1 on 127.0.0.1:8790; node verify-rebase-worker.mjs exited 0: 175 checks, 0 failures. All 8 public routes returned 200 with one h1, color-scheme and both media-scoped theme-color tags, one RSS autodiscovery link, skip link, no noindex, no dev toolbar, article/website og:type, article tags/dates, BlogPosting and Person JSON-LD, and Pulumi picture markup. Draft route returned 302 to /404; /404 and missing route returned 404 with noindex, follow; /rss.xml returned 200 with 4 items in order and no draft; sitemap-0.xml returned 200 XML with 8 entries, exact post lastmods, no static lastmods, no draft; sitemap-index.xml returned 200 XML referencing only https://dierkens.dev/sitemap-0.xml; all 9 assets returned 200."
+    },
+    {
+      "id": "command-worker-browser",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP against Wrangler-served fresh build exited 0: 10 checks, 0 failures. Worker home under light and dark emulation computed expected color-scheme, paper/cobalt tokens, body backgrounds, and skip link; dark PokeDojo page rendered 4 non-empty Mermaid SVGs with one wrapper each and dark fill rgb(28, 41, 76); mobile Pulumi post selected 480w WebP hero with naturalWidth 343, image/webp source, and no horizontal overflow."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "All A1-A25 pass with recorded evidence: 7823 dev/browser/source checks, 175 worker HTTP checks, 10 worker browser checks, 64 contrast pairings, full focus audits, 16 dark screenshots, dev and worker responses, and check/build exit 0. Rebased main features also pass: sitemap-index/sitemap-0 have 8 entries and exact post lastmods, RSS has 4 items plus RSS autodiscovery on every route, posts have og:type=article, ordered article tags, article dates, person and BlogPosting JSON-LD, updated-absent fallback source remains intact, 404 and missing routes keep noindex, and skip link plus hero WebP picture markup work."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "All eight public routes at 1280x900 and 375x812 in both preferences: no horizontal overflow; 5 header and 5 footer controls visible within viewport with header controls meeting 44x44 hit areas; skip link becomes visible on keyboard focus; light geometry matches fresh 01e7d7d baseline within 0.5px and screenshots match except one accepted anti-alias diff on Pulumi desktop (94 pixels, max channel delta 2); code, Mermaid, hero, and image containment passed."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Dev draft /blog/options-object-pattern/ returned 200 with one h1 and active light and dark theme at desktop and mobile; draft title/slug absent from Home, blog index, Topics, RSS, sitemap-0, and sitemap-index. Built worker draft route returned 302 to /404."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Original head tags match fresh 01e7d7d baseline on all eight routes after removing only the color-scheme and two theme-color tags; baseline already includes RSS autodiscovery, article metadata, and BlogPosting JSON-LD. Worker and dev heads emit exactly one color-scheme meta and both theme-color tags. RSS returns 200 RSS 2.0 with 4 items in order and expected links/GUIDs. Rebased main metadata preservation: sitemap-0.xml has 8 unique URLs on https://dierkens.dev (4 static plus pokedojo-card-search, unix-principles-for-ai-agents, success-job, pulumi-interpolate) with exact lastmods 2026-11-10, 2026-11-03, 2024-12-03, 2024-11-10 and no static lastmods; sitemap-index.xml references only https://dierkens.dev/sitemap-0.xml. BaseHead diff from 01e7d7d is only the additive color meta block with no removed lines, preserving dateModified updated fallback and conditional article:modified_time code."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Recorded contrast audit has 64 pairings: dark text 6.58-16.52, dark borders 3.30-4.65, dark focus >=6.58; light text 5.82-17.90, light focus >=6.30; light Mermaid text 14.51-16.20 and borders 5.64-6.88; dark Mermaid text 12.08-12.17 and borders 4.05-10.00; light and dark code tokens including comments >=4.5; accepted light border baseline ratios 1.28/1.36/1.18. Keyboard focus audits checked all focusable controls across 32 route/viewport/preference audits including skip link visibility and outline contrast."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Copy, link, no-toggle, storage, webfont, external-request, protected-file, prior-doc checksum, and scope checks passed. git diff 01e7d7d..HEAD -- apps/dierkens.dev lists only the five allowed site files (BaseHead.astro, MermaidLoader.astro, about.astro, index.astro, global.css); docs diff adds only the four allowed system-light-dark-mode lifecycle docs; public assets, package manifests, lockfile, config, routes, content, and prior dated docs unchanged. Rebased main features preserved and no regressions or new findings from rebase."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Check passed after removing apps/dierkens.dev/dist; TZ=UTC build passed; ticket #66 verification needed no code change and worktree HEAD remains ba1abd3e29a6140ca6349934ac5f1127f9a43e5c."
+    },
+    {
+      "id": "criterion-63",
+      "status": "pass",
+      "evidence": "Ticket #63 criteria rechecked after rebase onto 01e7d7d: all fourteen light and dark tokens, color-scheme light/dark, color meta tags, dark surfaces including 404 and draft preview, action contrast, focus outlines, code/inline code/blockquote styles, light baseline parity vs 01e7d7d, copy/link/base metadata parity, RSS/sitemap/draft behavior, and five-file scope all pass in the 7823-check matrix and 185 worker checks."
+    },
+    {
+      "id": "criterion-64",
+      "status": "pass",
+      "evidence": "Ticket #64 criteria rechecked after rebase onto 01e7d7d: MermaidLoader keeps the pre.mermaid guard before one dynamic import, exact light six variables and dark variables with theme base and darkMode true, Atkinson font family, matchMedia change handling and post-initial preference recheck; PokeDojo renders four SVG wrappers in light and dark at desktop/mobile, live light->dark->light transitions pass with no duplicates or console errors, diagram-free posts and pages make no Mermaid request, framing stays contained, and commits f3d30bd and ba1abd3 touched only MermaidLoader.astro."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Because the branch was rebased onto current main 01e7d7d, verification used a fresh light baseline captured from a clean 01e7d7d archive rather than the historical d5a1685 baseline cited in the original spec. This baseline includes skip link, 404 page, post discovery metadata, RSS autodiscovery, and hero WebP picture markup.",
+      "impact": "low",
+      "validation": "Head metadata, copy, links, geometry, screenshots, and computed styles matched the 01e7d7d baseline; all new main features were also explicitly asserted in dev and worker checks, with zero regressions or new findings."
+    },
+    {
+      "text": "Screenshot parity comparison removes the dev-only astro-dev-toolbar overlay from both baseline and branch captures and ignores the rightmost 4px scrollbar region with anti-alias tolerance <=0.2% pixels and max channel delta <=3; only Pulumi desktop differed at 94 pixels with max delta 2.",
+      "impact": "low",
+      "validation": "All geometry, token, copy, link, and computed style parity checks passed; worker browser checks confirm production output without dev toolbar."
+    },
+    {
+      "text": "Issue #66 original text described the pre-rebase four-URL sitemap, while current main's active post-discovery spec requires 8 sitemap entries including posts and exact lastmods. Verification checked the rebased main behavior of 8 entries and exact lastmods, no static lastmods, no draft, and sitemap-index referencing only sitemap-0.xml.",
+      "impact": "low",
+      "validation": "Fresh dev and TZ=UTC Wrangler responses both returned 8 expected sitemap entries with exact lastmods and valid XML."
+    },
+    {
+      "text": "All four currently published posts have updated frontmatter dates, so the updated-absent fallback was verified by source preservation against 01e7d7d in BaseHead.astro rather than a published post without updated frontmatter.",
+      "impact": "low",
+      "validation": "BaseHead.astro diff from 01e7d7d contains only additive color meta tags and preserves dateModified: (article.updated ?? article.published).toISOString() and the conditional article:modified_time block."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout at ba1abd3e29a6140ca6349934ac5f1127f9a43e5c on branch candidate-2-system-theme rebased on 01e7d7d. TZ=UTC check and build exited 0; 7823 dev/browser/source checks, 175 worker HTTP checks, and 10 worker browser checks passed with zero failures against a fresh 01e7d7d baseline. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 5,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 9,
+    "verify.criteria_verified": 9,
+    "verify.browser_checks_passed": 7823,
+    "verify.worker_checks_passed": 185
+  }
+}

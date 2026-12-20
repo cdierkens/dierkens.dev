@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "e7af37cc30cc354d1676dfcc7037bb9ef22536674c9457ffecf4a303df2ac4fd",
+  "subject": "docs/briefs/2026-12-20-system-light-dark-mode.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md has status: active (line 3), candidate 2 at lines 142-152, and H1 selection of all five candidates including system light and dark mode at lines 228-230. No existing brief covers this focus; docs/briefs/2026-12-19-site-design-direction.md:60,62 explicitly excluded issue #2 from the redesign track."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Brief cites discovery lines, issue #2 read via gh issue view on 2026-12-20, source lines in global.css, MermaidLoader.astro, Html.astro, BaseHead.astro, tailwind.config.mjs, favicon.svg, pages, layouts, and content config, grep and curl outputs, prior verification report, and prior design spec non-goals. Live checks confirmed dark theme flags absent and github-dark pre output present."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "Brief records Current-state doc updates as None. No ADR, architecture, glossary, or current-state doc exists beyond tracker config and dated lifecycle records; IDEAS.md has no theme item and was not edited."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "Brief at docs/briefs/2026-12-20-system-light-dark-mode.md is status: active after challenge-artifact brief round 2 passed at docs/reports/challenge-artifact-brief-2026-12-20-system-light-dark-mode-round-2.report.json. It has date 2026-12-20, all contract sections, cited evidence, callers and constraints, unknowns, Current-state doc updates None, Durable changes (H5) None, and non-blocking open questions. Ready for write-spec."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "No durable decision, architecture rule, or glossary change is required. The prior design spec's issue #2 exclusion was scoped to that track and anticipated later system theme work on the same CSS tokens (docs/specs/2026-12-19-site-design-direction.md:185,201); this brief keeps prior dated records unchanged and requests no H5 approval."
+    }
+  ],
+  "findings": [
+    {
+      "id": "dark-palette-unspecified",
+      "severity": "low",
+      "summary": "Exact dark token values and contrast pairings are not chosen in the brief and must be settled in the spec with WCAG checks.",
+      "evidence": "global.css:18-54 defines light values only; discovery lines 145-151 list open unknowns for dark contrast and theme-color; brief records dark palette values as a non-blocking spec choice.",
+      "location": "docs/briefs/2026-12-20-system-light-dark-mode.md"
+    },
+    {
+      "id": "mermaid-live-switch",
+      "severity": "low",
+      "summary": "Whether Mermaid should react live to prefers-color-scheme changes or initialize only on load remains unresolved and unverified in Mermaid 12.",
+      "evidence": "MermaidLoader.astro:7-20 initializes once with theme base and fixed light themeVariables; discovery line 151 lists the live-reaction question as unknown.",
+      "location": "docs/briefs/2026-12-20-system-light-dark-mode.md"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Dark mode reader demand is inferred without analytics or user research, matching the discovery's medium confidence on need.",
+      "impact": "medium",
+      "validation": "Post-launch reader feedback or later analytics; not part of this candidate."
+    },
+    {
+      "text": "Existing CSS variables can carry system dark overrides without a visual redesign or new layout structure.",
+      "impact": "low",
+      "validation": "Verify computed styles and screenshots across all public routes under light and dark preferences during implementation."
+    },
+    {
+      "text": "Live curl checks on / and /blog/pokedojo-card-search/ are representative of current deployed head and post output.",
+      "impact": "low",
+      "validation": "Re-run live or build-output checks during verification after implementation."
+    }
+  ],
+  "openQuestions": [
+    "Should Mermaid diagrams initialize from the current prefers-color-scheme only at page load, or also react to live system changes without a reload?",
+    "What exact dark token values, code/diagram variables, and theme-color meta values meet AA contrast and preserve the shipped palette?",
+    "Should dark mode override cobalt or lilac-soft for focus rings, or keep existing pairings if contrast holds?",
+    "Do hero or share images need any dark treatment, or stay unchanged?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Current-state claims were verified from direct source reads on main d5a1685 in the candidate-2-system-theme worktree, grep output, gh issue and PR reads, and limited live curl checks. No calibration records exist for this skill version, model, and harness. Dark palette contrast, Mermaid live media behavior, and reader demand are not measured yet.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 42
+  }
+}

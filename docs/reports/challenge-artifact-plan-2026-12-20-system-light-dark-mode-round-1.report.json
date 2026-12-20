@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/plans/2026-12-20-system-light-dark-mode.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "All 25 active spec requirements and A1-A25 map to slices: Slice 1 traces Requirements 1-12, 17-19, 21-22, 24-25 and A1-A12, A17-A19, A21-A22, A24-A25; Slice 2 traces Requirements 13-16 and A13-A16; Slice 3 carries final evidence for Requirements 1-25 and A1-A25, including draft Requirement 20/A20 evidence in acceptance line 115 and verification lines 120-123. The plan repeats all fourteen exact dark token values from the spec Decisions table at line 66 and all 32 exact dark Mermaid themeVariables at line 93; two accent overrides at lines 22 and 68 match Requirements 7-8; five-file scope matches Requirement 22 and Non-goals. No required scope is dropped; verification defects are recorded under plan-verification."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "fail",
+      "evidence": "Most repo claims verified at worktree d5a16851a2ca8e70fa33ee737f5ccb0d1144f07a: global.css:18-54 defines the fourteen light tokens; focus rules at 116-124; BaseHead.astro imports global.css and has no color-scheme/theme-color; index.astro:222-234 styles .hiring-card .button-primary; about.astro:155-159 has band/data-surface navy and 326-343 styles the contact actions; MermaidLoader.astro:1-24 guards import and initializes light themeVariables, 26-45 frames diagrams; BlogPost.astro:120 mounts MermaidLoader; work.astro:76-80,127-131 uses Tailwind variable utilities; PokeDojo has four Mermaid fences at lines 29,89,156,198; IDEAS.md:16 records the astro check OOM risk; package.json exposes dev/start/check/build/astro; Node v26.5.0, pnpm 9.14.4, Chrome, and lockfile wrangler 3.84.1 are present; pnpm install --frozen-lockfile --lockfile-only succeeds despite the root patchedDependencies warning; Mermaid 12.3.0 supports darkMode and run() writes svg into the pre.mermaid element after setting data-processed, so source capture and reset are feasible; contrast ratios recomputed from the dark table match the spec to two decimals. Low finding F4 corrects one inaccurate cited line range for the blockquote rule."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Three vertical slices with observable value: Slice 1 gives every public route the dark palette, color-scheme/theme-color metadata, and two page-local contrast fixes; Slice 2 gives PokeDojo diagrams dark-aware rendering and live preference updates; Slice 3 records complete cross-surface verification evidence and scopes any fixes to allowed files. Each slice has Value, Scope, Touches, Acceptance criteria, Verification, Docs updates, Depends on, and Rollback or stop. Slice 1 and Slice 2 are independently shippable on top of prior state; Slice 3 is the verification gate slice."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slice 1 has no dependency. Slice 2 depends on Slice 1 for dark page and diagram frame tokens and theme baseline. Slice 3 depends on Slice 1 and Slice 2 for final A1-A25 evidence. Dependencies are explicit and acyclic, with a linear critical path of Slice 1, Slice 2, Slice 3."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Verification is broad and mostly concrete: check after dist removal then build, baseline head and token capture, dev route fetches, CDP computed tokens and colors at 1280x900 and 375x812 under both preferences, focus and contrast checks, Mermaid light/dark/live transitions, built Wrangler draft redirect, RSS/sitemap validation, copy/link scans, and protected-file/checksum scope checks. Supported findings remain: F1 tests diagram-free Mermaid behavior only on /about/ and /work/, which do not mount MermaidLoader, instead of a diagram-free post; F2 scans all rendered visible copy for private job-search terms that already appear in unchanged approved posts; F3 gives no explicit command for A17 no-toggle/storage/matchMedia checks; F5 leaves sitemap 'match route set' ambiguous against the existing four-route sitemap and no-sitemap-change scope; F6 captures no baseline layout geometry or screenshots to prove preserved desktop layout and visible controls."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "No current-state architecture doc, ADR, glossary, or migration record exists; brief Current-state doc updates is None and the spec Non-goals forbid editing prior dated docs under docs/. All three slices list Docs updates None except the verification report written later under docs/reports/verify-change-*.report.json at Slice 3 line 124, which matches lifecycle practice."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points cover dark contrast or border failures, semantic token collisions on buttons and bands, Mermaid live re-render instability with an escalation stop, Shiki inline comment override behavior, astro check OOM with dist present, verification environment gaps, untracked lifecycle docs defeating git diff scope checks, and uncalibrated visual preference. Each slice has a concrete rollback and stop condition within the five allowed files, and the Mermaid reload-only limitation requires human decision if live update cannot be met."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Scope is explicit at Approach line 26 and Out of scope lines 140-148: only global.css, BaseHead.astro, MermaidLoader.astro, index.astro, and about.astro may change under apps/dierkens.dev; no manifest, lockfile, asset, content, config, route, remark plugin, Shiki setting, prior dated doc, or tracker state changes; no manual toggle, analytics, framework, webfont, or committed harness. Each slice touches only its named allowed files and scope checks combine git diff, git status untracked files, and protected checksums. Finding F5 concerns verification wording only, not an explicit scope exception."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Approach and Rejected alternatives match the approved spec: CSS-only system preference through one dark media block; additive color-scheme and two media-scoped theme-color tags in BaseHead; two page-local dark rules for Home Hiring and About contact accent collisions; keep Shiki github-dark and code surface #0B1535 with comment override; Mermaid theme base plus exact dark themeVariables, darkMode true, and live re-render inside existing loader; no manual toggle, stored preference, cookie, query parameter, framework, dependency, or committed test harness. No material user decision is missing and no plan decision contradicts the spec."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has matching title 'Honor system light and dark mode', status draft, and date 2026-12-20. Source lines cite active spec after H2 with spec challenge round 3 pass report (verified outcome pass/proceed), active brief after brief challenge round 2 pass report (verified outcome pass/proceed), active discovery with H1 selected candidate 2 at lines 142-152 and 228-230, and pending plan challenge. Worktree HEAD is d5a16851a2ca8e70fa33ee737f5ccb0d1144f07a on candidate-2-system-theme with no tracked diff; no prior challenge-artifact-plan-2026-12-20-system-light-dark-mode report exists, so this is fresh round 1 and no dated record was rewritten. Only this report was written; artifact, code, docs, and tracker state were not otherwise modified."
+    }
+  ],
+  "findings": [
+    {
+      "id": "mermaid-network-check-skips-diagram-free-post",
+      "severity": "medium",
+      "summary": "Location: Slice 2 Verification line 100 and Acceptance line 95. Trigger: the network/loader assertion tests /about/ or /work/ for no Mermaid chunk request, but neither route mounts MermaidLoader; BlogPost.astro:120 mounts it on every post, so the pre.mermaid guard runs only on post routes. Spec A13 requires post routes without diagrams to make no Mermaid request. Consequence: a regression that imports Mermaid on every post would pass the /about/ or /work/ check and A13's runtime condition would go unverified. Fix direction: add a diagram-free published post route such as /blog/pulumi-interpolate/, /blog/unix-principles-for-ai-agents/, or /blog/success-job/ to the network/loader check and assert no Mermaid chunk request and no runtime errors, while keeping /about/ or /work/ for no external script tag.",
+      "evidence": "apps/dierkens.dev/src/components/MermaidLoader.astro:1-4 contains the guard and dynamic import in a script mounted by apps/dierkens.dev/src/layouts/BlogPost.astro:120; apps/dierkens.dev/src/pages/about.astro and work.astro render BaseHead, Body, Header, Footer, and Main without MermaidLoader; only pokedojo-card-search.md has Mermaid fences at lines 29,89,156,198; docs/specs/2026-12-20-system-light-dark-mode.md A13 requires no Mermaid request on post routes without diagrams.",
+      "location": "docs/plans/2026-12-20-system-light-dark-mode.md Slice 2 Verification line 100 (and Acceptance line 95)"
+    },
+    {
+      "id": "rendered-copy-scan-fails-on-approved-post-prose",
+      "severity": "medium",
+      "summary": "Location: Slice 1 Verification line 78 and Slice 3 Verification line 124. Trigger: both steps apply private job-search data or terms and unapproved Rise claims to all rendered visible copy outside pre/code/Mermaid and expect zero matches. Unchanged approved posts render visible 'acceptance criteria' at unix-principles-for-ai-agents.md:39,58 and 'sources and targets' at pokedojo-card-search.md:66, and the repo's prior plan defines criteria and targets as private job-search terms. Requirement 22 and A22 forbid editing post content. Consequence: verification fails on a correct theme implementation or tempts an implementer to edit approved published posts to clear the scan, repeating the prior plan round 2 finding. Fix direction: scope rendered post and draft scans to em dash, Spanilla, and analytics/UTM terms as prior verification did, or explicitly exempt unchanged approved Markdown prose and define private-job-search scanning to actual sensitive data patterns; apply generic private job-search and unapproved-Rise-term scans to changed source/templates and non-post pages.",
+      "evidence": "apps/dierkens.dev/src/content/blog/unix-principles-for-ai-agents.md:39,58 contains 'acceptance criteria' in visible prose; apps/dierkens.dev/src/content/blog/pokedojo-card-search.md:66 contains 'which sources and targets it allows' outside code fences; docs/plans/2026-12-19-site-design-direction.md:138 lists criteria, applications, and targets as private job-search terms; docs/reports/challenge-artifact-plan-2026-12-19-site-design-direction-round-2.report.json records the same full-rendered-page scan conflict as a medium finding; docs/reports/verify-change-42.report.json:47 records prior post and draft scans limited to em dash, Spanilla, and analytics terms outside pre/code.",
+      "location": "docs/plans/2026-12-20-system-light-dark-mode.md Slice 1 Verification line 78 and Slice 3 Verification line 124"
+    },
+    {
+      "id": "no-toggle-and-storage-checks-missing",
+      "severity": "low",
+      "summary": "Location: Slice 1 Acceptance line 70 and Verification lines 73-79, plus Slice 3 Verification lines 118-124. Trigger: spec Requirement 17 and A17 forbid theme toggles, switches, selects, stored-preference controls, localStorage, sessionStorage, cookie, query-param, or data-theme switching, and require only MermaidLoader.astro to read matchMedia. Acceptance line 70 states no manual toggle or stored preference, but no verification step runs a rendered DOM check or source grep for these controls, storage APIs, query params, data-theme, or matchMedia outside MermaidLoader; Slice 2 line 98 greps matchMedia only in MermaidLoader. Consequence: a theme toggle, storage read, or extra matchMedia consumer could ship without failing stated verification. Fix direction: add a concrete source grep over apps/dierkens.dev/src for localStorage, sessionStorage, document.cookie, searchParams, data-theme, and matchMedia, expecting matchMedia only in MermaidLoader.astro, plus a rendered DOM assertion across routes for no theme toggle, switch, select, or stored-preference control.",
+      "evidence": "docs/specs/2026-12-20-system-light-dark-mode.md Requirement 17 line 54 and A17 line 82; docs/plans/2026-12-20-system-light-dark-mode.md line 70 states the constraint but lines 73-79, 98, and 118-124 contain no explicit toggle, storage, query, or non-Mermaid matchMedia check.",
+      "location": "docs/plans/2026-12-20-system-light-dark-mode.md Slice 1 Verification lines 73-79 and Slice 3 Verification lines 118-124"
+    },
+    {
+      "id": "blockquote-rule-line-range-wrong",
+      "severity": "low",
+      "summary": "Location: Repo facts line 42. Trigger: the plan says global.css:330-370 holds inline code, blockquote, Shiki code frame, and comment override rules, but the blockquote rule is at global.css:318-324; lines 330-370 contain only inline code, code block frame, and comment override. Consequence: an implementer or verifier following the cited range can miss the blockquote rule that consumes --color-inline-code and --color-ink, weakening traceability for Requirement 12 and A12. Fix direction: cite global.css:318-338, 340-355, and 368-370, or the combined range 318-370.",
+      "evidence": "apps/dierkens.dev/src/styles/global.css:318-324 defines .post-body blockquote with background-color var(--color-inline-code), border-left 4px solid var(--color-cobalt), and color var(--color-ink); inline code starts at line 330; pre.astro-code background is lines 353-355; comment override is lines 368-370.",
+      "location": "docs/plans/2026-12-20-system-light-dark-mode.md Repo facts line 42"
+    },
+    {
+      "id": "sitemap-route-set-ambiguous",
+      "severity": "low",
+      "summary": "Location: Slice 3 Verification line 123, cross-referenced with Acceptance line 115 and Out of scope line 144. Trigger: verification says generated sitemap URLs 'match route set' without naming that set. Current stock @astrojs/sitemap with server output emits only four static URLs and omits all published posts, and this spec and plan forbid sitemap changes; only draft exclusion is required. Consequence: a verifier expecting all eight public routes fails correct unchanged output or is tempted to change astro.config.mjs or add sitemap routes outside scope. Fix direction: state that the expected sitemap remains unchanged from d5a1685 with the four static routes /, /about/, /blog/, and /work/, every URL starting https://dierkens.dev, and no draft entry.",
+      "evidence": "docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md:35-37 records sitemap-0.xml returns four static URLs and omits the four published posts because of stock sitemap() with server output; docs/specs/2026-12-20-system-light-dark-mode.md Non-goals line 97 forbids sitemap changes; docs/plans/2026-12-20-system-light-dark-mode.md Out of scope line 144 and Acceptance line 115 require preserved sitemap scope with only draft absence.",
+      "location": "docs/plans/2026-12-20-system-light-dark-mode.md Slice 3 Verification line 123"
+    },
+    {
+      "id": "baseline-layout-evidence-missing",
+      "severity": "medium",
+      "summary": "Location: Slice 1 Verification line 74 and line 77, Slice 1 Acceptance line 70, and Slice 3 Verification line 121. Trigger: the baseline capture records head HTML, computed light token values, and checksums only, not element rectangles or screenshots. Slice 1 acceptance requires light layout to match the pre-edit d5a1685 baseline, and Slice 3 acceptance line 114 requires preserved light baseline layout plus visible header and footer controls and hit areas, but verification asserts color values, focus, contrast, overflow, and rect containment and saves only post-change screenshots with no baseline geometry comparison. Consequence: a layout shift or clipped control caused by the new CSS or meta rules could pass verification, leaving A23's desktop layout preserved and visible-controls assertions unsupported. Fix direction: capture baseline element rectangles and 1280px and 375px screenshots for all eight public routes at d5a1685 in the temp baseline step, then assert light-mode geometry matches baseline and header/footer controls remain visible and unclipped in the final matrix.",
+      "evidence": "docs/plans/2026-12-20-system-light-dark-mode.md line 74 baseline captures only head HTML, computed light token values, and SHA-256 checksums; line 77 asserts computed values, colors, contrast, focus, and overflow; line 121 collects computed styles, overflow and rect containment, and post-change screenshots; docs/specs/2026-12-20-system-light-dark-mode.md A23 requires all header and footer controls visible and desktop layout preserved across all eight routes at 1280px and 375px.",
+      "location": "docs/plans/2026-12-20-system-light-dark-mode.md Slice 1 Verification line 74 and Slice 3 Verification line 121"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The H2-approved spec palette, accent overrides, metadata values, Mermaid dark variables, and live re-render choice are authoritative and require no new user decision.",
+      "impact": "low",
+      "validation": "Plan lines 20-26 and 30-37 match the active spec Decisions and Non-goals; spec challenge round 3 report records outcome pass/proceed."
+    },
+    {
+      "text": "Lifecycle docs under docs/ remain untracked copies from main, so scope verification must combine tracked diff, untracked status, and recorded prior-doc SHA-256 checksums as the plan specifies.",
+      "impact": "low",
+      "validation": "git status in this worktree shows docs files untracked and HEAD d5a1685 with no tracked diff; plan lines 55, 74, 79, 117, and 124 require checksums and untracked status."
+    },
+    {
+      "text": "Verification tools remain available and dependency install works in the worktree; pnpm 9.14.4 emits a root patchedDependencies warning but frozen lockfile validation succeeds.",
+      "impact": "low",
+      "validation": "Node v26.5.0, pnpm 9.14.4, Chrome application path, and lockfile wrangler 3.84.1 were observed; pnpm install --frozen-lockfile --lockfile-only completed exit 0 in a temporary copy of workspace manifests."
+    },
+    {
+      "text": "Mermaid 12.3.0 supports the planned darkMode and themeVariables configuration and its run API permits source capture, data-processed reset, and re-render inside the existing pre.mermaid nodes without a new dependency.",
+      "impact": "medium",
+      "validation": "Installed mermaid 12.3.0 type definitions include darkMode; its run implementation skips data-processed elements, renders from innerHTML, and assigns the resulting svg back into each element's innerHTML. Runtime live preference testing remains for Slice 2 verification."
+    },
+    {
+      "text": "The approved dark palette remains an uncalibrated visual preference without reader analytics or research, to be validated through rendered screenshots at desktop and 375px in both preferences.",
+      "impact": "medium",
+      "validation": "Discovery lines 147 and 193 note uncalibrated confidence; spec Risks and plan line 138 require screenshot inspection and H2 already approved the palette values."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All ten plan checklist checks were evaluated in a fresh context against the plan, active spec, active brief, active discovery, prior lifecycle reports, current worktree source at d5a1685, lockfile and local tool availability, installed Mermaid 12.3.0 behavior, and independently recomputed WCAG 2.1 contrast ratios. Line citations, token values, Mermaid variable lists, routes, draft behavior, protected files, and verification commands were checked against source. Findings are concrete verification and citation defects. No dark implementation or browser emulation exists yet, so runtime outcomes remain future verification work, but no required source was unavailable and no blocking open question exists. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_evaluated": 10,
+    "challenge.findings": 6,
+    "challenge.requirements_checked": 25,
+    "challenge.acceptance_criteria_checked": 25,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

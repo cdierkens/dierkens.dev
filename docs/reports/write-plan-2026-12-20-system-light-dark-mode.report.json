@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-plan",
+  "skillVersion": "f01ac33af5cfe72a81d690ad05d0b1dcc56ed3485a5f5558c29d5f22728a9ac3",
+  "subject": "docs/plans/2026-12-20-system-light-dark-mode.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-prerequisites",
+      "status": "pass",
+      "evidence": "Spec docs/specs/2026-12-20-system-light-dark-mode.md is status: active after H2 approval on 2026-12-20 and spec challenge round 3 pass at docs/reports/challenge-artifact-spec-2026-12-20-system-light-dark-mode-round-3.report.json. Brief docs/briefs/2026-12-20-system-light-dark-mode.md is status: active after brief challenge round 2 pass at docs/reports/challenge-artifact-brief-2026-12-20-system-light-dark-mode-round-2.report.json. Discovery docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md is active with H1 candidate 2 selection at lines 142-152 and 228-230. No blocking open questions remain and no existing plan covers this spec."
+    },
+    {
+      "id": "repo-research",
+      "status": "pass",
+      "evidence": "Direct reads on worktree branch candidate-2-system-theme at d5a1685 verified exact lines in global.css:18-54,116-124,330-370; BaseHead.astro:1-20,47-81; index.astro:222-234; about.astro:155-159,326-343; MermaidLoader.astro:1-45; BlogPost.astro:120; PokeDojo Mermaid fences at lines 29,89,156,198; route and draft behavior; Tailwind mappings; live HTML github-dark and no theme meta; package scripts and no test harness; IDEAS.md:16 check OOM; Node v26.5.0, pnpm 9.14.4, Chrome, Wrangler 3.84.1; no worktree node_modules or dist and all docs currently untracked copies."
+    },
+    {
+      "id": "plan-structure",
+      "status": "pass",
+      "evidence": "Plan at docs/plans/2026-12-20-system-light-dark-mode.md has status: draft and sections Source, Approach and decisions, Rejected alternatives, Repo facts, Slices, Risks and stop points, Out of scope. It defines 3 ordered vertical slices with Value, Scope, Touches, Traces, Acceptance criteria, Verification with exact commands and failure stops, Docs updates, Depends on, and Rollback or stop. Slice 1 covers tokens/meta/accent across routes, Slice 2 covers Mermaid dark/live updates, Slice 3 covers full cross-surface verification and scope/checksum sweep across all 25 requirements and A1-A25."
+    },
+    {
+      "id": "plan-artifact",
+      "status": "pass",
+      "evidence": "Plan is status: active after fresh plan challenge round 4 passed all checks with no findings at docs/reports/challenge-artifact-plan-2026-12-20-system-light-dark-mode-round-4.report.json; all round 1 through 3 findings were resolved and recorded under Source. Plan contains no em dash or double-hyphen punctuation between words, records exact dark palette, color-scheme/theme-color metadata, two dark-only accent overrides, Shiki surface, live Mermaid approach, five-file scope, baseline capture and temporary verification harness. Only the plan and this report were written in the plan stage; no code, spec, brief, discovery, existing plan, ticket, tracker, branch, or config state changed."
+    },
+    {
+      "id": "plan-challenge-activation",
+      "status": "pass",
+      "evidence": "Fresh plan challenge round 4 at docs/reports/challenge-artifact-plan-2026-12-20-system-light-dark-mode-round-4.report.json returned pass/proceed with no findings; plan Source records the challenge path and plan frontmatter status is active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "no-committed-test-harness",
+      "severity": "low",
+      "summary": "The site has no test script or browser test suite, so full desktop/mobile/light/dark evidence depends on temporary CDP and HTTP scripts.",
+      "evidence": "apps/dierkens.dev/package.json defines only dev, start, check, build, and astro; plan Slice 1-3 use temporary Node/CDP scripts outside repo, local dev server, and Wrangler worker check.",
+      "location": "docs/plans/2026-12-20-system-light-dark-mode.md"
+    },
+    {
+      "id": "astro-check-dist-oom",
+      "severity": "low",
+      "summary": "Generated dist can cause astro check OOM and worktree currently has no node_modules.",
+      "evidence": "IDEAS.md:16 records the dist scan OOM; worktree lacks node_modules and dist, so plan requires pnpm install --frozen-lockfile and removing dist before check.",
+      "location": "docs/plans/2026-12-20-system-light-dark-mode.md"
+    },
+    {
+      "id": "mermaid-live-rerender-risk",
+      "severity": "medium",
+      "summary": "Live Mermaid re-render on preference change must preserve source and avoid duplicate SVGs or errors.",
+      "evidence": "MermaidLoader.astro currently initializes once with light variables; spec Requirement 16 and A16 require live both-direction updates. Plan records source capture, reset/re-render, browser test, and stop/escalate condition.",
+      "location": "docs/plans/2026-12-20-system-light-dark-mode.md"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "H2 approval of the dark palette, accent overrides, color metadata, and Mermaid live update is authoritative.",
+      "impact": "low",
+      "validation": "Spec and brief statuses are active and H2 approval is recorded in the write-spec report."
+    },
+    {
+      "text": "Installing frozen workspace dependencies in the isolated worktree is enough to run check, build, dev server, and existing Wrangler binary without package or lockfile changes.",
+      "impact": "low",
+      "validation": "Run pnpm install --frozen-lockfile, then check/build and confirm git diff on package manifests and lockfile is empty."
+    },
+    {
+      "text": "Temporary CDP verification can emulate prefers-color-scheme, desktop 1280px and mobile 375px, keyboard focus, and live media changes in headless Chrome.",
+      "impact": "medium",
+      "validation": "Slice 1 and Slice 2 browser scripts capture computed styles, focus, overflow, screenshots, and live Mermaid updates; stop if tooling unavailable."
+    },
+    {
+      "text": "Existing CSS variables make the full dark palette switch with only the five allowed site files.",
+      "impact": "medium",
+      "validation": "Slice 1-3 scope diff and rendered surface matrix; stop if a protected file would need editing."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Plan is grounded in the active spec and brief with all cited source lines, routes, tools, and worktree state verified at d5a1685. Implementation behavior of dark computed styles and live Mermaid re-render is not yet executed, and aesthetic preference remains uncalibrated without analytics or user research. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "plan.slices": 3,
+    "plan.requirements_covered": 25,
+    "plan.acceptance_criteria_covered": 25,
+    "plan.files_written": 2
+  }
+}

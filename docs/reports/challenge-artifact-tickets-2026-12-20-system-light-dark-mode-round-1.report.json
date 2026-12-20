@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/tickets/2026-12-20-system-light-dark-mode.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "The three ticket drafts map one-for-one to the three active plan slices and each has an independently observable outcome: ticket 1 gives every public route the dark palette, browser color-scheme and theme-color metadata, and the two dark-only accent contrast fixes (lines 10-68); ticket 2 gives PokeDojo diagrams dark-aware rendering and live preference updates inside the existing conditional loader (lines 76-129); ticket 3 records full cross-surface verification evidence in a docs/reports report (lines 137-192). No ticket is a horizontal layer or bundles unrelated work; Mermaid theming is separated from the shared palette work, and the verification slice is explicitly defined by plan Slice 3."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "fail",
+      "evidence": "Ticket 3 acceptance line 174 says 'only the five named site files differ from the baseline commit' while the same ticket requires recording verification evidence in a new report under docs/reports/ (lines 165 and 184) and spec A22 allows 'only the five named site files plus new lifecycle docs under docs/'; the worktree already has 65 untracked docs relative to d5a1685. Ticket 1 also drops explicit spec subclauses from its acceptance criteria: line 50 omits A21's double-hyphen punctuation and UTM code clauses, line 48 omits A12's blockquote accent border from --color-cobalt, and line 39 traces Requirement 24/A24 without an explicit full contrast audit or light border baseline criterion. Concrete, testable criteria exist for most requirements, but these contradictions and omissions remain."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "All 25 spec requirements and A1-A25 are assigned: ticket 1 traces Requirements 1-12, 17-19, 21-22, 24-25 and A1-A12, A17-A19, A21-A22, A24-A25 (line 39); ticket 2 traces Requirements 13-16 and A13-A16 (line 105); ticket 3 states all 25 requirements and A1-A25 are in final verification scope and explicitly carries Requirement 20/A20 draft behavior and Requirement 23/A23 viewport/overflow checks (lines 165, 169-175). Every plan Slice 1-3 outcome is covered with no competing ownership; slice-level copy, scope, and contrast checks converge in ticket 3's full sweep. The criterion wording defects are recorded under tickets-criteria rather than as uncovered requirements."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Ticket 1 has Blocked by: None (line 16). Ticket 2 Blocked by names ticket 1's exact title (line 82). Ticket 3 Blocked by names ticket 1 and ticket 2 exact titles (line 143). Ticket 2 and 3 Related Issues footers repeat the same blockers (lines 135, 198), and the dependency header (line 8) matches. The graph is acyclic with an explicit linear critical path 1 to 2 to 3, matching plan Slices 1-3 Depends on lines 83, 105, and 128."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each draft includes source spec and active plan paths with slice labels, What to build, Blocked by state, Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, Verification, Out of Scope, and Potential Challenges. The linked spec and plan are present in the worktree and carry exact values, commands, five-file scope, and baseline/verification context, so the required knowledge is not conversation-only. With listed blockers cleared, ticket 2 can change only the existing Mermaid loader and ticket 3 can execute the full verification matrix; no ticket depends on unstated conversation context."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "fail",
+      "evidence": "Ticket 1 Out of Scope line 64 excludes 'metadata ... changes' even though ticket 1 Proposed Solution line 28 and acceptance line 44 require adding three additive head meta tags (color-scheme and two media-scoped theme-color tags), matching spec Requirements 4-5 and spec Non-goals line 97, which excludes canonical and social metadata changes only. Ticket 2 Out of Scope line 125 excludes 'Mermaid config' changes even though Proposed Solution line 94 and acceptance lines 110-111 require changing Mermaid initialization themeVariables in the existing loader. The remaining scope boundaries match spec Requirement 22 and the five named site files, and drafts contain no implementation file paths or code snippets."
+    },
+    {
+      "id": "tickets-template",
+      "status": "pass",
+      "evidence": "All three drafts use the repo feature request template from .github/ISSUE_TEMPLATE/feature_request.md: Feature Request title prefix, Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, Potential Challenges, and footer fields Priority, Estimated Impact, and Related Issues. Each includes Spec and plan paths, What to build, Blocked by, Verification, and Out of Scope. The header states 'Status: draft, pending H3 ticket approval and issue creation' (line 6), so drafts do not assume issue-creation approval, and no unconfigured tracker labels are proposed, consistent with docs/agents/issue-tracker.md:25-36. Backticked spans are limited to docs paths, status, /404, pnpm check/build commands, and no implementation file paths or code blocks appear."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The tickets workflow, docs/agents/issue-tracker.md, active spec and plan, and split-tickets skill use no HITL/AFK turn markers, and drafts add no needless human-only steps. Verification steps are executable as pnpm check/build, route fetches, temporary headless browser checks, Wrangler worker checks, and git/source scans, matching the plan and repo package scripts (dev, start, check, build, astro only; no test suite). Ticket 3's defect-fix loop stays within the owning slice's five allowed files."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: ticket 1 Out of Scope line 64 and ticket 2 Out of Scope line 125. Trigger: ticket 1 lists 'metadata' changes out of scope while its Proposed Solution line 28 and acceptance line 44 require adding three head meta tags, and ticket 2 lists 'Mermaid config' changes out of scope while its Proposed Solution line 94 and acceptance lines 110-111 require changing Mermaid initialization theme configuration and exact themeVariables. Consequence: an implementer or reviewer can read the required metadata addition or Mermaid theme config change as prohibited, creating a scope dispute or rework at implementation or review. Fix direction: narrow ticket 1 Out of Scope to exclude only existing canonical, social, RSS, or other metadata changes beyond the three approved additive color-scheme and theme-color tags, and narrow ticket 2 Out of Scope to exclude Mermaid project, package, or integration config changes outside the existing loader (no new config file or dependency).",
+      "evidence": "docs/tickets/2026-12-20-system-light-dark-mode.md lines 28, 44, 64, 94, 110-111, 125; docs/specs/2026-12-20-system-light-dark-mode.md Requirements 4-5 lines 41-42, Non-goals line 97 ('canonical and social metadata'), and Decisions lines 130-131 and 146-182.",
+      "location": "docs/tickets/2026-12-20-system-light-dark-mode.md lines 64 and 125 (Out of Scope)"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: ticket 3 Acceptance Criteria line 174. Trigger: the criterion says 'only the five named site files differ from the baseline commit', but ticket 3 requires recording verification evidence in a report under docs/reports/ (Additional Context line 165 and Verification line 184), spec A22 explicitly allows 'only the five named site files plus new lifecycle docs under docs/', and the worktree at d5a1685 already has 65 untracked lifecycle docs under docs/ plus the new ticket draft. Consequence: running the stated scope check after writing the required verification report sees extra changed or untracked docs and fails ticket 3's own acceptance criterion, or the verifier may skip recording evidence to satisfy it, causing rework at the verification gate. Fix direction: align ticket 3 line 174 with spec A22 and plan Slice 3: scope the five-file diff to apps/dierkens.dev and explicitly allow new lifecycle docs under docs/ while keeping prior dated docs unchanged and all package, lockfile, asset, content, config, and route files untouched.",
+      "evidence": "docs/tickets/2026-12-20-system-light-dark-mode.md lines 165, 174, and 184; docs/specs/2026-12-20-system-light-dark-mode.md A22 line 87; docs/plans/2026-12-20-system-light-dark-mode.md lines 119 and 126; git ls-files --others --exclude-standard -- docs returns 65 paths at this round.",
+      "location": "docs/tickets/2026-12-20-system-light-dark-mode.md line 174 (ticket 3 Acceptance Criteria)"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Location: ticket 1 Additional Context line 39 and Acceptance Criteria lines 48-50. Trigger: ticket 1's trace claims Requirements 1-12, 17-19, 21-22, and 24-25 and A1-A12, A17-A19, A21-A22, and A24-A25 apply, but its acceptance criteria omit several explicit spec clauses: A21's no double-hyphen punctuation between words (with approved exclusions) and no UTM code, A12's visible blockquote accent border from --color-cobalt, and the A24 recorded contrast audit including accepted light border baseline ratios, while A24 also covers Mermaid text and borders that cannot exist until ticket 2. Consequence: an implementer following the ticket acceptance list can pass without checking double-hyphen punctuation, UTM code, blockquote border contrast, or the recorded A24 audit baseline, leaving evidence incomplete against the spec. Fix direction: add the omitted A12/A21 clauses explicitly to ticket 1's acceptance criteria and either add a slice-level contrast audit criterion with accepted light border baseline or mark the A24 trace as partial slice surfaces converging in ticket 3's full audit.",
+      "evidence": "docs/tickets/2026-12-20-system-light-dark-mode.md lines 39, 48-50, and 173; docs/specs/2026-12-20-system-light-dark-mode.md Requirement 12 line 49, Requirement 21 line 58, Requirement 24 line 61, A12 line 77, A21 line 86, A24 line 89; apps/dierkens.dev/src/styles/global.css:318-324 has the existing blockquote cobalt accent border.",
+      "location": "docs/tickets/2026-12-20-system-light-dark-mode.md lines 39 and 48-50 (ticket 1 trace and acceptance criteria)"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The active H2-approved spec palette, accent overrides, metadata values, Mermaid dark variables, live re-render behavior, and five-file scope are authoritative inputs for ticket drafts.",
+      "impact": "low",
+      "validation": "Spec frontmatter is status: active with H2 approval recorded in the ticket header; plan frontmatter is status: active with plan challenge round 4 pass report present."
+    },
+    {
+      "text": "Ticket 3 writes a new verification report under docs/reports/ as its deliverable, so that new lifecycle doc must not be counted as an out-of-scope modification at final scope verification.",
+      "impact": "medium",
+      "validation": "Ticket 3 lines 165 and 184 require recording evidence under docs/reports/; spec A22 allows new lifecycle docs under docs/; this is the basis of finding F2."
+    },
+    {
+      "text": "Repo-relative spec and plan paths in ticket drafts are sufficient links for standalone pickup because those active lifecycle docs live in the worktree/repo and carry exact values, commands, and scope.",
+      "impact": "low",
+      "validation": "docs/specs/2026-12-20-system-light-dark-mode.md and docs/plans/2026-12-20-system-light-dark-mode.md are present and readable in the worktree at d5a1685."
+    },
+    {
+      "text": "No tracker labels are requested for these drafts, so omitting label proposals is correct under docs/agents/issue-tracker.md.",
+      "impact": "low",
+      "validation": "docs/agents/issue-tracker.md:33 says use configured labels only when the user or a skill asks; ticket drafts propose no labels."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full ticket drafts, active spec, active plan with round 4 pass report, docs/agents/issue-tracker.md, repo feature request template, worktree source at d5a1685, and git tracked/untracked state. Verified all 25 requirements and A1-A25 traces, dependency titles and edges, template sections, template-field completeness, absence of implementation file paths or code blocks, absence of prior tickets challenge reports for key 2026-12-20-system-light-dark-mode (round 1), and skill SHA-256 62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5. All three findings are direct artifact-to-spec or artifact-to-repo contradictions with clear line evidence. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_evaluated": 8,
+    "challenge.checks_failed": 2,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 3,
+    "challenge.prior_findings_rechecked": 0,
+    "challenge.requirements_checked": 25,
+    "challenge.acceptance_criteria_checked": 25,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

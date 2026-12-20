@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/briefs/2026-12-20-system-light-dark-mode.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Discovery docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md is status active (line 3), candidate 2 is at lines 142-152, and H1 selection at lines 228-230 selected all five candidates including system light and dark mode. The brief matches candidate 2's outcome: system light and dark preference with no manual toggle, preserving contrast, focus, code, Mermaid, and layout. It adds color-scheme and theme-color handling from user scope while explicitly recording the discovery's theme-color unknown at line 151."
+    },
+    {
+      "id": "brief-citations",
+      "status": "fail",
+      "evidence": "Several citations do not resolve to the claimed facts: brief line 49 attributes 'no manual theme control beyond the shared shell' to spec lines 104-109, but those lines cover one h1, landmarks, AA contrast, keyboard focus and reduced motion, 375px overflow, copy, and link safety; no manual toggle appears only in discovery line 144 and issue #2. Brief line 57 cites 'Decision 22' and spec lines 46,206,214-216, but the spec has 19 unnumbered decisions at lines 198-216, lines 214-216 cover metadata, verification, and assumptions, and only line 46 and line 206 support the Mermaid-only JS constraint. Brief line 63 cites spec lines 116 and 181 for desktop and 375px verification, but those are requirement 62 and A62 check/build criteria; the desktop and 375px review is decision line 215. Brief line 47 cites discovery lines 51-54 for the public route list, but those are Theme gap bullets; routes are at discovery lines 28 and 35-36. Brief line 32 cites about.astro:161 for data-surface=\"navy\", but that attribute is at about.astro:158."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "fail",
+      "evidence": "Most current-state claims match source, issue #2, gh scans, and live HTTP. Two supporting claims are inaccurate: brief line 36 says Tailwind color utilities are used on work.astro, about.astro, and blog/index.astro, but grep found color utilities only in work.astro; about.astro and blog/index.astro use custom CSS with CSS variables. Brief line 48 says MermaidLoader.astro only loads on routes with pre.mermaid, but BlogPost.astro:120 renders it on every post and MermaidLoader.astro:3 returns early when no pre.mermaid exists before the dynamic import."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "fail",
+      "evidence": "Callers, surfaces, prior art, and most operational constraints are recorded, including Mermaid, Shiki, focus, draft filtering, and copy rules. The brief omits the repository's documented check caveat: IDEAS.md:16 says astro check scans generated dist JS and OOMs when apps/dierkens.dev/dist exists, and prior spec requirement 62, A62, and decision 215 require removing dist before check or running check before build. Brief lines 63-64 call for verification but do not carry this operational constraint."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "fail",
+      "evidence": "Brief line 59 places color-scheme and theme-color handling in scope and line 17 records that BaseHead.astro emits neither, while line 61 says BaseHead.astro behavior is preserved unless the spec scopes a change and that 'This candidate needs no content, route, or metadata changes.' Adding theme-color meta, and potentially color-scheme meta, requires a BaseHead.astro or Html.astro change, so the scope statement contradicts itself."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or architecture document exists in the repo. Terms used (system preference, no manual toggle, tokens, navy bands, Mermaid, Shiki, draft filtering, H1/H5, issue #2) match the active discovery and prior dated lifecycle records without redefining a domain term."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. Prior spec line 185's issue #2 non-goal is scoped to that dated design track and line 201 explicitly anticipates later dark overrides on the same CSS variables; discovery lines 228-230 selected this candidate. No accepted architecture rule, ADR, or glossary term is changed."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft, and date: 2026-12-20. New briefs in this lifecycle are draft before gate activation, matching the producer workflow. git status shows only untracked docs files and no tracked modifications, so no shipped or superseded dated record was rewritten."
+    }
+  ],
+  "findings": [
+    {
+      "id": "metadata-scope-contradiction",
+      "severity": "medium",
+      "summary": "Location: docs/briefs/2026-12-20-system-light-dark-mode.md line 61 against lines 17 and 59. Trigger: the Draft and metadata behavior bullet says BaseHead.astro behavior is preserved unless the spec scopes a change and that this candidate needs no metadata changes, while the Color-scheme and theme-color bullet puts theme-color and color-scheme handling in scope and the Problem section records that BaseHead.astro emits neither. Consequence: accepting the brief leaves the spec writer unsure whether adding theme-color or color-scheme meta is allowed, which can omit an in-scope requirement or cause rework when BaseHead.astro changes. Fix direction: narrow the preservation clause to post discovery metadata (canonical URLs, titles, descriptions, Person JSON-LD, OG/Twitter tags, RSS, sitemap, and draft routing) and explicitly permit spec-scoped theme-color and color-scheme additions in BaseHead.astro or Html.astro.",
+      "evidence": "docs/briefs/2026-12-20-system-light-dark-mode.md:17,59,61; apps/dierkens.dev/src/components/BaseHead.astro:47-81; apps/dierkens.dev/src/components/Html.astro:5; docs/specs/2026-12-19-site-design-direction.md:110,214 (prior track-scoped metadata preservation).",
+      "location": "docs/briefs/2026-12-20-system-light-dark-mode.md:61"
+    },
+    {
+      "id": "citation-mismatches",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-20-system-light-dark-mode.md lines 32, 47, 49, 57, and 63. Trigger: several citations point to lines or decision numbers that do not contain the claimed fact. Consequence: spec and plan writers cannot trace constraints and may search for a non-existent Decision 22 or treat a discovery and issue constraint as an existing prior-spec requirement. Fix direction: attribute no-manual-toggle to issue #2 and discovery line 144; replace Decision 22 with the actual Mermaid decision at spec line 206 and cite line 46 for the JS constraint; cite spec decision line 215 and verify-change-42 for desktop and 375px verification; cite discovery lines 28 and 35-36 for routes; correct about.astro data-surface to line 158.",
+      "evidence": "Spec lines 104-109 contain requirements 50-55 and no manual theme control; spec lines 198-216 contain 19 unnumbered decisions, with lines 214-216 covering metadata, verification, and assumptions; spec lines 116 and 181 are requirement 62 and A62 check/build; discovery lines 51-54 are Theme gap bullets; about.astro:158 has data-surface=\"navy\" and line 161 is the Get in touch heading.",
+      "location": "docs/briefs/2026-12-20-system-light-dark-mode.md:49"
+    },
+    {
+      "id": "current-state-overstatements",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-20-system-light-dark-mode.md lines 36 and 48. Trigger: line 36 says token overrides propagate to Tailwind color utilities used on work.astro, about.astro, and blog/index.astro, but only work.astro uses those utilities; line 48 says MermaidLoader.astro only loads on routes with pre.mermaid, but the component is rendered on every post and exits early before importing Mermaid. Consequence: the spec may assume Tailwind utility coverage on About and blog index or assume the Mermaid script is absent from diagram-free posts. Fix direction: state that About and blog index consume the same variables through custom CSS, and that the Mermaid loader script runs on every post while the dynamic Mermaid import only happens when pre.mermaid exists.",
+      "evidence": "grep for color utilities found matches only in apps/dierkens.dev/src/pages/work.astro; about.astro and blog/index.astro use var(--color-*) in local styles; apps/dierkens.dev/src/layouts/BlogPost.astro:120 renders MermaidLoader; apps/dierkens.dev/src/components/MermaidLoader.astro:3 returns early when pre.mermaid is absent.",
+      "location": "docs/briefs/2026-12-20-system-light-dark-mode.md:36"
+    },
+    {
+      "id": "missing-check-caveat",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-20-system-light-dark-mode.md lines 63-64 (Verification expects desktop and mobile coverage, Constraints and accepted decisions). Trigger: the brief's verification expectations omit the repo's documented astro check OOM when generated apps/dierkens.dev/dist exists. Consequence: the spec or plan may run astro check with stale dist present and hit the known OOM failure, causing avoidable rework. Fix direction: add the dist removal or check-before-build caveat to the verification constraints and reference IDEAS.md:16 or prior spec requirement 62, A62, and decision 215.",
+      "evidence": "IDEAS.md:16; docs/specs/2026-12-19-site-design-direction.md:116,181,215; docs/briefs/2026-12-19-site-design-direction.md:53.",
+      "location": "docs/briefs/2026-12-20-system-light-dark-mode.md:63"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The brief's statement that user scope places color-scheme and theme-color handling in scope comes from the caller and is not independently verifiable from the repository; the discovery at line 151 left theme-color desirability open.",
+      "impact": "low",
+      "validation": "Confirm the scope in spec review; the brief already records the discovery's open theme-color question."
+    },
+    {
+      "text": "Live HTTP checks on 2026-12-20 covered / and /blog/pokedojo-card-search/ only, and matched the brief's claims of HTTP 200 with no color-scheme, prefers-color-scheme, or theme-color output and with astro-code github-dark and pre.mermaid present.",
+      "impact": "low",
+      "validation": "Repository sources cover the remaining public routes; re-run live or build checks during implementation verification."
+    },
+    {
+      "text": "The prior design spec's issue #2 non-goal is track-scoped and does not require H5 approval for this system-preference follow-up.",
+      "impact": "low",
+      "validation": "Supported by spec lines 185 and 201 and discovery lines 228-230; the brief keeps prior dated records unchanged."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Every checklist check was evaluated against the brief, active discovery, repo source files, prior specs and briefs, verify-change-42 report, issue #2 through gh, open issue and PR scans, and live HTTP checks on 2026-12-20. No required source was missing. The only unverified input is the caller-provided user scope for color-scheme and theme-color, recorded as an assumption. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks": 8,
+    "challenge.findings": 4
+  }
+}

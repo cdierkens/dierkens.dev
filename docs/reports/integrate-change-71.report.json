@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "skill": "integrate-change",
+  "skillVersion": "3f69b6af88a9805e030f526ecbf9a29f3cc2f0f2cb6092d8c9faa3b751b9ea20",
+  "subject": "PR cdierkens/dierkens.dev#71",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with gh CLI adapter and operations for PR read, PR checks, merge with --match-head-commit, issue read and close. Used configured gh operations only."
+    },
+    {
+      "id": "h4-approval",
+      "status": "pass",
+      "evidence": "After all ticket reviews passed and the H4 decision brief was presented for PR #71, the user explicitly replied Approve on 2026-12-20, authorizing push, PR creation, and merge."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "Reviewed SHA 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1 matched PR #71 headRefOid before merge and in post-merge PR metadata."
+    },
+    {
+      "id": "verification-pass",
+      "status": "pass",
+      "evidence": "Verification reports docs/reports/verify-change-63.report.json, verify-change-64.report.json, and verify-change-66.report.json all have outcome pass, recommendation proceed, humanReview.required false, passing commands, and head-match evidence 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1 for final branch state (63 at code commit c5cabca before Mermaid changes, 64/66 at final reviewed head 242ca6f)."
+    },
+    {
+      "id": "review-pass",
+      "status": "pass",
+      "evidence": "Latest reviews docs/reports/review-change-63-round-1.report.json, review-change-64-round-2.report.json, and review-change-66-round-3.report.json all have outcome pass, recommendation proceed, head-match matching reviewed head, and verification-gate pass, with no findings."
+    },
+    {
+      "id": "review-gates",
+      "status": "pass",
+      "evidence": "All latest review humanReview.required flags are false and openQuestions are empty; no waivers required."
+    },
+    {
+      "id": "checks-green",
+      "status": "pass",
+      "evidence": "PR #71 Cloudflare Pages check state SUCCESS at reviewed head 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1; required local check and build passed in verification and were independently rerun in reviews (26 files, 0 errors/warnings/hints; build exit 0)."
+    },
+    {
+      "id": "mergeable",
+      "status": "pass",
+      "evidence": "Immediately before merge PR #71 was OPEN with headRefOid 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1, mergeable MERGEABLE, mergeStateStatus CLEAN, and closingIssuesReferences #63, #64, and #66."
+    },
+    {
+      "id": "merge",
+      "status": "pass",
+      "evidence": "Ran configured merge once: gh pr merge 71 --squash --delete-branch --match-head-commit 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1. Succeeded; PR merged at 2026-12-20T20:31:52Z as commit b4dd238dbfea4fa413133e8b22f31c2b5844e005. Remote branch deleted (GitHub ref read returned 404); local branch deletion skipped because branch is checked out in current isolated worktree."
+    },
+    {
+      "id": "issues-closed",
+      "status": "pass",
+      "evidence": "Read back linked issues: cdierkens/dierkens.dev#63 CLOSED, #64 CLOSED, #66 CLOSED. No unrelated issues closed."
+    },
+    {
+      "id": "post-state",
+      "status": "pass",
+      "evidence": "Read back PR #71: state MERGED, mergedAt 2026-12-20T20:31:52Z, mergeCommit.oid b4dd238dbfea4fa413133e8b22f31c2b5844e005, headRefOid 242ca6ff2aa1bbdfa1cb2c7d3e99c48489352dd1; all three linked issues closed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Local main working tree was not edited; integration happened through the GitHub PR merge as authorized by H4, and the isolated candidate worktree still exists with the same commit.",
+      "impact": "low",
+      "validation": "PR #71 merged state and mergeCommit confirmed; remote branch deleted; local worktree remains checked out on candidate-2-system-theme per gh merge warning."
+    },
+    {
+      "text": "No deploy, release, board, milestone, label, or unrelated tracker state was changed.",
+      "impact": "low",
+      "validation": "Only configured gh pr merge ran; linked issues closed automatically; report written under docs/reports/."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Explicit H4 approval, green Cloudflare Pages check, clean mergeable PR state, one pinned merge command, post-merge PR metadata, and all three linked issue closed states were read back and verified. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "integrate.issues_closed": 3,
+    "integrate.review_round": 3
+  }
+}
