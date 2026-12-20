@@ -1,25 +1,53 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'a'>;
+type Props = HTMLAttributes<'a'> & { href: string };
 
 const { href, class: className, ...props } = Astro.props;
 
 const { pathname } = Astro.url;
-const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === '/' + subpath?.[0];
+
+const trimTrailingSlashes = (value: string) =>
+	value.length > 1 ? value.replace(/\/+$/, '') || '/' : value;
+
+const linkPath = trimTrailingSlashes(href);
+const currentPath = trimTrailingSlashes(pathname);
+
+const linkSegments = linkPath.split('/').filter(Boolean);
+const currentSegments = currentPath.split('/').filter(Boolean);
+
+const isActive =
+	linkPath === '/'
+		? currentPath === '/'
+		: linkSegments.length > 0 && linkSegments[0] === currentSegments[0];
 ---
 
-<a href={href} class:list={[className, { active: isActive }]} {...props}>
+<a
+	href={href}
+	class:list={[className, { active: isActive }]}
+	aria-current={isActive ? 'page' : undefined}
+	{...props}
+>
 	<slot />
 </a>
 <style>
 	a {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0.5rem 0.75rem;
+		color: var(--color-ink);
 		text-decoration: none;
 	}
+	a:hover {
+		color: var(--color-cobalt);
+	}
 	a.active {
-		font-weight: bolder;
+		color: var(--color-cobalt);
+		font-weight: 700;
 		text-decoration: underline;
+		text-underline-offset: 0.25rem;
 	}
 </style>

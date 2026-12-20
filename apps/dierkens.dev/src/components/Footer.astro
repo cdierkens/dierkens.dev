@@ -1,12 +1,79 @@
 ---
-import SocialLinks from "./SocialLinks.astro";
-
 const today = new Date();
 ---
 
-<footer
-  class="py-8 px-1 bg-gradient-to-b from-white to-gray-100 text-gray-900 text-center"
->
-  &copy; {today.getFullYear()} Christopher Dierkens. All rights reserved.
-  <SocialLinks />
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <p class="site-footer__copyright">
+      &copy; {today.getFullYear()} Christopher Dierkens
+    </p>
+    <ul class="site-footer__links">
+      <li><a href="mailto:cjdierkens@gmail.com">Email</a></li>
+      <li>
+        <a
+          href="https://www.linkedin.com/in/cjdierkens"
+          target="_blank"
+          rel="noopener noreferrer">LinkedIn</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://github.com/cdierkens"
+          target="_blank"
+          rel="noopener noreferrer">GitHub</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://bsky.app/profile/dierkens.dev"
+          target="_blank"
+          rel="noopener noreferrer">Bluesky</a
+        >
+      </li>
+      <li><a href="/resume.pdf">Resume</a></li>
+    </ul>
+  </div>
 </footer>
+<style>
+  .site-footer {
+    flex-shrink: 0;
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 1rem;
+  }
+  .site-footer__copyright {
+    margin: 0;
+    font-size: var(--text-small);
+  }
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-small);
+  }
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .site-footer__inner {
+      flex-wrap: nowrap;
+    }
+    .site-footer__links {
+      flex-wrap: nowrap;
+    }
+  }
+</style>

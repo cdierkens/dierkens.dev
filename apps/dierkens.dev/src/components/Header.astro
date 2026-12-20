@@ -1,57 +1,73 @@
 ---
 import { SITE_TITLE } from "../consts";
 import HeaderLink from "./HeaderLink.astro";
-import SocialLinks from "./SocialLinks.astro";
 ---
 
-<header>
-  <nav>
-    <h2><a href="/">{SITE_TITLE}</a></h2>
-    <div class="internal-links">
-      <HeaderLink href="/blog">Blog</HeaderLink>
-      <HeaderLink href="/about">About</HeaderLink>
-    </div>
-    <SocialLinks class="hidden md:flex" />
-  </nav>
+<header class="site-header">
+  <div class="site-container site-header__inner">
+    <a class="site-wordmark" href="/">{SITE_TITLE}</a>
+    <nav class="site-nav" aria-label="Primary">
+      <HeaderLink href="/work/">Work</HeaderLink>
+      <HeaderLink href="/about/">About</HeaderLink>
+      <HeaderLink href="/blog/">Blog</HeaderLink>
+    </nav>
+    <a class="site-email" href="mailto:cjdierkens@gmail.com">Email</a>
+  </div>
 </header>
 <style>
-  header {
-    margin: 0;
-    padding: 0 1em;
-    background: white;
-    box-shadow: 0 2px 8px rgba(var(--black), 5%);
+  .site-header {
+    flex-shrink: 0;
+    background-color: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
+    box-sizing: border-box;
   }
-  h2 {
-    margin: 0;
-    font-size: 1em;
-  }
-
-  h2 a,
-  h2 a.active {
-    text-decoration: none;
-  }
-  nav {
+  .site-header__inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-block: 0.5rem;
   }
-  nav a {
-    padding: 1em 0.5em;
-    color: var(--black);
-    border-bottom: 4px solid transparent;
+  .site-wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: var(--line-height-heading);
     text-decoration: none;
+    white-space: nowrap;
   }
-  nav a.active {
-    text-decoration: none;
-    border-bottom-color: var(--accent);
-  }
-  .social-links,
-  .social-links a {
+  .site-nav {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
   }
-  @media (max-width: 720px) {
-    .social-links {
-      display: none;
+  .site-email {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-cobalt);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  @media (min-width: 768px) {
+    .site-header {
+      height: var(--header-height);
+    }
+    .site-header__inner {
+      height: 100%;
+      flex-wrap: nowrap;
+      gap: 1.5rem;
+      padding-block: 0;
+    }
+    .site-nav {
+      margin-left: auto;
     }
   }
 </style>
