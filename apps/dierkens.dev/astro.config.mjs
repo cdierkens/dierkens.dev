@@ -13,7 +13,7 @@ import { remarkReadingTime } from "./astro-plugins/remark-reading-time.mjs";
 // https://astro.build/config
 
 export default defineConfig({
-  site: "https://example.com",
+  site: "https://dierkens.dev",
   integrations: [mdx(), sitemap(), tailwind()],
   output: "server",
   adapter: cloudflare(),
