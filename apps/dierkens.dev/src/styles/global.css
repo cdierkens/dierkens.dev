@@ -124,6 +124,28 @@ pre {
 }
 
 /* Shared shell primitives */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: var(--gutter);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-navy);
+  color: var(--color-on-navy);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  text-decoration: none;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0.5rem);
+}
+
 .site-main {
   flex: 1 0 auto;
   width: 100%;
