@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/specs/2026-12-20-hero-share-image-weight.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "Two drafts map one-for-one to the two plan slices and each delivers an independently observable outcome: ticket 1 (lines 10-65) reduces the stable PNG share and fallback weights in place with no markup changes, and ticket 2 (lines 67-131) delivers responsive WebP hero variants with the stable PNG fallback. Neither is a horizontal layer or bundles unrelated work."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "fail",
+      "evidence": "Acceptance criteria are concrete and testable and trace to spec Requirements 1-17 and A1-A17, including exact paths, byte budgets, dimensions, markup attributes, sizes formula reference, computed styles, metadata routes, HTTP responses, browser cases, build commands, and file scope. Finding F2: ticket 2 Additional Context line 96 claims A4-A18 coverage, but no acceptance criterion covers spec A18's pre-merge verification record (spec line 74; plan line 69)."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "fail",
+      "evidence": "Plan Slice 1 and Slice 2 ownership matches the drafts without duplicated work: Slice 1 covers Requirements 1-3, 7 (PNG), 12-14, 16 and A1-A3, A7 (PNG), A12-A14 (PNG), A16; Slice 2 covers Requirements 1, 4-18 and A1, A4-A17 with the PNG and full verification pieces. Finding F2: plan Slice 2 acceptance criterion A18 is not represented by any ticket 2 acceptance criterion despite being claimed on line 96."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Dependency order matches the plan and is acyclic: ticket 1 has no blockers (line 16) and ticket 2 is blocked by ticket 1 (line 73), matching plan lines 61 and 72. The critical path 1 -> 2 is stated on line 8 and repeated in the Blocked by lines."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each draft names the active spec path, active plan path and slice, outcome, blocked-by state, testable acceptance criteria, verification steps, out-of-scope boundaries, and potential challenges. Required context lives in the repository active spec and active plan, not in conversation context. Ticket 1 can be picked up alone; ticket 2 can be picked up after ticket 1's blockers clear."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "Drafts state observable outcomes, rendered markup contracts from spec Requirements 8-11, and plan-mandated verification commands without implementation source paths, code, or prescriptive encoder internals. Out-of-scope and boundary text excludes metadata, content, pages, config, package scripts, dependencies, new art or copy edits, AVIF, PNG srcset, lazy hero loading, build-time image services, Cloudflare settings, other posts, parallel candidate work, prior dated docs, and tracker changes. Ticket 1 lines 59-61 and ticket 2 lines 125-127 match spec Non-goals and plan Out of scope."
+    },
+    {
+      "id": "tickets-template",
+      "status": "fail",
+      "evidence": "Spec and plan links, Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, Verification, Out of Scope, and Potential Challenges are present, and line 6 says draft pending H3 approval with no GitHub issues created (gh issue list shows only pre-existing issue #2). Finding F1: both drafts omit the repo template's Feature Request heading prefix and Priority / Estimated Impact / Related Issues footer fields from .github/ISSUE_TEMPLATE/feature_request.md:9,36-40."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The split-tickets workflow and docs/agents/issue-tracker.md do not use HITL or AFK turn markers, and the drafts add no needless human-only steps. H3 approval remains the required human gate and the draft does not assume it. Verification commands mirror the plan slices."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: docs/tickets/2026-12-20-hero-share-image-weight.md lines 10-131 (both drafts). Trigger: compare the drafts with the repo issue template at .github/ISSUE_TEMPLATE/feature_request.md:9,36-40. Consequence: as-is, both issue bodies would omit the template's Priority, Estimated Impact, and Related Issues footer fields (and the Feature Request heading prefix used by the template and prior accepted drafts), so H3 approval would cover incomplete issue bodies and issue creation would require rework. Fix direction: add the Priority, Estimated Impact, and Related Issues footer to each ticket draft (Related Issues naming the blocker or blocked ticket as appropriate), and align the ticket headings with the Feature Request template convention.",
+      "evidence": ".github/ISSUE_TEMPLATE/feature_request.md:9 has '# Feature Request: [Feature Name]' and lines 36-40 have '**Priority**', '**Estimated Impact**', and '**Related Issues**'. Both drafts omit all three footer fields and the Feature Request heading prefix. Prior accepted drafts include them, e.g. docs/tickets/2026-12-19-site-design-direction.md:82-84 and :156-158.",
+      "location": "docs/tickets/2026-12-20-hero-share-image-weight.md:10-131"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: docs/tickets/2026-12-20-hero-share-image-weight.md line 96 and Acceptance Criteria lines 98-110. Trigger: spec A18 (docs/specs/2026-12-20-hero-share-image-weight.md:74) requires a pre-merge verification record capturing asset metadata and byte sizes, rendered HTML and metadata parity, baseline hashes, local HTTP responses, browser selection at all three DPR and viewport cases, network requests, overflow and console results, screenshot review, and visual findings; plan Slice 2 (docs/plans/2026-12-20-hero-share-image-weight.md:69) lists A18 among Slice 2 acceptance criteria, and ticket 2 line 96 claims A4-A18 coverage, but no ticket acceptance criterion requires or maps to that record. Consequence: the ticket can be closed with all listed criteria checked without producing the A18 verification record, leaving A18 uncovered and the line 96 trace unsupported at the verification gate. Fix direction: add an explicit ticket 2 acceptance criterion requiring the pre-merge verification record with the A18 evidence set (and reference it in Verification), or remove the A18 claim and cover it where the record is produced.",
+      "evidence": "docs/specs/2026-12-20-hero-share-image-weight.md:74 (A18); docs/plans/2026-12-20-hero-share-image-weight.md:69 lists A18 in Slice 2 acceptance criteria; docs/tickets/2026-12-20-hero-share-image-weight.md:96 claims acceptance criteria A1, A4-A18, but the acceptance criteria list at lines 98-110 has no record criterion and ends with hashes/file-scope; Verification lines 112-123 describe checks but not a required captured record.",
+      "location": "docs/tickets/2026-12-20-hero-share-image-weight.md:96,98-110"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The repo feature request template footer fields (Priority, Estimated Impact, Related Issues) are expected in each ticket body because the template includes them and prior accepted drafts included them.",
+      "impact": "low",
+      "validation": ".github/ISSUE_TEMPLATE/feature_request.md:36-40 and docs/tickets/2026-12-19-site-design-direction.md footers."
+    },
+    {
+      "text": "Spec A18 should appear as a ticket-level acceptance criterion because plan Slice 2 explicitly lists A18 in its acceptance criteria and ticket 2 claims A4-A18.",
+      "impact": "low",
+      "validation": "docs/specs/2026-12-20-hero-share-image-weight.md:74; docs/plans/2026-12-20-hero-share-image-weight.md:69; docs/tickets/2026-12-20-hero-share-image-weight.md:96."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full ticket drafts, tickets checklist, active spec, active plan, docs/agents/issue-tracker.md, .github/ISSUE_TEMPLATE/feature_request.md, active brief, and cited repo files, plus wc -c/file on both PNGs, shasum -a 256 on all six prior dated specs, exact H5 wording comparison between spec and brief (equal), gh issue list (only pre-existing issue #2), and git status. No earlier tickets challenge report exists for key 2026-12-20-hero-share-image-weight, so this is round 1. Skill version is the SHA-256 of challenge-artifact/SKILL.md.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_evaluated": 8,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 2,
+    "challenge.consecutive_revise_rounds": 1,
+    "tickets.drafts": 2,
+    "tickets.plan_slices": 2,
+    "tickets.requirements_checked": 18,
+    "tickets.acceptance_criteria_checked": 18,
+    "tickets.issues_created": 0
+  }
+}

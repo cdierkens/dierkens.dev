@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-plan",
+  "skillVersion": "f01ac33af5cfe72a81d690ad05d0b1dcc56ed3485a5f5558c29d5f22728a9ac3",
+  "subject": "docs/plans/2026-12-20-hero-share-image-weight.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-prerequisites",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-20-hero-share-image-weight.md has status: active after H2 approval on 2026-12-20, and docs/briefs/2026-12-20-hero-share-image-weight.md has status: active with H5 approval recorded. No blocking open questions remain."
+    },
+    {
+      "id": "repo-research",
+      "status": "pass",
+      "evidence": "Plan cites current files and lines: image sizes/dimensions, only pulumi-interpolate.md:5 hero frontmatter, BlogPost.astro:37-41,49-55, BaseHead.astro:15-19,74,81, global.css:48-60,132-138,205-219, Main.astro:4-7, package.json scripts, IDEAS.md:16 check OOM caveat, issue tracker config, and prior spec constraints. Two vertical slices with concrete verification commands and rollback match the active spec and repo."
+    },
+    {
+      "id": "plan-structure",
+      "status": "pass",
+      "evidence": "Plan has required frontmatter title/status draft/date 2026-12-20 and sections Source, Approach and decisions, Rejected alternatives, Repo facts, Slices (2 slices with Value/Scope/Touches/Acceptance criteria/Verification/Docs updates/Depends on/Rollback or stop), Risks and stop points, and Out of scope. Slice 1 compresses stable PNGs; Slice 2 adds responsive WebP hero variants and markup/CSS with dependency on Slice 1."
+    },
+    {
+      "id": "plan-artifact",
+      "status": "pass",
+      "evidence": "Plan exists at docs/plans/2026-12-20-hero-share-image-weight.md, traces every spec requirement 1-18 to slices/criteria, preserves file allowlist and stops, and records no code or spec edits."
+    },
+    {
+      "id": "plan-challenge",
+      "status": "pass",
+      "evidence": "Fresh plan challenge round 2 at docs/reports/challenge-artifact-plan-2026-12-20-hero-share-image-weight-round-2.report.json returned pass/proceed with no findings after round 1 findings were fixed. Plan status set active and challenge path recorded in Source."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The existing image encoding tooling (workspace sharp or system image tools) can generate compliant PNGs and WebP variants within the spec byte budgets without adding dependencies.",
+      "impact": "medium",
+      "validation": "During implementation encode assets, inspect dimensions and bytes, and review full-size plus rendered output."
+    },
+    {
+      "text": "An available headless Chrome or equivalent browser can run the required desktop and mobile viewport/DPR checks in this environment.",
+      "impact": "medium",
+      "validation": "Run headless browser checks per Slice 2 verification and record evidence; stop if tooling is unavailable."
+    },
+    {
+      "text": "Astro check can be run by removing dist first and pnpm dependencies can be installed in the worktree without changing tracked files.",
+      "impact": "low",
+      "validation": "Run rm -rf dist, pnpm check, and pnpm build during Slice 2 verification."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Plan derives directly from an active spec that passed fresh challenge round 2, verified repo facts, prior docs, and concrete two-slice verification. Asset encoding and browser checks remain implementation verification items, not planning unknowns.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "plan.slices": 2
+  }
+}

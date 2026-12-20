@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/specs/2026-12-20-hero-share-image-weight.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Problem at docs/specs/2026-12-20-hero-share-image-weight.md:11-17 verified directly on branch candidate-5-image-weight at d5a1685. wc -c gives 418367 bytes for pulumi-interpolate-hero.png and 464519 for og-default.png (882886 total); file reports 1200x600 and 1200x630 PNGs. grep shows only pulumi-interpolate.md:5 sets hero. BlogPost.astro:37-41 passes hero to BaseHead and :49-55 renders the plain img width 1020 height 510 inside figure.post-hero only when hero is truthy. global.css:48-60,132-138,205-219 gives box-sizing border-box 1120px container with 1rem then 1.5rem gutters (343px content at 375px, 1072px at desktop) and the framed full-width hero. BaseHead.astro:15-19,74,81 defaults image to /images/og-default.png and emits absolute og:image and twitter:image. Live curl on 2026-12-20 returned 200 image/png with lengths 464519 and 418367 for both URLs, and live /blog/pulumi-interpolate/ contains the exact plain hero img markup. Affected readers and missing analytics or field performance data are stated."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Goals and success signals at spec lines 21-25 are observable and measurable: stable PNGs at most 122880 bytes each, WebP variants at most 12288, 24576, and 40960 bytes, desktop 1280px selecting 1200w, mobile 375px DPR1 selecting 480w, mobile 375px DPR2 selecting 800w with no fallback PNG request, metadata parity, and HTTP image responses. Computed sizes: 1280px matches min-width 1120 -> 1072px (DPR1 requires 1200w); 375px matches fallback calc(100vw - 2rem) -> 343px (DPR1 target 343px selects 480w; DPR2 target 686px selects 800w). No field LCP claim is made."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-18 at spec lines 36-53 are each singular and testable against files, image decodes, byte counts, rendered HTML, computed styles, git diff/status, HTTP responses, browser currentSrc/network/overflow evidence, and pnpm commands. Requirement 1 now records baseline SHA-256 hashes for all six prior dated specs, and Requirement 10 now separates hero-less posts (no figure or image) from unregistered hero paths (plain img fallback). Decisions at lines 90-100 keep format, widths, sizes, loading, registration, and encoding choices separate from requirements. Round 1 F2 and F3 defects are resolved in the requirements."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "A1-A18 at spec lines 57-74 cover Requirements 1-18 with observable checks. A1 now uses shasum -a 256 against hashes recorded in Requirement 1; running shasum on all six prior dated specs produced exact matches for all six recorded hashes, resolving F1. A10 at line 66 now states hero-less posts render no hero figure or img (matching BlogPost.astro:49-55 where hero is required) while an unregistered hero path renders the plain img with no picture/source/nonexistent srcset, resolving F2. A7 at line 63 inspects both PNGs and all three WebP variants at full size plus rendered desktop DPR1, mobile DPR1, and mobile DPR2 screenshots, and A15 at line 71 asserts 800w selection at 375x812 DPR2, resolving F3. Failure and edge cases cover missing asset requests, overflow, console errors, unregistered heroes, and unchanged metadata."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals at spec lines 76-86 exclude stable URL changes, redirects, BaseHead/metadata/page copy edits, new art, other post heroes, body images, src/assets migration, content schema changes, AVIF, PNG srcset, lazy loading, build-time generators, new dependencies/scripts, Cloudflare dashboard changes, analytics, parallel candidate work, and prior dated doc rewrites. Requirement 16 and A16 bound changes to the five named image assets, BlogPost.astro, global.css, optional verification or test files under apps/dierkens.dev, and lifecycle docs. Script comparison confirms the H5-approved superseding wording in Decisions line 90 equals the active brief line 87 exactly (939 characters each)."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions at spec lines 91-100 give reasons and rejected alternatives: same-path PNG recompression preserves cached preview and metadata URLs; WebP is chosen over AVIF with local probe sizes (full-size 29 KiB; 480/800/1200w at 9/17/29 KiB) and AVIF deferred; 480/800/1200 widths and the sizes formula match the 1120px container and gutter tokens in global.css:48-60,132-138; eager and high fetch priority reject lazy loading for an above-fold hero; exact hero-path registration in BlogPost avoids missing-asset requests without a schema change; preserving 1020x510 fallback geometry matches the canonical 2:1 display box; PNG share compatibility resolves discovery line 224; committed static assets reject a build-time service. Risks and rollback at lines 106-116 cover visual degradation, preview caching, wrong variant selection, picture framing overflow, shared-file rebases, astro check OOM with dist present, missing local browser or image tooling, and per-track revert."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions at spec lines 102-104 state none blocking and identify H2 approval items plus encoder settings as implementation detail. Assumptions at Decision line 100 match brief unknowns at lines 66-72: budgets come from an uncommitted sharp probe and need actual encoded bytes and visual review; no social preview fetcher exists; no analytics exist. Brief open questions at lines 97-101 are settled in the spec: WebP variants and budgets, preserved 1020x510 fallback attributes, eager/high-priority loading, palette or lossless encoding within budgets and visual review, and plain img fallback for unregistered heroes."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Requirements 1-18 and acceptance criteria A1-A18 align one to one with no remaining contradiction. Requirement 10 and A10 match BlogPost.astro:49-55 and pulumi-interpolate.md:5. Requirement 13 and A13 name the same eight routes and metadata values; the example no-hero routes success-job, pokedojo-card-search, and unix-principles-for-ai-agents exist and are published while only pulumi-interpolate has hero frontmatter. Requirement 14/A14, 15/A15, 16/A16, and 17/A17 match. H5 wording at line 90 matches the active brief verbatim, and the active discovery at lines 178-188, 224, and 228-230 supports the scope."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "Requirements 2-6 and 8-14 specify externally observable paths, formats, dimensions, byte budgets, rendered markup, computed styles, HTTP responses, and metadata parity needed for independent verification. Decisions at lines 90-100 separate rationale and alternatives from requirements. Requirement 16/A16 allow no new dependency, package script, build-time image service, page, or content schema change; exact encoder settings and the small path-keyed registration remain implementation detail within the approved constraints."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Spec frontmatter at lines 1-5 has title Reduce hero and share image weight, status draft pending H2, and date 2026-12-20 matching the filename and source docs. Brief at docs/briefs/2026-12-20-hero-share-image-weight.md has status active with H5 approval recorded on 2026-12-20 and brief challenge round 2 report outcome pass/proceed. Discovery has status active with H1 selection at lines 228-230. Producer report subject matches this spec. Spec contains zero U+2014 characters. The six prior dated specs are unmodified and match their recorded baseline hashes; only lifecycle docs are untracked in the worktree and no site source, assets, config, or prior spec was changed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The local sharp@0.33.5 probe byte figures behind the budgets (palette PNG about 80-82 KiB, WebP about 9/17/29 KiB) and final visual quality were not independently reproduced because node_modules are absent in the worktree.",
+      "impact": "medium",
+      "validation": "During implementation, encode the assets, decode and measure every file against Requirements 2-6 and A2-A6, and perform the full-size and rendered visual quality review per A7."
+    },
+    {
+      "text": "The pnpm check and build commands were not executed in this challenge because dependencies are not installed in the worktree; package.json confirms the @dierkens.dev/dierkens.dev package and check/build scripts, and prior verification records confirm removing dist avoids the check OOM and build copies public images to dist/images.",
+      "impact": "low",
+      "validation": "Run the dist removal, pnpm check, pnpm build, and dist/images presence checks during implementation verification per A17."
+    },
+    {
+      "text": "The unregistered-hero fallback in Requirement 10/A10 currently has no rendered post fixture in the repo, so its verification relies on a temporary test fixture or component inspection without committing content changes.",
+      "impact": "low",
+      "validation": "Verify the unregistered-hero branch during implementation using an allowed temporary test fixture or component-level check and confirm final git status stays within A16."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Directly verified the spec, active brief, active discovery, producer report, round 1 report, brief challenge reports, all six prior dated spec hashes, all cited source files, live image and post responses on 2026-12-20, computed sizes and browser variant selection at 1280x900 DPR1 and 375x812 DPR1/DPR2, and H5 wording equality. Final encoder byte output, visual quality, and pnpm check/build remain implementation verification checks. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.prior_round_findings_resolved": 3
+  }
+}

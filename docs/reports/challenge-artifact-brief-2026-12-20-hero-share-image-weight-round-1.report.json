@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/briefs/2026-12-20-hero-share-image-weight.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Read docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md in full. status: active at line 3, candidate 5 at lines 178-188, fifth ranking at line 196, open modern-format share question at line 224, and H1 selection of all five candidates on 2026-12-20 at lines 228-230 all match the brief. The brief keeps the discovery's outcome (responsive modern hero, compressed default share image), keeps both metadata images stable PNGs per the open question, and does not broaden into other candidates or change other posts. No existing brief in docs/briefs covers image weight."
+    },
+    {
+      "id": "brief-citations",
+      "status": "fail",
+      "evidence": "Most citations resolve: verified BaseHead.astro:15-19,74,81; BlogPost.astro:36-55 and 37-41; [...slug].astro:17-22; global.css:48-60,132-138,205-219; Main.astro:4-7; pulumi-interpolate.md:5; content/config.ts:11; about.astro:2,14; index.astro:68; work.astro:47; blog/index.astro:27; astro.config.mjs:9,18-19; success-job.md:20,24,51; IDEAS.md:16; both prior specs' cited lines except design spec :205,225-233 at brief line 50, which does not support the framed-hero claim. One low citation defect recorded as F3. Material claims for file sizes, live metadata, live image headers, git commits, tracker state, and docs tree check out."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Direct checks on branch candidate-5-image-weight at d5a1685 match the brief: wc -c gives 418367 bytes for pulumi-interpolate-hero.png and 464519 for og-default.png, file reports 1200x600 and 1200x630, total 882886. Only pulumi-interpolate.md:5 has hero frontmatter. Live curl checks on 2026-12-20 confirm metadata values on /, /about/, /blog/, /work/, /blog/success-job/ (og-default) and /blog/pulumi-interpolate/ (hero), the exact hero img markup, HTTP 200 image/png with matching content-lengths and cache-control, unchanged PNG under Accept modern formats, no cf-polished header, success-job /_image?f=webp with loading and decoding attributes, server: cloudflare, open issue #2 only, no open PRs, and commits 2a5e859, ec06f11, 3dca4b1 as cited. No ADR, glossary, or current-state architecture doc exists beyond docs/agents/issue-tracker.md and IDEAS.md."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "fail",
+      "evidence": "Callers, shared files, parallel-track collisions, cloudflare static serving, asset reproducibility, and verification caveats are covered. Missing: the active canonical-domain spec also constrains implementation files (`docs/specs/2026-12-19-canonical-domain-link-previews.md:56,74`) to BaseHead.astro, new files under public/images/, pulumi-interpolate.md frontmatter, and verification files, while the brief plans edits to BlogPost.astro and global.css and in-place recompression of existing public/images files without naming or resolving that prior constraint (F1)."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "fail",
+      "evidence": "Internal scope and discovery alignment are consistent. The brief conflicts with linked active specs without fully naming the conflict: canonical-domain spec Requirement 15 / acceptance line 74 restricts implementation files and says page layout outside the hero stays unchanged while the brief includes hero markup and CSS outside that list (F1); design-direction spec Requirement 45 / A45 (lines 96,164) requires the framed hero from /images/pulumi-interpolate-hero.png unchanged, while the exact H5 wording only authorizes recompression and adding variants without stating the visible hero may render those variants or change markup (F2)."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or domain glossary exists in the repo. Terms (hero, default share image, preview metadata, stable paths, modern-format variants, candidate 5, H1, H5, superseding wording) match the discovery and lifecycle vocabulary without redefining or duplicating an existing term."
+    },
+    {
+      "id": "brief-durable",
+      "status": "fail",
+      "evidence": "The brief correctly routes the design-direction spec's asset-immutability constraints to H5 and keeps status draft. However the exact superseding wording is narrower than the stated change: it does not name the canonical spec's track-scoped changed-file allowlist (`2026-12-19-canonical-domain-link-previews.md:56,74`) or explicitly authorize the visible Pulumi hero to render modern-format variants and use changed hero markup/CSS while keeping the stable PNG fallback, framed figure, single h1, and hiring CTA (F1, F2)."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching the focus, status: draft, and date: 2026-12-20 matching the filename and discovery date. No em dashes found in the brief (0 occurrences of U+2014; the only double hyphens are frontmatter fences and the `git log --stat` command). No shipped or dated record was rewritten; git status shows only untracked lifecycle docs for this worktree and no tracked modifications."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: brief lines 46-50 and 78-88 (Prior accepted specs and Durable changes H5). Trigger: docs/specs/2026-12-19-canonical-domain-link-previews.md:56,74 limits implementation changes to BaseHead.astro, new files under public/images/, pulumi-interpolate.md frontmatter, and verification files, while the brief plans hero markup in BlogPost.astro, .post-hero CSS in global.css, and in-place recompression of existing public/images files, yet line 48 and line 88 say the canonical spec requirements stay satisfied and are not superseded without naming this file-scope constraint. Consequence: a spec or H5 reviewer can read an active spec as forbidding the planned edits, causing scope ambiguity or rework at H5 and spec time. Fix direction: name the canonical spec lines 56 and 74 in the H5 conflict list and extend the exact superseding wording so prior per-track changed-file allowlists apply only to their dated tracks, and this track may edit hero markup/CSS and existing public/images assets while keeping the canonical spec's stable paths, dimensions, copy, and PNG preview requirements.",
+      "evidence": "docs/specs/2026-12-19-canonical-domain-link-previews.md:56 (implementation changes stay limited to BaseHead.astro, new files under public/images/, pulumi-interpolate.md frontmatter, related verification files) and :74 (changed-file list; page layout outside the hero unchanged). docs/briefs/2026-12-20-hero-share-image-weight.md:44,48,60,86,88.",
+      "location": "docs/briefs/2026-12-20-hero-share-image-weight.md:46-50,78-88"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: brief line 86 (Exact proposed superseding wording) against lines 40,49,57,80-84. Trigger: prior design spec Requirement 45 and A45 (docs/specs/2026-12-19-site-design-direction.md:96,164) require the framed hero from /images/pulumi-interpolate-hero.png unchanged, and the brief says candidate 5 changes hero presentation and hero markup, but the exact wording only says the two PNGs may be recompressed in place and modern-format variants may be added; it does not state the visible hero may select those variants via updated markup/CSS. Consequence: a literal H5 approval could be read as authorizing only asset recompression, leaving the responsive picture/source markup and CSS change in conflict with Requirement 45/A45 at spec or implementation time and forcing another H5 round. Fix direction: amend the exact superseding wording to say the Pulumi hero may render responsive modern-format variants with /images/pulumi-interpolate-hero.png kept as the root-relative img fallback and preview image, and that hero markup/CSS may change while preserving the framed figure, single h1, and hiring CTA; state the prior unchanged-hero constraint applies only to its dated track.",
+      "evidence": "docs/specs/2026-12-19-site-design-direction.md:96 (Requirement 45 framed optional hero image without changing /images/pulumi-interpolate-hero.png), :164 (A45 same). docs/briefs/2026-12-20-hero-share-image-weight.md:40,49,57,80-86.",
+      "location": "docs/briefs/2026-12-20-hero-share-image-weight.md:86"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Location: brief line 50 citation `docs/specs/2026-12-19-site-design-direction.md:205,225-233` for keeping BlogPost.astro as single title owner and framing the hero. Trigger: line 205 is the single-title-owner decision, while lines 225-233 are risks and rollback text that never mentions framing the hero or title ownership; hero framing is Requirement 45 at line 96 and A45 at line 164. Consequence: a reader checking the citation lands on unrelated risk and rollback notes, weakening traceability of the preserved-frame constraint. Fix direction: replace the citation with :96,164,205 (line 96 for framed hero, line 164 for A45, line 205 for single title owner).",
+      "evidence": "docs/specs/2026-12-19-site-design-direction.md:96,164,205,225-233 read directly on candidate-5-image-weight.",
+      "location": "docs/briefs/2026-12-20-hero-share-image-weight.md:50"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The producer's local sharp@0.33.5 re-encode byte figures at brief line 34 were not independently reproduced because dependencies are not installed in the worktree; the lockfile contains sharp@0.33.5 and the figures are feasibility evidence only, not gate-critical.",
+      "impact": "low",
+      "validation": "Re-run the probe during spec or implementation when choosing formats, widths, and quality settings, and review rendered output visually."
+    },
+    {
+      "text": "The existing PNG artwork was not visually re-inspected for em dashes or copy wording; the brief's claim is inherited from the accepted canonical-domain preview spec and its shipped assets.",
+      "impact": "low",
+      "validation": "Confirm the recompressed output keeps approved copy unchanged during the spec's visual review."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full brief, active discovery, producer document report, both cited active specs, all cited source files, IDEAS.md, docs tree, git history and status on d5a1685, tracker commands, file inspection, and fresh live HTTP checks on 2026-12-20. Sharp probe numbers were not reproduced without installed dependencies, and artwork copy was not visually re-verified. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 4,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 3
+  }
+}

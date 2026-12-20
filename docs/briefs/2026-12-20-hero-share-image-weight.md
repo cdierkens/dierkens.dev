@@ -1,0 +1,101 @@
+---
+title: Reduce hero and share image weight
+status: active
+date: 2026-12-20
+---
+
+# Reduce hero and share image weight
+
+## Selected discovery
+
+Selected discovery: `docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md`, which has `status: active` (line 3). Its `## Selection` section (lines 228-230) records H1 selecting all five candidates on 2026-12-20 for parallel tracks, including candidate 5, "Reduce hero and share image weight" (lines 178-188). The discovery ranked candidate 5 fifth (line 196) and left the modern-format share question open at line 224. No existing brief covers this focus.
+
+## Problem and current state
+
+The Pulumi post hero and the site-wide default share image are large static PNGs served from `apps/dierkens.dev/public/images/` without responsive markup or modern formats. `pulumi-interpolate-hero.png` is 418,367 bytes (409 KiB) at 1200x600, and `og-default.png` is 464,519 bytes (454 KiB) at 1200x630 (`wc -c`; `file`; discovery lines 64-65). The two files total 882,886 bytes.
+
+The Pulumi post is the only post with a hero (`apps/dierkens.dev/src/content/blog/pulumi-interpolate.md:5`). `BlogPost.astro` passes that `hero` string to `BaseHead` as the social image and renders a plain `<img width="1020" height="510" src={hero} alt="">` inside `<figure class="post-hero">` (`apps/dierkens.dev/src/layouts/BlogPost.astro:36-55`). The live `/blog/pulumi-interpolate/` HTML matches that markup with no `srcset`, `<picture>`, modern source, or loading hint (live check 2026-12-20). The CSS makes the image fill the post container at up to 1072px of content width on desktop and at about 343px at a 375px mobile viewport, derived from the 1120px container, 1rem mobile gutter, and 1.5rem wider gutter (`apps/dierkens.dev/src/styles/global.css:48-60,132-138,205-219`; `apps/dierkens.dev/src/components/Main.astro:4-7`). Every modern browser therefore downloads the same 409 KiB PNG regardless of viewport.
+
+`BaseHead.astro` defaults `image` to `/images/og-default.png` and emits it as absolute `og:image` and `twitter:image` URLs from `Astro.site` (`apps/dierkens.dev/src/components/BaseHead.astro:15-19,74,81`). Home, Work, About, the blog index, and posts without a hero inherit that default; the Pulumi post overrides it with `pulumi-interpolate-hero.png` (`BlogPost.astro:37-41`). Live checks on 2026-12-20 confirmed `/`, `/about/`, `/blog/`, `/work/`, and `/blog/success-job/` emit `https://dierkens.dev/images/og-default.png`, while `/blog/pulumi-interpolate/` emits `https://dierkens.dev/images/pulumi-interpolate-hero.png` for both tags. Both live image URLs return HTTP 200 with `content-type: image/png` and the same byte lengths as the repository files.
+
+Affected readers are Pulumi post readers on mobile and desktop, who fetch a large hero for a narrow column on phones, and every page consumer or crawler that fetches the 454 KiB default preview. Hiring managers, referrers, recruiters, and peers opening shared links or reading the post are the users named in the discovery (`docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md:76,180-183`). The repo has no analytics, Search Console export, or field performance data, so real user speed impact is unmeasured (discovery line 66, 183).
+
+## Verified evidence
+
+- `docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md:3,178-188,196,224,228-230`: active discovery, candidate 5 outcome and unknowns, fifth ranking, open question about a modern hero format while the share image stays PNG, and H1 selection for all five candidates on 2026-12-20.
+- `wc -c apps/dierkens.dev/public/images/*.png`: `pulumi-interpolate-hero.png` is `418367` bytes and `og-default.png` is `464519` bytes. `file` reports `PNG image data, 1200 x 600, 8-bit/color RGB, non-interlaced` and `PNG image data, 1200 x 630, 8-bit/color RGB, non-interlaced`.
+- `apps/dierkens.dev/src/content/blog/pulumi-interpolate.md:5` is the only `hero:` frontmatter line under `src/content/blog/`. `src/pages/blog/[...slug].astro:17-22` spreads the post data into `BlogPost`, which passes `hero` to `BaseHead` (`src/layouts/BlogPost.astro:37-41`) and renders the hero figure and plain image (`:49-55`).
+- `apps/dierkens.dev/src/styles/global.css:48-60,132-138,205-219` defines the 1120px container, responsive gutter, framed `.post-hero`, and `.post-hero img` rules (`display: block; width: 100%; max-width: 100%; height: auto`). `apps/dierkens.dev/src/components/Main.astro:4-7` wraps page content in `.site-container`.
+- `apps/dierkens.dev/src/components/BaseHead.astro:15-19,74,81`: default `image = "/images/og-default.png"`; both `og:image` and `twitter:image` resolve through `new URL(image, Astro.site)`. `BaseHead` is used by `src/pages/index.astro:68`, `src/pages/work.astro:47`, `src/pages/about.astro:14-17`, `src/pages/blog/index.astro:27`, and `src/layouts/BlogPost.astro:37-41`.
+- Live checks on 2026-12-20 with `curl`: `/images/og-default.png` and `/images/pulumi-interpolate-hero.png` return HTTP 200, `content-type: image/png`, and `content-length` `464519` and `418367`. Requests with `Accept: image/avif,image/webp,image/png,image/*` still return `image/png` with unchanged length, and response headers show no `cf-polished` or image-resize header. Both URLs use `cache-control: public, max-age=14400, must-revalidate`.
+- Live HTML on 2026-12-20 for `/`, `/about/`, `/blog/`, `/work/`, `/blog/success-job/`, and `/blog/pulumi-interpolate/` confirms the metadata values above. `/blog/pulumi-interpolate/` contains `<img width="1020" height="510" src="/images/pulumi-interpolate-hero.png" alt="">`.
+- Prior art in the same app: `success-job.md` references three images under `src/assets` (`:20,24,51`), and live `/blog/success-job/` renders them through Astro's `/_image?...&f=webp` endpoint with `loading="lazy"` and `decoding="async"`. The Pulumi hero bypasses that pipeline because it lives in `public/` and is referenced by a stable metadata URL.
+- `git log --stat` shows `2a5e859` added `public/images/og-default.png` with the `BaseHead` default change and `ec06f11` added `public/images/pulumi-interpolate-hero.png`; `3dca4b1` introduced the current `.post-hero` frame and plain `<img>` markup. Current branch base is `d5a1685`. No source generator or optimization script for the image binaries exists in the repo.
+- Local re-encode probe on copies in a temp directory using the lockfile's `sharp@0.33.5` on 2026-12-20 (not committed, visual quality not yet reviewed): lossless PNG compression gave 339 KiB for the hero and 380 KiB for `og-default`; palette PNG quality 90 gave 82 KiB and 80 KiB; full-size WebP quality 80 gave 29 KiB and 25 KiB; full-size AVIF quality 50 gave 15 KiB and 13 KiB; hero WebP at 480w, 800w, and 1200w quality 80 gave 9 KiB, 17 KiB, and 29 KiB. This confirms format and size feasibility only; target budgets and visual review belong in the spec and implementation.
+- Read-only tracker scan through the configured `gh` CLI on 2026-12-20 returned only open issue #2, "Automatic light/dark mode", and no open pull requests. No tracked issue or pull request covers image weight.
+- `find docs -maxdepth 2 -type d` shows only `docs/agents`, dated lifecycle folders (`briefs`, `discoveries`, `plans`, `reports`, `specs`, `tickets`), and no ADR, glossary, or current-state architecture doc.
+
+## Callers, dependencies, and prior art
+
+The affected runtime callers are `BlogPost.astro` for the visible hero and `BaseHead.astro` for preview metadata. `BaseHead.astro` is shared by Home, Work, About, the blog index, and `BlogPost.astro`; changing the default preview path or tag shape would affect all pages. Keeping the stable image paths and those tags unchanged limits the runtime edit to hero markup plus any CSS needed to keep the frame, while compressed assets remain same-path PNGs.
+
+The content dependency is the Pulumi post frontmatter `hero: /images/pulumi-interpolate-hero.png` (`src/content/blog/pulumi-interpolate.md:5`) and `content/config.ts:11` allowing an optional string `hero`. Other posts have no hero and inherit the default share image. The `about.astro` page no longer imports `BlogPost`; it uses `BaseHead` directly (`about.astro:2,14`).
+
+Parallel tracks share files: candidate 1 (metadata) likely edits `BaseHead.astro`, candidate 2 (system theme) edits `global.css` and likely `BaseHead`/`Html`, candidate 4 (skip link) edits `Main.astro` and `global.css`, and this candidate edits `public/images/`, `BlogPost.astro`, and possibly the `.post-hero` rules in `global.css`. The user warned these tracks need sequential rebases before merge. Keeping `BaseHead.astro`, pages, content schema, and `astro.config.mjs` unchanged in this track reduces conflict and preserves metadata exactly.
+
+Prior accepted specs set constraints that overlap this candidate:
+
+- `docs/specs/2026-12-19-canonical-domain-link-previews.md:47,50,51,53,65,68,69,71,93` requires the 1200x630 PNG default preview at `/images/og-default.png`, the 1200x600 PNG Pulumi hero at `/images/pulumi-interpolate-hero.png`, approved copy with no em dashes, root-relative visible hero `src` and absolute preview tags, and HTTP 200 PNG responses. Its Requirement 15 and A15 (`:56,74`) also carry a per-track changed-file allowlist limited to `BaseHead.astro`, new files under `public/images/`, `pulumi-interpolate.md` frontmatter, and verification files, with page layout outside the hero unchanged. This new track needs edits to `BlogPost.astro`, `.post-hero` CSS in `global.css`, and in-place recompression of the existing two PNGs, so that per-track allowlist is named in H5 below. Recompressing in place at the same paths and dimensions while keeping the `<img src>` fallback and metadata satisfies the stable path, dimension, copy, preview, and HTTP response requirements.
+- `docs/specs/2026-12-19-site-design-direction.md:96,113,164,178,205,208` records the Pulumi hero and preview images as unchanged for the shipped design pass, including Requirement 45/A45 (`:96,164`) for the framed hero from `/images/pulumi-interpolate-hero.png` and Requirement 59/A59 (`:113,178`) "the two font files, two preview images, favicon, and resume PDF are unchanged." Candidate 5 changes those two image files and hero markup, so this is routed to H5 below instead of silently overriding the prior accepted constraint. Fonts, favicon, and resume remain unchanged.
+- `docs/specs/2026-12-19-site-design-direction.md:96,164,205` keeps `BlogPost.astro` as the single title owner and requires the framed hero. The new markup must keep one `<h1>`, the framed figure, and the hiring CTA untouched.
+
+Cloudflare serves the app (`astro.config.mjs:9,18-19`; live `server: cloudflare`), but no Cloudflare image transformation configuration exists in the repo. Live headers and unchanged content types indicate current responses are plain static PNGs. This track should not depend on a dashboard setting.
+
+## Constraints and accepted decisions
+
+- **Stable URLs and metadata compatibility:** keep `/images/pulumi-interpolate-hero.png` and `/images/og-default.png` at their current paths with HTTP 200 `image/png` responses and current 1200x600 and 1200x630 dimensions. Do not change `BaseHead.astro` tag URLs or the post `hero` frontmatter value. All pages must continue to emit the same absolute `og:image` and `twitter:image` values, author metadata, canonical, and Person JSON-LD.
+- **Share preview compatibility:** there is no verified platform preview harness in the repo. The discovery open question at line 224 asks whether the hero moves to a modern format while `og-default.png` stays PNG. Keeping both metadata images as same-path PNGs and adding modern-format variants only for the visible hero avoids breaking preview fetchers or cached share URLs.
+- **Approved art and copy:** the existing PNGs carry the approved name, role, and Pulumi title artwork, stay within approved public wording, and contain no em dashes. Optimization must not change dimensions, crop copy, or create visibly degraded text, gradients, grid marks, or dark navy surfaces. The visual composition is existing art, not a new art direction.
+- **Above-the-fold hero treatment:** the hero renders above the post title and is the likely large image on the post. Responsive selection should apply to viewport and pixel density rather than loading a desktop-sized asset on phones. Lazy loading the above-the-fold hero would risk delaying visible content; that choice belongs in spec decisions with verification.
+- **Scope boundaries:** this candidate covers the Pulumi hero and the default share image assets plus hero markup and minimal supporting CSS. It does not change post body images, font files, favicon, resume, page copy, metadata behavior, dark mode, analytics, or deployment settings. Other posts do not gain hero art.
+- **H5 conflict:** the prior design spec's image-immutability acceptance criteria conflict with this candidate's core outcome. Until H5 approval is recorded, the brief stays `draft` and no spec or code follows.
+- **Verification prerequisites:** `IDEAS.md:16` records that `astro check` can run out of memory when generated `dist/` exists, so checks run after removing `dist/`, then a build. The repo has no test script; verification is source/asset inspection, build checks, rendered HTML and HTTP checks, and browser checks at desktop and mobile widths.
+
+## Unknowns and unverified claims
+
+- **No field performance data:** no analytics, Search Console, or Lighthouse history exists, so actual LCP or social fetch savings cannot be quantified before and after. Validation: measure rendered transfer sizes and, only if later desired, add field or lab measurement outside this candidate.
+- **Target budgets and formats are not settled:** the discovery names no target byte size or quality level. The local sharp probe shows large potential reductions, but the temp outputs were not visually reviewed in this stage and are not commits. Validation: choose format set, widths, quality, and max byte budgets in the spec, then compare full-size and mobile-rendered output for text readability and gradient/halo artifacts during implementation.
+- **Cloudflare image settings are unverified outside the repo:** live responses currently act like plain static PNGs, but dashboard settings such as Polish or image resizing cannot be inspected from the repo. Validation: do not rely on Cloudflare transforms; verify local built asset responses. Post-deploy headers can be confirmed later.
+- **Social crawler behavior cannot be exercised here:** no preview debugger or platform fetcher is available in the repo. Stable PNG paths and dimensions reduce this risk, but fresh preview rendering after deploy remains an external check. Validation: verify local metadata HTML and real image responses, then optionally check a preview debugger after deployment.
+- **Live mobile and desktop rendering was not inspected in this stage:** the displayed widths come from CSS and live HTML reads, not a browser measurement or screenshots. Validation: implementation verification must run desktop and mobile browser checks against the built site and visually inspect the hero and preview image before merge.
+- **Future hero variants:** only one post has a hero today. How the layout handles a future hero that has no responsive variants is a spec choice (for example, plain fallback image). Validation: spec defines fallback behavior so future hero paths do not request missing files.
+- **Asset generation reproducibility:** the source binaries are committed directly with no generator or build script. Whether to document commands or add a script is a spec/plan choice; no new dependency or runtime build-time image service is assumed.
+
+## Current-state doc updates
+
+None. The repo has no ADR, architecture, glossary, or current-state docs beyond tracker config at `docs/agents/issue-tracker.md` and dated lifecycle records plus the `IDEAS.md` working backlog. Dated discovery, brief, spec, plan, ticket, and report records are not rewritten. `IDEAS.md` contains stale shipped items from earlier tracks (for example preview art and Work page lines), but it is an idea inbox, not a current-state doc, and is not edited here.
+
+## Durable changes (H5)
+
+**Change requiring H5 approval:** candidate 5's H1 selection on 2026-12-20 directs reducing the hero and default share image weight (`docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md:178-188,228-230`). That changes two image files and the hero presentation that prior active accepted specs recorded as immutable or outside their changed-file allowlist:
+
+- `docs/specs/2026-12-19-site-design-direction.md:96` Requirement 45 and `:164` A45: framed Pulumi hero from `/images/pulumi-interpolate-hero.png` unchanged.
+- `docs/specs/2026-12-19-site-design-direction.md:113` Requirement 59 and `:178` A59: `public/images/og-default.png` and `public/images/pulumi-interpolate-hero.png` stay unchanged (along with fonts, favicon, and resume).
+- `docs/specs/2026-12-19-site-design-direction.md:191` non-goal and `:208` decision: no change to preview art or Pulumi hero art; current preview art stays unchanged.
+- `docs/specs/2026-12-19-canonical-domain-link-previews.md:56` Requirement 15 and `:74` changed-file criterion: implementation changes stay within `BaseHead.astro`, new files under `public/images/`, `pulumi-interpolate.md` frontmatter, and verification files, with page layout outside the hero unchanged.
+
+**Exact proposed superseding wording:** "This image-weight track supersedes the prior asset-immutability and per-track changed-file constraints for the Pulumi hero and default share image only. `apps/dierkens.dev/public/images/pulumi-interpolate-hero.png` and `apps/dierkens.dev/public/images/og-default.png` may be recompressed in place, responsive modern-format variants may be added under `apps/dierkens.dev/public/images/`, and `BlogPost.astro` and `global.css` hero markup and framing styles may change so the Pulumi hero renders those variants with `/images/pulumi-interpolate-hero.png` kept as the root-relative `<img src>` fallback and social preview image. The two stable PNG paths, existing dimensions (1200x600 and 1200x630), approved copy, PNG preview compatibility, framed hero figure, single `<h1>`, and hiring CTA remain. The earlier unchanged-asset and per-track file-scope constraints apply only to their dated tracks; fonts, favicon, and resume remain unchanged."
+
+**Target handling:** prior dated specs are not rewritten. The superseding wording is recorded in the new spec when written (`docs/specs/2026-12-20-hero-share-image-weight.md`) and any later knowledge capture. The canonical preview spec requirements for stable paths, dimensions, copy, preview tags, and PNG responses stay satisfied; only its per-track changed-file allowlist is superseded for this track. No current-state doc, ADR, or glossary exists to edit now. No edits are applied during the document stage.
+
+**Approval record:** the user approved H5 on 2026-12-20 after the fresh brief challenge round 2 passed. No current-state doc, ADR, or glossary exists to edit, and prior dated specs are not rewritten; the approved superseding wording will be recorded in the new spec when written (`docs/specs/2026-12-20-hero-share-image-weight.md`) and any later knowledge capture. The brief is now `status: active`.
+
+## Open questions
+
+None blocking the brief beyond the H5 approval above. Non-blocking choices for the spec:
+
+- Which modern formats and responsive widths should the hero ship (for example WebP widths with a PNG fallback, optionally AVIF), and what max byte budgets and visual-quality checks should apply?
+- Should the layout keep the current `width="1020" height="510"` attributes on the fallback image or switch to intrinsic `1200x600` attributes with the same 2:1 ratio?
+- Should the hero be marked eager and high fetch priority instead of lazy, and what desktop and mobile browser checks prove the right variant loads and renders without clipping?
+- Should the compressed stable PNGs use palette quantization or lossless compression, and how is text and gradient quality reviewed at full size and preview scale?
+- How should future posts with a hero but no registered responsive variants render?

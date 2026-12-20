@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "ea83e51c240c5790b61aad43a63d0eedaf84450353c342a975977abf1468e5a8",
+  "subject": "docs/specs/2026-12-20-hero-share-image-weight.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-20-hero-share-image-weight.md has status: active with H5 approval recorded on 2026-12-20 after fresh brief challenge round 2 passed. The active discovery docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md has status: active and H1 selection at lines 228-230 including candidate 5. Neither source file was rewritten by this stage."
+    },
+    {
+      "id": "existing-spec-check",
+      "status": "pass",
+      "evidence": "docs/specs/ previously held six active dated specs; none covered hero or share image weight reduction. This new spec records the H5-approved supersession of the prior design asset-immutability clauses and canonical per-track file allowlist without editing prior specs."
+    },
+    {
+      "id": "repo-evidence",
+      "status": "pass",
+      "evidence": "Verified on branch candidate-5-image-weight at d5a1685: pulumi-interpolate-hero.png is 418367 bytes at 1200x600 and og-default.png is 464519 bytes at 1200x630; BlogPost.astro:36-55 passes hero to BaseHead and renders a plain img in figure.post-hero; global.css:48-60,132-138,205-219 defines the 1120px container, responsive gutters, and framed full-width hero; BaseHead.astro:15-19,74,81 defaults and emits absolute image metadata; only pulumi-interpolate.md:5 sets hero; live pages emit current metadata and live image URLs return 200 image/png. Prior specs conflict clauses are cited at design :96,113,164,178,191,208 and canonical :56,74."
+    },
+    {
+      "id": "asset-evidence",
+      "status": "pass",
+      "evidence": "Read both PNGs directly and ran file/wc -c. The existing PNG artwork is the approved navy/cobalt/lilac name, role, and Pulumi hero art. Local uncommitted sharp probe established achievable headroom: palette PNG about 80-82 KiB, hero WebP at 480/800/1200 widths 9/17/29 KiB. Budgets set at 120 KiB per stable PNG and 12/24/40 KiB for 480/800/1200 WebP variants."
+    },
+    {
+      "id": "skill-version",
+      "status": "pass",
+      "evidence": "skillVersion is the SHA-256 of /Users/chris/.agents/skills/write-spec/SKILL.md: ea83e51c240c5790b61aad43a63d0eedaf84450353c342a975977abf1468e5a8. No calibration records exist for this skill version, model, and harness."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "Spec has 18 sequentially numbered, singular testable requirements covering H5 wording recording, stable PNG paths/dimensions/byte budgets, three WebP variant paths/dimensions/byte budgets, visual quality review, picture/source srcset and sizes, eager/high-priority PNG fallback attributes, unregistered-hero fallback behavior, picture block CSS while preserving frame, unchanged metadata/content/config/page files, rendered metadata parity, local HTTP content-type/size/dimension responses, desktop 1280x900 and mobile 375x812 browser variant selection and layout, implementation file allowlist, check/build, and verification record."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria A1 through A18 map one-to-one to Requirements 1 through 18 and use observable file, decode, byte size, rendered HTML, computed style, diff, HTTP, browser network/currentSrc/viewport, screenshot review, and command evidence."
+    },
+    {
+      "id": "h5-supersession",
+      "status": "pass",
+      "evidence": "Decisions quotes the H5-approved wording verbatim from the active brief and records the 2026-12-20 approval after fresh challenge round 2. A1 checks the verbatim wording and unchanged prior specs. The canonical stable path, dimension, copy, preview, and PNG response constraints remain satisfied; only prior track-scoped asset immutability and file allowlists are superseded."
+    },
+    {
+      "id": "decisions-open-questions",
+      "status": "pass",
+      "evidence": "Decisions settle stable PNG recompression, WebP-only responsive variants, 480/800/1200 widths and sizes formula, eager and high fetch priority, exact-path variant registration in BlogPost, preserving 1020x510 fallback geometry, PNG share image compatibility, committed static assets without a build step, preserving frame and semantics, and budget/verification assumptions. Open questions are None blocking; H2 reviews the stated format, budget, markup, and scope choices. Rejected alternatives include AVIF, lazy hero loading, moving to src/assets, PNG srcset, and build-time image services."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "pass",
+      "evidence": "Non-goals exclude metadata/BaseHead/page/config changes, redirects, new art, other posts, body images, content schema, AVIF, lazy loading, build scripts/dependencies, Cloudflare dashboard changes, analytics, parallel candidate scopes, and dated doc rewrites. Requirement 16/A16 gives an explicit file allowlist and no new package script or dependency; Requirement 12/A12 and Requirement 13/A13 preserve existing metadata and files."
+    },
+    {
+      "id": "challenge-round-1-fixes",
+      "status": "pass",
+      "evidence": "Round 1 spec challenge findings were fixed. F1: Requirement 1 and A1/A18 now record baseline SHA-256 hashes for all six prior dated specs and an explicit hash equality check; recomputed shasum output matches. F2: Requirement 10 and A10 now state hero-less posts render no hero figure or image while only an unregistered hero path renders the plain img fallback, matching BlogPost.astro:49-55. F3: Requirements 7/15 and A7/A15/A18 now cover all three WebP variants including 800w full-size visual review and 375x812 DPR 2 browser checks selecting 800w."
+    },
+    {
+      "id": "challenge-round-2",
+      "status": "pass",
+      "evidence": "Fresh-context spec challenge round 2 returned pass with no findings. Report: docs/reports/challenge-artifact-spec-2026-12-20-hero-share-image-weight-round-2.report.json. All 10 spec checklist ids passed; F1, F2, F3 resolved; H5 wording matches active brief exactly; browser sizes selection verified; prior spec hashes verified."
+    },
+    {
+      "id": "the-prior-h2-approval",
+      "status": "pass",
+      "evidence": "User replied approve for H2 on 2026-12-20 after fresh spec challenge round 2 passed with no findings. Spec status is active; write-plan is next."
+    },
+    {
+      "id": "working-tree-scope",
+      "status": "pass",
+      "evidence": "Only lifecycle docs were written in the isolated candidate-5-image-weight worktree: brief, document report, brief challenge reports, spec, spec challenge reports, and this report. No tracked site source, image, config, package, prior spec, or tracker state was modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The local sharp re-encode profile can meet the 120 KiB PNG and 12/24/40 KiB WebP budgets while keeping the approved art legible.",
+      "impact": "medium",
+      "validation": "During implementation, decode and measure every asset and inspect full-size PNGs plus desktop and mobile rendered hero screenshots against Requirement 7/A7."
+    },
+    {
+      "text": "Current layout widths yield 1200w selection at 1280px desktop DPR 1 and 480w selection at 375px mobile DPR 1 with the specified sizes attribute.",
+      "impact": "medium",
+      "validation": "Verify currentSrc and network requests in headless browser checks per A15."
+    },
+    {
+      "text": "Keeping both metadata image paths as same-path PNGs preserves preview compatibility and canonical metadata without BaseHead changes.",
+      "impact": "high",
+      "validation": "Verify rendered metadata parity against the d5a1685 baseline and local HTTP 200 image/png responses at the metadata URLs."
+    },
+    {
+      "text": "Stable URLs and dimensions are required, so redirects or path changes are unnecessary and out of scope.",
+      "impact": "low",
+      "validation": "Retain existing paths in content frontmatter and BaseHead and assert HTTP 200 responses during verification."
+    },
+    {
+      "text": "No analytics or field performance data exists; acceptance rests on byte budgets, markup, HTTP responses, and browser selection evidence.",
+      "impact": "low",
+      "validation": "Record file bytes, network requests, metadata parity, and screenshot review in the pre-merge verification record."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Current source, file sizes, dimensions, live metadata, and prior spec conflicts are directly verified, and fresh spec challenge round 2 passed with no findings after H5 approval. Final encoded visual quality, actual encoder output under the budgets, and browser variant selection are validated during implementation and verification, not measured yet.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write_spec.requirements": 18,
+    "write_spec.acceptance_criteria": 18
+  }
+}

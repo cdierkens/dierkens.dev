@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "skill": "discover",
+  "skillVersion": "1aa6fc774718d5ac0b8d2e3845184be3aceecf7f34f82df346d0f14bdc6a7c77",
+  "subject": "docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "repo-context",
+      "status": "pass",
+      "evidence": "Read AGENTS.md, IDEAS.md, docs/agents/issue-tracker.md, prior discoveries, source config, BaseHead, Main, Header, Footer, BlogPost, rss.xml.js, MermaidLoader, global.css, content frontmatter, public assets, package scripts, and git state. Confirmed main at d5a1685 with 47 untracked docs files and no tracked changes. Probed live https://dierkens.dev routes, sitemap, RSS, post metadata, 404 responses, and assets on 2026-12-20."
+    },
+    {
+      "id": "issue-scan",
+      "status": "pass",
+      "evidence": "Read-only gh scan through docs/agents/issue-tracker.md on 2026-12-20: only open issue is #2 Automatic light/dark mode, created 2024-11-10 with no comments. No open pull requests. Issue #2 is candidate 2, not a duplicate."
+    },
+    {
+      "id": "pattern-matching",
+      "status": "pass",
+      "evidence": "Audited four live public comparables on 2026-12-20: https://jvns.ca/, https://lethain.com/, https://leerob.com/, and https://simonwillison.net/. Recorded status codes, sitemap URL counts, feed alternate links, theme signals, JSON-LD, 404 recovery behavior, and image markup. Discovery records table stakes, gaps here, do not copy, differentiation, and pages not audited."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Material claims cite live HTTP evidence and source locations: sitemap-0.xml has 4 URLs and omits 4 published posts; no rss.xml alternate link in source or live head; BaseHead.astro:62-69 emits Person JSON-LD and og:type=website on posts; global.css has no prefers-color-scheme; MermaidLoader hardcodes light variables; /404 and missing routes return stock Astro 404; Main.astro lacks a skip target; Pulumi hero is 409 KB and og-default is 454 KB; live mailto links are rewritten to /cdn-cgi/l/email-protection by Cloudflare."
+    },
+    {
+      "id": "ranking",
+      "status": "pass",
+      "evidence": "Five candidates ranked by impact, confidence, effort, risk, and reversibility: complete post discovery metadata, system light/dark mode, dossier 404, skip link, and image weight. Each candidate includes outcome, evidence, impact, confidence, effort, risk, reversibility, unknowns, and what would change the ranking. Alternatives, parked items, and already-solved work are separated."
+    },
+    {
+      "id": "artifact",
+      "status": "pass",
+      "evidence": "Discovery written to docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md. H1 then selected all five candidates for parallel tracks, and the discovery status was set to active with Selection recorded. Only this discovery and its report were created or updated; no code, config, asset, tracker, branch, commit, or existing doc state changed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "The sitemap omits all published posts and pages do not advertise the RSS feed.",
+      "evidence": "https://dierkens.dev/sitemap-0.xml returns 522 bytes with only /, /about/, /blog/, and /work/. Four published post routes return 200 and appear in /rss.xml but are absent from the sitemap. astro.config.mjs:17 uses stock sitemap() with output server and a dynamic blog route. No rss.xml link exists in source or live page heads.",
+      "location": "apps/dierkens.dev/astro.config.mjs:17, apps/dierkens.dev/src/pages/blog/[...slug].astro, apps/dierkens.dev/src/components/BaseHead.astro"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Post pages emit generic website social metadata and only Person JSON-LD.",
+      "evidence": "BaseHead.astro:69 hardcodes og:type=website and lines 62-66 emit Person JSON-LD on every page. Live post HTML for /blog/unix-principles-for-ai-agents/ has og:type=website, no Article or BlogPosting JSON-LD, and no article:published_time, article:modified_time, article:author, or article:tag tags despite frontmatter containing published, updated, tags, description, and hero data.",
+      "location": "apps/dierkens.dev/src/components/BaseHead.astro:62-69, apps/dierkens.dev/src/layouts/BlogPost.astro"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "System light/dark mode remains unimplemented despite open issue #2 and ready light-theme tokens.",
+      "evidence": "Open issue #2 requests system-driven theming using CSS variables. global.css:16-49 defines light tokens only; no prefers-color-scheme rule or color-scheme declaration exists in source or live HTML. MermaidLoader.astro:9-16 hardcodes light diagram colors. global.css:353-368 holds light-surface Shiki overrides.",
+      "location": "apps/dierkens.dev/src/styles/global.css, apps/dierkens.dev/src/components/MermaidLoader.astro, issue #2"
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "summary": "Missing routes and the draft redirect land on Astro's stock 404 page with no site navigation.",
+      "evidence": "https://dierkens.dev/does-not-exist and /404 return 404 with title 404: Not Found and Astro inline dark styling, no header, footer, or navigation. /blog/options-object-pattern/ returns 302 to /404. No src/pages/404.astro exists.",
+      "location": "apps/dierkens.dev/src/pages/, https://dierkens.dev/404"
+    },
+    {
+      "id": "F5",
+      "severity": "low",
+      "summary": "No skip link lets keyboard users bypass repeated header navigation.",
+      "evidence": "Main.astro:4-8 renders <main class=\"site-main\"> with no id, and live pages contain no skip-to-content link. Julia Evans and Brittany Chiang expose skip links.",
+      "location": "apps/dierkens.dev/src/components/Main.astro:4-8, apps/dierkens.dev/src/components/Header.astro"
+    },
+    {
+      "id": "F6",
+      "severity": "low",
+      "summary": "Hero and share PNG assets are large and lack responsive or modern image markup.",
+      "evidence": "public/images/pulumi-interpolate-hero.png is 409 KB at 1200x600 and is served in a plain img with no srcset or modern format. public/images/og-default.png is 454 KB at 1200x630 and is the default share image. No field performance data exists to size actual impact.",
+      "location": "apps/dierkens.dev/public/images/, apps/dierkens.dev/src/layouts/BlogPost.astro"
+    },
+    {
+      "id": "F7",
+      "severity": "medium",
+      "summary": "Cloudflare rewrites live mailto links into encoded /cdn-cgi/l/email-protection URLs and injects a decoder script.",
+      "evidence": "Source has plain mailto:cjdierkens@gmail.com links in Header.astro:14, Footer.astro:11, index.astro:89, and about.astro:92,170. Live HTML instead contains /cdn-cgi/l/email-protection hrefs and /cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js. No source file references cdn-cgi or email-protection, so this is an edge setting outside the repo.",
+      "location": "Cloudflare edge configuration for dierkens.dev, live HTML"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Repository health signals are the right lens because the request named no new goal.",
+      "impact": "medium",
+      "validation": "User can redirect to another focus at H1."
+    },
+    {
+      "text": "The site is the primary considered hiring surface for these plumbing and reading-experience gaps.",
+      "impact": "high",
+      "validation": "Confirm where referrals and applications land; no analytics exists today."
+    },
+    {
+      "text": "Issue #2 still means system-driven preference rather than a manual theme toggle.",
+      "impact": "medium",
+      "validation": "Issue title and body explicitly request system settings."
+    },
+    {
+      "text": "No analytics, Search Console, or conversion data exists, so impact is inferred from live pages and comparables.",
+      "impact": "high",
+      "validation": "None found in repo or prior discovery reports; add analytics later if desired."
+    }
+  ],
+  "openQuestions": [
+    "Is Cloudflare Email Address Obfuscation intentional, or should it be disabled so live contact links remain plain mailto links without an injected decoder script?",
+    "Should the Pulumi hero move to a modern format and responsive sources while og-default.png stays PNG for share compatibility?",
+    "If system theming is selected, should Mermaid diagrams follow preference changes live or on reload only?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Live responses, source paths, issue data, and comparable audits directly verify the gaps. Priority and measurable hiring or traffic impact remain inferred because the repo has no analytics, Search Console, or conversion data, and user preference on priority was not stated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "H1 focus selection"
+    ]
+  },
+  "metrics": {
+    "discover.candidates": 5,
+    "discover.comparables": 4
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/briefs/2026-12-20-hero-share-image-weight.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Read docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md in full. status: active at line 3, candidate 5 at lines 178-188, fifth ranking at line 196, the modern-format hero question at line 224, and H1 selection of all five candidates on 2026-12-20 at lines 228-230 match the brief. No existing file under docs/briefs covers image weight. The brief stays within candidate 5: responsive modern hero variants, same-path compressed PNGs for preview compatibility, no other posts gain hero art, and no other candidates are pulled in."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "All material citations resolved on candidate-5-image-weight at d5a1685. Verified discovery lines 3,64-66,76,178-188,196,224,228-230; pulumi-interpolate.md:5; src/pages/blog/[...slug].astro:17-22; BlogPost.astro:36-55,37-41,49-55; global.css:48-60,132-138,205-219; Main.astro:4-7; BaseHead.astro:15-19,74,81 and its use at index.astro:68, work.astro:47, about.astro:14-17, blog/index.astro:27, BlogPost.astro:37-41; about.astro:2,14; content/config.ts:11; astro.config.mjs:9,18-19; success-job.md:20,24,51; IDEAS.md:16; and the canonical-domain preview spec lines 47,50,51,53,56,65,68,69,71,74,93. Line 50 now cites design spec :96,164,205, which resolves to the framed hero and single title owner, so F3 is resolved. Line 48 calls the canonical spec line 74 acceptance criterion A15; the spec numbers its acceptance bullets without A labels, and line 74 is the 15th acceptance bullet matching Requirement 15."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Direct checks match the brief: wc -c gives 418367 bytes for pulumi-interpolate-hero.png and 464519 for og-default.png, total 882886; file reports 1200x600 and 1200x630; only pulumi-interpolate.md:5 has hero frontmatter; BlogPost.astro renders the plain img width 1020 height 510 inside figure.post-hero before the h1 and keeps the hiring CTA at lines 101-116; global.css gives a 1072px desktop content width and 343px at 375px. Fresh curl checks on 2026-12-20 confirm og-default on /, /about/, /blog/, /work/, /blog/success-job/ and the hero on /blog/pulumi-interpolate/ with the exact img markup, HTTP 200 image/png with content-lengths 464519 and 418367, cache-control public max-age=14400 must-revalidate, unchanged PNG under Accept avif/webp, no cf-polished header, and success-job /_image?f=webp output with loading=lazy and decoding=async. Commits 2a5e859, ec06f11, 3dca4b1 match; pnpm-lock has sharp 0.33.5; package.json has no test script; open tracker state is issue #2 only with no open PRs; astro.config.mjs:9,18-19 and live server: cloudflare match; docs has only docs/agents/issue-tracker.md, dated lifecycle folders, and IDEAS.md. Sharp probe byte figures were not independently reproduced; recorded as an assumption."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "Callers (BlogPost.astro, shared BaseHead.astro), content schema and frontmatter dependency, shared files with parallel tracks, Cloudflare static serving, no dashboard dependency, verification dist/removal caveat, no generator script, and future-hero fallback are covered. The canonical-domain spec per-track changed-file allowlist at lines 56 and 74 is now named in Prior accepted specs and in the H5 conflict list, and the exact wording supersedes prior per-track file-scope constraints for this track, resolving F1."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "The conflicts with both active specs are recorded instead of silently overridden: design-direction spec Requirement 45/A45 (:96,164), Requirement 59/A59 (:113,178), non-goal (:191), and decision (:208); canonical-domain spec Requirement 15 (:56) and acceptance criterion (:74). The exact superseding wording at line 87 authorizes in-place recompression of the two PNGs, responsive modern-format variants under apps/dierkens.dev/public/images/, and hero markup and framing style changes in BlogPost.astro and global.css so the visible Pulumi hero renders those variants with /images/pulumi-interpolate-hero.png kept as the root-relative img src fallback and social preview image, while preserving stable paths, 1200x600 and 1200x630 dimensions, approved copy, PNG preview compatibility, framed hero figure, single h1, and hiring CTA. Line 89 correctly says only the canonical per-track allowlist is superseded and the other canonical requirements stay satisfied. F1 and F2 are resolved; internal scope and discovery alignment are consistent."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or current-state architecture doc exists in the repo. Terms (Pulumi hero, default share image, preview metadata, stable paths, responsive modern-format variants, candidate 5, H1, H5, superseding wording) match the discovery, prior specs, and existing site vocabulary without redefining or duplicating a term."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "The durable conflict is routed to H5 with an exact proposed wording that covers existing image recompression, BlogPost.astro and global.css hero markup and framing styles, visible hero rendering variants, and the preserved stable paths, dimensions, copy, PNG preview, framed hero, single h1, and hiring CTA. Target handling keeps prior dated specs unrewritten and records the wording in docs/specs/2026-12-20-hero-share-image-weight.md when written. Status remains draft pending H5 approval. No durable decision is silently applied. F1 and F2 are resolved."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching the focus, status: draft, and date: 2026-12-20 matching the filename and discovery date. The brief contains 0 em dash characters (U+2014); the only double hyphens are frontmatter fences and the git log --stat command. No shipped or superseded dated record was rewritten, and git status shows only untracked lifecycle docs and this new round report, with no tracked modifications."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The producer's local sharp@0.33.5 re-encode byte figures at brief line 34 were not independently reproduced because dependencies are not installed in the worktree. The lockfile contains sharp@0.33.5 and the figures are feasibility evidence only, not gate-critical.",
+      "impact": "low",
+      "validation": "Re-run the probe during spec or implementation when choosing formats, widths, and quality settings, and review rendered output visually."
+    },
+    {
+      "text": "The existing PNG artwork was not visually re-inspected for em dashes or exact copy wording. The brief's claim is inherited from the accepted canonical-domain preview spec and its shipped assets.",
+      "impact": "low",
+      "validation": "Confirm the recompressed output keeps approved copy unchanged during the spec's visual review."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full brief, active discovery, producer document report, round 1 challenge report, both cited active specs, all cited source files, IDEAS.md, docs tree, package files, git history and status on d5a1685, tracker commands, file and byte inspection, and fresh live HTTP checks on 2026-12-20. Sharp probe numbers were not reproduced without installed dependencies, and artwork copy was not visually re-verified. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}
