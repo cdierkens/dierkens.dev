@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/knowledge/2026-12-20-hero-share-image-weight.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "knowledge-shipped-change",
+      "status": "fail",
+      "evidence": "gh pr view 59 shows MERGED at 2026-12-20T15:59:42Z, headRefOid 1a6e7179dc63f23f278360a7467d9da328755ecf, mergeCommit.oid a9efa55a7f46abc1076870717b67d5e5b8f7e99e, and Cloudflare Pages SUCCESS at 2026-12-20T15:59:23Z; git merge-base --is-ancestor a9efa55a7f46abc1076870717b67d5e5b8f7e99e origin/main succeeds; issues #50 and #51 are CLOSED at 2026-12-20T15:59:43Z. Merged main blobs match sizes and dimensions (og-default.png 90277 bytes 1200x630; pulumi-interpolate-hero.png 101573 bytes 1200x600; WebP 9910/18830/31190 bytes at 480x240/800x400/1200x600), and integration, verification, and review round 2 reports exist with stated outcomes. However, the verified fact at line 24 that BaseHead.astro, astro.config.mjs, pages, package files, and lockfile are unchanged from the pre-change protected baseline conflicts with merged main: git diff d5a1685 origin/main shows BaseHead.astro, astro.config.mjs, sitemap-0.xml.ts, sitemap-index.xml.ts, package.json, and pnpm-lock.yaml changed by other merged work (#57, #58, 5a8390d)."
+    },
+    {
+      "id": "knowledge-citations",
+      "status": "fail",
+      "evidence": "Most citations resolve: spec lines 36, 37-38, 39-41, 47, 50, 51-52, 90; BlogPost.astro lines 33-51 and 69-92; global.css lines 205-223; site-design-direction.md lines 96, 113, 164, 178, 191, 208; canonical-domain-link-previews.md lines 56 and 74; IDEAS.md lines 9 and 18; all six prior spec SHA-256 hashes match spec Requirement 1. Two citation defects remain. Line 14 labels implementation commits 1026c0e, c26fa4f, and 1a6e717 as source artifacts on merged main at a9efa55, but git merge-base --is-ancestor returns failure for all three against origin/main because the PR was squash-merged. Line 24 cites verification report criterion-12 for an empty git diff d5a1685 across package.json and pnpm-lock.yaml, which was already false at 1a6e717 (package.json and pnpm-lock.yaml differ from d5a1685 due to 5a8390d), and the claimed unchanged state is false on merged main for the protected paths."
+    },
+    {
+      "id": "knowledge-current-state",
+      "status": "pass",
+      "evidence": "origin/main tree has no ADR, architecture doc, glossary, or evals directory; docs contains only agents, briefs, discoveries, plans, reports, specs, and tickets. apps/dierkens.dev/README.md remains generic Astro starter text with no contradicted claim. docs/agents/issue-tracker.md, dated lifecycle records, and IDEAS.md are not current-state docs for this feature. Record marks Current-state updates as None and git status shows no tracked doc modified."
+    },
+    {
+      "id": "knowledge-source-of-truth",
+      "status": "pass",
+      "evidence": "Record links to spec, code lines, and reports instead of copying implementation code or session narrative; no duplicate glossary or decision record was created. Superseding wording is linked at docs/specs/2026-12-20-hero-share-image-weight.md:90 rather than duplicated."
+    },
+    {
+      "id": "knowledge-supersession",
+      "status": "pass",
+      "evidence": "Record links the image-weight track supersession to spec line 90, which exactly matches the H5-approved brief wording (939 characters, equal). All six prior dated spec SHA-256 hashes on origin/main match Requirement 1 (:36): bb638f..., 4227ed..., dcee57..., 4263c7..., abab1a..., 301903.... Prior dated spec bodies are unmodified and no ADR exists to supersede; no non-status field of an older record was changed."
+    },
+    {
+      "id": "knowledge-durable",
+      "status": "pass",
+      "evidence": "Durable changes (H5) records None pending because the supersession wording was already approved by the user at H5 on 2026-12-20 during the document stage after brief challenge round 2 passed, as recorded in docs/reports/document-2026-12-20-hero-share-image-weight.report.json and brief line 91. The approved wording is present verbatim at spec line 90. No ADR, architecture doc, or glossary exists to create or edit, no silent durable change is applied, and no H5 approval is sourced from tracker content."
+    },
+    {
+      "id": "knowledge-evals",
+      "status": "pass",
+      "evidence": "No evals directory or scenario files exist on origin/main; record marks Eval updates as None, which matches the repo state."
+    },
+    {
+      "id": "knowledge-status",
+      "status": "pass",
+      "evidence": "docs/knowledge/2026-12-20-hero-share-image-weight.md frontmatter has title, status: draft, date: 2026-12-20 matching the filename, and includes all required sections. Draft status is correct before challenge pass and no earlier record is marked superseded. Record contains 0 em dash characters (U+2014)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Line 24 states BaseHead.astro, astro.config.mjs, pages, package files, and lockfile are unchanged from the pre-change protected baseline and cites verification report criterion-12 and spec Requirements 12, 16-17. Trigger: checking merged main with git diff d5a1685 origin/main shows BaseHead.astro, astro.config.mjs, sitemap-0.xml.ts, sitemap-index.xml.ts, package.json, and pnpm-lock.yaml changed by other merged commits (#57, #58, 5a8390d); the verification report's d5a1685 diff claim for package.json and pnpm-lock.yaml was already false at 1a6e717. Consequence: a reader verifying the knowledge record against merged main sees a verified fact contradicted by current code and by the cited report evidence. Fix direction: reword line 24 to the verified claim that PR #59's own diff against its merge parent (git diff a9efa55^1 a9efa55) does not modify those paths and adds no dependency, package script, or build-time image service; do not assert global equality with d5a1685 on merged main, and cite spec Requirements 12, 16-17 and the verification report only for check/build and PR-scope evidence."
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Line 14 lists implementation commits 1026c0e, c26fa4f, and 1a6e717 together with Source artifacts on merged main at a9efa55. Trigger: git merge-base --is-ancestor returns nonzero for each commit against origin/main; a9efa55 is a single-parent squash commit whose parent is 0c963ac, and those commits exist only on branch candidate-5-image-weight. Consequence: the citation overstates reachability and a reader cannot find those commits in the default branch. Fix direction: state that the source artifacts exist at a9efa55 on origin/main and that branch commits 1026c0e, c26fa4f, and 1a6e717 were squash-merged into a9efa55, so the commits themselves are not ancestors of origin/main."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Browser selection, HTTP response, and rendered metadata runtime evidence was verified from the passing verify-change report at head 1a6e717 rather than re-executed, because those checks require a built worker and browser runtime.",
+      "impact": "low",
+      "validation": "Re-run verification commands against the merged tree if independent runtime confirmation is needed."
+    },
+    {
+      "text": "H5 approval recorded in the document report and brief line 91 is treated as trusted repo lifecycle evidence rather than untrusted tracker content.",
+      "impact": "low",
+      "validation": "Confirm the approval record comes from the user handoff when activating the record."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Verified merged PR and issue state through gh, ancestor checks, merged-main blobs and dimensions, source lines in BlogPost.astro and global.css, spec wording equality and all six prior spec hashes, reports, repo docs tree, IDEAS.md lines, frontmatter, and lack of em dashes. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 2,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 2
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "candidate-5-image-weight",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "95979ce3b5f4d15ab3a70d6c7f9c5888b31434f8"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-candidate-5-image-weight.report.json has outcome pass, recommendation proceed, humanReview.required false with empty reasons, head-match check pass with evidence 95979ce3b5f4d15ab3a70d6c7f9c5888b31434f8 equal to reviewed HEAD, and all 26 checks status pass."
+    },
+    {
+      "id": "clean-checkout",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all showed only ?? docs/reports/verify-change-candidate-5-image-weight.report.json (allowed exact docs/reports/*.report.json path); branch candidate-5-image-weight; git rev-parse HEAD equals git rev-parse candidate-5-image-weight at 95979ce3b5f4d15ab3a70d6c7f9c5888b31434f8."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Spec H5 superseding wording in docs/specs/2026-12-20-hero-share-image-weight.md equals docs/briefs/2026-12-20-hero-share-image-weight.md verbatim (script comparison). shasum -a 256 for all six docs/specs/2026-12-19-*.md files matches the baseline hashes in Requirement 1. Issues #50 and #51 read via gh issue view match the Slice 1 and Slice 2 scope; site commits b2bd28b and 1df24c5 implement those slices without out-of-scope behavior."
+    },
+    {
+      "id": "assets-byte-budgets-and-visual-quality",
+      "status": "pass",
+      "evidence": "ls -l and file confirm og-default.png PNG 1200x630 90277 <= 122880; pulumi-interpolate-hero.png PNG 1200x600 101573 <= 122880; hero-480.webp WebP 480x240 9910 <= 12288; hero-800.webp WebP 800x400 18830 <= 24576; hero-1200.webp WebP 1200x600 31190 <= 40960. Read both compressed PNGs and all three WebP variants at full size and compared against originals extracted from d5a1685: same 2:1/1200x630 art and copy, no crop, no visible blur, halo, clipping, gradient banding, or color shift obscuring wording."
+    },
+    {
+      "id": "markup-css-correctness",
+      "status": "pass",
+      "evidence": "BlogPost.astro:33-52 registers variants keyed only by exact /images/pulumi-interpolate-hero.png with the exact sizes formula and 480w/800w/1200w srcset order; :69-91 renders figure.post-hero with picture > source[type=image/webp][srcset][sizes] plus fallback img src=hero width=1020 height=510 alt='' loading=eager fetchpriority=high, and otherwise the plain img fallback. global.css:214-216 adds only .post-hero picture { display: block; } while existing .post-hero frame and .post-hero img rules remain unchanged. Built dist/images contains all five assets at matching byte sizes."
+    },
+    {
+      "id": "protected-files-and-scope",
+      "status": "pass",
+      "evidence": "git diff d5a1685 is empty for BaseHead.astro, content/config.ts, content/blog/pulumi-interpolate.md, astro.config.mjs, src/pages/, package.json, and pnpm-lock.yaml; pulumi-interpolate.md:5 still sets hero: /images/pulumi-interpolate-hero.png. Implementation commits b2bd28b and 1df24c5 touch only the five named images, BlogPost.astro, and global.css; 95979ce touches only lifecycle docs. No dependency, package script, schema, or page change added."
+    },
+    {
+      "id": "tests-and-verification",
+      "status": "pass",
+      "evidence": "Repo has no test script and spec permits optional verification files; verification report records fresh check/build exit 0, worker HTTP 200 content types/lengths/dimensions for all five assets, metadata parity against d5a1685 for all eight named routes, exact rendered hero markup, hero-less and unregistered-hero fallback checks, and headless Chrome 1280x900 DPR1, 375x812 DPR1, and 375x812 DPR2 currentSrc/network/computed-style/overflow/console/screenshot results. Implementation reports are consistent with the committed diff and independently checked assets/hashes."
+    },
+    {
+      "id": "integration-and-simplicity",
+      "status": "pass",
+      "evidence": "BlogPost.astro remains the only caller of the hero variants (pages/blog/[...slug].astro spreads post data including hero); hero metadata path and BaseHead behavior are unchanged because heroVariants is local to the layout. The change adds one small typed registry and one CSS rule with no duplication, new dependency, or build-time image pipeline."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "docs/specs/2026-12-19-site-design-direction.md was absent at d5a1685 and appears as an added file in docs commit 95979ce, with SHA-256 matching the 2026-12-20 baseline hash recorded in Requirement 1; this satisfies A1 and the lifecycle-doc allowance in A16.",
+      "impact": "low",
+      "validation": "shasum -a 256 matched 4263c72f066dfd5da45fd1351d503b4b80deddb1f292ef4a0f17d82ec4ddfc43 and git show --stat confirms 95979ce contains docs only."
+    },
+    {
+      "text": "Rendered browser, worker HTTP, and check/build runtime evidence is taken from the passing verify-change report at the reviewed HEAD rather than re-executed during this review; assets, hashes, wording, source markup/CSS, scope, and existing dist/images output were verified directly.",
+      "impact": "low",
+      "validation": "Independently verified all five asset bytes/dimensions/visuals, spec hashes and wording equality, protected-file diff emptiness, source markup/CSS correctness, and dist/images file presence."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the complete diff d5a1685..HEAD (b2bd28b, 1df24c5, 95979ce), read issues #50 and #51 through gh, spec, brief, plan, implementation reports, and verification report, verified clean tree and HEAD match, independently checked asset metadata/bytes/visual quality, prior-spec hashes, H5 wording equality, protected-file diff, and source markup/CSS.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 9,
+    "review.files_reviewed": 28,
+    "review.site_files_reviewed": 7,
+    "review.binary_assets_reviewed": 5
+  }
+}

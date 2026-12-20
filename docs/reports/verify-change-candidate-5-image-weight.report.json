@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "candidate-5-image-weight / issues cdierkens/dierkens.dev#50 and #51",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "1a6e7179dc63f23f278360a7467d9da328755ecf"
+    },
+    {
+      "id": "command-clean-checkout",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all output showed only allowed report paths docs/reports/review-change-candidate-5-image-weight-round-1.report.json and docs/reports/verify-change-candidate-5-image-weight.report.json; branch candidate-5-image-weight; git rev-parse HEAD equals git rev-parse candidate-5-image-weight at 1a6e7179dc63f23f278360a7467d9da328755ecf. Branch rebased cleanly onto origin/main 5a8390d before verification."
+    },
+    {
+      "id": "command-spec-wording-and-hashes",
+      "status": "pass",
+      "evidence": "Spec H5-approved superseding wording matches active brief verbatim; SHA-256 for all six docs/specs/2026-12-19-*.md files matches baseline hashes in spec Requirement 1."
+    },
+    {
+      "id": "command-asset-metadata",
+      "status": "pass",
+      "evidence": "sharp metadata plus stat: og-default.png png 1200x630 90277 bytes <=122880; pulumi-interpolate-hero.png png 1200x600 101573 <=122880; hero-480.webp webp 480x240 9910 <=12288; hero-800.webp webp 800x400 18830 <=24576; hero-1200.webp webp 1200x600 31190 <=40960. All PASS."
+    },
+    {
+      "id": "command-check-build",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check exited 0 (26 files, 0 errors, 0 warnings, 0 hints); pnpm --filter @dierkens.dev/dierkens.dev build exited 0; dist/images contains all five image files."
+    },
+    {
+      "id": "command-worker-http-metadata",
+      "status": "pass",
+      "evidence": "Local Wrangler pages worker on 127.0.0.1:8789 returned HTTP 200 with expected image/png or image/webp content type and exact byte lengths for all five assets; rendered metadata for /, /work/, /about/, /blog/, /blog/success-job/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, and /blog/pulumi-interpolate/ matched pre-change d5a1685 baseline for title, description, canonical, author, og:site_name, og:type, Person JSON-LD, og:image, twitter:image; metadata image URLs resolved to 200 image/png; Pulumi HTML had exact figure/picture/source/fallback markup and no data-astro-source, no loading=lazy; other posts had no post-hero and success-job kept three /_image body images."
+    },
+    {
+      "id": "command-browser-cases",
+      "status": "pass",
+      "evidence": "Headless Chrome on built worker: 1280x900 DPR1 currentSrc hero-1200.webp, resources only 1200.webp; 375x812 DPR1 currentSrc hero-480.webp, resources only 480.webp; 375x812 DPR2 currentSrc hero-800.webp, resources only 800.webp. All three: one figure/picture/source, picture display block, figure border 1px radius 12px background rgb(255,255,255) overflow hidden, img display block, 2:1 ratio, no horizontal overflow, title and Hiring CTA unchanged, no 404 or console errors; screenshots captured to temp verify directory."
+    },
+    {
+      "id": "command-scope-diff",
+      "status": "pass",
+      "evidence": "git diff --name-only origin/main -- apps/dierkens.dev lists only 5 image assets, BlogPost.astro, and global.css; protected BaseHead.astro/content config/Pulumi frontmatter/astro config/pages/package.json/pnpm-lock.yaml diff is empty; commits 1026c0e, c26fa4f, 1a6e717 on branch candidate-5-image-weight rebased onto origin/main 5a8390d."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Spec contains exact H5 wording; all six prior spec hashes match baselines; no prior spec content modified."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "og-default.png remains 1200x630 PNG, 90277 bytes, approved copy/art preserved and visually reviewed."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "pulumi-interpolate-hero.png remains 1200x600 PNG, 101573 bytes, approved copy/art preserved and visually reviewed."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "pulumi-interpolate-hero-480.webp is 480x240 WebP, 9910 bytes, uncropped approved art; visually reviewed."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "pulumi-interpolate-hero-800.webp is 800x400 WebP, 18830 bytes, uncropped approved art; visually reviewed."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "pulumi-interpolate-hero-1200.webp is 1200x600 WebP, 31190 bytes, uncropped approved art; visually reviewed."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Full-size inspection of both PNGs and all three WebP variants plus desktop 1280 DPR1 and mobile 375 DPR1/DPR2 screenshots found legible approved wording with no visible blur, halo, clipping, gradient banding over text, or color shift obscuring copy."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Production worker HTML has one figure.post-hero, one picture, one source type=image/webp with exact 480w/800w/1200w srcset order and exact sizes formula."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "Fallback img has src=/images/pulumi-interpolate-hero.png, width=1020, height=510, alt='', loading=eager, fetchpriority=high, no lazy."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "Only exact Pulumi path registered; /blog/success-job/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/ have no post-hero; success-job keeps three /_image body images; temporary dev fixture with unregistered hero path rendered plain fallback img with no picture/source/srcset and was removed cleanly (observed during implementation)."
+    },
+    {
+      "id": "criterion-11",
+      "status": "pass",
+      "evidence": "Browser computed styles: picture display block; figure border 1px, radius 12px, white background, overflow hidden; img display block, ~2:1 ratio, full frame width, no horizontal overflow."
+    },
+    {
+      "id": "criterion-12",
+      "status": "pass",
+      "evidence": "git diff d5a1685 for BaseHead.astro, content/config.ts, blog/pulumi-interpolate.md, astro.config.mjs, pages, package.json, pnpm-lock.yaml is empty; Pulumi hero frontmatter unchanged line 5."
+    },
+    {
+      "id": "criterion-13",
+      "status": "pass",
+      "evidence": "All eight rendered routes match pre-change metadata baseline across title, description, canonical, author, og:site_name, og:type, Person JSON-LD, og:image, twitter:image; default pages use og-default.png; Pulumi uses hero PNG for both tags."
+    },
+    {
+      "id": "criterion-14",
+      "status": "pass",
+      "evidence": "Worker HTTP 200 image/png or image/webp with exact byte lengths for all five assets; decoded dimensions match 1200x630, 1200x600, 480x240, 800x400, 1200x600; rendered metadata image URLs resolve to real 200 image/png responses."
+    },
+    {
+      "id": "criterion-15",
+      "status": "pass",
+      "evidence": "Three browser cases PASS: 1280 DPR1 selects 1200w, 375 DPR1 selects 480w, 375 DPR2 selects 800w; only selected WebP requested; no 404/console; 2:1 ratio; no overflow; title and hiring CTA unchanged; screenshots captured and inspected."
+    },
+    {
+      "id": "criterion-16",
+      "status": "pass",
+      "evidence": "Committed site diff from d5a1685 contains only five image assets, BlogPost.astro, and global.css; no package.json/pnpm-lock or new scripts/dependencies."
+    },
+    {
+      "id": "criterion-17",
+      "status": "pass",
+      "evidence": "Fresh clean check exited 0 (26 files, 0 errors/warnings/hints) after rm -rf dist; fresh build exited 0 and dist/images contains all five assets."
+    },
+    {
+      "id": "criterion-18",
+      "status": "pass",
+      "evidence": "This verify-change report plus implement-ticket-50/51 reports capture asset metadata and bytes, rendered markup, metadata parity, prior-spec hash equality, local HTTP responses, all three browser viewport/DPR cases, network requests, overflow/console results, screenshot review, and visual quality findings."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Metadata baseline was captured from the local dev server immediately before implementation edits at d5a1685 and reused for parity comparison on the committed branch.",
+      "impact": "low",
+      "validation": "Rendered metadata matches the earlier baseline exactly; protected files have empty diff from d5a1685."
+    },
+    {
+      "text": "Production worker does not emit Content-Length headers for static assets in this setup, so HTTP byte size was verified from actual response bodies and sharp metadata; dev server also matched file byte sizes.",
+      "impact": "low",
+      "validation": "Recheck live response headers after deployment if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout at commit 1a6e7179dc63f23f278360a7467d9da328755ecf (rebased onto origin/main 5a8390d) was verified with direct asset metadata/bytes, spec hash/wording checks, fresh check and build, local built worker HTTP/metadata/markup checks, and headless Chrome checks plus screenshot review for all three viewport and DPR cases.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 8,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 18,
+    "verify.criteria_verified": 18,
+    "verify.browser_cases": 3
+  }
+}

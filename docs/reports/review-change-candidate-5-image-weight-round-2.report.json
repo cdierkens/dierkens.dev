@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "candidate-5-image-weight",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "1a6e7179dc63f23f278360a7467d9da328755ecf"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-candidate-5-image-weight.report.json has outcome pass, recommendation proceed, humanReview.required false with empty reasons, head-match check pass with evidence 1a6e7179dc63f23f278360a7467d9da328755ecf equal to reviewed HEAD, and all 26 checks status pass."
+    },
+    {
+      "id": "clean-checkout",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all showed only ?? docs/reports/review-change-candidate-5-image-weight-round-1.report.json and ?? docs/reports/verify-change-candidate-5-image-weight.report.json, both exact allowed docs/reports/*.report.json paths; git rev-parse --abbrev-ref HEAD is candidate-5-image-weight and git rev-parse HEAD equals git rev-parse candidate-5-image-weight at 1a6e7179dc63f23f278360a7467d9da328755ecf; origin/main is 5a8390d."
+    },
+    {
+      "id": "spec-fit-and-wording",
+      "status": "pass",
+      "evidence": "Script comparison confirms spec H5-approved superseding wording equals the active brief verbatim exactly once; shasum -a 256 for all six docs/specs/2026-12-19-*.md files matches the baseline hashes in spec Requirement 1; issues #50 and #51 read via gh issue view match the two implemented slices."
+    },
+    {
+      "id": "assets-byte-budgets-and-visual-quality",
+      "status": "pass",
+      "evidence": "wc -c and file confirm og-default.png PNG 1200x630 90277 <= 122880; pulumi-interpolate-hero.png PNG 1200x600 101573 <= 122880; hero-480.webp WebP 480x240 9910 <= 12288; hero-800.webp WebP 800x400 18830 <= 24576; hero-1200.webp WebP 1200x600 31190 <= 40960. Read both PNGs and all three WebP variants at full size directly: approved copy and artwork intact, no crop, legible text, no visible blur, halo, clipping, gradient banding over copy, or color shift."
+    },
+    {
+      "id": "markup-css-fallback-correctness",
+      "status": "pass",
+      "evidence": "BlogPost.astro:33-51 registers variants only for exact hero path /images/pulumi-interpolate-hero.png with the exact sizes formula and 480w/800w/1200w srcset order; :69-92 renders one figure.post-hero containing picture > source[type=image/webp][srcset][sizes] plus fallback img src=hero width=1020 height=510 alt='' loading=eager fetchpriority=high with no lazy attribute, and renders the plain img fallback for unregistered hero paths and no figure/image when hero is absent. global.css:214-216 adds only .post-hero picture { display: block; } while .post-hero frame and .post-hero img rules remain unchanged."
+    },
+    {
+      "id": "protected-files-and-scope",
+      "status": "pass",
+      "evidence": "git diff origin/main..HEAD is empty for BaseHead.astro, content/config.ts, content/blog/pulumi-interpolate.md, astro.config.mjs, src/pages/, package.json, pnpm-lock.yaml, and pnpm-workspace.yaml; pulumi-interpolate.md:5 still sets hero: /images/pulumi-interpolate-hero.png. Site diff origin/main..HEAD lists only the five named images, BlogPost.astro, and global.css. Commit 1a6e717 touches docs/ only (21 lifecycle files). No dependency, package script, schema, or page change added."
+    },
+    {
+      "id": "docs-commit-scope",
+      "status": "pass",
+      "evidence": "Commit 1a6e717 contains only docs/ lifecycle artifacts: brief, discovery, plan, spec, ticket, reports, and docs/specs/2026-12-19-site-design-direction.md added at its required baseline SHA-256 4263c72f066dfd5da45fd1351d503b4b80deddb1f292ef4a0f17d82ec4ddfc43 (absent from origin/main), fulfilling A1 without rewriting dated docs."
+    },
+    {
+      "id": "integration-spanilla-extraction-and-simplicity",
+      "status": "pass",
+      "evidence": "origin/main commit 5a8390d extracts Spanilla packages and removes them from pnpm-lock; this branch rebased cleanly onto 5a8390d with site diff limited to the eight expected files, and apps/dierkens.dev/package.json check/build scripts remain intact. BlogPost.astro remains the only hero caller and hero metadata path/BaseHead behavior is unchanged; the change adds one small typed local registry, minimal markup branch, and one CSS rule with no duplication, new dependency, or build-time image pipeline."
+    },
+    {
+      "id": "verification-and-dist-evidence",
+      "status": "pass",
+      "evidence": "Verification report records check/build exit 0 after removing dist, worker HTTP 200 content types/lengths/dimensions for all five assets, metadata parity against d5a1685 for all eight routes, exact rendered hero markup, hero-less and unregistered-hero fallback checks, and headless Chrome 1280x900 DPR1, 375x812 DPR1, and 375x812 DPR2 currentSrc/network/computed-style/overflow/console/screenshot results. Existing ignored apps/dierkens.dev/dist/images contains all five files at matching byte sizes."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "docs/specs/2026-12-19-site-design-direction.md was absent on origin/main and is added by docs commit 1a6e717 with content whose SHA-256 matches the 2026-12-20 baseline hash in spec Requirement 1; this satisfies A1 and remains within lifecycle-doc scope.",
+      "impact": "low",
+      "validation": "shasum -a 256 matched 4263c72f066dfd5da45fd1351d503b4b80deddb1f292ef4a0f17d82ec4ddfc43 and git show --name-only confirms 1a6e717 touches docs/ only."
+    },
+    {
+      "text": "Rendered browser, worker HTTP, and check/build runtime evidence is taken from the passing verify-change report at the reviewed HEAD rather than re-executed during this review, because assets and source are unchanged from the verified rebased commit and re-running build would write generated output.",
+      "impact": "low",
+      "validation": "Independently verified all five asset bytes/dimensions and full-size visual quality, spec wording equality and hashes, protected-file diff emptiness against origin/main, source markup/CSS/fallback correctness, dist/images presence and byte sizes, and clean tree/HEAD match at 1a6e717."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the complete diff origin/main..HEAD (5a8390d base; commits 1026c0e, c26fa4f, 1a6e717), read issues #50 and #51 through gh, spec, brief, plan, implementation reports, and verification report, verified clean tree and HEAD match, independently checked asset metadata/bytes/full-size visuals, prior-spec hashes, H5 wording equality, protected-file diff, markup/CSS/fallback logic, docs-only commit scope, and Spanilla extraction rebase integration.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 2,
+    "review.findings_total": 0,
+    "review.checks_total": 10,
+    "review.files_reviewed": 28,
+    "review.site_files_reviewed": 8,
+    "review.binary_assets_reviewed": 5
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/knowledge/2026-12-20-hero-share-image-weight.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "knowledge-shipped-change",
+      "status": "pass",
+      "evidence": "gh pr view 59 shows state MERGED at 2026-12-20T15:59:42Z, full 40-character headRefOid 1a6e7179dc63f23f278360a7467d9da328755ecf, mergeCommit.oid a9efa55a7f46abc1076870717b67d5e5b8f7e99e, baseRefName main, headRefName candidate-5-image-weight, and Cloudflare Pages SUCCESS at 2026-12-20T15:59:23Z. git merge-base --is-ancestor a9efa55a7f46abc1076870717b67d5e5b8f7e99e origin/main exits 0. Linked issues #50 and #51 are CLOSED at 2026-12-20T15:59:43Z. commit branch base 5a8390d verified by git merge-base 1a6e717 5a8390d. Merged-main blobs match stated facts: og-default.png 90277 bytes 1200x630 (parent 464519), pulumi-interpolate-hero.png 101573 bytes 1200x600 (parent 418367), WebP variants 9910/18830/31190 bytes at 480x240/800x400/1200x600. PR #59 first-parent diff (git diff --name-only a9efa55^1 a9efa55) lists only the five images, BlogPost.astro, global.css, and lifecycle docs, so BaseHead.astro, content config, Pulumi post frontmatter, astro.config.mjs, pages, sitemap files, package files, and lockfile were untouched by PR #59. Later merged main PRs #57 (astro.config.mjs, sitemap pages), #58 (BaseHead.astro), #60 (skip-link CSS), and 5a8390d (Spanilla extraction) account for the broader differences described at line 24. Integration, verification (18/18 criteria, head-match), and review round 2 reports match the stated outcomes. Round 1 F1 remains resolved."
+    },
+    {
+      "id": "knowledge-citations",
+      "status": "pass",
+      "evidence": "Every cited line resolves on current origin/main equal to remote main da057fd63e8d532046c59b975e85310a35262746. Round 2 F3 is resolved: record line 21 cites apps/dierkens.dev/src/styles/global.css:227-245 on current origin/main (.post-hero 227-234, .post-hero picture 236-238, .post-hero img 240-245) and separately scopes lines 205-223 to merge commit a9efa55, verified via git show a9efa55:global.css. Round 1 F2 remains resolved: line 14 states branch commits 1026c0e, c26fa4f, and 1a6e717 were squash-merged into a9efa55 and are not ancestors of origin/main (merge-base --is-ancestor exits 1 for each; source artifacts exist at a9efa55). BlogPost.astro lines 33-51 and 69-92 match variant registration, sizes formula, and figure/picture/source/fallback markup. Spec citations resolve: :36 hashes, :37-38 Requirements 2-3, :39-41 Requirements 4-6, :47 Requirement 12, :50 Requirement 15, :51-52 Requirements 16-17, :90 Decisions. Prior clauses at site-design-direction.md:96,113,164,178,191,208 and canonical-domain-link-previews.md:56,74 resolve to asset-immutability and changed-file allowlist clauses. IDEAS.md:9 and :18 resolve to the stale preview-art and placeholder lines. Local report citations (integrate-change-59, verify-change, review round 2, implement-ticket-50/51) exist and contain the claimed pass outcomes and head-match. All six prior spec SHA-256 hashes on origin/main match spec Requirement 1. Spec line 90 wording equals brief line 87 verbatim (939 characters)."
+    },
+    {
+      "id": "knowledge-current-state",
+      "status": "pass",
+      "evidence": "origin/main docs tree contains only agents, briefs, discoveries, knowledge, plans, reports, specs, and tickets, with no ADR, architecture doc, glossary, or evals directory. The only existing knowledge record is the unrelated dated docs/knowledge/2026-12-20-skip-link.md. apps/dierkens.dev/README.md remains the generic Astro starter README with no claim contradicted by this change. docs/agents/issue-tracker.md, dated lifecycle records, and IDEAS.md are not current-state docs for this track. Record marks Current-state updates None, and no existing doc was modified by the knowledge update."
+    },
+    {
+      "id": "knowledge-source-of-truth",
+      "status": "pass",
+      "evidence": "The record links to spec line 90, merged code lines, reports, and tracker evidence instead of copying the superseding wording, implementation code, or session narrative. No second glossary, decision record, or duplicated current-state doc was created."
+    },
+    {
+      "id": "knowledge-supersession",
+      "status": "pass",
+      "evidence": "Record line 40 scopes supersession to this track, links spec line 90 as the superseding decision, and lists the prior clauses at site-design-direction.md:96,113,164,178,191,208 and canonical-domain-link-previews.md:56,74. All six prior dated spec SHA-256 hashes on origin/main match Requirement 1 (:36): bb638f..., 4227ed..., dcee57..., 4263c7..., abab1a..., 301903.... Prior dated spec bodies are unmodified, no ADR exists to supersede or status-edit, no earlier record is marked superseded, and no non-status field of an older record was changed."
+    },
+    {
+      "id": "knowledge-durable",
+      "status": "pass",
+      "evidence": "Record line 36 marks durable changes None pending because the supersession was approved at H5 by the user on 2026-12-20 during the document stage after fresh brief challenge round 2 passed (pass, proceed, zero findings), as recorded in brief line 91 and docs/reports/document-2026-12-20-hero-share-image-weight.report.json. The exact approved wording is present verbatim at spec line 90. No ADR, architecture rule doc, or glossary exists to create or edit, no silent durable change is applied, and no H5 approval comes from tracker content."
+    },
+    {
+      "id": "knowledge-evals",
+      "status": "pass",
+      "evidence": "No evals directory or scenario files exist on origin/main or in the worktree. Record marks Eval updates None, matching repo state."
+    },
+    {
+      "id": "knowledge-status",
+      "status": "pass",
+      "evidence": "Record frontmatter has title, status: draft, and date: 2026-12-20 matching the filename, with sections Source change, Verified facts, Current-state updates, Eval updates, Durable changes (H5), Supersession, and Left out and unverified. Draft status is correct before challenge pass; no earlier record is marked superseded. Record contains zero U+2014 em dashes; double hyphens occur only in backticked CLI flags (--is-ancestor, a9efa55^1 a9efa55) and markdown frontmatter delimiters."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Browser selection, HTTP response, metadata parity, and check/build runtime evidence was verified from the passing verify-change report at head 1a6e717 rather than re-executed, because those checks require a built worker and browser runtime.",
+      "impact": "low",
+      "validation": "Re-run verification commands against the merged tree if independent runtime confirmation is needed."
+    },
+    {
+      "text": "H5 approval recorded in brief line 91 and the document report is treated as trusted repo lifecycle evidence rather than untrusted tracker content.",
+      "impact": "low",
+      "validation": "Confirm the approval record comes from the user handoff when activating the record."
+    },
+    {
+      "text": "Local origin/main and remote main both resolve to da057fd63e8d532046c59b975e85310a35262746 after fetch, and source line numbers were checked against both.",
+      "impact": "low",
+      "validation": "gh api repos/cdierkens/dierkens.dev/commits/main returned the same SHA and global.css line numbers matched."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Verified merged PR/issue state through gh, full SHAs and ancestry, PR #59 first-parent diff scope, merged-main blobs and decoded dimensions, BlogPost.astro and global.css source lines on local and remote main, spec H5 wording equality and all six prior spec hashes, reports, repo docs tree, IDEAS.md lines, frontmatter, and absence of em dashes. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}
