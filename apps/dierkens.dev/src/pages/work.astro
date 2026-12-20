@@ -1,0 +1,47 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Body from "../components/Body.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Html from "../components/Html.astro";
+import Main from "../components/Main.astro";
+import { SITE_TITLE } from "../consts";
+
+const description =
+  "Staff-level case studies from Christopher Dierkens, starting with Rise deposits and withdrawals outcomes and team scope.";
+---
+
+<!doctype html>
+<Html>
+  <head>
+    <BaseHead title={`Work | ${SITE_TITLE}`} description={description} />
+  </head>
+  <Body>
+    <Header />
+    <Main>
+      <h1>Work</h1>
+      <p>
+        I am a Staff Software Engineer at Rise. I lead the deposits and
+        withdrawals team: four engineers and three direct reports. Across my
+        career, I have 17 years of experience.
+      </p>
+      <hr />
+      <section>
+        <h2>Rise: deposits and withdrawals</h2>
+        <p>
+          The deposits and withdrawals systems handle 5M+ requests a month. Rise
+          has completed $2B+ in withdrawals across 146 bank-account countries,
+          with 350k+ active withdrawal accounts. The platform supports direct
+          deposits and three payout rails, two state-regulated.
+        </p>
+        <p>
+          External errors dropped from 0.94% to under 0.01%, and the v2
+          requirements service is at $120M+ a month. The team built an internal
+          MCP server for company-wide account and operations questions, and the
+          work includes 204 agent co-authored merged PRs.
+        </p>
+      </section>
+    </Main>
+    <Footer />
+  </Body>
+</Html>
