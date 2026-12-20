@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "skill": "discover",
+  "skillVersion": "40ab0f5adf164df4857c231e502c61ed61f2b6badd05bb3037207b5e3dce7f70",
+  "subject": "docs/discoveries/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "partial",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "repo-context",
+      "status": "pass",
+      "evidence": "Read apps/dierkens.dev pages, layouts, components, content, astro config, packages/spanilla/package.json, .github templates, and git log. No repo AGENTS.md, docs/agents/issue-tracker.md, docs/discoveries/, or specs existed before this draft."
+    },
+    {
+      "id": "issue-scan",
+      "status": "not_run",
+      "evidence": "docs/agents/issue-tracker.md is missing; no tracker setup attempted and no GitHub issues or PRs read or created. Name setup-repo if a read-only issue scan is needed later."
+    },
+    {
+      "id": "pattern-matching",
+      "status": "pass",
+      "evidence": "Audited four public comparable sites on 2026-12-19: https://brittanychiang.com/, https://simonwillison.net/about/, https://lethain.com/about/, and https://leerob.com/. Discovery records URLs, access dates, table stakes, what works, gaps here, non-examples, differentiation opportunities, and pages not audited."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Each candidate cites concrete file paths and sections or commits; astro.config.mjs and dist/sitemap-0.xml confirm the example.com canonical and sitemap leak; pattern-matching claims cite fetched public pages with access dates."
+    },
+    {
+      "id": "ranking",
+      "status": "pass",
+      "evidence": "Four candidates ranked by impact, confidence, effort, risk, and reversibility, using single enum levels for each field, with evidence gaps and ranking-change conditions called out."
+    },
+    {
+      "id": "artifact",
+      "status": "pass",
+      "evidence": "Discovery written with frontmatter status: draft at docs/discoveries/2026-12-19-staff-backend-platform-interviews.md, selection pending H1, and IDEAS.md created with Inbox, Next, Parked, and Done sections."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "summary": "About and Home lack a direct contact, resume, or hiring call to action, and SocialLinks only offers Bluesky and GitHub.",
+      "evidence": "about.astro has Rise metrics and 17-year summary with no contact, resume, or proof links and renders via BlogPost.astro; index.astro has only a generic hero, socials, and posts; SocialLinks.astro links only Bluesky and GitHub. All four audited comparables surface current role or scope with an explicit contact, resume, or proof path.",
+      "location": "apps/dierkens.dev/src/pages/about.astro, apps/dierkens.dev/src/pages/index.astro, apps/dierkens.dev/src/components/SocialLinks.astro"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Canonical URL, sitemap, and default share preview use example.com and placeholder assets.",
+      "evidence": "astro.config.mjs sets site to https://example.com; BaseHead.astro defaults image to /placeholder-link-preview.png; dist/sitemap-0.xml contains example.com URLs; pulumi-interpolate.md uses /blog-placeholder-3.jpg.",
+      "location": "apps/dierkens.dev/astro.config.mjs, apps/dierkens.dev/src/components/BaseHead.astro, apps/dierkens.dev/dist/sitemap-0.xml, apps/dierkens.dev/src/content/blog/pulumi-interpolate.md"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "Staff-level proof is scattered across About prose and posts, with no Work or Projects page and no mention of Spanilla on the site.",
+      "evidence": "src/pages has no work or projects route; PokeDojo details live only in pokedojo-card-search.md; packages/spanilla exists at 0.1.0-rc.14 and is absent from About, Home, and posts. Comparable portfolios link concrete projects or curated writing from the main hiring surface.",
+      "location": "apps/dierkens.dev/src/pages/, apps/dierkens.dev/src/content/blog/pokedojo-card-search.md, packages/spanilla/package.json"
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "summary": "Blog tags and author or hiring links are not surfaced in the index or post layout.",
+      "evidence": "content/config.ts defines tags and four posts use them, but no tag routes exist and BlogList.astro ignores tags; blog/index.astro uses generic copy; BlogPost.astro has no author or contact block. Comparable sites use tag pages, topic hubs, or curated popular lists.",
+      "location": "apps/dierkens.dev/src/content/config.ts, apps/dierkens.dev/src/pages/blog/index.astro, apps/dierkens.dev/src/components/BlogList.astro, apps/dierkens.dev/src/layouts/BlogPost.astro"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "This site is the candidate-facing portfolio and hiring surface for staff or senior backend/platform roles.",
+      "impact": "high",
+      "validation": "Confirm with the user where recruiters, referrals, and applications currently land."
+    },
+    {
+      "text": "Impact is inferred from visible site gaps and comparable public portfolio conventions because the repo has no traffic or conversion data.",
+      "impact": "medium",
+      "validation": "Add analytics or UTM tracking and compare inbound sources with interview conversion."
+    },
+    {
+      "text": "No issue or PR context was checked because docs/agents/issue-tracker.md is missing.",
+      "impact": "low",
+      "validation": "Run setup-repo or confirm that issues are not used for this repo."
+    }
+  ],
+  "openQuestions": [
+    "Which target titles, regions, work model, and work authorization should the site copy state?",
+    "What resume URL, public email, and LinkedIn profile should be linked?",
+    "Which Rise metrics and architecture details are approved for public case studies?",
+    "Is Spanilla intended as public proof or parked until it leaves 0.1.0-rc.14?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Direct file and build-output evidence supports every candidate gap, and four public comparable pages were fetched on 2026-12-19, but interview impact is inferred without traffic or conversion data, and the issue scan did not run because docs/agents/issue-tracker.md is missing.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "H1 focus selection",
+      "not_run check: issue-scan",
+      "high finding: F1"
+    ]
+  },
+  "metrics": {
+    "discover.candidates": 4,
+    "discover.comparables": 4,
+    "discover.out_of_scope_inbox_items": 6
+  }
+}

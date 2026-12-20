@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "skill": "split-tickets",
+  "skillVersion": "d0a9e2d62d1f7eb2f9fa27121bfc1fe90ed734b66a0afdd33108feafbd9b873a",
+  "subject": "docs/specs/2026-12-19-staff-backend-platform-interviews.md, docs/plans/2026-12-19-staff-backend-platform-interviews.md, docs/tickets/2026-12-19-staff-backend-platform-interviews.md, issues cdierkens/dierkens.dev#7, cdierkens/dierkens.dev#8, cdierkens/dierkens.dev#9",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Setup-repo check reported gh 2.103.2 installed and authenticated. No labels were created or changed."
+    },
+    {
+      "id": "spec-active",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-19-staff-backend-platform-interviews.md is status: active after H2 approval and spec challenge round 6 pass, with no blocking open questions."
+    },
+    {
+      "id": "plan-active-challenge",
+      "status": "pass",
+      "evidence": "docs/plans/2026-12-19-staff-backend-platform-interviews.md is status: active with challenge report docs/reports/challenge-artifact-plan-2026-12-19-staff-backend-platform-interviews-round-2.report.json outcome pass and recommendation proceed."
+    },
+    {
+      "id": "ticket-drafts",
+      "status": "pass",
+      "evidence": "Three vertical ticket drafts written at docs/tickets/2026-12-19-staff-backend-platform-interviews.md, traced to plan slices and spec requirements, in dependency order with no implementation file paths or code."
+    },
+    {
+      "id": "tickets-challenge",
+      "status": "pass",
+      "evidence": "Fresh ticket challenge round 1 report docs/reports/challenge-artifact-tickets-2026-12-19-staff-backend-platform-interviews-round-1.report.json passed all eight checks with no findings and recommendation proceed."
+    },
+    {
+      "id": "h3-approval",
+      "status": "pass",
+      "evidence": "Full drafts and dependency order were shown to the user, and the user approved creating the three GitHub issues with 'yes'."
+    },
+    {
+      "id": "issue-creation",
+      "status": "pass",
+      "evidence": "Created in dependency order with gh issue create and bodies passed through stdin, no labels applied. Issue #7 Make About a complete hiring page at https://github.com/cdierkens/dierkens.dev/issues/7; issue #8 Home hero and call to action at https://github.com/cdierkens/dierkens.dev/issues/8 blocked by #7; issue #9 Site description across Home, blog, and RSS at https://github.com/cdierkens/dierkens.dev/issues/9 blocked by #7 and #8."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No labels were requested for the issues, so none were applied and no labels were created or modified.",
+      "impact": "low",
+      "validation": "User can ask to add configured labels later if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Tracker config, active spec, active plan with passing challenge, three drafted tickets, passing ticket challenge round 1, explicit H3 approval, and sequential GitHub issue creation for #7, #8, and #9 were all verified.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "split-tickets.tickets_drafted": 3,
+    "split-tickets.issues_created": 3,
+    "split-tickets.challenge_rounds": 1
+  }
+}

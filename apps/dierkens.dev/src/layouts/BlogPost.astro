@@ -16,10 +16,18 @@ type Props = Pick<
 > &
   Partial<Pick<PublishedBlog["data"], "updated">> & {
     readingTime?: string;
+    showPostMeta?: boolean;
   };
 
-const { title, description, published, hero, updated, readingTime } =
-  Astro.props;
+const {
+  title,
+  description,
+  published,
+  hero,
+  updated,
+  readingTime,
+  showPostMeta = true,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -46,21 +54,25 @@ const { title, description, published, hero, updated, readingTime } =
           <div>
             <h1>{title}</h1>
 
-            <p class="flex justify-between mb-2">
-              <span>
-                Published on <FormattedDate date={published} />
-                {
-                  updated && (
+            {
+              showPostMeta && (
+                <>
+                  <p class="flex justify-between mb-2">
                     <span>
-                      - Updated on
-                      <FormattedDate date={updated} />
+                      Published on <FormattedDate date={published} />
+                      {updated && (
+                        <span>
+                          - Updated on
+                          <FormattedDate date={updated} />
+                        </span>
+                      )}
                     </span>
-                  )
-                }
-              </span>
-              {readingTime && <span>{readingTime}</span>}
-            </p>
-            <hr />
+                    {readingTime && <span>{readingTime}</span>}
+                  </p>
+                  <hr />
+                </>
+              )
+            }
           </div>
           <slot />
         </div>

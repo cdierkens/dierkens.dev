@@ -4,15 +4,18 @@ import Layout from "../layouts/BlogPost.astro";
 
 <Layout
   title="About Me"
-  description="Christopher Dierkens: Staff Software Engineer, backend and platform, payments infrastructure, AI developer tooling."
+  description="Christopher Dierkens: Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling."
   published={new Date("2024-11-04")}
+  showPostMeta={false}
 >
   <p>
-    I’m Christopher Dierkens, a Staff Software Engineer at Rise, where I lead
-    the deposits and withdrawals team: four engineers and three direct reports,
-    on a platform that has moved $2B+ in withdrawals across 146 countries.
-    Across 17 years in payments, search and AI, e-commerce, healthcare, and
-    retail, I tend to end up owning the highest-leverage part of the system,
+    I’m Christopher Dierkens, a Staff Software Engineer at Rise, working remotely
+    in the United States and authorized to work in the US without sponsorship.
+    I’m a full-stack engineer with backend and platform depth, focused on
+    payments infrastructure and AI developer tooling. At Rise, I lead the
+    deposits and withdrawals team: four engineers and three direct reports, on
+    a platform that has moved $2B+ in withdrawals across 146 countries. Across
+    17 years, I tend to end up owning the highest-leverage part of the system,
     from payments infrastructure to the AI developer tooling other teams now use.
   </p>
 
@@ -25,10 +28,51 @@ import Layout from "../layouts/BlogPost.astro";
   </p>
 
   <p>
-    I thrive in environments where I can continuously learn and explore new
-    ideas. I'm passionate about digging into complex problems and envisioning
-    innovative solutions that can shape a better future. My inquisitive nature
-    drives me to gather insights and connections, making me excited about
-    contributing creatively and strategically to software projects.
+    I’m looking for a team where I’d fit well: one that is run honestly, cares
+    about people, and grows sustainably rather than at all costs. I want to work
+    with people who own outcomes end to end, care about craft, and make room to
+    keep learning. If you think I’d fit well on your team, email me or connect
+    on LinkedIn.
+  </p>
+
+  <h2>Selected work</h2>
+  <ul>
+    <li>
+      <a
+        href="https://pokedojo.pro/toolbelt/card-search"
+        target="_blank"
+        rel="noopener noreferrer">PokeDojo card search</a
+      >: live multi-signal search over Standard-legal Pokémon TCG cards,
+      combining an LLM query parser, embeddings, keywords, and tournament deck
+      data.
+    </li>
+    <li>
+      <a href="/blog/pokedojo-card-search/"
+        >Searching Pokémon cards by what they do</a
+      >: how PokeDojo labels cards by what they do and ranks results across four
+      signals, including the bugs that shaped it.
+    </li>
+    <li>
+      <a href="/blog/unix-principles-for-ai-agents/"
+        >Unix principles for AI agents</a
+      >: how the Unix philosophy maps onto composable AI skills and the
+      audit-to-review pipeline they run.
+    </li>
+  </ul>
+
+  <h2>Get in touch</h2>
+  <p>
+    <a href="mailto:cjdierkens@gmail.com">Email</a> ·
+    <a
+      href="https://www.linkedin.com/in/cjdierkens"
+      target="_blank"
+      rel="noopener noreferrer">LinkedIn</a
+    > ·
+    <a
+      href="https://github.com/cdierkens"
+      target="_blank"
+      rel="noopener noreferrer">GitHub</a
+    > ·
+    <a href="/resume.pdf">Resume</a>
   </p>
 </Layout>

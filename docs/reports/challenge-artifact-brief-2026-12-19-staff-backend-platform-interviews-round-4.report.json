@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Active discovery docs/discoveries/2026-12-19-staff-backend-platform-interviews.md has status: active and Selection records H1 candidate 1, Add a hiring path to About and Home, on 2026-12-19. Brief lines 15-17, 39, 58 match candidate 1, including fixing About's dated-blog presentation so it reads as a hiring page rather than a dated post, and keep Work page, blog tags, and canonical domain out of scope. Discovery candidate 1 Risk (line 92) suggested keeping claims to metrics already public in about.astro; discovery Open question (line 163) asked which Rise metrics and architecture details are approved, and brief lines 52, 55, and 64 now record explicit user approval on 2026-12-19 for the master resume's Rise metrics and architecture details plus the about.astro facts, while still excluding unrelated non-public job-search data. Round 3 F1 is resolved."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "All cited repo and job-search facts resolve: about.astro:5-9 (title, description, fixed published date, BlogPost layout), 10-17, 19-25, 27-33, 1-34 (no anchors), 2 (BlogPost import); index.astro:14 (years = 2026-2017 = 9), 27, 32-39, 42-53; SocialLinks.astro:5-31 (only Bluesky and GitHub); consts.ts:4-6; Header.astro:10-14 (Blog and About plus class hidden md:flex) and 48-55 (unused .social-links CSS); Footer.astro:11; BlogPost.astro:49-62; astro.config.mjs:15-19; blog/index.astro:23 and rss.xml.js:9 (SITE_DESCRIPTION consumers); pokedojo-card-search.md:14 (live PokeDojo URL); packages/spanilla/package.json:2-3 (0.1.0-rc.14); criteria.md:27-32; resume.md:3; resume.pdf (two pages, text matches resume.md including every listed Rise claim); toast/answers.md:21-22,30-31; oura/answers.md:25-26; big-three.md:9-17; presence/spec.md:9-30; github-profile-readme.md:1-23. Discovery Pattern matching is lines 30-81; brief line 35 cites 30-86, which slightly overshoots into the Candidates heading but contains every cited comparable fact, so it is not a material citation failure. All four external comparables were fetched on 2026-12-19 and match the discovery observations summarized at line 35."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Direct reads confirm current state: about.astro has Rise scope ($2B+ withdrawals, 146 countries, four engineers, three direct reports, 17 years), Thangs search history, a generic closing paragraph, no anchors, and renders through BlogPost.astro with Published on; index.astro computes 9 years separately from 17 years, renders the generic hero and only socials, recent posts, and blog link; SocialLinks links only Bluesky and GitHub; consts SITE_DESCRIPTION is generic and consumed by index.astro:27, blog/index.astro:23, and rss.xml.js:9; Header has only Blog and About and hides SocialLinks below Tailwind md 768px while Footer mounts it unhidden; Header.astro:48-55 styles an unused .social-links class; find apps/dierkens.dev/src/pages lists only about.astro, index.astro, blog/index.astro, blog/[...slug].astro, and rss.xml.js; grep finds no page link to PokeDojo or Spanilla; commit d76a812 touched only about.astro and index.astro most recently for this copy. External comparables fetched 2026-12-19 match the discovery observations used at line 35."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "Brief covers affected surfaces (Home, About, Header, SocialLinks, consts), both Header and Footer SocialLinks mounts and blog-page exposure, BlogPost.astro sharing between About and blog posts, all three SITE_DESCRIPTION consumers with a page-specific fallback if only Home should change, prior commit d76a812, existing linkable proof (PokeDojo post and Spanilla package), absent repo AGENTS.md, docs/agents/issue-tracker.md, specs, and prior briefs, no analytics, and IDEAS.md Inbox handling for out-of-scope findings. It now records the public-claims constraint together with the explicit approval scope from line 52 and the boundary against criteria, applications, targets, evidence ledger, and internal notes. Round 3 F1 is resolved."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "No linked spec or prior brief exists. Brief lines 37, 52, 55, 64, and 79 are now internally consistent: the resume link is backed by a public copy of profile/resume.pdf, the approved public Rise claims cover the facts already in about.astro plus the master resume's Rise metrics and architecture details including 5M+ requests a month, $2B+ across 146 bank-account countries, external errors from 0.94% to under 0.01%, v2 at $120M+ a month, 350k+ active withdrawal accounts, three payout rails with two state-regulated, direct deposits, internal MCP server details, and 204 agent co-authored merged PRs, and all of those appear in both resume.md and resume.pdf. The brief no longer restricts claims to about.astro while accepting the resume link, and line 79's no-blocking-open-questions statement matches the settled decisions. Round 3 F1 is resolved."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or domain glossary file exists in this repo. Terms such as staff or senior backend/platform roles, hiring path, candidate 1, H1, H5, proof links, and public surface match the active discovery, discovery challenge reports, and SDLC vocabulary without redefinition or duplicate terms."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. The brief introduces no change to an accepted decision, architecture rule, or glossary term in the repo; no accepted decision record, ADR, or glossary exists to edit. Target-role copy, contact links, public resume claim approval, and proof-link choices are scoped as accepted decisions for this brief rather than silent durable edits."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft, and date: 2026-12-19 matching the brief and discovery filenames. Active discovery remains status: active with H1 candidate 1 selected at committed 4a265fc. Prior round 1, 2, and 3 brief reports and the discovery and document reports were not modified. Working tree changes are lifecycle artifacts only (untracked docs/briefs and docs/reports plus the IDEAS.md Inbox addition for public-surface upleveling); no shipped or superseded dated record was rewritten."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The user's explicit approval on 2026-12-19 to publish the job-search master resume's Rise metrics and architecture details on the public site, as recorded in brief lines 52, 55, and 64 and the document report assumption, is an accurate attended decision; no approval transcript exists in the repo.",
+      "impact": "low",
+      "validation": "Re-confirm with the user only if an audit trail outside the lifecycle reports is needed; the claims themselves match ../job-search/profile/resume.md and ../job-search/profile/resume.pdf."
+    },
+    {
+      "text": "Accepting a resume link backed by a public copy of ../job-search/profile/resume.pdf covers the full two-page public-safe resume content, not only its Rise section, as permitted by brief line 55's reference to that master resume and contact block.",
+      "impact": "low",
+      "validation": "If only selected sections should be public, specify a redacted public copy in the spec."
+    },
+    {
+      "text": "The four external comparables fetched on 2026-12-19 still support the discovery observations and brief line 35 summary.",
+      "impact": "low",
+      "validation": "Direct fetches on 2026-12-19 matched the cited role or employer scope and contact, resume, or ways-I-help path observations."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full brief, active discovery, all prior brief challenge reports, discover and document reports, IDEAS.md, all cited repo source files, and all cited sibling job-search files, including extracted text from both pages of profile/resume.pdf using pymupdf. Git status, log, and show confirmed commit state and that prior reports were untouched. All four external comparables were fetched on 2026-12-19 and matched the discovery observations. Remaining uncertainty is about conversion impact and future public-surface polish, not the brief's decisions.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 4,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}

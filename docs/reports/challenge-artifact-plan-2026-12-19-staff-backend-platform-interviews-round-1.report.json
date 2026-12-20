@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/plans/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "fail",
+      "evidence": "Slices 1-3 trace cleanly to spec Requirements 1-15 and AC lines 51-64: About role copy, approved Rise and Thangs facts, proof and contact links, About metadata removal with blog metadata preserved, Home hero role copy, 17 years without computed senior-years output, Home CTA and proof links, shared email/LinkedIn plus Bluesky/GitHub with safe link behavior, /resume.pdf and private-data boundary, role-targeted SITE_DESCRIPTION across Home/blog/RSS, check/build, link resolution, and changed-file scope. However, no slice or acceptance criterion updates About's existing meta description at apps/dierkens.dev/src/pages/about.astro:7, which still says 'Staff Software Engineer, backend and platform, payments infrastructure, AI developer tooling.' That is the earlier backend/platform-only spin that spec Decision line 79 says H2 feedback corrected to full-stack with backend and platform depth, and brief line 21 records it as About's meta description. The plan's approach says 'use the approved H2 wording everywhere,' but its Slice 1 acceptance criteria only check what About shows in visible content, and Slice 3 covers only SITE_DESCRIPTION consumers at Home, blog index, and RSS. See finding F1."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Cited files, lines, and APIs match current code: about.astro:2 imports BlogPost.astro and :5-9 passes fixed published date; BlogPost.astro:13-22 props and :49-62 metadata block support an optional flag defaulting true; SocialLinks.astro:5-31 has only Bluesky and GitHub anchors, both target=_blank without rel, with sr-only names at lines 11 and 24; Header.astro:10-14 mounts SocialLinks with hidden md:flex and :48-55 holds unused .social-links CSS; Footer.astro:11 mounts SocialLinks unconditionally; index.astro:14 computes years from 2017, :27 consumes SITE_DESCRIPTION, :32-39 is generic hero, :42-53 renders socials/recent posts; consts.ts:4-6 holds SITE_DESCRIPTION consumed at blog/index.astro:23 and rss.xml.js:9; pokedojo-card-search.md:14 links the live https://pokedojo.pro/toolbelt/card-search URL (fetched 2026-12-19) and unix-principles-for-ai-agents.md has a published date; packages/spanilla/package.json:2-3 is @dierkens.dev/spanilla 0.1.0-rc.14 and no site source links it; public/ has placeholder images, fonts, and favicon with no resume.pdf; ../job-search/profile/resume.pdf exists as a two-page PDF; apps/dierkens.dev/package.json name @dierkens.dev/dierkens.dev defines check and build scripts and has no test script; pnpm-workspace.yaml includes apps/*; astro.config.mjs:15-19 sets example.com, server output, and Cloudflare adapter; existing dist contains copied public assets so dist/resume.pdf is a valid post-build check. about.astro:7's stale meta description is accounted for under F1."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Three vertical slices each have observable visitor value and shippable scope: Slice 1 makes About a complete hiring page with shared contact links, resume PDF, proof links, and no dated-blog metadata; Slice 2 gives Home a role-led hero and direct hiring CTA with proof links and stable 17-year copy; Slice 3 updates the shared site description across Home meta, blog index meta, and RSS and runs final cross-surface verification. Each slice includes value, scope, touches, acceptance criteria, verification, docs updates, dependency, and rollback/stop points, and each can ship independently in dependency order."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slice 2 declares dependency on Slice 1 for shared contact links and the public resume asset. Slice 3 declares dependency on Slice 1 and Slice 2 so its cross-surface link, accessibility, scope, and build verification runs after all page changes. Slice 1 has no dependency. No cycles exist and the linear critical path is explicit and feasible."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Each slice has concrete verification: pnpm --filter @dierkens.dev/dierkens.dev check and build, cmp of source and copied resume PDF plus dist/resume.pdf existence, rendered About/blog/Home/RSS inspection, source/output scans for Spanilla, private job-search paths, and external new-tab rel attributes, internal/external link checks, changed-file diff check, and manual mobile/keyboard checks. Failure cases cover blog metadata regression, private-data leakage, resume drift, external URL failure, and scope drift. However, Slice 1 acceptance criterion line 63 requires internal, resume, and mailto links not to open a new tab, and spec AC line 61 requires the same, but no verification step checks that new internal, /resume.pdf, and mailto anchors omit target=_blank. The source/output scan at line 69 only checks missing rel on external new-tab anchors. See finding F2. The verification steps also do not inspect About's rendered meta description, which is part of F1's fix."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "Every slice lists Docs updates as None, matching active brief line 71 (Current-state doc updates is None) and spec scope. No current-state docs, migration, or generated contract files exist to update; dist is a build artifact, not a tracked doc. IDEAS.md already records out-of-scope header CSS cleanup and broader follow-up items and is not edited by the plan."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points section covers public resume claim exposure with stop if unapproved metrics or internal details appear, layout regression with stop if blog posts lose date/updated/reading-time output, absence of automated browser tests with stop before merge if link or accessibility checks cannot be confirmed, external proof URL blocks or rate limits with intended-URL and manual verification, static resume drift with manual recopy, and explicit guardrails against touching astro.config.mjs, header navigation, dead .social-links CSS, PokeDojo, Spanilla, or non-public job-search files. Each slice has rollback and stop instructions; changes are static content and assets and reversible."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Out of scope section and rejected alternatives match spec Non-goals lines 68-74 and brief constraints: no Work/Projects page, blog tags or filters, canonical domain fix, link-preview placeholder fix, PokeDojo edits, broader public-surface upleveling, analytics or UTM, contact forms, visual redesign, new claims, Spanilla links, GitHub issues, tracker setup, or ../job-search changes. Scope is bounded to About, Home, shared contact links, BlogPost layout flag, SITE_DESCRIPTION, and public resume asset; dead .social-links CSS is explicitly excluded and logged in IDEAS.md Inbox."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan records all material spec decisions: approved two-page job-search master resume copied to public/resume.pdf with the 2026-12-19 public Rise claim approval; H2 full-stack positioning with backend and platform depth, payments infrastructure, AI developer tooling, remote US, and work authorization without sponsorship; PokeDojo card search and PokeDojo/Unix principles posts as proof with Spanilla excluded; About metadata separation via shared layout flag; header nav kept at Blog and About; stable 17-year copy replacing computed senior-years value; shared SITE_DESCRIPTION update for three consumers; and safe external new-tab rel attributes including existing Bluesky and GitHub links. No rejected alternative contradicts the spec. The stale About meta description is a coverage omission recorded under F1 rather than a conflicting plan decision."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "docs/plans/2026-12-19-staff-backend-platform-interviews.md frontmatter has title 'Add a hiring path to About and Home' matching the spec and brief, status: draft, and date: 2026-12-19. Source spec is status: active after H2 approval and spec challenge round 6 pass; brief and discovery are active with H1 candidate 1 selected. No earlier plan for this key exists, so this is round 1 and no earlier report was overwritten. git status shows only lifecycle artifacts and IDEAS.md modification; no site code, job-search sources, or tracker state changed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: Plan Approach line 21, Repo facts line 38, Slice 1 scope/acceptance criterion lines 55 and 58, and Slice 3 scope/acceptance lines 97-100. Trigger: about.astro:7 sets About's meta description to 'Christopher Dierkens: Staff Software Engineer, backend and platform, payments infrastructure, AI developer tooling', which brief line 21 records and spec Decision line 79 says H2 feedback corrected from backend/platform-only to full-stack with backend and platform depth. The plan says to use the approved H2 wording everywhere, but its Slice 1 acceptance criterion only checks what About shows, no slice updates about.astro's description prop, and Slice 3 only covers SITE_DESCRIPTION consumers at Home, blog index, and RSS. Consequence: an implementation can satisfy every acceptance criterion while About's rendered head still carries the pre-H2 backend/platform-only wording in meta description, og:description, and twitter:description, contradicting the approved full-stack positioning and the plan's own everywhere wording and causing review rework. Fix direction: add updating about.astro's meta description to approved full-stack role copy to Slice 1 scope and acceptance criteria (and note it in Repo facts), then verify the rendered About meta name=description and og:description match the approved role wording.",
+      "evidence": "docs/plans/2026-12-19-staff-backend-platform-interviews.md:21 'use the approved H2 wording everywhere: Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling, remote in the United States, authorized to work without sponsorship'; :38 cites about.astro:5-9 only for fixed published date; :55-58 Slice 1 scope and AC cover About copy and visible role wording; :97-100 Slice 3 covers SITE_DESCRIPTION across Home meta, blog index meta, and RSS. apps/dierkens.dev/src/pages/about.astro:7 description=\"Christopher Dierkens: Staff Software Engineer, backend and platform, payments infrastructure, AI developer tooling.\"; apps/dierkens.dev/src/layouts/BlogPost.astro:28-32 passes description to BaseHead; apps/dierkens.dev/src/components/BaseHead.astro:33,39,46 emits it in meta description, og:description, and twitter:description. docs/briefs/2026-12-19-staff-backend-platform-interviews.md:21 records the same About meta description; docs/specs/2026-12-19-staff-backend-platform-interviews.md:79 says 'H2 review feedback on 2026-12-19 corrected the earlier backend/platform-only spin; full-stack range is a strength', and Requirements 1 and 5 and AC 51/55 use full-stack with backend and platform depth wording.",
+      "location": "docs/plans/2026-12-19-staff-backend-platform-interviews.md Approach line 21; Repo facts line 38; Slice 1 scope and acceptance criterion lines 55-58; Slice 3 scope and acceptance lines 97-100"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: Plan Slice 1 Acceptance criterion line 63 and Verification lines 65-70; Slice 2 Verification lines 85-89; Slice 3 Verification lines 105-110. Trigger: Slice 1 acceptance criterion requires internal, resume, and mailto links not to open a new tab, matching spec AC line 61, but none of the verification steps checks for unwanted target=_blank on those links. Slice 1's source/output check at line 69 only looks for missing rel=noopener noreferrer on external new-tab anchors. Consequence: an implementation could add /resume.pdf or mailto links with target=_blank and still pass every listed verification step, leaving part of the approved link-safety behavior unproven and causing late review rework. Fix direction: add an explicit source or rendered-output check over About, Home, and SocialLinks that confirms internal, /resume.pdf, and mailto anchors omit target=_blank while external new-tab anchors include target=_blank and rel=noopener noreferrer.",
+      "evidence": "docs/plans/2026-12-19-staff-backend-platform-interviews.md:63 'internal, resume, and mailto: links do not open a new tab'; :69 'Check source/output for Spanilla, private job-search paths, and missing rel=\"noopener noreferrer\" on external new-tab anchors'; :86-89 Slice 2 verification checks rendered copy, link resolution, URLs, and manual keyboard/mobile; :106-110 Slice 3 verification checks rendered descriptions, links, diff scope, and keyboard/mobile. No verification bullet asserts absence of target=_blank on internal, resume, or mailto anchors. docs/specs/2026-12-19-staff-backend-platform-interviews.md:44 Requirement 12 and :61 AC require standard navigation without a new-tab target for internal, resume, and mailto links.",
+      "location": "docs/plans/2026-12-19-staff-backend-platform-interviews.md Slice 1 AC line 63, Slice 1 Verification lines 65-70, Slice 2 Verification lines 85-89, Slice 3 Verification lines 105-110"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The user's 2026-12-19 approval to publish the job-search master resume's Rise claims on the public site and the H2 feedback correcting the role spin to full-stack are accurate attended decisions recorded in the active brief and spec; no separate transcript exists in the repo.",
+      "impact": "low",
+      "validation": "Confirm only if an audit trail outside lifecycle records is needed; ../job-search/profile/criteria.md:28 and profile/resume.md:7 support the full-stack positioning, and the two-page profile/resume.pdf matches the approved claims and contact block."
+    },
+    {
+      "text": "Serving a public static copy of the full two-page ../job-search/profile/resume.pdf at /resume.pdf is acceptable under spec Decision line 78 and brief line 55, which permit the master resume and contact block and exclude other non-public job-search data.",
+      "impact": "low",
+      "validation": "If only selected resume sections should be public, specify a redacted public copy in the spec before implementation. The prior brief challenge round 4 recorded the same assumption."
+    },
+    {
+      "text": "The PokeDojo card search URL remains a suitable public proof link; it returned a 200 response on 2026-12-19, and any transient external blocks are handled by the plan's intended-URL and manual verification risk.",
+      "impact": "low",
+      "validation": "Reasonableness checked during slice verification and final review; the plan already allows manual browser verification where automated requests fail."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full plan, active spec, active brief, active discovery, IDEAS.md, write-plan/write-spec/document reports, prior brief and spec challenge reports, and all cited repo files: about.astro, index.astro, SocialLinks.astro, Header.astro, Footer.astro, BlogPost.astro, BlogList.astro, blog/index.astro, blog/[...slug].astro, rss.xml.js, BaseHead.astro, consts.ts, astro.config.mjs, app and root package.json, pnpm-workspace.yaml, PokeDojo and Unix principles posts, packages/spanilla/package.json, public assets, and existing dist contents. Sibling job-search sources checked directly: profile/resume.md, profile/criteria.md, and profile/resume.pdf as a two-page PDF. PokeDojo card search fetched 2026-12-19. External comparables were not re-fetched because the plan introduces no new comparative claims beyond the already challenged discovery and brief records. Remaining uncertainty is limited to human-level judgment on role copy and manual accessibility verification during implementation.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 2,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 2,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

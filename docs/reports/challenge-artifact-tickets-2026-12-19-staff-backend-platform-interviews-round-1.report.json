@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/tickets/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "Three drafts map one-to-one to the three plan slices, each with an independently observable visitor-facing outcome: About as a complete hiring page with contact, resume, and proof; Home with a role-led hero and direct hiring call to action; role-targeted site description across Home meta, blog index meta, and RSS. Ticket 3's final cross-surface verification comes from plan slice 3, not from unrelated bundling. No ticket is a horizontal layer."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria are testable and trace to the spec: Ticket 1 covers Requirements 1-4, 8-10, 12 and About's meta/og description from plan slice 1 (target role, approved Rise/Thangs facts and role-fit closing, PokeDojo and selected posts with no Spanilla, absence of Published on/reading time on About while blog keeps metadata, email/LinkedIn/GitHub/resume links, shared contact accessible names and target/rel rules, resume PDF match and no private job-search data). Ticket 2 covers Requirements 3, 5-8, 12 for Home (same role/remote/work-authorization wording as Requirement 5, core proof, 17 years without contradictory computed senior-years count, direct contact/resume CTA, proof links to PokeDojo, selected posts, and About, no Spanilla, keyboard reachability, discernible names, safe new-tab rule). Ticket 3 covers Requirements 11, 13-15 plus final cross-surface checks (/meta/RSS site description consistency or documented override, pnpm check and build, internal link resolution and external proof URLs, allowed changed-file surfaces with blog metadata unchanged, mobile/desktop keyboard accessibility)."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "All 15 spec requirements and all 3 plan slices are covered without overlapping implementation: Slice 1 -> Ticket 1 (Requirements 1-4, 8-10, 12 for About/shared links), Slice 2 -> Ticket 2 (Requirements 3, 5-8, 12 for Home), Slice 3 -> Ticket 3 (Requirements 11, 13-15 and final verification). Ticket 1 and 2 share the planned reuse of shared contact links and the public resume asset; Ticket 3's cross-surface checks repeat verification deliberately as specified by plan slice 3. No spec requirement or plan slice is uncovered or duplicated as separate implementation work."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Dependencies match the plan and are acyclic: Ticket 1 Blocked by None (plan slice 1 Depends on None); Ticket 2 Blocked by Feature Request: Make About a complete hiring page (plan slice 2 depends on slice 1 for shared contact links and the resume asset it reuses); Ticket 3 Blocked by Ticket 1 and Ticket 2 (plan slice 3 depends on slices 1 and 2 for final cross-surface verification). Critical path is explicit and linear: Ticket 1 -> Ticket 2 -> Ticket 3."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each ticket can be picked up after its listed blockers clear using repo sources only: Ticket 1 has no blockers; Ticket 2 lists its dependency on Ticket 1 for shared contact links and /resume.pdf and links the active spec/plan; Ticket 3 lists both dependencies and references its cross-surface surfaces through the linked spec/plan. Each draft names the source spec and plan slice, includes What to build, Acceptance Criteria, Verification, Blocked by, and Out of scope, and points to the active spec and brief for approved public contact details and resume claims rather than relying on conversation-only context."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "Drafts describe outcomes and constraints without implementation file paths, code, or prescribed internals, and keep scope within the spec and plan: Out of Scope sections and Notes exclude Home global description changes where not applicable, Work or Projects page, blog tags, canonical domain and link-preview fixes, dead header CSS cleanup, Spanilla links, new claims, analytics, changes to PokeDojo or the job-search workspace, and header navigation changes. Each boundary that is easy to miss is stated (About's meta description update, blog metadata preservation, no Spanilla, shared contact link behavior)."
+    },
+    {
+      "id": "tickets-template",
+      "status": "pass",
+      "evidence": "Each ticket uses the repo feature request template structure: Feature Request title, Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, Potential Challenges, and footer fields Priority, Estimated Impact, Related Issues. Each links the active spec and plan slice, gives a clear outcome in What to build, and has Blocked by. The draft status line says 'draft, awaiting ticket challenge and H3 approval. No GitHub issues created.' Verified with `gh issue list --state all --limit 30`: only pre-existing issues #2, #3, and #5 exist, so no GitHub issues were created and H3 approval is still required before issue creation."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The split-tickets workflow used here does not define HITL or AFK turn labels, so no turn labels are missing or wrong. Implementation and verification steps are written for an implementer; the only human gate is H3 approval before creating GitHub issues, which is preserved in the draft status and handoff expectation."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Tickets rely on the linked active spec and brief for the exact public contact URLs, approved resume claims, and selected proof post details rather than repeating every value in each draft.",
+      "impact": "low",
+      "validation": "Confirm the implementer reads the active spec and brief alongside the linked ticket during pickup."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Verified the draft in full against the active spec, challenge-passed plan (round 2 pass), repo issue template, docs/agents/issue-tracker.md, active brief, active discovery, repo source cited by the plan, and the current gh issue list. All eight ticket checklist checks evaluated against direct evidence; no earlier tickets challenge reports exist, so this is round 1.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_failed": 0,
+    "challenge.findings": 0
+  }
+}

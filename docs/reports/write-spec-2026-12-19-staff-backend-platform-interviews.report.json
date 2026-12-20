@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "7d6df3bb595b7a99d8f4278e011216f87a5b450aa0052d77e942b0b5dcbcee09",
+  "subject": "docs/specs/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md is status: active after brief challenge round 4 passed all 8 checks with no findings, and no blocking open questions remain."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "Spec contains 15 numbered, singular, testable requirements covering role and work-authorization copy on both pages, About and Home hiring paths, contact and resume links, proof links on both pages, About presentation, site description, accessible safe-link behavior, build checks, link resolution, and changed-file scope."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "14 acceptance criteria map to the requirements with observable page, link, accessibility, data-boundary, link-resolution, scope, and build checks; Home and About criteria use the same full-stack, payments infrastructure, AI developer tooling, remote, and work-authorization wording as the requirements, and About replacement copy is checked for role-fit and next-step content."
+    },
+    {
+      "id": "decisions-constraints",
+      "status": "pass",
+      "evidence": "Decisions record approved job-search master resume claims, contact path, proof links, About presentation split, header nav choice, stable 17-year copy, global description consumers, safe external link pattern covering existing Bluesky and GitHub links, and non-public data exclusion. H2 feedback corrected the role spin from backend/platform-only to full-stack with backend and platform depth, matching job-search criteria and resume. Dead header CSS cleanup is routed to IDEAS.md Inbox. Non-goals separate Work page, tag pages, canonical/link preview fixes, and public-surface upleveling."
+    },
+    {
+      "id": "spec-artifact",
+      "status": "pass",
+      "evidence": "Spec written at docs/specs/2026-12-19-staff-backend-platform-interviews.md; spec challenge round 6 passed all 10 checks with no findings, user approved H2, and spec is now status: active. No existing spec was rewritten and no site source or tracker state changed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The public resume can be served as a static copy at /resume.pdf from the approved job-search master resume.",
+      "impact": "medium",
+      "validation": "Confirm the file path and sync approach during planning or implementation review."
+    },
+    {
+      "text": "PokeDojo card search and the recent PokeDojo and Unix principles posts are the initial proof links; Spanilla remains excluded.",
+      "impact": "medium",
+      "validation": "User can adjust the proof list before H2 approval."
+    },
+    {
+      "text": "A dedicated About layout or a blog-metadata option are both acceptable ways to remove the dated-blog presentation while preserving blog post dates and reading time.",
+      "impact": "low",
+      "validation": "Implementation plan chooses the smaller option against current Astro layout structure."
+    },
+    {
+      "text": "Role copy presents Staff Software Engineer as full-stack with backend and platform depth, payments infrastructure, and AI developer tooling, not backend-only, per user H2 review feedback on 2026-12-19.",
+      "impact": "medium",
+      "validation": "Review final Home and About copy for full-stack positioning while keeping backend/platform and AI tooling depth."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Requirements follow the active brief, approved H1 candidate, and recorded 2026-12-19 user decisions. Remaining choices are implementation details and do not block spec challenge or H2 review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write-spec.requirements": 15,
+    "write-spec.acceptance_criteria": 14
+  }
+}

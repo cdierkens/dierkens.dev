@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "fail",
+      "evidence": "Active discovery status: active, Selection H1 candidate 1 on 2026-12-19, and scope lines 15-17 and 58 match candidate 1 including fixing About's dated-blog presentation. However discovery candidate 1 Risk (docs/discoveries/2026-12-19-staff-backend-platform-interviews.md:92) requires keeping claims to metrics already public in about.astro, and the brief repeats that at line 52 while accepting a resume link backed by a public copy of ../job-search/profile/resume.pdf (lines 37, 55, 64). The resume PDF contains Rise metrics and architecture details not in about.astro, with no recorded approval. See F1."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "All cited repo and job-search facts resolve: about.astro:5-9, 10-17, 19-25, 27-33, 1-34; index.astro:14 (years = 2026-2017 = 9), 27, 32-39, 42-53; SocialLinks.astro:5-31 (Bluesky and GitHub only); consts.ts:4-6; Header.astro:10-14 and 48-55 (dead .social-links CSS, hiding from class hidden md:flex at 768px); Footer.astro:11; BlogPost.astro:49-62; astro.config.mjs:15-19; blog/index.astro:23 and rss.xml.js:9 (SITE_DESCRIPTION consumers); pokedojo-card-search.md:14 (live PokeDojo URL fetched 2026-12-19); packages/spanilla/package.json:2-3 (0.1.0-rc.14); criteria.md:27-32 (Staff level, platform/product function, remote only), resume.md:3 (contact block), resume.pdf (two pages, public-safe rendered file per job-search evidence rules), toast/answers.md:21-22,30-31 and oura/answers.md:25-26 (US work authorization Yes, sponsorship No), big-three.md:9-17 (staff backend/platform summary and forward-looking target), presence spec.md:9-30, github-profile-readme.md:1-23. Discovery Pattern matching is lines 30-81; the brief's 30-86 range overshoots into the Candidates heading but encloses the cited facts, so it is not a material citation failure. All four comparables were re-fetched on 2026-12-19 and match the discovery summary."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Direct reads confirm all current-state claims: about.astro has Rise scope ($2B+ withdrawals, 146 countries, four engineers, three direct reports, 17 years), Thangs search history, generic closing paragraph, no anchors, and renders through BlogPost.astro with Published on; index.astro computes 9 years separately from 17 years, renders the generic hero and only socials, recent posts, and blog link; SocialLinks links only Bluesky and GitHub; consts SITE_DESCRIPTION is generic and consumed by index.astro:27, blog/index.astro:23, and rss.xml.js:9; Header has only Blog and About and hides SocialLinks below Tailwind md 768px while Footer keeps it visible; src/pages contains only about.astro, index.astro, blog/index.astro, blog/[...slug].astro, and rss.xml.js; no page links PokeDojo or Spanilla. PokeDojo card search URL returns a live Card Search page. External comparables fetched 2026-12-19 match the discovery observations used in line 35."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "fail",
+      "evidence": "The brief records affected surfaces, both SocialLinks mounts, BlogPost sharing, all three SITE_DESCRIPTION consumers, prior commit d76a812, no analytics, no repo AGENTS.md or issue tracker, and out-of-scope IDEAS.md handling. It omits the coupling between the accepted public resume copy and the public-claims constraint: profile/resume.pdf contains many Rise metrics and architecture details that are not public in about.astro, and the brief neither records approval for those claims to be published nor specifies a redacted resume. See F1."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "fail",
+      "evidence": "The new decisions are mostly consistent with sources: role level/function/location, US work authorization without sponsorship, contact email/LinkedIn/GitHub, PokeDojo and existing published posts as proof, Spanilla held back, and PokeDojo/public-surface upleveling in IDEAS.md Inbox are supported. However line 52 says only Rise facts already public in about.astro should be reused unless new claims are approved and confidential architecture or metrics must not be published, while lines 37, 55, and 64 accept and plan to copy a public copy of profile/resume.pdf whose content includes additional Rise metrics and architecture details. Line 79 then says there are no blocking open questions, without resolving that conflict. See F1."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary or ADR file exists in this repo. Terms such as staff or senior backend/platform roles, hiring path, candidate 1, H1, H5, proof links, and public surface match the active discovery, discovery challenge reports, and SDLC vocabulary without redefinition."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. Recording target-role copy, public contact links, and proof-link choices for this brief does not change an existing accepted decision, architecture rule, or glossary term in the repo; no accepted ADR or glossary exists to edit."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft, and date: 2026-12-19 matching the discovery and brief filename. Active discovery remains status: active with H1 candidate 1 selected and committed at 4a265fc. Prior round 1 and round 2 reports were not modified. Working tree changes are lifecycle artifacts only (docs/briefs, docs/reports, and the IDEAS.md Inbox addition for public-surface upleveling); no shipped or superseded dated record was rewritten."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "summary": "Location: Verified evidence line 37, Constraints and accepted decisions lines 52 and 55, Unknowns line 64, and Open questions line 79. Trigger: the brief accepts a resume link backed by a public copy of ../job-search/profile/resume.pdf and says implementation can copy it, while also requiring that only Rise facts already public in about.astro be reused unless new claims are approved and that confidential architecture or metrics not be published. The two-page resume PDF contains many Rise metrics and architecture details absent from about.astro, such as 5M+ requests a month, external errors from 0.94% to under 0.01%, v2 running $120M+ a month, 350k+ active withdrawal accounts, three payout rails with two state-regulated, 15 new payout currencies and 10 networks, agent and MCP server architecture, and 204 merged PRs with an agent co-author in seven weeks. The brief neither records that these claims are approved for the public site nor specifies redaction, yet declares no blocking open questions. Consequence: a spec or implementer could publish the resume unchanged and overstep the discovery risk constraint and brief line 52, or stall and rework to determine which claims are approved. Fix direction: state explicitly whether accepting the public resume link approves all Rise claims in profile/resume.pdf for publication on dierkens.dev and reconcile line 52 with that approval, or require a redacted public resume limited to facts already public in about.astro and record that requirement; if approval is still pending, record it as a blocking open question and keep status draft.",
+      "evidence": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md:37 calls resume.pdf a public resume PDF, :52 limits Rise claims to facts already public in about.astro unless new claims are approved and forbids confidential architecture or metrics, :55 accepts a resume link backed by a public copy, :64 says implementation can copy it once or add a sync step, and :79 says no blocking open questions. docs/discoveries/2026-12-19-staff-backend-platform-interviews.md:92 states the risk is overstating confidential Rise details and says keep claims to metrics already public in about.astro. apps/dierkens.dev/src/pages/about.astro:10-17 contains only the public Rise facts ($2B+ withdrawals, 146 countries, four engineers, three direct reports, 17 years, AI developer tooling). Extracted text from ../job-search/profile/resume.pdf pages 1-2 contains the additional metrics and architecture details listed above. ../job-search/docs/resume/evidence-rules.md:66 says only public-safe entries reach a rendered file, which supports public-safe labeling for applications but does not resolve the brief's stricter about.astro-only public-site constraint.",
+      "location": "docs/briefs/2026-12-19-staff-backend-platform-interviews.md lines 37, 52, 55, 64, 79 (Verified evidence; Constraints and accepted decisions; Unknowns and unverified claims; Open questions)"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The accepted role, contact, work-authorization, and proof-link decisions recorded at brief lines 54-57 came from the user during the attended brief revision; the underlying facts match the cited sibling job-search files.",
+      "impact": "medium",
+      "validation": "Confirm with the user whether the public resume link also approves the resume PDF's additional Rise claims for publication on the site."
+    },
+    {
+      "text": "The four external comparables accessed 2026-12-19 still support the discovery observations and brief summary; direct fetches this round matched those observations.",
+      "impact": "low",
+      "validation": "Already validated by direct fetches on 2026-12-19."
+    }
+  ],
+  "openQuestions": [
+    "Are the Rise metrics and architecture details in profile/resume.pdf (for example 5M+ requests a month, error rate 0.94% to under 0.01%, $120M+ a month, 350k+ active withdrawal accounts, payout rails, internal MCP server details) approved for publication on dierkens.dev, or must the public resume be redacted to facts already public in about.astro?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Direct reads verified all cited repo and job-search files, the two-page resume PDF text, git state, and all four external comparables. The remaining uncertainty is whether the user's acceptance of a public resume link was intended to approve the resume PDF's additional Rise claims for the public site, since that acceptance is recorded only in the brief and document report and no approval covering those claims is written in the repo.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "blocking-open-question",
+      "high finding: F1"
+    ]
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 1
+  }
+}

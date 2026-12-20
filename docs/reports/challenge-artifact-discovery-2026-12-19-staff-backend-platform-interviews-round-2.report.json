@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/discoveries/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-goal-fit",
+      "status": "pass",
+      "evidence": "All four candidates advance the stated goal of more interviews for staff or senior backend/platform roles through the public hiring surface: hiring path on About and Home, canonical and link-preview fixes for shared links, a Work or Projects proof page, and hiring-friendly blog discovery. No off-goal cleanup is ranked. Git status shows only untracked IDEAS.md and docs/ (discovery and reports); no site code, branches, commits, or tracker state changed. Read-only gh issue and PR lists show only pre-existing issues #2, #3, #5 and PRs #1, #4, #6, with no new issues created. No repo AGENTS.md exists."
+    },
+    {
+      "id": "discovery-evidence",
+      "status": "pass",
+      "evidence": "Direct reads confirmed every cited repo claim: about.astro Rise scope, $2B+ withdrawals, 146 countries, four engineers, three direct reports, 17 years, Thangs work, no contact, resume, LinkedIn, project, or writing links, and BlogPost.astro Published on date; index.astro generic 17-years line and computed years 9; SocialLinks only Bluesky and GitHub; consts generic description; five posts with four published and options-object-pattern.md lacking published so isPublishedBlog and outer-slug redirect keep it dev-only; tags in content/config.ts and four posts with no tag routes or BlogList rendering; astro.config.mjs site example.com, BaseHead canonical and placeholder image, dist/sitemap-0.xml example.com URLs, pulumi hero placeholder; spanilla 0.1.0-rc.14 with core, router, signal, html, server, and web tests and no site mention; PokeDojo post links pokedojo.pro/toolbelt/card-search. Git show confirmed d76a812 now accurately described as refreshing About with Rise scope and moving both About and Home to 17 years, plus a94a8c7, 878037a, b1a181c, 304226b, e98c843. External pages were fetched on 2026-12-19 and support the table-stakes, what-works, gaps-here, do-not-copy, and differentiation observations for all four comparables."
+    },
+    {
+      "id": "discovery-duplicates",
+      "status": "pass",
+      "evidence": "Read-only gh check shows issues #2 (Automatic light/dark mode, open), #3 (Update the social and text Link Previews, closed), #5 (Add Reading Time to blog posts, closed), and PRs #1 (closed), #4 (merged), #6 (merged). Issues #3 and #5 are covered by commits e98c843 and 304226b cited in the artifact; remaining candidates are not solved because site is still example.com and default image is still placeholder-link-preview.png. No docs/discoveries or specs predate this draft; origin/renovate/configure is unrelated. The discovery discloses that the issue scan was not_run due to missing docs/agents/issue-tracker.md and excludes the parked options-object-pattern draft with evidence."
+    },
+    {
+      "id": "discovery-patterns",
+      "status": "pass",
+      "evidence": "The Pattern matching section frames the product category and hiring-manager user job, audits four comparables (Brittany Chiang direct portfolio peer, Simon Willison adjacent writing and open-source site, Will Larson staff and leader benchmark, Lee Robinson senior developer site) with URLs and accessed 2026-12-19 dates, and records table stakes, what works, gaps here, do not copy, and differentiation. Synthesis includes table stakes, differentiation opportunities, non-examples, and pages not audited. Fetched pages on 2026-12-19 corroborate the observed features, including Brittany's role, timeline, projects, writing, resume PDF and social links; Simon's bio, project links, tag feeds, Atom feeds, colophon and disclosures; Will's current role, ways-i-help link, bio and headshots, popular and recent posts, tags, RSS and newsletter; and Lee's compact bio, X link, Notes topics and dated blog list. No unavailable source is mislabeled as pass."
+    },
+    {
+      "id": "discovery-ranking",
+      "status": "pass",
+      "evidence": "Ranking gives an explicit 1 to 4 order with reasons and tradeoffs. Each candidate records Impact, Confidence with evidence basis and uncalibrated note, Effort, Risk with failure mode, Reversibility, Unknowns, and What would change the ranking. Round 1 grade ranges are resolved to single levels: candidate 2 Impact high, candidate 3 Impact medium and Risk medium, candidate 4 Effort medium. Candidate 4 confidence distinguishes high confidence in verified surface gaps from lower confidence in reader behavior, which states the evidence basis rather than leaving the comparison ambiguous. Ranking reasons connect to goal impact, effort, risk, confidence, and overlap between candidates 1, 3, and 4."
+    },
+    {
+      "id": "discovery-hidden-cost",
+      "status": "pass",
+      "evidence": "Hidden costs are recorded where they affect effort or risk: candidate 1 needs positioning and contact/resume decisions and touches About, Home, social links, header, and copy; candidate 2 depends on deployed canonical host, proxy behavior, stale sitemap, and share-image assets; candidate 3 depends on candidate 1 positioning, approved Rise claims and architecture details, Spanilla public-proof status, and PokeDojo source-link permission; candidate 4 carries thin tag-page duplication risk and overlaps candidates 1 and 3 once writing is linked from About or Home."
+    },
+    {
+      "id": "discovery-alternatives",
+      "status": "pass",
+      "evidence": "Standalone Hire me page versus reshaping About and Home is explicitly considered as an implementation choice within candidate 1. Resume-only PDF and cold outreach are recorded as excluded because this repo is the evidence surface. Non-goals list full SEO audit, specs or tickets, site code changes, issue tracker setup, and pre-H1 focus selection. Candidates group coherent outcomes rather than unrelated work."
+    },
+    {
+      "id": "discovery-unknowns",
+      "status": "pass",
+      "evidence": "Assumptions cover the primary hiring surface and absence of analytics or conversion data, each with a validation path. Four open questions cover target titles, regions, work model, and work authorization; resume URL, email, and LinkedIn profile; approved Rise metrics and architecture details for case studies; and whether Spanilla is public proof or parked in 0.1.0-rc.14. The artifact states these do not block comparing candidates. Candidate 2 also lists canonical host, proxy override, and preview asset unknowns. The missing issue tracker and not_run issue scan are disclosed."
+    },
+    {
+      "id": "discovery-status",
+      "status": "pass",
+      "evidence": "Frontmatter at docs/discoveries/2026-12-19-staff-backend-platform-interviews.md contains title, status: draft, and date: 2026-12-19. Selection is Pending H1. No older dated record was rewritten and no duplicate discovery draft exists; docs/discoveries contains only this file. Git status shows only untracked IDEAS.md and docs/, with no site code or docs outside allowed discovery and report outputs changed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This site is the candidate-facing public hiring surface for staff or senior backend/platform roles, and site changes are the relevant work surface for this discovery.",
+      "impact": "high",
+      "validation": "Confirm with the user where recruiters, referrals, and applications currently land and whether an external LinkedIn or resume already covers the contact and proof path."
+    },
+    {
+      "text": "No operating repo AGENTS.md or docs/agents/issue-tracker.md exists, so the discovery's issue scan was legitimately not_run; the challenge verified related GitHub issues and PRs read-only.",
+      "impact": "low",
+      "validation": "Checked repo root, docs tree, git branches, and read-only gh issue and PR lists."
+    }
+  ],
+  "openQuestions": [
+    "Which target titles, regions, work model, and work authorization should the site copy state?",
+    "What resume URL, public email, and LinkedIn profile should be linked?",
+    "Which Rise metrics and architecture details are approved for public case studies?",
+    "Is Spanilla intended as public proof or parked until it leaves 0.1.0-rc.14?"
+  ],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All cited repo files, build output, commits, git state, and pre-existing issues and PRs were verified directly, and all four external comparable pages were fetched on 2026-12-19. Round 1 findings are resolved and all nine checklist checks pass. Interview impact remains inferred without traffic data, as the discovery discloses.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 9,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}

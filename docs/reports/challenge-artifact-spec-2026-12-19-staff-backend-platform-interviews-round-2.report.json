@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-staff-backend-platform-interviews.md",
+  "outcome": "fail",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Spec lines 9-11 and 25-29 ground the problem in current repo source: about.astro:1-34 has approved Rise and Thangs facts, generic closing copy, no anchors, and uses BlogPost.astro with a fixed published date; index.astro:14,32-53 computes 9 years separately from 17 years, renders a generic hero, and offers only SocialLinks and recent posts; SocialLinks.astro:5-31 links only Bluesky and GitHub; Header.astro:10-14 links only Blog and About and hides its SocialLinks mount below md; consts.ts:5-6 has generic copy consumed by index.astro:27, blog/index.astro:23, and rss.xml.js:9. Primary and secondary users and the current workaround are stated. Round 1 F1-F4 were checked against the current spec: Reqs 3 and 5 now cover both pages, Req 12 defines external-link behavior, Reqs 13-15 split checks/link resolution/scope, dead header CSS is out of scope and recorded at IDEAS.md:15."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Spec lines 13-23 give observable outcomes for role and availability copy on both pages, About metadata removal with blog dates preserved, resume resolution matching the approved master resume, private-data exclusion, passing type check and build, and mobile/desktop link usability. Conversion data is explicitly unavailable and interview attribution is excluded. The one cross-requirement mismatch from round 1 is resolved: success signal line 19 now matches Requirements 1, 5, 8-10, and AC lines 51-60."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "fail",
+      "evidence": "Requirements 1-11 and 13-15 are singular, testable, and match the active brief and discovery: both pages state Staff Software Engineer, backend/platform, AI developer tooling, remote US, and authorized to work without sponsorship; both link approved proof and contact/resume links; Spanilla is excluded on both; About drops blog metadata while blog index/posts keep date and reading time; site description consumers and link/build/scope checks are explicit. Requirement 12's scope is ambiguous, however: its first clause scopes to every new contact and proof link, Decision line 85 says 'New external links open a new tab only with target=_blank and rel=noopener noreferrer', and AC line 61 says 'any external link opening a new tab includes rel=noopener noreferrer'. Existing SocialLinks.astro:6-10,19-23 links Bluesky and GitHub with target=_blank and no rel, so it is unclear whether existing links must gain rel or only new links are covered. See finding F2."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "fail",
+      "evidence": "AC lines 51-64 cover the main outcomes and map to all 15 requirements, and round 1 F2/F3 coverage gaps for proof links, accessible names, changed-file scope, and link resolution are addressed. Three requirement clauses remain uncovered: AC 54 omits Requirement 4's 'updated' presentation; AC 55 omits Requirement 6's positive 'Home states 17 years of experience'; AC 61 omits Requirement 12's rule that internal, resume, and mailto links use standard navigation without a new-tab target. AC 61 also inherits the external-link scope ambiguity in F2. See findings F1 and F2."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals lines 66-74 exclude the Work/Projects page, blog tag pages/filters, canonical domain and link-preview fixes, PokeDojo or other public-surface edits, analytics/UTM, visual redesign beyond the hiring path, new claims, non-public job-search data, ../job-search source changes, GitHub issues, and tracker setup. These match the active brief lines 57-59 and discovery candidates 2-4. Round 1 F4 is resolved: dead .social-links header CSS cleanup is removed from requirements/criteria, named out of scope in Decision line 82, and recorded at IDEAS.md:15. Updating the global site description, which also feeds blog index meta and RSS, is explicitly accepted in brief line 44 and Decision line 84 rather than scope creep."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions lines 78-85 state choices with sources, alternatives, and constraints: approved job-search master resume and contact/resume path, specific target copy from job-search profile/application answers, PokeDojo and Unix principles proof with Spanilla deferred, separate About hiring presentation instead of removing blog metadata, header nav kept at Blog/About with dead CSS routed to IDEAS.md, stable 17-year statement instead of computed years, global description update because three consumers intentionally share it, and the safe external-link pattern. Risks lines 93-98 name concrete failure modes, mitigations, and rollbacks for claim exposure, blog metadata regression, mobile reachability, link rot, and description consumers; overall rollback is a static revert."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions line 89 states none blocking and routes PokeDojo/public-surface upleveling follow-up to IDEAS.md Inbox. Active brief lines 77-79 settle target role, remote/work-authorization wording, contact links, public resume claim approval, proof-link choices, and Spanilla exclusion, with prior discovery open questions resolved. Brief line 64 leaves resume copy-once versus sync as an implementation choice, which is non-blocking and recorded as an assumption rather than an unstated product question. The selected-posts reference in Requirements 3 and 7 and AC 53 is resolved by Decision line 80 naming the recent PokeDojo and Unix principles posts."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "fail",
+      "evidence": "Spec aligns with the active brief, discovery H1 candidate 1, approved contact path, candidate-1-only scope, IDEAS.md Inbox routing, and the 2026-12-19 public-claims approval. Round 1 F1's self-contradiction is fixed: Requirement 5 and AC 51 now require role, remote US, and work-authorization wording on both Home and About, and Requirement 3 and AC 53 exclude Spanilla on both pages. One internal scope contradiction remains between Decision line 85 ('New external links...'), Requirement 12, and AC line 61 ('any external link opening a new tab'), with current SocialLinks Bluesky/GitHub links opening new tabs without rel. See finding F2."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec states outcomes rather than prescribing an About layout, metadata prop or separate layout, exact copy strings, a specific global description string, or a specific callback. Requirement 4 leaves the presentation mechanism open; Requirement 11 permits global copy or a documented page-specific override; Decision 81 rejects removing blog dates/reading time without dictating the component change. Requirement 15 bounds file scope without prescribing edits inside those files. Required link attributes in Requirement 12 are product/accessibility constraints, not incidental implementation detail."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching the filename, brief, and discovery; status: draft pending H2 approval per write-spec; and date: 2026-12-19. The spec is a new file under untracked docs/specs/ with no prior spec rewritten. Active brief (status: active, brief challenge round 4 passed all checks) and active discovery (status: active, Selection records H1 candidate 1 on 2026-12-19) are present. docs/reports contains only the round 1 spec challenge report, so this independent fresh-context check resolves to round 2 and does not overwrite round 1. git status shows only lifecycle docs/reports, docs/specs, docs/briefs, and the IDEAS.md Inbox additions; no site source or tracker state is changed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: acceptance criteria lines 54, 55, and 61 versus Requirements 4, 6, and 12. Trigger: acceptance criteria omit required clauses. AC 54 checks that blog index and posts keep date and reading-time display but drops Requirement 4's 'updated' presentation; AC 55 checks that Home does not show a contradictory computed senior-years count but never checks Requirement 6's positive 'Home states 17 years of experience'; AC 61 covers mobile/desktop keyboard access, accessible names, and rel on new-tab links but omits Requirement 12's rule that internal, resume, and mailto links use standard navigation without a new-tab target. Consequence: an implementation that removes the existing 17-year sentence from index.astro, drops the updated-date branch from BlogPost.astro or BlogList.astro, or adds target=_blank to /resume.pdf or mailto links can satisfy every acceptance item while violating a requirement, causing review disagreement or uncaught regressions. Fix direction: extend AC 54 to verify blog index and post updated-date display alongside date and reading time; extend AC 55 to require Home to state 17 years of experience and render no computed senior-years value; extend AC 61 to assert that internal, resume, and mailto links have no new-tab target.",
+      "evidence": "docs/specs/2026-12-19-staff-backend-platform-interviews.md:36 Req 4 requires blog post pages and blog index keep 'existing date, updated, and reading-time presentation'; :38 Req 6 requires 'Home states 17 years of experience without rendering a stale computed senior-years count alongside it'; :44 Req 12 requires 'internal, resume, and mailto: links use standard navigation without a new-tab target'; :54 AC 54 omits updated; :55 AC 55 omits the 17-year statement and only checks absence of a contradictory computed count; :61 AC 61 omits the no-new-tab rule for internal/resume/mailto links. Current source confirms these clauses matter: apps/dierkens.dev/src/pages/index.astro:35-37 renders '17 years of experience' plus computed {years}; apps/dierkens.dev/src/layouts/BlogPost.astro:49-62 renders Published on, Updated on, and reading time; apps/dierkens.dev/src/components/BlogList.astro:20-32 renders updated-or-published date and reading time; apps/dierkens.dev/src/content/blog/pokedojo-card-search.md:5 and unix-principles-for-ai-agents.md:5 carry updated dates.",
+      "location": "docs/specs/2026-12-19-staff-backend-platform-interviews.md Requirements 4, 6, 12; Acceptance criteria lines 54, 55, 61"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: Requirement 12 line 44, Decision line 85, and acceptance criterion line 61. Trigger: Requirement 12's first clause is scoped to 'Every new contact and proof link', and Decision line 85 says 'New external links open a new tab only with target=_blank and rel=noopener noreferrer', but AC line 61 says 'any external link opening a new tab includes rel=noopener noreferrer'. Existing SocialLinks.astro:6-10 and 19-23 render Bluesky and GitHub anchors with target=_blank and no rel attribute. Consequence: an implementer who adds rel only to newly added email/LinkedIn links per the Decision satisfies Requirement 12's stated new-link scope yet fails a literal reading of AC 61 because existing Bluesky and GitHub links lack rel; alternatively a reviewer reads AC 61 as requiring edits to existing links, leaving scope and acceptance outcome ambiguous. Fix direction: state one scope consistently in Requirement 12, Decision 85, and AC 61: either add 'new' to AC 61's second clause so it covers only new external links, or explicitly require the existing Bluesky and GitHub anchors in the in-scope SocialLinks component to add rel=noopener noreferrer and update Decision 85 and AC 61 accordingly.",
+      "evidence": "docs/specs/2026-12-19-staff-backend-platform-interviews.md:44 Req 12 'Every new contact and proof link is keyboard reachable and has a discernible accessible name; external links that open a new tab use target=_blank with rel=noopener noreferrer'; :85 Decision 'New external links open a new tab only with target=_blank and rel=noopener noreferrer'; :61 AC 61 'Every new contact and proof link is reachable on mobile and desktop with keyboard access and has a discernible accessible name; any external link opening a new tab includes rel=noopener noreferrer'; apps/dierkens.dev/src/components/SocialLinks.astro:6-10 and 19-23 show existing Bluesky and GitHub anchors with target=_blank and no rel attribute.",
+      "location": "docs/specs/2026-12-19-staff-backend-platform-interviews.md Requirement 12, Decision line 85, Acceptance criteria line 61"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The user's 2026-12-19 explicit approval to publish the job-search master resume's Rise claims on the public site, recorded in active brief lines 52, 55, and 64 and the prior brief challenge reports, is an accurate attended decision; no separate approval transcript exists in the repo.",
+      "impact": "low",
+      "validation": "Confirm only if an audit trail outside lifecycle records is needed; profile/resume.md and the two-page profile/resume.pdf contain the approved Rise claims and contact block."
+    },
+    {
+      "text": "Serving a public static copy of ../job-search/profile/resume.pdf at /resume.pdf is acceptable, and choosing copy-once versus an automated sync step is a planning implementation choice per active brief line 64.",
+      "impact": "medium",
+      "validation": "Confirm the copy/sync approach during planning; resume.pdf is a two-page PDF with creation date 2026-12-19 and PDF metadata contains no local filesystem path."
+    },
+    {
+      "text": "Decisions line 80's naming of the recent PokeDojo and Unix principles posts is intended to define the 'selected existing posts' required in Requirements 3 and 7 and checked in AC line 53.",
+      "impact": "low",
+      "validation": "If those two posts are the intended proof links, naming them directly in the requirement and AC would remove the assumption."
+    },
+    {
+      "text": "The spec's status: draft frontmatter is correct for pre-H2 review; this challenge does not authorize H2 approval, implementation, or activation.",
+      "impact": "low",
+      "validation": "H2 approval is still required after a passing fresh challenge before the spec becomes active and moves to planning."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full current spec, active brief, active discovery, IDEAS.md, discover/document/write-spec reports, prior brief and discovery challenge reports, round 1 spec challenge report, all cited site files (about.astro, index.astro, SocialLinks.astro, Header.astro, Footer.astro, BlogPost.astro, blog index, blog [slug], BlogList.astro, rss.xml.js, consts.ts, astro.config.mjs, app package.json, blog post frontmatter and PokeDojo/Unix posts), and sibling job-search sources (profile/resume.md, profile/resume.pdf metadata/pages, criteria.md, big-three.md, toast/oura answers, presence spec and GitHub readme). Findings compare exact current spec requirements and acceptance lines against current source. External comparables were not re-fetched this round; the spec makes no new external claims beyond the active discovery and brief round 4 records.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "challenge-round-cap",
+      "medium finding: F1"
+    ]
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 2,
+    "challenge.consecutive_revise_rounds": 2
+  }
+}
