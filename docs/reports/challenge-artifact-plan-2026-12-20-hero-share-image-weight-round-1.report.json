@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/plans/2026-12-20-hero-share-image-weight.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "All 18 spec requirements map into Approach, slices, and verification. Requirement 1 hashes appear in Slice 2 verification (A1 trace gap recorded in F3). Requirements 2-6 map to Slice 1 PNG recompression (A2, A3) and Slice 2 WebP variants (A4-A6). Requirement 7 maps to full-size and rendered review in both slices (A7). Requirements 8-11 map to rendered picture/source/img markup and CSS in Slice 2 (A8-A11). Requirements 12-13 map to protected-file diff and eight-route metadata parity (A12-A13). Requirement 14 maps to all five local HTTP image responses (A14). Requirement 15 maps to the three viewport/DPR browser checks (A15). Requirement 16 maps to the file-scope check (A16). Requirement 17 maps to dist-absent check and build (A17). Requirement 18 maps to the verification record (A18). No required scope is dropped."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Verified plan line citations and facts on candidate-5-image-weight at d5a1685: wc -c gives 464519 bytes for og-default.png and 418367 for pulumi-interpolate-hero.png; file reports 1200x630 and 1200x600 RGB PNGs; grep '^hero:' finds only pulumi-interpolate.md:5. BlogPost.astro:37-41 passes hero to BaseHead and :49-55 renders the plain img width 1020 height 510 inside figure.post-hero only when hero is truthy. BaseHead.astro:15-19,74,81 defaults image to /images/og-default.png and resolves both OG and Twitter image URLs with new URL(image, Astro.site). global.css:48-60,132-138,205-219 gives the 1120px container, 1rem/1.5rem gutters (343px at 375px, 1072px at 1280px), framed .post-hero, and block full-width .post-hero img. Main.astro:4-7 wraps slot in main.site-main > div.site-container. package.json name @dierkens.dev/dierkens.dev and check/build scripts match the pnpm filters; IDEAS.md:16 records the dist-present astro check OOM; pnpm-lock.yaml contains sharp@0.33.5; cwebp, Google Chrome.app, pnpm 9.14.4, and shasum exist in this environment. Live curl on 2026-12-20 returned HTTP 200 image/png with lengths 464519 and 418367 at both stable paths, live /blog/success-job/ serves Markdown images through /_image?f=webp, and live /blog/pulumi-interpolate/ has the plain hero img markup. No current-state doc, ADR, or glossary exists under docs."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Slice 1 is a vertical outcome: recompress both stable PNGs in place so every page's default share image and the Pulumi hero fallback shrink immediately with no markup or metadata change. Slice 2 is a vertical outcome: add three sized WebP hero variants and switch the Pulumi hero to picture/source with the stable PNG fallback. Each slice has observable value, named files, acceptance criteria, verification, docs updates, and rollback; each can ship and be reverted independently."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slice 1 has no dependency. Slice 2 explicitly depends on Slice 1 for the final compressed fallback PNG and shared hero art source. No cycles exist. Shared-file rebase risk with candidates 1, 2, and 4 is recorded in Risks and stop points, and Slice 2 CSS rollback targets only the new picture rule rather than the whole shared global.css file."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Verification is otherwise detailed: wc/file/decode/full-size visual review, local dev HTTP checks, rendered picture/source/img markup checks, dist-absent check and build with dist/images presence, five-image HTTP responses, eight-route metadata parity, three viewport/DPR browser checks with currentSrc/network/overflow/title/CTA and screenshots, prior spec hash checks, and protected-file git diff. Three gaps remain: F1, the literal assertion that other posts render no hero figure or <img> fails for /blog/success-job/, which renders three Markdown body <img> elements; F2, Slice 2 acceptance criteria claim A10, A11, and A16 without concrete verification steps for the unregistered-hero fallback, computed styles, and file-scope/lockfile checks; F3, A1 is missing from both slices' acceptance criteria and the spec wording check is not in verification."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "docs contains only agents, briefs, discoveries, plans, reports, specs, and tickets folders plus IDEAS.md (an idea inbox, not a current-state doc). No ADR, glossary, architecture doc, migration, or generated contract file needs updating. Dated specs must remain unchanged and their six hashes match spec Requirement 1. Both slices correctly record Docs updates: None; the spec already records H5 wording and lifecycle reports cover verification evidence."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks cover visual degradation, metadata/preview caching, wrong variant or browser selection, picture framing and overflow, shared-file conflicts with candidates 1, 2, and 4, astro check OOM when dist exists, missing local tooling, and lack of field data. Stop points are explicit in each slice and in Risks. Rollback is complete: restore two PNGs from d5a1685, delete three WebPs, revert BlogPost.astro and the single .post-hero picture rule without wiping parallel global.css work, with an overall rollback noted."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Touches stay within spec Requirement 16: the two named existing PNGs, the three named WebP variants under public/images, BlogPost.astro, and global.css. Out of scope explicitly excludes BaseHead.astro, metadata/tags, content schema, post frontmatter, astro.config.mjs, pages, copy, new dependencies or package scripts, build-time image services, AVIF, PNG srcset, lazy hero loading, analytics, other candidates, and prior dated docs or tracker state."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan matches the active spec's H2-approved decisions: in-place recompression of stable PNGs at 1200x630 and 1200x600 with 122880-byte budgets, WebP hero variants at 480w/800w/1200w with 12288/24576/40960-byte budgets and the exact sizes formula, eager and high fetch priority fallback, exact hero-path registration in BlogPost.astro, preserved 1020x510 fallback geometry, and rejection of AVIF, lazy loading, src/assets migration, BaseHead edits, and build-time generators. H5 wording matches verbatim between active brief line 87 and spec Decisions line 90 (939 characters each), and prior dated specs are not rewritten."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has title Reduce hero and share image weight, status draft, and date 2026-12-20 matching the filename. No prior challenge-artifact-plan report exists for key 2026-12-20-hero-share-image-weight, so this is round 1. Worktree HEAD is d5a1685 with no tracked diff; the plan is a new untracked lifecycle doc and prior dated records are unchanged. Plan, spec, and brief contain zero U+2014 em dashes. Spec and brief are active, discovery is active, and the producer report subject matches."
+    }
+  ],
+  "findings": [
+    {
+      "id": "hero-less-post-img-assertion",
+      "severity": "medium",
+      "summary": "Location: Slice 2 Verification line 68. Trigger: verification says \"Confirm other posts render no hero figure or `<img>`\", but current /blog/success-job/ renders three Markdown body `<img>` elements via `/_image?href=...&f=webp` (loading=lazy, decoding=async) from success-job.md:20,24,51. Consequence: a literal check fails on a correct implementation, and an implementer trying to satisfy it could remove or suppress approved post body images, violating the spec non-goal \"No post body image changes\" at line 80. Fix direction: scope the assertion to hero markup (zero `figure.post-hero` and zero hero `<img>` on hero-less posts) and explicitly assert that success-job retains its three body images; also treat spec A10's \"no hero figure or `<img>` element\" wording as hero-only or flag it for spec clarification so tickets do not copy the literal claim.",
+      "evidence": "docs/plans/2026-12-20-hero-share-image-weight.md:68 requires other posts to render no hero figure or `<img>`. docs/specs/2026-12-20-hero-share-image-weight.md:66 (A10) repeats the wording and names /blog/success-job/ as an example; :80 forbids post body image changes. Live `curl -sS https://dierkens.dev/blog/success-job/` contains three `<img src=\"/_image?href=...&f=webp\" ... loading=\"lazy\" decoding=\"async\">` elements and zero post-hero occurrences. apps/dierkens.dev/src/content/blog/success-job.md:20,24,51 contains the three Markdown images. Live /blog/pokedojo-card-search/ and /blog/unix-principles-for-ai-agents/ contain zero <img> elements.",
+      "location": "docs/plans/2026-12-20-hero-share-image-weight.md:68"
+    },
+    {
+      "id": "unverified-slice2-acceptance-criteria",
+      "severity": "medium",
+      "summary": "Location: Slice 2 Scope and Verification lines 67-68. Trigger: Slice 2 lists A10, A11, and A16 in acceptance criteria, but its verification gives no concrete check for three things: (a) computed styles required by A11 (`.post-hero picture` display block, `.post-hero` border/radius/background/overflow clipping, `.post-hero img` block full-width scaling with height auto and no inline gap); (b) exercising the unregistered-hero path branch required by A10, since no committed post uses a hero path without variants; and (c) final file-scope and dependency boundary required by A16 (`git status --porcelain --untracked-files=all` showing only allowed site files and lifecycle docs, package.json and pnpm-lock.yaml unchanged, no new dependency or script). Consequence: the slice can pass its stated browser and diff checks while missing the picture CSS rule, leaving the unregistered-hero fallback untested, or adding an out-of-scope file or dependency, forcing rework at verification. Fix direction: add browser getComputedStyle assertions for picture/figure/img, name a repeatable non-committed fixture or component check for an unregistered hero path (for example a temporary dev-only frontmatter hero value reverted before git status), and add the git status plus package/lockfile diff command to Slice 2 verification.",
+      "evidence": "docs/plans/2026-12-20-hero-share-image-weight.md:67 lists A10, A11, A16; :68 browser verification asserts only currentSrc, network requests, no 404/console error, 2:1 hero ratio in frame, scrollWidth, title/CTA, screenshots, and a git diff limited to protected source files. docs/specs/2026-12-20-hero-share-image-weight.md:66-67,72 defines A10, A11, A16. grep '^hero:' apps/dierkens.dev/src/content/blog/*.md finds only pulumi-interpolate.md:5, so no hero path exists that lacks variants.",
+      "location": "docs/plans/2026-12-20-hero-share-image-weight.md:67-68"
+    },
+    {
+      "id": "acceptance-trace-a1-missing",
+      "severity": "low",
+      "summary": "Location: Slice 1 Acceptance criteria line 56 and Slice 2 Acceptance criteria line 67. Trigger: neither slice assigns A1 (spec contains the exact H5-approved wording and the six prior dated specs match their baseline SHA-256 hashes) to its acceptance criteria, even though Slice 2 verification line 68 does run shasum for the hashes and the producer report claims all spec requirements 1-18 trace to slices and criteria. Verification also omits rechecking the spec's H5 wording. Consequence: ticket acceptance lists derived from slice criteria will omit A1 and the wording check, creating a traceability hole in gate evidence. Fix direction: add A1 to Slice 2 acceptance criteria (or state explicitly that it is satisfied at the document stage) and include the spec wording equality check beside the existing hash check in Slice 2 verification.",
+      "evidence": "docs/plans/2026-12-20-hero-share-image-weight.md:56,67 omit A1; :68 runs `shasum -a 256` for Requirement 1 hash baselines only. docs/reports/write-plan-2026-12-20-hero-share-image-weight.report.json:27 claims the plan traces every spec requirement 1-18. docs/specs/2026-12-20-hero-share-image-weight.md:36,57 define Requirement 1/A1. Verified shasum matches all six baselines and the 939-character H5 quote matches the brief exactly.",
+      "location": "docs/plans/2026-12-20-hero-share-image-weight.md:56,67-68"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The isolated worktree has no installed node_modules, so pnpm check, pnpm build, and browser automation were not executed in this challenge; tool binaries and lockfile evidence were verified instead.",
+      "impact": "medium",
+      "validation": "Run dist removal, pnpm check, pnpm build, dist/images presence, and the three viewport/DPR browser checks during implementation verification."
+    },
+    {
+      "text": "The sharp@0.33.5 re-encode byte figures behind the spec budgets were not reproduced here; current PNG sizes and dimensions were measured directly.",
+      "impact": "low",
+      "validation": "Encode the five output assets within implementation and verify bytes, dimensions, and visual quality against Requirements 2-7."
+    },
+    {
+      "text": "Live responses checked on 2026-12-20 represent the deployed site behavior the plan cites; Cloudflare dashboard image settings remain external.",
+      "impact": "low",
+      "validation": "Keep pre-merge acceptance on local built responses and metadata parity, with post-deploy preview cache checks tracked separately."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Directly read the plan, active spec, active brief, active discovery, producer report, prior challenge reports, and all cited source files; ran shasum, wc, file, grep, git status/diff/log, tool inventory, and live curl checks for the stable images and eight named routes. Findings are direct contradictions or missing verification steps in plan verification text. pnpm check/build, browser checks, and asset encoding were not executed because dependencies are not installed in the worktree. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 1,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 3,
+    "challenge.requirements_checked": 18
+  }
+}

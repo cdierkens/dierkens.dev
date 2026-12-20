@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "cdierkens/dierkens.dev#51 Feature Request: Serve responsive WebP Pulumi hero variants with the PNG fallback",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "issue-read",
+      "status": "pass",
+      "evidence": "gh issue view 51 read through configured tracker operations; issue is open with full criteria, blocked by cdierkens/dierkens.dev#50, and matching spec/plan links."
+    },
+    {
+      "id": "criterion-a1-wording-and-spec-hashes",
+      "status": "pass",
+      "evidence": "Spec H5 wording matches active brief verbatim. shasum -a 256 for all six docs/specs/2026-12-19-*.md files matches baseline hashes in spec Requirement 1."
+    },
+    {
+      "id": "criteria-a4-a6-webp-assets",
+      "status": "pass",
+      "evidence": "pulumi-interpolate-hero-480.webp is 480x240, 9910 bytes (<=12288); pulumi-interpolate-hero-800.webp is 800x400, 18830 bytes (<=24576); pulumi-interpolate-hero-1200.webp is 1200x600, 31190 bytes (<=40960). All generated from approved hero art via sharp WebP quality 82 and file confirms valid RIFF Web/P images with expected dimensions."
+    },
+    {
+      "id": "criterion-a7-visual-review",
+      "status": "pass",
+      "evidence": "Inspected all three WebP variants at full size and both palette PNGs; no blur, halo, clipping, gradient banding over text, or color shift obscuring copy. Inspected desktop 1280 DPR1, mobile 375 DPR1, and mobile 375 DPR2 rendered screenshots; hero text and artwork remain legible and framed."
+    },
+    {
+      "id": "criterion-a8-picture-source",
+      "status": "pass",
+      "evidence": "Production worker HTML for /blog/pulumi-interpolate/ has exactly one figure.post-hero, one picture, and one source type=image/webp with srcset='/images/pulumi-interpolate-hero-480.webp 480w, /images/pulumi-interpolate-hero-800.webp 800w, /images/pulumi-interpolate-hero-1200.webp 1200w' and sizes='(min-width: 1120px) 1072px, (min-width: 768px) calc(100vw - 3rem), calc(100vw - 2rem)'."
+    },
+    {
+      "id": "criterion-a9-fallback-img",
+      "status": "pass",
+      "evidence": "Rendered fallback img has src='/images/pulumi-interpolate-hero.png', width='1020', height='510', alt='', loading='eager', fetchpriority='high', and no loading='lazy'."
+    },
+    {
+      "id": "criterion-a10-fallback-and-heroless",
+      "status": "pass",
+      "evidence": "BlogPost.astro registers variants only for exact /images/pulumi-interpolate-hero.png path. Rendered /blog/success-job/, /blog/pokedojo-card-search/, and /blog/unix-principles-for-ai-agents/ have no figure.post-hero; /blog/success-job/ still renders its three /_image?...&f=webp Markdown body images. Temporary uncommitted dev fixture with hero /images/og-default.png rendered a plain figure img with width=1020 height=510 src=/images/og-default.png alt='' and no picture, source, srcset, or eager attrs; fixture deleted and content diff empty."
+    },
+    {
+      "id": "criterion-a11-computed-styles",
+      "status": "pass",
+      "evidence": "Headless Chrome browser checks show picture display block, figure border-top-width 1px, border-radius 12px, background rgb(255,255,255), overflow hidden; img display block, rendered ratio 2.0, width 1070 within 1072 frame desktop and 341 within 343 mobile, no inline gap, scrollWidth <= innerWidth in all three cases."
+    },
+    {
+      "id": "criterion-a12-unchanged-files",
+      "status": "pass",
+      "evidence": "git diff d5a1685 -- apps/dierkens.dev/src/components/BaseHead.astro apps/dierkens.dev/src/content/config.ts apps/dierkens.dev/src/content/blog/pulumi-interpolate.md apps/dierkens.dev/astro.config.mjs apps/dierkens.dev/src/pages/ apps/dierkens.dev/package.json pnpm-lock.yaml is empty; pulumi-interpolate.md:5 still hero: /images/pulumi-interpolate-hero.png."
+    },
+    {
+      "id": "criterion-a13-metadata-parity",
+      "status": "pass",
+      "evidence": "Production worker HTML for all eight routes matches pre-change baseline from d5a1685 for title, description, canonical, author, og:site_name, og:type, Person JSON-LD, og:image, and twitter:image. Non-hero pages emit https://dierkens.dev/images/og-default.png; Pulumi emits https://dierkens.dev/images/pulumi-interpolate-hero.png for both."
+    },
+    {
+      "id": "criterion-a14-http",
+      "status": "pass",
+      "evidence": "Production worker and dev server returned HTTP 200 with expected image/png or image/webp content types and byte lengths matching files for all five assets; metadata image URLs resolve to local HTTP 200 image responses."
+    },
+    {
+      "id": "criterion-a15-browser",
+      "status": "pass",
+      "evidence": "Headless Chrome tests: 1280x900 DPR1 currentSrc ...hero-1200.webp, requested resources only 1200.webp; 375x812 DPR1 currentSrc ...hero-480.webp, only 480.webp; 375x812 DPR2 currentSrc ...hero-800.webp, only 800.webp. No other variant or fallback PNG loaded before screenshot, no 404, no console errors; hero 2:1, no horizontal overflow, title and Hiring CTA unchanged; screenshots captured and inspected."
+    },
+    {
+      "id": "criterion-a16-file-scope",
+      "status": "pass",
+      "evidence": "Implementation commits b2bd28b and 1df24c5 change only apps/dierkens.dev/public/images/og-default.png, pulumi-interpolate-hero.png, pulumi-interpolate-hero-480.webp, -800.webp, -1200.webp, apps/dierkens.dev/src/layouts/BlogPost.astro, and apps/dierkens.dev/src/styles/global.css. Package files, lockfile, and all protected site files unchanged; no dependency or package script added."
+    },
+    {
+      "id": "criterion-a17-check-build",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check exited 0 with 26 files, 0 errors, 0 warnings, 0 hints; pnpm --filter @dierkens.dev/dierkens.dev build exited 0; dist/images contains all five image files."
+    },
+    {
+      "id": "criterion-a18-verification-record",
+      "status": "pass",
+      "evidence": "Pre-merge evidence captured in this report and the verify-change report: asset dimensions and byte sizes, rendered markup, metadata parity, prior-spec hashes, local HTTP responses, three browser viewport/DPR cases, network requests, overflow and console results, screenshot review, and visual quality findings for both PNGs and all three WebP variants."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Full-page screenshot capture in headless Chrome can trigger an extra responsive image fetch after pre-screenshot assertions; verification asserts network resources before screenshot. Real page load loaded only the selected variant.",
+      "impact": "low",
+      "validation": "Resource entries and worker request logs confirm only selected WebP loaded on normal navigation."
+    },
+    {
+      "text": "WebP quality 82 preserves visual quality within budgets; full-size and rendered screenshot review found no visible degradation.",
+      "impact": "low",
+      "validation": "Visual review of 480/800/1200 variants and desktop/mobile screenshots; post-deploy spot check if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All acceptance criteria were verified with direct file checks, dimensions/bytes, production worker HTML and HTTP responses, metadata parity against baseline, temporary fallback fixture, check/build commands, and headless Chrome tests at all three viewport/DPR cases with screenshot inspection. Commits b2bd28b and 1df24c5 are on candidate-5-image-weight.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement.files_changed": 5,
+    "implement.webp_bytes_total": 59930,
+    "implement.browser_cases_passed": 3
+  }
+}

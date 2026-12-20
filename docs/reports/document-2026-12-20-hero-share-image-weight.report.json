@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "e7af37cc30cc354d1676dfcc7037bb9ef22536674c9457ffecf4a303df2ac4fd",
+  "subject": "docs/briefs/2026-12-20-hero-share-image-weight.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md has status: active at line 3, defines candidate 5 at lines 178-188, ranks it fifth at line 196, records the open image-format question at line 224, and records H1 selection of all five candidates on 2026-12-20 at lines 228-230. No existing brief covers this focus."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Material claims cite exact repo files and lines, wc -c and file output for both PNGs, live curl checks on 2026-12-20 for pages and images, git history commits 2a5e859, ec06f11, 3dca4b1, a local sharp re-encode probe, read-only gh scan showing only issue #2 and no open PRs, and docs tree inspection. Live metadata points at https://dierkens.dev/images/og-default.png on /, /about/, /blog/, /work/, and /blog/success-job/ and https://dierkens.dev/images/pulumi-interpolate-hero.png on /blog/pulumi-interpolate/; both return HTTP 200 image/png."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No ADR, glossary, or current-state architecture docs exist beyond docs/agents/issue-tracker.md, dated lifecycle records, and IDEAS.md. No existing doc was edited. IDEAS.md stale items were recorded as out of scope and not changed."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-20-hero-share-image-weight.md has title, status: draft, date: 2026-12-20, and all required sections: Selected discovery, Problem and current state, Verified evidence, Callers/dependencies/prior art, Constraints and accepted decisions, Unknowns and unverified claims, Current-state doc updates, Durable changes (H5), and Open questions. H5 approval is pending, so the brief remains draft."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "Durable changes (H5) routes the conflict with docs/specs/2026-12-19-site-design-direction.md:96,113,164,178,191,208 that recorded the Pulumi hero and og-default images and hero markup as unchanged, and with docs/specs/2026-12-19-canonical-domain-link-previews.md:56,74 whose per-track changed-file allowlist excludes BlogPost.astro, global.css, and in-place PNG recompression. Exact proposed superseding wording and target handling for docs/specs/2026-12-20-hero-share-image-weight.md are recorded; canonical stable paths, dimensions, copy, preview tags, and PNG responses stay satisfied. No prior dated spec, current-state doc, ADR, or glossary is edited."
+    },
+    {
+      "id": "h5-approval",
+      "status": "pass",
+      "evidence": "User approved H5 on 2026-12-20 after fresh challenge round 2 passed with no findings. The brief approval record was updated and status set to active. The approved superseding wording will be recorded in the new spec when written; prior dated specs are not rewritten."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "H1 selection of candidate 5 authorizes reducing the two image assets but does not replace the required H5 approval for superseding the prior design spec's accepted asset-immutability constraints.",
+      "impact": "high",
+      "validation": "Obtain explicit H5 approval of the exact superseding wording before activating the brief and writing the spec."
+    },
+    {
+      "text": "Keeping both metadata images as same-path PNGs preserves social preview compatibility and all existing metadata values.",
+      "impact": "medium",
+      "validation": "Verify rendered og:image and twitter:image values unchanged and local HTTP 200 image/png responses at 1200x630 and 1200x600 during implementation."
+    },
+    {
+      "text": "Local sharp re-encode sizes show meaningful savings are feasible, but visual quality and final byte budgets are not yet accepted.",
+      "impact": "medium",
+      "validation": "Choose formats, widths, quality, and max byte budgets in the spec and review rendered desktop and mobile output before merge."
+    },
+    {
+      "text": "No analytics or field performance data exists, so impact remains inferred from file size, markup, and rendered transfer size.",
+      "impact": "low",
+      "validation": "Record actual asset byte sizes and browser-selected variants during verification; add measurement only in separate work if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Current file sizes, dimensions, source markup, live metadata, and HTTP responses are directly verified. Actual performance impact is unmeasured, final format and byte budgets and visual equivalence require spec and browser/visual verification, and H5 approval is pending.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 42
+  }
+}
