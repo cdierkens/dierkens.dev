@@ -11,8 +11,6 @@ import Main from "../components/Main.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 
-const years = new Date().getFullYear() - new Date("2017-05-01").getFullYear();
-
 const collection = await getCollection("blog");
 const now = new Date();
 const blogs = collection
@@ -32,11 +30,69 @@ const blogs = collection
       <header>
         <h1>👋 I'm Chris</h1>
         <p>
-          I'm a software engineer with 17 years of experience, more than {
-            years
-          } years in senior roles.
+          I'm a Staff Software Engineer, full-stack with backend and platform
+          depth, payments infrastructure, and AI developer tooling. I have 17
+          years of experience, work remotely in the United States, and am
+          authorized to work in the US without sponsorship.
+        </p>
+        <p>
+          At Rise, I lead the deposits and withdrawals team, on a platform that
+          has moved $2B+ in withdrawals across 146 countries. Before Rise, I
+          built backend search and semantic search at Thangs.com.
         </p>
       </header>
+      <hr />
+
+      <section>
+        <h2>Hiring</h2>
+        <p>
+          If you think I’d fit well on your team, email me or connect on
+          LinkedIn.
+        </p>
+        <p>
+          <a href="mailto:cjdierkens@gmail.com">Email</a> ·
+          <a
+            href="https://www.linkedin.com/in/cjdierkens"
+            target="_blank"
+            rel="noopener noreferrer">LinkedIn</a
+          > ·
+          <a
+            href="https://github.com/cdierkens"
+            target="_blank"
+            rel="noopener noreferrer">GitHub</a
+          > ·
+          <a href="/resume.pdf">Resume</a> ·
+          <a href="/about">About</a>
+        </p>
+      </section>
+      <hr />
+
+      <section>
+        <h2>Selected work</h2>
+        <ul>
+          <li>
+            <a
+              href="https://pokedojo.pro/toolbelt/card-search"
+              target="_blank"
+              rel="noopener noreferrer">PokeDojo card search</a
+            >: live multi-signal search over Standard-legal Pokémon TCG cards,
+            combining an LLM query parser, embeddings, keywords, and tournament
+            deck data.
+          </li>
+          <li>
+            <a href="/blog/pokedojo-card-search/"
+              >Searching Pokémon cards by what they do</a
+            >: how PokeDojo labels cards by what they do and ranks results
+            across four signals.
+          </li>
+          <li>
+            <a href="/blog/unix-principles-for-ai-agents/"
+              >Unix principles for AI agents</a
+            >: how the Unix philosophy maps onto composable AI skills and the
+            audit-to-review pipeline they run.
+          </li>
+        </ul>
+      </section>
       <hr />
 
       <h2>Socials</h2>
