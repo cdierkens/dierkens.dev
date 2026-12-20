@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "cdierkens/dierkens.dev#56 Feature Request: Replace the default Astro 404 with a dossier recovery page",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "prerequisites-and-baseline",
+      "status": "pass",
+      "evidence": "Read issue #56 via gh, active spec docs/specs/2026-12-20-dossier-404-page.md, active plan Slice 1, and ticket section 1. Captured pre-edit baseline from commit d5a1685 into /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/dossier-404-baseline/: parsed head metadata and statuses for all eight public routes plus seven asset statuses. Worked on candidate-3-dossier-404; main repo was not edited. Installed worktree dependencies with pnpm install --frozen-lockfile without committing node_modules."
+    },
+    {
+      "id": "implementation-files",
+      "status": "pass",
+      "evidence": "Added apps/dierkens.dev/src/pages/404.astro using Html, Body, BaseHead, Header, Main, and Footer with exact copy, six explicit same-tab recovery links, scoped dossier styles, and noindex prop. Extended BaseHead.astro with optional noindex boolean default false and conditional <meta name=\"robots\" content=\"noindex, follow\" /> only when true."
+    },
+    {
+      "id": "check-and-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist, ran pnpm --filter @dierkens.dev/dierkens.dev check (0 errors, 0 warnings, 0 hints across 29 files) and pnpm --filter @dierkens.dev/dierkens.dev build (exit 0) after rebasing onto current main 0c963ac."
+    },
+    {
+      "id": "production-status-and-markup",
+      "status": "pass",
+      "evidence": "Fresh Wrangler Pages worker served dist; 106/106 production assertions passed. /does-not-exist, /does-not-exist/, /404, and /404/ returned HTTP 404 with title 'Page not found | dierkens.dev', custom eyebrow/h1/h2/body copy, six recovery links, and not the stock 404: Not Found page. Exactly one h1, header/nav/main/footer landmarks, recovery section labelled by H2 Where to go next, no hr, no script bundles."
+    },
+    {
+      "id": "production-metadata-and-sitemap",
+      "status": "pass",
+      "evidence": "404 responses contained exactly one robots meta with content noindex, follow; /does-not-exist?utm_source=test canonical is https://dierkens.dev/does-not-exist; /404 canonical is https://dierkens.dev/404; author meta Christopher Dierkens, og:site_name Christopher Dierkens, Person JSON-LD, OG/Twitter tags present. All eight existing routes returned 200 with head metadata matching d5a1685 baseline fields and no robots meta; all seven assets returned 200. Fresh /sitemap-0.xml returned 200 with no /404 URL and kept existing public entries. Embedded post sitemap from parallel main included published posts; no /404 entry."
+    },
+    {
+      "id": "draft-redirect-and-dev-preview",
+      "status": "pass",
+      "evidence": "Fresh Wrangler worker request /blog/options-object-pattern/ returned HTTP 302 with Location ending /404. Astro dev request to /blog/options-object-pattern/ returned HTTP 200 with exactly one h1 'The Options Object Pattern'. blog/[...slug].astro diff is empty."
+    },
+    {
+      "id": "cdp-desktop-mobile",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP at 1280x900 and 375x812 passed 30/30 assertions: one visible h1, landmarks, visible eyebrow/body/h2, six exact recovery links with no target and >=44x44 CSS px hit areas, visible header/footer controls, no horizontal overflow at 375, no script src/module bundles, link/action contrast >=4.5:1, tab order reached all six recovery links with 2px solid cobalt focus outline at 2px offset, and content visible with JavaScript disabled."
+    },
+    {
+      "id": "copy-and-link-safety",
+      "status": "pass",
+      "evidence": "Source and rendered 404 HTML contain no em dash, no double-hyphen punctuation, no Spanilla, and no analytics/UTM terms. Six recovery anchors have no target and 404-authored markup has no external new-tab link; unchanged shared Footer keeps target=_blank rel=noopener noreferrer on LinkedIn, GitHub, and Bluesky; internal recovery links /work/, /about/, /blog/, /resume.pdf return 200."
+    },
+    {
+      "id": "scope-and-diff",
+      "status": "pass",
+      "evidence": "git diff for Header.astro, Footer.astro, Main.astro, Body.astro, Html.astro, global.css, blog/[...slug].astro, astro.config.mjs, consts.ts, index.astro, about.astro, work.astro, blog/index.astro, and BlogPost.astro is empty. app-scoped status shows only new src/pages/404.astro and modified src/components/BaseHead.astro. Branch commit also records lifecycle docs under docs/ (brief/spec/plan/tickets for this candidate and pre-existing active design-track records) so verification runs on a clean committed checkout; no existing code or config changed."
+    },
+    {
+      "id": "commit-and-clean-tree",
+      "status": "pass",
+      "evidence": "Committed on candidate-3-dossier-404 as 69ed047fc7c8590001897cc25b1dd5a292274aa4 (Replace default 404 with dossier recovery page (#56)) after rebasing onto main 0c963ac. Working tree status excluding allowed docs/reports/*.report.json is clean; no push, PR, issue close, label change, or main edit performed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Rebased candidate-3-dossier-404 onto current main 0c963ac before final verification so the branch includes parallel merged post-discovery/sitemap/RSS changes; existing page metadata comparison still checks the spec's listed fields (title, description, canonical, author, og:site_name, Person JSON-LD, preview tags) against baseline d5a1685.",
+      "impact": "low",
+      "validation": "Production assertions matched metadata on all eight routes after rebase; sitemap verified through fresh /sitemap-0.xml response because main replaced static sitemap output with dynamic endpoints."
+    },
+    {
+      "text": "Baseline metadata was captured from current baseline code at d5a1685 via fresh build and Wrangler worker; full HTML saved outside repo for reference.",
+      "impact": "low",
+      "validation": "106 production assertions passed against after capture."
+    },
+    {
+      "text": "Headless Chrome CDP artifacts live outside repo at /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/dossier-404-after/ (prod-assertions.json, cdp-results.json, dev-draft.json).",
+      "impact": "low",
+      "validation": "Artifacts remain available for review."
+    },
+    {
+      "text": "Lifecycle docs under docs/ are committed on the branch while docs/reports/*.report.json remain untracked report outputs allowed by verification; no dated record body was rewritten.",
+      "impact": "low",
+      "validation": "Verification clean-tree check ignores only docs/reports/*.report.json; no main edit or push performed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Implementation, check/build, 106 fresh production-like HTTP/HTML assertions, 30 headless Chrome desktop/mobile assertions, dev draft preview, copy/link-safety checks, baseline metadata comparisons, and scope checks all passed on committed branch candidate-3-dossier-404 at 69ed047fc7c8590001897cc25b1dd5a292274aa4. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.files_changed": 2,
+    "implement-ticket.acceptance_criteria": 20,
+    "implement-ticket.checks_passed": 10,
+    "implement-ticket.prod_assertions_passed": 106,
+    "implement-ticket.cdp_assertions_passed": 30,
+    "implement-ticket.routes_verified": 8,
+    "implement-ticket.assets_verified": 7,
+    "implement-ticket.head_metadata_matches": 8
+  }
+}

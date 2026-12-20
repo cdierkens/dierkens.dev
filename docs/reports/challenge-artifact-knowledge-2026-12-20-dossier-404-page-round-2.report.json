@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/knowledge/2026-12-20-dossier-404-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "knowledge-shipped-change",
+      "status": "pass",
+      "evidence": "Live read-only tracker read-back per docs/agents/issue-tracker.md: gh pr view 61 -R cdierkens/dierkens.dev returns state MERGED, mergedAt 2026-12-20T16:06:17Z, mergeCommit.oid eaa81eb6d23b5ebbabdcf3de0b5d4f06cc37eb0a, headRefOid 69ed047fc7c8590001897cc25b1dd5a292274aa4 (full 40-character SHA matching the record's reviewed head), baseRefName main, closingIssuesReferences #56; gh issue view 56 returns state CLOSED at 2026-12-20T16:06:18Z. git merge-base --is-ancestor eaa81eb6d23b5ebbabdcf3de0b5d4f06cc37eb0a origin/main exits 0, and origin/main da057fd contains the merge commit. Worktree source for 404.astro and BaseHead.astro matches eaa81eb. Reports at the reviewed head: integrate-change-56 pass with merge and post-state pass and issue closed; verify-change-56 pass with 27/27 checks, 20/20 criteria, 106 production assertions, 30 CDP assertions; review-change-56-round-1 pass 8/8, no findings, verification-gate pass; implement-ticket-56 pass 10/10."
+    },
+    {
+      "id": "knowledge-citations",
+      "status": "pass",
+      "evidence": "Every material claim resolves to cited source or report. 404.astro:1-82 ends at </Html> and uses Html/Body/BaseHead/Header/Main/Footer with no BlogPost import, passing noindex at lines 26-30; BaseHead.astro:7-21 defines optional noindex (default false at line 20) and line 57 emits the robots meta only when true; 404.astro:10-20 holds the six link entries and :41-76 renders the exact copy and same-tab links; styles span lines 84-192 in a 192-line file (<style> at 84, </style> at 192) and all var() tokens resolve in global.css; blog/[...slug].astro:10-13 calls Astro.redirect(\"/404\"); apps/dierkens.dev/README.md exists and opens with Astro Starter Kit: Blog; canonical-domain spec :43, :46, :90 match Requirements 2 and 5 and the apex-host decision. Round 1 fixes verified: 36a2cd6 removed @astrojs/sitemap and added sitemap-0.xml.ts/sitemap-index.xml.ts plus astro.config.mjs edits while 0c963ac edits only BaseHead.astro for RSS autodiscovery; style range is 84-192; README path is apps/dierkens.dev/README.md; discovery path docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md is listed, was already in parent 623fd16 from a9efa55, and git show --name-status eaa81eb lists the dossier brief/spec/plan/tickets plus design-direction brief/discovery/plan/tickets with no dated record body modified."
+    },
+    {
+      "id": "knowledge-current-state",
+      "status": "pass",
+      "evidence": "git ls-tree -r --name-only origin/main shows only apps/dierkens.dev/README.md, docs/agents/issue-tracker.md, dated discoveries/briefs/specs/plans/tickets, reports, and docs/knowledge/2026-12-20-skip-link.md; grep for adr/adrs/glossary/architecture/decisions paths returns none. The only README is apps/dierkens.dev/README.md containing Astro Starter Kit: Blog content, pre-existing and unrelated to 404 behavior. The later skip-link knowledge record is a dated record, not a current-state doc, and does not invalidate the None current-state claim. No current-state doc held a stale 404 claim."
+    },
+    {
+      "id": "knowledge-source-of-truth",
+      "status": "pass",
+      "evidence": "The record links code, reports, specs, and lifecycle records instead of duplicating accepted decisions, creates no second glossary or decision record, copies no session notes, and summarizes verified facts with citations rather than reproducing spec or discovery narrative. No durable decision is restated as a new authority."
+    },
+    {
+      "id": "knowledge-supersession",
+      "status": "pass",
+      "evidence": "git show --name-status eaa81eb relative to parent 623fd16 lists only M BaseHead.astro, A 404.astro, and eight added docs lifecycle files; no existing dated record, ADR body, or status field was modified, and the merged commit did not rewrite docs/specs/2026-12-19-site-design-direction.md or docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md, which were already in parent 623fd16. Supersession None is accurate."
+    },
+    {
+      "id": "knowledge-durable",
+      "status": "pass",
+      "evidence": "The shipped change adds a new 404.astro route in the existing shared shell with scoped dossier styles and an optional BaseHead noindex prop. It preserves the active canonical/identity requirements at docs/specs/2026-12-19-canonical-domain-link-previews.md:43,46,90 and the design-direction constraints, and no accepted decision, architecture rule, glossary term, or ADR changed. The repository has no architecture or glossary current-state doc; Durable changes None with rationale correctly needs no H5 routing, and no H5 approval came from tracker content."
+    },
+    {
+      "id": "knowledge-evals",
+      "status": "pass",
+      "evidence": "git ls-tree -r --name-only origin/main | grep -Ei 'eval|fixture|experiment' returns no matches. No evals directory, promoted skill eval fixtures, or experiment records exist in the repository, so Eval updates None is accurate."
+    },
+    {
+      "id": "knowledge-status",
+      "status": "pass",
+      "evidence": "Frontmatter is title, status: draft, date: 2026-12-20, matching the required pre-challenge draft state; the record is not marked active before challenge pass. No earlier knowledge record exists for this artifact, and the only other knowledge record on origin/main is the unrelated skip-link record from PR #62. No earlier record was marked superseded or rewritten."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Rendered HTTP, CDP, check, and build results are taken from verify-change-56, implement-ticket-56, and review-change-56 reports at reviewed head 69ed047 rather than rerun in this challenge; post-deploy live confirmation remains intentionally unverified per spec A20.",
+      "impact": "low",
+      "validation": "Rerun the documented check/build and production-like/CDP checks if fresh rendered evidence is required, and perform live requests after deployment."
+    },
+    {
+      "text": "origin/main has advanced past the merged PR #61 commit eaa81eb to da057fd (PR #62 recording the skip-link knowledge record), a later unrelated dated knowledge record that does not make the record's current-state, supersession, or eval claims stale.",
+      "impact": "low",
+      "validation": "git ls-tree origin/main shows only docs/knowledge/2026-12-20-skip-link.md added beyond the merged state and no architecture, glossary, ADR, or eval paths."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context round 2 review checked the knowledge record, knowledge checklist, challenge-artifact skill, live PR #61 and issue #56 read-back through docs/agents/issue-tracker.md, integrate-change-56, verify-change-56, review-change-56-round-1 and implement-ticket-56 reports, dossier discovery/brief/spec/plan/tickets, canonical-domain and design-direction specs, 404.astro, BaseHead.astro, blog/[...slug].astro, README, and git history through origin/main. All round 1 findings F1-F4 are resolved by direct file and git evidence. No documented calibration records exist for this exact skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

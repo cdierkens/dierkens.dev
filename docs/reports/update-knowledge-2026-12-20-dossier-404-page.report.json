@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "skill": "update-knowledge",
+  "skillVersion": "cab901c609ec47ffb2619cc66bcbdb017359d69d3c021430f7d6855684ef83ce",
+  "subject": "docs/knowledge/2026-12-20-dossier-404-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "shipped-change",
+      "status": "pass",
+      "evidence": "Live gh pr view 61 read-back shows state MERGED, mergedAt 2026-12-20T16:06:17Z, mergeCommit.oid eaa81eb6d23b5ebbabdcf3de0b5d4f06cc37eb0a, headRefOid 69ed047fc7c8590001897cc25b1dd5a292274aa4 matching reviewed head, and closingIssuesReferences #56; integrate-change-56.report.json outcome pass with merge and post-state checks pass; issue #56 state CLOSED."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Knowledge record cites merged PR #61 and merged head SHA, integrate/verify/review/implement reports, brief/spec/plan/ticket paths, current source lines in 404.astro, BaseHead.astro, blog/[...slug].astro, and verify-change-56 criteria and counts."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No current-state architecture, glossary, or ADR docs exist beyond tracker config and dated lifecycle records; no stale current-state doc about 404 behavior found. README Astro starter content is pre-existing unrelated documentation debt recorded under left out and unverified. Current-state updates recorded as None."
+    },
+    {
+      "id": "source-of-truth",
+      "status": "pass",
+      "evidence": "Record links to spec, plan, reports, and code instead of duplicating decisions or creating a second glossary/ADR; no session notes copied; no durable decision recorded as knowledge."
+    },
+    {
+      "id": "supersession",
+      "status": "pass",
+      "evidence": "No ADR or accepted decision superseded; no dated record body rewritten; Supersession is None."
+    },
+    {
+      "id": "knowledge-record",
+      "status": "pass",
+      "evidence": "Record written to docs/knowledge/2026-12-20-dossier-404-page.md with frontmatter title/status active/date and sections Source change, Verified facts, Current-state updates, Eval updates, Durable changes (H5), Supersession, Left out and unverified; activated after fresh knowledge challenge round 2 passed all 8 checklist ids with no findings."
+    },
+    {
+      "id": "challenge-knowledge",
+      "status": "pass",
+      "evidence": "Fresh knowledge challenge round 1 at docs/reports/challenge-artifact-knowledge-2026-12-20-dossier-404-page-round-1.report.json returned partial/revise with four citation findings F1-F4, all fixed. Fresh round 2 at docs/reports/challenge-artifact-knowledge-2026-12-20-dossier-404-page-round-2.report.json returned pass/proceed with all 8 knowledge checklist ids passed and no findings. No H5 durable changes required; record set active."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None; change preserves active canonical/identity metadata requirements and only adds optional BaseHead prop and new 404 route; no H5 approval required."
+    },
+    {
+      "id": "eval-updates",
+      "status": "pass",
+      "evidence": "No evals/ directory or promoted skill eval fixtures exist in this repo; Eval updates is None."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Post-deploy live confirmation on https://dierkens.dev was not performed; pre-merge production-like local verification covers the merged code.",
+      "impact": "low",
+      "validation": "Check live /does-not-exist, /404, /blog/options-object-pattern/, /sitemap-0.xml after deployment."
+    },
+    {
+      "text": "Knowledge record and report were written locally after merge and left untracked on the merged worktree branch, mirroring lifecycle docs handling; no push or new PR was performed without authorization.",
+      "impact": "low",
+      "validation": "Record files exist in worktree docs/knowledge/ and docs/reports/; merged PR #61 remains at reviewed head 69ed047fc7c8590001897cc25b1dd5a292274aa4."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Merged state was verified directly via gh PR #61 read-back with matching headRefOid, mergeCommit, mergedAt, and closed linked issue #56, plus passing integration, verification, and review reports and direct source/report citations. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "knowledge.citations": 12,
+    "knowledge.current_state_updates": 0,
+    "knowledge.eval_updates": 0,
+    "knowledge.durable_changes": 0,
+    "knowledge.supersessions": 0
+  }
+}

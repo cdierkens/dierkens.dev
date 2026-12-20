@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "e7af37cc30cc354d1676dfcc7037bb9ef22536674c9457ffecf4a303df2ac4fd",
+  "subject": "docs/briefs/2026-12-20-dossier-404-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md is status: active (line 3), defines candidate 3 at lines 154-164, and records H1 selection of all five candidates on 2026-12-20 at lines 228-230. No existing brief covers this focus."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Brief cites discovery, live HTTP checks, repo source, installed Astro 4.16.9, Cloudflare adapter, sitemap behavior, and canonical-domain spec requirements. Round 1 findings F1-F3 were fixed and round 2 finding F1 citation ranges were fixed after human approval to resolve. Fresh challenge round 3 passed all 8 checklist ids with no findings."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No current-state ADR, architecture, glossary, or other docs exist beyond tracker config, dated lifecycle records, and IDEAS.md working backlog. Current-state doc updates is None; no existing doc was edited. Dated records and main branch were not modified; work is on candidate-3-dossier-404."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "Brief at docs/briefs/2026-12-20-dossier-404-page.md has status: active, date 2026-12-20, all contract sections, cited evidence, callers/dependencies, constraints, unknowns, current-state None, and H5 None. Activated after challenge round 3 pass."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. The 404 page preserves active canonical-domain spec canonical link and identity metadata requirements (docs/specs/2026-12-19-canonical-domain-link-previews.md:43,46,90) and adds only robots noindex via an optional BaseHead prop. Prior design spec Requirement 56 was scoped to its dated track, not a durable architecture rule."
+    },
+    {
+      "id": "challenge-brief",
+      "status": "pass",
+      "evidence": "Fresh challenge round 1 returned revise with findings F1-F3, all fixed. Round 2 hit the round cap with low-severity finding F1; human approved resolving F1 citation ranges. Round 3 at docs/reports/challenge-artifact-brief-2026-12-20-dossier-404-page-round-3.report.json returned pass with all 8 checklist ids evaluated and no findings."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Resolved citation precision finding: link-safety ranges, work.astro primitive markup wording, Person JSON-LD citation, and search non-goal citation were corrected after human approval and verified in round 3.",
+      "evidence": "Round 2 report finding F1 fixed at docs/briefs/2026-12-20-dossier-404-page.md lines 28, 32-34, 45; round 3 report returned pass with no findings.",
+      "location": "docs/briefs/2026-12-20-dossier-404-page.md:28,32-34,45"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The candidate worktree has no installed node_modules, so installed-package behavior citations were verified against the main checkout at the same commit d5a1685 and pnpm-lock.yaml.",
+      "impact": "low",
+      "validation": "Run pnpm install in the candidate worktree if worktree-local installed package paths are required."
+    },
+    {
+      "text": "The supplied candidate scope, including noindex handling and keeping the draft redirect target at /404, came from the user request and aligns with the selected discovery.",
+      "impact": "medium",
+      "validation": "Confirm scope if draft-target or noindex behavior is challenged at H2."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Current state was verified from live HTTP checks on 2026-12-20, source reads, installed Astro 4.16.9 files in the same-commit main checkout, and three fresh challenge rounds. Round 3 passed all brief checks with no findings. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 30,
+    "document.challenge_rounds": 3
+  }
+}

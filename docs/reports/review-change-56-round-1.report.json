@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch candidate-3-dossier-404 / GitHub issue #56: Replace the default Astro 404 with a dossier recovery page",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "69ed047fc7c8590001897cc25b1dd5a292274aa4"
+    },
+    {
+      "id": "branch-checkout",
+      "status": "pass",
+      "evidence": "git rev-parse --abbrev-ref HEAD returned candidate-3-dossier-404; HEAD and refs/heads/candidate-3-dossier-404 both equal 69ed047fc7c8590001897cc25b1dd5a292274aa4; main is 0c963acffc520b84299e002577a51462d18027f2. Working tree status excluding exact docs/reports/*.report.json paths is clean."
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-56.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match status pass with evidence 69ed047fc7c8590001897cc25b1dd5a292274aa4 matching reviewed HEAD, and all 26 reported checks pass including check, build, fresh production-like HTTP assertions, headless desktop/375px assertions, draft redirect and dev preview."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Diff apps/dierkens.dev/src/pages/404.astro renders Html, Body, BaseHead, Header, Main, Footer with no BlogPost import; copy, title, SITE_DESCRIPTION, six same-tab recovery links and landmarks match spec Requirements 1-15. BaseHead.astro adds optional noindex default false and emits <meta name=\"robots\" content=\"noindex, follow\" /> only when true. blog/[...slug].astro, shared shell files, global.css, config, consts and existing pages have empty diffs; main's dynamic sitemap-0.xml.ts route list omits /404."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "All CSS custom properties used from 404.astro exist in global.css (palette, type, spacing, border and radius tokens). Recovery anchors omit target; footer keeps existing target blank links. Canonical, author, og:site_name, Person JSON-LD and social tags remain owned by BaseHead. No logic errors, unsafe interpolation or state handling found."
+    },
+    {
+      "id": "tests-and-verification-evidence",
+      "status": "pass",
+      "evidence": "Repository has no test script and the spec makes test files optional. Verification report records fresh production-like assertions (106/106), headless Chrome desktop and 375px assertions (30/30), dev preview check, baseline metadata comparison on eight existing routes and seven asset responses, covering the acceptance criteria."
+    },
+    {
+      "id": "integration",
+      "status": "pass",
+      "evidence": "BaseHead prop is additive with a false default so all existing callers keep current output. Branch rebased onto main 0c963ac; reviewed three-dot diff main...HEAD touches only BaseHead.astro, new 404.astro and docs lifecycle files. Sitemap exclusion verified through main's current dynamic sitemap endpoint."
+    },
+    {
+      "id": "simplicity",
+      "status": "pass",
+      "evidence": "Change is one shared component prop and one new page with page-scoped styles using existing primitives (.grid-12, .card, .eyebrow) and tokens; no new dependencies, scripts, global styles or duplicated shell markup."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Branch candidate-3-dossier-404 was rebased onto main 0c963ac, so the reviewed main...HEAD diff excludes unrelated main changes such as the dynamic sitemap endpoints and RSS autodiscovery link.",
+      "impact": "low",
+      "validation": "git diff main...HEAD --name-status lists only BaseHead.astro, 404.astro and docs files; verification report notes the rebase and uses fresh /sitemap-0.xml response checks."
+    },
+    {
+      "text": "The branch commit adds lifecycle docs under docs/ alongside the two allowed app files; no existing app file outside 404.astro and BaseHead.astro changed and no dated record body was rewritten.",
+      "impact": "low",
+      "validation": "git diff main...HEAD for the app files lists only src/pages/404.astro and src/components/BaseHead.astro; diff for all shared shell, style, config, layout and existing page files is empty."
+    },
+    {
+      "text": "Rendered browser and production-like checks were reviewed from docs/reports/verify-change-56.report.json and implement-ticket-56.report.json rather than re-executed during review.",
+      "impact": "low",
+      "validation": "Review-change must not modify worktree or generated output; verification report head-match evidence equals reviewed HEAD and its gate passes."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed full main...HEAD code diff, spec, plan, ticket, BaseHead and 404 source with surrounding components/styles, and verification report at exact commit 69ed047fc7c8590001897cc25b1dd5a292274aa4. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings": 0,
+    "review.checks_run": 8,
+    "review.acceptance_criteria_reviewed": 20,
+    "review.files_changed": 2
+  }
+}

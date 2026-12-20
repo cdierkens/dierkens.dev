@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "ea83e51c240c5790b61aad43a63d0eedaf84450353c342a975977abf1468e5a8",
+  "subject": "docs/specs/2026-12-20-dossier-404-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-20-dossier-404-page.md is status: active after challenge round 3 passed all 8 brief checklist ids with no findings; selected discovery docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md is active at line 3 and selects candidate 3 at lines 154-164 and 228-230."
+    },
+    {
+      "id": "existing-spec-check",
+      "status": "pass",
+      "evidence": "No existing spec covers a custom 404 page. Active prior specs cover site design, canonical domain/link previews, RSS draft filtering, blog hiring paths, and hiring path/Work page. Prior design spec Requirement 56 was scoped to its dated track; canonical-domain spec canonical and identity requirements are preserved by this spec."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "Spec has 20 numbered requirements covering the 404 route and shared shell, unmatched and direct /404 statuses, sitemap exclusion, optional BaseHead noindex prop and noindex, follow meta, preserved canonical and identity metadata, title/description, exact copy, six explicit recovery links, same-tab link safety for recovery links with unchanged Footer external links, accessibility, 375px behavior, dossier styling without new JS/fonts/dependencies, copy constraints, unchanged draft redirect, unchanged existing routes/assets/metadata, changed-file scope, check/build, and pre-merge verification evidence."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "A1 through A20 map one-to-one to Requirements 1 through 20 with observable status, markup, metadata, link, accessibility, 375px, copy, scope, build, and verification-record checks. Round 1 findings F1 and F2 and round 2 findings F1 and F2 were fixed after human approval. Round 3 challenge passed all 10 checklist ids with no findings."
+    },
+    {
+      "id": "decisions-open-questions",
+      "status": "pass",
+      "evidence": "Decisions settle the src/pages/404.astro route, shared shell composition, explicit page-body recovery link mapping including visible Home link, no search/recent posts, optional BaseHead noindex boolean with noindex, follow only on 404, inherited canonical and identity metadata, page-scoped dossier styling, exact copy strings, untouched draft redirect and valid routes, production-like verification, and parallel-track coordination. Open questions are none blocking; H2 reviews exact copy, noindex value, and visual composition."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "pass",
+      "evidence": "Non-goals exclude catch-all/middleware/redirects, search/recent posts, Header/Footer/Main/global style edits, canonical/identity suppression, candidate 1/2/4/5 work, analytics, new JS/dependencies/fonts, Cloudflare email obfuscation changes, dated-record rewrites, tracker writes, and deployment. Requirement 18 limits changes to new 404.astro, additive optional noindex prop in BaseHead.astro, and optional verification files."
+    },
+    {
+      "id": "challenge-spec",
+      "status": "pass",
+      "evidence": "Fresh challenge round 1 returned partial/revise with F1 (A11 vs Footer targets) and F2 (A17 assets/metadata gaps), both fixed. Round 2 hit round cap with F1 (A9/A12 h2 coverage) and F2 (unnamed baseline commit); human approved resolving both, and round 3 at docs/reports/challenge-artifact-spec-2026-12-20-dossier-404-page-round-3.report.json returned pass with all 10 checklist ids evaluated and no findings."
+    },
+    {
+      "id": "h2-approval",
+      "status": "pass",
+      "evidence": "User replied approve for H2 on 2026-12-20; spec status set to active and handed off to write-plan."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Resolved round 2 finding: A9 and A12 now require the visible recovery heading element <h2>Where to go next</h2>.",
+      "evidence": "docs/specs/2026-12-20-dossier-404-page.md:71,74; verified in spec challenge round 3 pass.",
+      "location": "docs/specs/2026-12-20-dossier-404-page.md:71,74"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Resolved round 2 finding: A17 now names implementation baseline commit d5a1685 for metadata comparison.",
+      "evidence": "docs/specs/2026-12-20-dossier-404-page.md:79; verified in spec challenge round 3 pass.",
+      "location": "docs/specs/2026-12-20-dossier-404-page.md:79"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Exact copy strings in Requirements 8 through 10 and the noindex, follow value are ready for H2 review; H2 can revise wording within approved facts, voice, no-em-dash, and required link constraints.",
+      "impact": "low",
+      "validation": "H2 approval reviews exact copy, noindex value, and visual composition."
+    },
+    {
+      "text": "The candidate worktree has no installed node_modules, so installed-package behavior citations were verified against the main checkout at the same commit d5a1685 and pnpm-lock.yaml.",
+      "impact": "low",
+      "validation": "Run pnpm install in the candidate worktree when implementation verification runs."
+    },
+    {
+      "text": "Parallel candidate tracks may edit BaseHead.astro, global.css, Html.astro, Main.astro, Header.astro, or BlogPost.astro; this track keeps changes to 404.astro and an additive BaseHead.astro prop.",
+      "impact": "medium",
+      "validation": "Coordinate merges and rerun 404 and existing-page checks after parallel tracks land."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Spec is grounded in the active brief, active discovery, live HTTP checks on 2026-12-20, direct source reads, installed Astro 4.16.9 and integrations in the same-commit main checkout, active canonical/design specs, and three fresh challenge rounds ending in pass. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write-spec.requirements": 20,
+    "write-spec.acceptance_criteria": 20,
+    "write-spec.findings": 2,
+    "write-spec.challenge_rounds": 3
+  }
+}

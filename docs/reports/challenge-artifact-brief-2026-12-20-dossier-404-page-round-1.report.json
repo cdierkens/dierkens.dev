@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/briefs/2026-12-20-dossier-404-page.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Reread docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md in full: status active at line 3, candidate 3 at lines 154-164, H1 selection of all five candidates at lines 228-230. Brief covers candidate 3's outcome (404 inside shared dossier shell with Home, Work, About, Blog, Email, and Resume recovery paths), impact medium and unmeasured frequency from discovery lines 158-161, and risk/unknowns (draft redirect target, search or recent posts, noindex handling, status verification). The user-scope note resolving the draft target to keep /404 is consistent with the candidate scope and does not broaden into other candidates. No dropped or broadened candidate scope found."
+    },
+    {
+      "id": "brief-citations",
+      "status": "fail",
+      "evidence": "See F1. Multiple citations to docs/specs/2026-12-19-site-design-direction.md resolve to unrelated lines: line 110 is Requirement 56, not :124; lines 119-122 are A1-A4, not accessibility/copy/link-safety constraints; lines 113-115 are Requirements 59-61 about placeholder cleanup and scope, not tag/search routes; line 122 is A3 font tokens, not link safety. Related minor drift: Body.astro:2-4 and Html.astro:2-4 are empty frontmatter/blank lines with markup at 5-7; consts.ts:4-6 holds site title/author/description, not link destinations; cloudflare server.js:5-39 omits app.render at line 41."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Fresh live curl checks on 2026-12-20: https://dierkens.dev/does-not-exist returns HTTP/2 404 text/html, body 4,308 bytes with <title>404: Not Found</title> and no site-header/site-footer/site-nav; https://dierkens.dev/404 returns HTTP/2 404; https://dierkens.dev/blog/options-object-pattern/ returns HTTP/2 302 with location /404. find apps/dierkens.dev/src/pages lists only about.astro, blog/[...slug].astro, blog/index.astro, index.astro, rss.xml.js, work.astro, no 404.astro. Header.astro:6-16, Footer.astro:5-36, Main.astro:4-8, BaseHead.astro:47-81 and :7-19, global.css:18-54,126-194, astro.config.mjs:15-22, package.json:5-11, and blog/[...slug].astro:9-13 match the brief; grep for noindex|robots returns no matches; analytics grep returns no matches; gh issue list shows only open issue #2 and gh pr list returns []. Docs inventory has tracker config plus dated lifecycle records and IDEAS.md, no ADR/architecture/glossary docs. pnpm-lock.yaml resolves astro@4.16.9; runtime behavior claims match installed files in main checkout at same commit d5a1685 (Astro app/index.js #renderError/#getDefaultStatusCode, designed error pages, Cloudflare server.js, @astrojs/sitemap status-page filter). All material current-state behavior claims are accurate; citation line errors are recorded under F1."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "fail",
+      "evidence": "See F2 and F3. Most dependencies are covered: shared shell callers, parallel candidate file overlap, BaseHead canonical/noindex gap, draft redirect, sitemap exclusion, lack of test script, astro check dist/ OOM caveat from IDEAS.md:16, Cloudflare email obfuscation, and unknowns. Missing: the active canonical-domain spec's accepted canonical and identity-metadata requirements constrain the open canonical-suppression choice, and the required Home link is not mapped to the Header wordmark or to a page-level link."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "fail",
+      "evidence": "See F2. No internal self-contradiction found: draft redirect target, noindex requirement, and copy open questions are internally consistent. However, the brief treats suppression of canonical and social metadata on missing URLs as a free spec choice while saying no H5 approval is required, without naming the active canonical-domain spec Requirement 2 (canonical on every page rendered through BaseHead matching requested pathname), Requirement 5 (preserved identity metadata), or Decision line 90 (host behavior must not regress)."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, architecture, or domain glossary exists in the repo (find docs -type f shows only docs/agents/issue-tracker.md and dated lifecycle records; root has IDEAS.md). Terms such as dossier shell, candidate 3, H1, H5, noindex, draft redirect, and recovery page align with the selected discovery and lifecycle vocabulary; no new term duplicates or redefines an existing one."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Brief retains status: draft and routes no implementation or docs edit at this stage. Adding src/pages/404.astro within the existing shell and dossier system does not itself change an accepted decision, architecture rule, or glossary term; the site-design spec Requirement 56 (line 110) kept BaseHead.astro unchanged for that dated track and does not establish a durable prohibition on an optional prop. No durable change is silently applied. The canonical open question is tracked in F2 so the H5 statement stays accurate once resolved."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter title matches the filename topic, status: draft matches the brief-stage convention used by prior dated briefs, and date: 2026-12-20 matches the discovery selection date and filename. Selected discovery remains status: active at line 3. No prior challenge report exists for key 2026-12-20-dossier-404-page, so this is round 1. git status shows only untracked docs under the worktree; no tracked file or dated record was modified."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: docs/briefs/2026-12-20-dossier-404-page.md lines 33, 44, 50-52, with minor related drift at lines 25, 31-32, 73. Trigger: multiple citations to docs/specs/2026-12-19-site-design-direction.md do not resolve to the facts they support. Line 33 cites :119-122,172-174,196-200 for dossier constraints and Requirement 56 at :124, but lines 119-122 are Acceptance A1-A4 (CSS tokens/fonts/type/line-height), line 124 is A5 (layout tokens), Requirement 56 is line 110, and the accessibility/copy/link-safety rules sit at lines 46-48 and 104-110. Line 44 cites :113-115 for no search or tag routes, but those lines are Requirements 59-61 about placeholder cleanup and implementation scope; the tag-route rule is at line 190 (non-goal) or lines 211/214 (decisions). Line 50 cites :119-122 for copy/proof rules (actual Requirement 54 line 108 and A54 line 173), line 51 cites :122 for link safety (actual line 122 is A3 font tokens; Requirement 55 line 109 and A55 line 174), and line 52 cites :119-122,172-174 for accessibility/responsive behavior (actual Requirements 10-12 lines 46-48, Requirements 50-53 lines 104-107, A50-A55 lines 169-174). Related minor drift: Body.astro:2-4 and Html.astro:2-4 point to blank frontmatter rather than markup at lines 5-7; consts.ts:4-6 holds site title/author/description, not approved link destinations; cloudflare server.js:5-39 omits app.render at line 41; astro index.js/sitemap line ranges are off by a few lines. Consequence: a producer or reviewer following the citations lands on unrelated requirements, so the stated constraints and H5 rationale cannot be traced and spec work can apply the wrong acceptance criteria. Fix direction: reread the current spec and update every citation to the actual lines (Requirements 10-12 at 46-48, Requirements 50-55 at 104-109, Requirement 56 at 110, A50-A56 at 169-175, tag-route non-goal at 190 or decisions at 211/214), point Body/Html to 5-7, remove consts.ts from the link-destination citation or name the real constants, and update the Cloudflare range to 4-47.",
+      "evidence": "docs/specs/2026-12-19-site-design-direction.md: line 108 is Requirement 54, line 109 Requirement 55, line 110 Requirement 56, lines 113-115 Requirements 59-61, lines 119-122 A1-A4, line 124 A5, lines 172-174 A53-A55, line 190 no-new-tag-routes non-goal, lines 211/214 tag-route decisions. apps/dierkens.dev/src/components/Body.astro and Html.astro have markup at lines 5-7 with empty frontmatter at lines 1-4. apps/dierkens.dev/src/consts.ts:4-7 defines SITE_TITLE, SITE_AUTHOR, and SITE_DESCRIPTION only. Main checkout at same commit d5a1685: apps/dierkens.dev/node_modules/@astrojs/cloudflare/dist/entrypoints/server.js app.render at line 41; astro/dist/core/app/index.js #renderError starts line 277 and #getDefaultStatusCode line 359; @astrojs/sitemap/dist/index.js isStatusCodePage lines 15-28.",
+      "location": "docs/briefs/2026-12-20-dossier-404-page.md lines 33, 44, 50-52; minor at 25, 31-32, 73"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: docs/briefs/2026-12-20-dossier-404-page.md lines 61, 73, 80. Trigger: the brief leaves open whether canonical and social metadata stay inherited or are suppressed on a missing URL and states no H5 approval is required, without naming the active canonical-domain spec's requirement that every HTML page rendered through BaseHead.astro emits a canonical link on https://dierkens.dev whose path matches the requested pathname with query strings stripped, preserves author/og:site_name/Person JSON-LD identity metadata, and must not regress. Consequence: a spec could suppress canonical or identity tags on /does-not-exist and /404 as a casual choice while contradicting an accepted decision in an active dated spec, or implementers face conflicting requirements between the new 404 spec and the canonical spec; the H5 claim would then be false. Fix direction: add canonical spec Requirement 2 (line 43), Requirement 5 (line 46), and Decision line 90 to Constraints and Unknowns; state explicitly whether the 404 inherits BaseHead canonical on the requested pathname to preserve the active decision or whether suppression is a scoped exception routed to H5, and narrow the open question and H5 statement to match.",
+      "evidence": "docs/specs/2026-12-19-canonical-domain-link-previews.md:43 Requirement 2 requires every HTML page rendered through BaseHead.astro to emit <link rel=\"canonical\"> with origin https://dierkens.dev and path matching requested pathname; :46 Requirement 5 preserves author meta, og:site_name, and Person JSON-LD on every page; :90 Decision says the host fix and canonical behavior must not regress. Brief lines 61 and 80 frame canonical/social inheritance versus suppression as a free spec choice, and line 73 says no H5 approval is required. apps/dierkens.dev/src/components/BaseHead.astro:13,53-54 builds canonical from Astro.url.pathname.",
+      "location": "docs/briefs/2026-12-20-dossier-404-page.md lines 61, 73, 80"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-20-dossier-404-page.md lines 25, 41, 48, 79-81. Trigger: the brief requires links to Home, Work, About, Blog, Email, and Resume but never maps them to the shared shell; the only route to / described in Header is a wordmark labeled dierkens.dev, not a visible Home link, and the copy open question lists title/eyebrow/heading/body/action wording without saying whether an explicit Home link or label is required. Consequence: the spec or implementation may lean on the wordmark while H2 expects a clear Home recovery link per the discovery outcome, or may add a duplicate Home link unexpectedly, causing rework. Fix direction: state whether the Header wordmark to / satisfies the required Home recovery link or require an explicit Home link in the page body, and record that choice in Constraints and the copy open question.",
+      "evidence": "docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md:156 outcome requires clear links to Home, Work, About, Blog, Email, and Resume. apps/dierkens.dev/src/components/Header.astro:8 wordmark uses {SITE_TITLE} linking /, :9-13 nav has Work/About/Blog, :14 Email mailto. apps/dierkens.dev/src/components/Footer.astro:10-34 has Email, LinkedIn, GitHub, Bluesky, Resume and no Home link. apps/dierkens.dev/src/consts.ts:4 sets SITE_TITLE to dierkens.dev.",
+      "location": "docs/briefs/2026-12-20-dossier-404-page.md lines 25, 41, 48, 79-81"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The candidate worktree has no installed node_modules, so installed-package behavior claims (Astro 4.16.9, Cloudflare adapter, @astrojs/sitemap) were verified against the main checkout at the same commit d5a1685 and pnpm-lock.yaml rather than this worktree's node_modules path.",
+      "impact": "low",
+      "validation": "Run pnpm install in the candidate worktree if exact worktree-local node_modules line numbers are required; lockfile resolution and same-commit installed files confirm the claims."
+    },
+    {
+      "text": "The H1 user scope quoted in brief lines 48 and 63, including keeping the draft redirect target at /404, is not stored as a transcript in the repo and was treated as supplied H1 context consistent with the selected discovery candidate.",
+      "impact": "low",
+      "validation": "Confirm the H1 scope text if draft-target or noindex scope is challenged at the spec gate."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the full brief, selected discovery, all cited specs and briefs, IDEAS.md, tracker config, site source/config/package files, lockfile, main checkout installed Astro/Cloudflare/sitemap runtime files at the same commit, live curl responses on 2026-12-20, gh issue/PR lists, find inventories, and git status. Skill version is SHA-256 of challenge-artifact/SKILL.md. No calibration records exist for this skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 3
+  }
+}
