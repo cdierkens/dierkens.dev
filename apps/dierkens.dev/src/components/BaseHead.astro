@@ -8,6 +8,7 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  noindex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -16,6 +17,7 @@ const {
   title,
   description,
   image = "/images/og-default.png",
+  noindex = false,
 } = Astro.props;
 
 const personJsonLd = {
@@ -52,6 +54,7 @@ const personJsonLd = {
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 
 <!-- RSS autodiscovery -->
 <link
