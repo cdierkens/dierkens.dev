@@ -342,6 +342,14 @@ import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from "../consts";
     text-underline-offset: 0.15em;
   }
 
+  @media (prefers-color-scheme: dark) {
+    .about-contact .about-action-primary {
+      background-color: var(--color-on-navy);
+      border-color: var(--color-on-navy);
+      color: var(--color-navy);
+    }
+  }
+
   @media (min-width: 768px) {
     .about {
       padding-block: 3rem 4rem;
