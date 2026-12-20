@@ -7,7 +7,6 @@ published: 2026-11-03
 tags: ["ai", "agents", "unix"]
 ---
 
-# Unix principles for AI agents
 
 Doug McIlroy's Unix philosophy has three lines that read less like an operating-system manual and more like advice for anyone building with AI today:
 

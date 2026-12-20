@@ -44,60 +44,68 @@ const {
   <Body>
     <Header />
     <Main>
-      <article>
-        {
-          hero && (
-            <img class="rounded" width={1020} height={510} src={hero} alt="" />
-          )
-        }
+      <article class="post">
+        <header class="post-header">
+          {
+            hero && (
+              <figure class="post-hero">
+                <img width={1020} height={510} src={hero} alt="" />
+              </figure>
+            )
+          }
 
-        <div>
-          <div>
-            <h1>{title}</h1>
+          <h1 class="post-title">{title}</h1>
 
-            {
-              showPostMeta && (
-                <>
-                  <p class="mb-2">
-                    By <a href="/about">{SITE_AUTHOR}</a>
+          {
+            showPostMeta && (
+              <div class="post-meta">
+                <p class="post-byline">
+                  By <a href="/about">{SITE_AUTHOR}</a>
+                </p>
+                {tags.length > 0 && (
+                  <p class="post-tags" data-blog-tags>
+                    {tags.map((tag, index) => (
+                      <>
+                        {index > 0 && (
+                          <span class="post-tags__sep" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                        <span class="tag post-tag">{tag}</span>
+                      </>
+                    ))}
                   </p>
-                  {tags.length > 0 && (
-                    <p
-                      class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0 mb-2 text-sm"
-                      data-blog-tags
-                    >
-                      {tags.map((tag, index) => (
-                        <>
-                          {index > 0 && <span aria-hidden="true">·</span>}
-                          <span>{tag}</span>
-                        </>
-                      ))}
-                    </p>
-                  )}
-                  <p class="flex justify-between mb-2">
+                )}
+                <p class="post-dates">
+                  <span>
+                    Published on <FormattedDate date={published} />
+                  </span>
+                  {updated && (
                     <span>
-                      Published on <FormattedDate date={published} />
-                      {updated && (
-                        <span>
-                          - Updated on
-                          <FormattedDate date={updated} />
-                        </span>
-                      )}
+                      Updated on <FormattedDate date={updated} />
                     </span>
-                    {readingTime && <span>{readingTime}</span>}
-                  </p>
-                  <hr />
-                </>
-              )
-            }
-          </div>
+                  )}
+                  {readingTime && (
+                    <span class="post-reading-time">{readingTime}</span>
+                  )}
+                </p>
+              </div>
+            )
+          }
+        </header>
+
+        <div class="post-body reading-measure measure">
           <slot />
         </div>
 
         {
           showPostMeta && (
-            <section data-post-hiring>
-              <h2>Hiring</h2>
+            <section
+              class="card post-hiring"
+              data-post-hiring
+              aria-labelledby="post-hiring-heading"
+            >
+              <h2 id="post-hiring-heading">Hiring</h2>
               <p>
                 If you think I’d fit well on your team, learn more on{" "}
                 <a href="/about">About</a> or see the hiring and contact links on{" "}

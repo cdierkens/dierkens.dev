@@ -6,7 +6,6 @@ title: The Options Object Pattern
 description: The Options Object Pattern is a way to design highly composable function APIs that are open to extension.
 ---
 
-# The Options Object Pattern
 
 While there are multiple benefits to the **Options Object** pattern, there are some benefits that outweigh others. Composability and extensibility rank a lot higher than discoverability or readability. You're functions need to compose well, and have the ability to grow or shrink in a backward compatible way. Those two things keep the refactor goblins away.
 
