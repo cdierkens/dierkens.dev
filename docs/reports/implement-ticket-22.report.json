@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "da7d35e5bbcb056bcfe033a1fe981f2b2e9843bc7f2c3f07f7f81294cb6a91f6",
+  "subject": "cdierkens/dierkens.dev#22 Feature Request: Render /work/ with the shared shell and Rise case study",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "prerequisites-and-scope",
+      "status": "pass",
+      "evidence": "Read issue #22 via gh issue view, spec docs/specs/2026-12-19-work-projects-page.md, plan slice 1, ticket section 1, active brief allowlist, and affected source files. Branch was ticket-22-work-page with a clean working tree; only apps/dierkens.dev/src/pages/work.astro was added."
+    },
+    {
+      "id": "astro-check",
+      "status": "pass",
+      "evidence": "Removed gitignored apps/dierkens.dev/dist, then pnpm --filter @dierkens.dev/dierkens.dev check exited 0 with 0 errors, 0 warnings, 0 hints across 26 files."
+    },
+    {
+      "id": "astro-build",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev build exited 0 and generated dist/_worker.js/pages/work.astro.mjs containing <h1>Work</h1>."
+    },
+    {
+      "id": "local-routes",
+      "status": "pass",
+      "evidence": "Dev server returned HTTP 200 for /work/, /, and /about/ on localhost (using an unoccupied worktree port because other sibling worktree servers occupied 4321). Built Cloudflare worker fetch also returned HTTP 200 for all three routes with final copy."
+    },
+    {
+      "id": "work-metadata-and-shell",
+      "status": "pass",
+      "evidence": "Rendered /work/ contains <link rel=\"canonical\" href=\"https://dierkens.dev/work/\">, <title>Work | dierkens.dev</title>, <h1>Work</h1>, <meta name=\"author\" content=\"Christopher Dierkens\">, <meta property=\"og:site_name\" content=\"Christopher Dierkens\">, shared Header with only Blog and About internal links, Footer, all shared social links, and Person JSON-LD matching BaseHead.astro:21-44 fields and values. No Published on, Updated on, or reading-time text."
+    },
+    {
+      "id": "preview-image-parity",
+      "status": "pass",
+      "evidence": "Built-worker rendered /work/, /, and /about/ all emit og:image and twitter:image https://dierkens.dev/placeholder-link-preview.png. Work.astro passes no image or hero prop; BaseHead.astro and public assets have no diff."
+    },
+    {
+      "id": "rise-allowlist",
+      "status": "pass",
+      "evidence": "Reviewed Work source and rendered Rise section sentence by sentence against Requirement 4. Copy covers Staff Software Engineer at Rise, leading deposits and withdrawals with four engineers and three direct reports, 17 years of experience, 5M+ requests a month, $2B+ in completed withdrawals across 146 bank-account countries, 350k+ active withdrawal accounts, direct deposits, three payout rails with two state-regulated, external errors from 0.94% to under 0.01%, v2 requirements service at $120M+ a month, internal MCP server for company-wide account and operations questions, and 204 agent co-authored merged PRs. No extra Rise architecture or metrics."
+    },
+    {
+      "id": "excluded-rise-terms",
+      "status": "pass",
+      "evidence": "Case-insensitive grep for spanilla|fastify|cloud run|gcp|mysql|inngest|15 currencies|10 networks|agent skills|evals|escape hatch|provider data|bigquery kysely on work.astro and final rendered /work/ returned no matches. Whole-word Node grep returned no matches."
+    },
+    {
+      "id": "spanilla",
+      "status": "pass",
+      "evidence": "Case-insensitive Spanilla grep on work.astro and final rendered /work/ returned no matches; no Spanilla link or package reference exists."
+    },
+    {
+      "id": "copy-policy",
+      "status": "pass",
+      "evidence": "Grep for em dash on Work source and rendered output returned no matches. Grep for criteria|applications|targets|evidence ledger|internal notes|../job-search|/Users/ on source and rendered output returned no matches."
+    },
+    {
+      "id": "scoped-changes",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all -- apps/dierkens.dev before commit listed only ?? apps/dierkens.dev/src/pages/work.astro. git diff for Header, Footer, SocialLinks, layouts, consts, astro.config.mjs, rss.xml.js, content/blog, pages/blog, and public was empty."
+    },
+    {
+      "id": "mobile-overflow-375",
+      "status": "pass",
+      "evidence": "Chrome CDP at 375x812 on http://127.0.0.1:4555/work/ reported window.innerWidth 375, document.documentElement.scrollWidth 375, and document.body.scrollWidth 375, with no horizontal overflow."
+    },
+    {
+      "id": "keyboard-focus-375",
+      "status": "pass",
+      "evidence": "Chrome CDP Tab traversal reached all seven visible page links on /work/ (brand, Blog, About, footer Bluesky, GitHub, LinkedIn, email) in order; each had a non-empty accessible name and computed outline-style auto with 1px outline and visible color. Header responsive social links stayed hidden at 375px as designed; dev-only Astro toolbar elements also appeared after page links in dev mode."
+    },
+    {
+      "id": "commit",
+      "status": "pass",
+      "evidence": "Committed only apps/dierkens.dev/src/pages/work.astro on branch ticket-22-work-page as ddbb227 (Add Work page with shared shell and Rise case study). Working tree is clean."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Verification used a free local port because other sibling worktree dev servers occupied 127.0.0.1:4321; this does not affect route behavior or rendered output.",
+      "impact": "low",
+      "validation": "HTTP 200 confirmed for /work/, /, and /about/ on the assigned local port and by rendering the built worker directly."
+    },
+    {
+      "text": "The Cloudflare adapter does not support astro preview, so production-equivalent HTML was verified by invoking the built worker fetch for /work/, /, and /about/; layout and keyboard checks used the Astro dev server at 375px via Chrome CDP.",
+      "impact": "low",
+      "validation": "Built dist/_worker.js fetch returned HTTP 200 and final metadata/allowlist scans; CDP confirmed overflow and focus behavior."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All ten ticket acceptance criteria were checked directly against source, astro check/build results, built-worker rendered HTML, dev-server HTTP responses, and Chrome CDP at 375px. No unverified product decisions remain for slice 1.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.acceptance_criteria": 10,
+    "implement-ticket.files_changed": 1,
+    "implement-ticket.checks_passed": 14
+  }
+}

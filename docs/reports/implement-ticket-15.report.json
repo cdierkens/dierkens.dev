@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "da7d35e5bbcb056bcfe033a1fe981f2b2e9843bc7f2c3f07f7f81294cb6a91f6",
+  "subject": "cdierkens/dierkens.dev#15 Feature Request: Replace the starter default link preview with a real branded image",
+  "outcome": "partial",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "ticket-prerequisites",
+      "status": "pass",
+      "evidence": "Read issue #15 via gh, active spec docs/specs/2026-12-19-canonical-domain-link-previews.md, plan slice 1, ticket section 1, and docs/agents/issue-tracker.md. Worktree started clean on ticket-15-canonical-preview at 7913958. Dependencies installed with CYPRESS_INSTALL_BINARY=0 pnpm install --frozen-lockfile after the unrelated Cypress binary postinstall failed."
+    },
+    {
+      "id": "rss-baseline",
+      "status": "pass",
+      "evidence": "Before edits, saved /rss.xml from fresh dev server on 127.0.0.1:4321 to /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/ticket15/rss-baseline.xml. Baseline had 5 items in order: The Options Object Pattern, Searching Pokémon cards by what they do, Pulumi in Python: Translating Interpolation, Who decides your build is green?, Unix principles for AI agents, including the draft options-object-pattern."
+    },
+    {
+      "id": "asset-format-dimensions",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/public/images/og-default.png exists; file reports PNG image data, 1200 x 630, 8-bit/color RGB, non-interlaced; sips reports pixelWidth: 1200 and pixelHeight: 630; 464519 bytes."
+    },
+    {
+      "id": "asset-copy-no-em-dash",
+      "status": "pass",
+      "evidence": "Rendered card source contains only approved wording: Christopher Dierkens; Staff Software Engineer; full-stack with backend and platform depth, payments infrastructure, and AI developer tooling. No starter or placeholder text and no em dash in the source; image inspected visually during implementation. Human review of the final PNG is still required before merge."
+    },
+    {
+      "id": "host-config",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/astro.config.mjs:16 still has site: \"https://dierkens.dev\"; no example.com or www.dierkens.dev in the config."
+    },
+    {
+      "id": "check-without-dist",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check passed with 0 errors, 0 warnings, 0 hints across 25 files."
+    },
+    {
+      "id": "build-and-built-assets",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev build succeeded; apps/dierkens.dev/dist/images/og-default.png exists and is byte-identical to the source asset."
+    },
+    {
+      "id": "built-sitemap",
+      "status": "pass",
+      "evidence": "dist/sitemap-index.xml contains <loc>https://dierkens.dev/sitemap-0.xml</loc>; all 3 <loc> entries in dist/sitemap-0.xml start with https://dierkens.dev/; neither file contains example.com."
+    },
+    {
+      "id": "fresh-dev-canonical-and-preview-tags",
+      "status": "pass",
+      "evidence": "Fresh dev responses: / canonical https://dierkens.dev/, /about/ canonical https://dierkens.dev/about/, /blog/ canonical https://dierkens.dev/blog/, /blog/pulumi-interpolate/ canonical https://dierkens.dev/blog/pulumi-interpolate/, /?utm_source=test canonical https://dierkens.dev/ with query stripped. Canonicals also verified on /blog/pokedojo-card-search/ and /blog/unix-principles-for-ai-agents/. Both og:image and twitter:image equal https://dierkens.dev/images/og-default.png on /, /about/, /blog/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, and /?utm_source=test. No default page still references placeholder-link-preview.png."
+    },
+    {
+      "id": "explicit-override",
+      "status": "pass",
+      "evidence": "On /blog/pulumi-interpolate/, the explicit hero override emits og:image and twitter:image as absolute https://dierkens.dev/blog-placeholder-3.jpg, and the visible hero <img> src remains root-relative /blog-placeholder-3.jpg. Pulumi hero asset/reference replacement is out of scope for #15."
+    },
+    {
+      "id": "preserved-identity-metadata-and-jsonld",
+      "status": "pass",
+      "evidence": "Every checked page keeps <meta name=\"author\" content=\"Christopher Dierkens\">, og:site_name Christopher Dierkens, og:type website, and exactly one parseable Person JSON-LD matching the #14 payload: @context https://schema.org, @type Person, name Christopher Dierkens, alternateName Chris Dierkens, url https://dierkens.dev/, jobTitle Staff Software Engineer, worksFor Rise https://www.riseworks.io/, address Solon OH US, and LinkedIn/GitHub/Bluesky sameAs URLs. og:url and twitter:url match the pre-change baseline on the six pages, and preserve the query string on /?utm_source=test as before."
+    },
+    {
+      "id": "rss-host-and-baseline-match",
+      "status": "pass",
+      "evidence": "Fresh dev /rss.xml is byte-for-byte identical to the pre-change baseline; channel link https://dierkens.dev/, all 5 item links and guids start with https://dierkens.dev/, no example.com, item order/draft inclusion/metadata unchanged."
+    },
+    {
+      "id": "asset-http-content-type",
+      "status": "pass",
+      "evidence": "Dev runtime http://127.0.0.1:4321/images/og-default.png returns HTTP 200 with Content-Type: image/png (464519 bytes, PNG magic). Built output served locally via python3 -m http.server --directory apps/dierkens.dev/dist returns HTTP 200 with Content-Type: image/png and bytes matching the built asset. Port 4322 was already bound by another node process, so the static server used port 45123."
+    },
+    {
+      "id": "changed-file-scope",
+      "status": "pass",
+      "evidence": "Commit e2482edbf87150da5404aed00f671eda67df4f1f changes only apps/dierkens.dev/src/components/BaseHead.astro (default image path and preview URL base changed to Astro.site) and adds apps/dierkens.dev/public/images/og-default.png. astro.config.mjs, consts.ts, index.astro, about.astro, rss.xml.js, BlogPost.astro, pulumi-interpolate.md, and tsconfig.json are unchanged."
+    },
+    {
+      "id": "human-png-review-before-merge",
+      "status": "not_run",
+      "evidence": "Requires a human to inspect apps/dierkens.dev/public/images/og-default.png and record approval of its copy and composition before merge. Automated checks confirmed dimensions, format, wording source, absence of em dashes/placeholder text, and rendered card content; visual/brand approval is pending."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The preview PNG was composed as a navy branded summary card using the site's Atkinson font and the approved name/role wording; visual quality and brand fit require human approval before merge.",
+      "impact": "medium",
+      "validation": "Human opens apps/dierkens.dev/public/images/og-default.png and records approval before merge; replace PNG bytes at the same path if only art needs revision."
+    },
+    {
+      "text": "Built asset HTTP verification used port 45123 because ports 4322 and 4333 were already bound by other node processes in the environment.",
+      "impact": "low",
+      "validation": "Same python3 http.server over apps/dierkens.dev/dist; response confirmed HTTP 200 and image/png with matching bytes."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "All automated acceptance criteria were exercised against fresh dev output, exact RSS baseline comparison, built sitemap/assets, and HTTP responses. Visual quality and brand approval of the PNG cannot be validated automatically and remain a pending human review gate before merge.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "human-review-before-merge: inspect apps/dierkens.dev/public/images/og-default.png and approve copy and composition"
+    ]
+  },
+  "metrics": {
+    "implement-ticket.acceptance_criteria": 12,
+    "implement-ticket.acceptance_criteria_passed": 11,
+    "implement-ticket.files_changed": 2,
+    "implement-ticket.checks_passed": 14,
+    "implement-ticket.checks_not_run": 1
+  }
+}

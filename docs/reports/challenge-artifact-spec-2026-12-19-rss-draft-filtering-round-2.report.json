@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/specs/2026-12-19-rss-draft-filtering.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Problem (lines 9-15) matches repo and live state independently re-checked at main 7913958: rss.xml.js:5-15 calls getCollection('blog') and maps every entry with relative /blog/<slug>/ links, no isPublishedBlog filter, no sort, and no pubDate mapping; options-object-pattern.md has no published field; blog/[...slug].astro:11 redirects to /404 outside DEV; blog/index.astro, index.astro, and BlogList.astro filter via isPublishedBlog and sort by published descending. Fresh live fetch on 2026-12-20 01:50 UTC returned HTTP 200 application/xml with five items, The Options Object Pattern first, zero pubDate fields, dierkens.dev links, and cf-cache-status DYNAMIC; /blog/options-object-pattern/ returned 302 to https://dierkens.dev/404 and the four published routes returned 200. Live Home and /blog/ canonical tags and sitemap-0.xml use https://dierkens.dev, and commit 7913958 changed astro.config.mjs site from example.com to dierkens.dev. Affected users and the dead-link consequence are named."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Goals and success signals (lines 19-23) are observable and map to the acceptance criteria: published-only item set under isPublishedBlog, descending published order with slug tie-breaker, pubDate from published not updated/created, relative links resolving through context.site with no /404 redirects, preserved channel metadata, dev and production behavior, HTTP 200 RSS XML, and check/build pass."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "Requirements 1-11 (lines 33-43) are singular and testable: isPublishedBlog filtering with one request-time now, all-environment filtering with no dev bypass, published descending order, slug ascending tie-breaker, pubDate from published only, relative /blog/<slug>/ links with site: context.site and no host literal, preserved channel metadata, preserved item title and description, file scope, HTTP 200 well-formed RSS 2.0, and check/build gates. Round 1 finding F1 is addressed by Requirement 8. Requirement 6 and the isPublishedBlog reference reflect existing route behavior and the brief's shared-predicate constraint rather than smuggling new design."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria (lines 47-63) cover every requirement: no options-object-pattern item/link/GUID, exact four-post published set matching live /blog/, missing and future date exclusion with no dev bypass, exact expected order Pokedojo 2026-11-10, Unix 2026-11-03, success-job 2024-12-03, Pulumi 2024-07-17, slug tie-break, pubDate in UTC including Pulumi 2024-07-17 not updated 2024-11-10, relative links with no example.com or dierkens.dev literal, deployed dierkens.dev links returning 200, channel title/description from consts.ts, exact item titles and descriptions verified against all four post frontmatters, HTTP 200 application/xml RSS 2.0, changed-file scope, and pnpm check/build commands matching the package name @dierkens.dev/dierkens.dev. Round 1 finding F1 is fixed (lines 56-60); the Pulumi backtick escapes render to the exact frontmatter text."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals (lines 65-75) and Requirement 9 bound work to apps/dierkens.dev/src/pages/rss.xml.js plus feed tests/fixtures and exclude astro.config.mjs, canonical metadata, sitemap, preview art, blog index, Home, BlogList, BlogPost, content frontmatter, post routes, publishing the draft, channel copy, extra feed metadata, and isPublishedBlog or dev preview changes. This matches the active brief's candidate-2 scope and the already-shipped host fix in 7913958."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions (lines 79-85) give reasons for each choice: shared isPublishedBlog with one now, all-environment filtering, published descending with slug tie-break, published for pubDate with rationale, relative links via context.site without editing astro.config.mjs, preserved metadata, and limited diff. Round 1 finding F2 is fixed: line 82 now states the brief leaves the item date field unsettled and the spec confirms published, consistent with brief lines 61-65 and discovery line 109. Risks and rollback (lines 93-98) cover filter mistakes, updated-date expectations, link-host regression, the pre-existing astro check dist OOM recorded in IDEAS.md, parallel tracks, and overall revert."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions (lines 87-89) state None. Both non-blocking brief unknowns are resolved with rationale: date source (line 82, published) and astro dev feed behavior (line 80, filter in all environments). Absent subscriber/traffic data is non-blocking and noted in the brief. No unresolved product intent is presented as settled."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Requirements, acceptance criteria, decisions, non-goals, brief, and discovery align. The brief's date-source unknown and dev-feed unknown are explicitly resolved by the spec. Current main 7913958 already sets site to https://dierkens.dev, and the spec consistently treats host configuration as fixed and out of scope rather than a dependency on candidate 1. Live feed, canonical tags, sitemap, blog index, and route checks agree with the spec's current-state claims. Round 1 F2 wording issue is gone."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "The spec states observable behavior and necessary constraints (published set, ordering, pubDate, link resolution, metadata preservation, file boundary) without prescribing helper layout or code. Mentioning isPublishedBlog and site: context.site matches existing rss.xml.js:10 and shared blog.lib.ts usage required for consistency, so implementation detail does not exceed what the requirements need."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching the filename and brief, status: draft pending H2 approval, and date: 2026-12-19. Active brief and discovery remain status: active with candidate 2 selection at discovery lines 168-170. Existing round 1 report is intact and this check writes only the new round 2 report; no artifact, code, docs, branches, commits, or tracker state were modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Live feed, route, canonical, and sitemap checks were re-run on 2026-12-20 01:50 UTC and match main 7913958; the feed is dynamically served and can change after deployment.",
+      "impact": "low",
+      "validation": "Re-fetch https://dierkens.dev/rss.xml and published/draft blog routes after the implementation deploys."
+    },
+    {
+      "text": "Acceptance checks for future-dated exclusion and equal-date tie breaking are verifiable by code inspection or temporary fixtures, since the app has no test script (apps/dierkens.dev/package.json:5-11).",
+      "impact": "low",
+      "validation": "Exercise a future-dated and an equal-date fixture or inspect the shared predicate and comparator during verification."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full spec, active brief, active discovery, producer report, round 1 report, rss.xml.js, blog.lib.ts, content config and all five post frontmatters, blog index, Home, BlogList, BlogPost, post route, consts.ts, astro.config.mjs, package.json, pnpm workspace config, IDEAS.md, @astrojs/rss 4.0.9 schema/index/util files, git log and commit 7913958 diff, plus fresh live HTTP checks of /rss.xml, blog routes, canonical tags, sitemap, and blog index. Remaining uncertainty is limited to post-deploy behavior and unavailable subscription data.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}

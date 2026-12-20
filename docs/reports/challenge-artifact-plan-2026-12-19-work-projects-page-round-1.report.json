@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/plans/2026-12-19-work-projects-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "All 19 active spec requirements map to the three slices and their acceptance criteria and verification steps. Slice 1 covers /work/ route, shell, title, h1, no post metadata, inherited canonical and Person metadata, shared preview image, Rise case study within the Requirement 4 allowlist, Requirement 5 exclusions, no Spanilla, and copy constraints. Slice 2 adds the PokeDojo case study, same-tab post links, the new-tab live tool link with rel=noopener noreferrer, and the Unix principles supporting-writing link without unapproved Rise claims. Slice 3 adds one Work link in each existing Selected work list, keeps Header at Blog and About, verifies all added internal links and the external tool URL, preserves preview image parity, checks 375px overflow and keyboard focus, and enforces scoped file changes plus check and build. No required scope is dropped."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Independent reads on main 7913958 confirm the cited files, APIs, and facts: src/pages contains only about.astro, index.astro, blog/index.astro, blog/[...slug].astro, and rss.xml.js; blog/index.astro:1-37 shows the standalone shell; BaseHead.astro:13,18,21-44,54,60,66,71,74,78,81 supplies canonical from Astro.site, author meta, og:site_name, Person JSON-LD, and the default placeholder preview image; astro.config.mjs:16 sets site https://dierkens.dev; consts.ts:4-7 defines SITE_TITLE, SITE_AUTHOR, and SITE_DESCRIPTION; BlogPost.astro accepts showPostMeta, wraps article content, mounts MermaidLoader, and passes hero to BaseHead as image with the BaseHead default when absent; Header.astro:8-15 keeps Blog and About links; Footer.astro and SocialLinks.astro mount shared social links; about.astro and index.astro contain duplicated three-item Selected work lists; package.json defines check and build with no test script; tsconfig.json does not exclude dist and local ignored dist exists, matching IDEAS.md:16; pokedojo-card-search.md and unix-principles-for-ai-agents.md are public; packages/spanilla/package.json is 0.1.0-rc.14. Live checks on 2026-12-19 confirmed /work/ returns 404, both existing blog posts return 200, and https://pokedojo.pro/toolbelt/card-search returns 200. All proposed edits use existing files and APIs without adding configuration or dependencies."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "The three slices deliver vertical visitor outcomes rather than horizontal layers. Slice 1 makes /work/ a real shared-shell page with the Rise case study; Slice 2 makes the page a complete proof page with PokeDojo and supporting writing; Slice 3 makes that page discoverable from About and Home. Each slice leaves the site in an independently verifiable state, has observable value, and can ship in sequence."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slice 1 declares no dependency, Slice 2 depends on Slice 1 because it extends the same work.astro route, and Slice 3 depends on Slice 2 so the Selected work links resolve to the complete Work page. Dependencies are acyclic and the critical path is explicit. Shared-file scope and verification stop points prevent parallel track edits from being folded into this track."
+    },
+    {
+      "id": "plan-verification",
+      "status": "pass",
+      "evidence": "Every slice has concrete commands and failure cases. Verification removes generated dist before astro check, runs astro build, renders pages through a local server, asserts exact route status, canonical, title, h1, author, Person JSON-LD fields, preview image parity, absence of post metadata, approved Rise claims, excluded Rise terms, no Spanilla, no em dash, and no private job-search terms. Link checks inspect target and rel attributes, test internal routes, verify the PokeDojo URL, and check preview tags. Scope checks use app-scoped git status plus explicit git diff paths. Accessibility checks cover 375px document and body overflow and keyboard focus with visible outlines. Failure and stop conditions exist for missing metadata, claim drift, broken links, scope drift, OOM, unresolved external URLs, and browser check failures."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "Each slice records Docs updates as None, matching the active brief and spec. There are no current-state architecture, glossary, ADR, migration, or generated contract docs to update. IDEAS.md is explicitly an out-of-scope idea list in the brief, and no dated lifecycle record is rewritten."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points cover unapproved Rise claims or confidential detail, Spanilla leakage, candidate 1 preview-art sequencing, astro check OOM when dist exists, absence of automated browser tests, H2 copy review boundaries, parallel-track overlap, and external URL availability. Each risk has mitigation and a stop or verification response. Each slice has a concrete rollback path, and the overall change is reversible static Astro markup with no data migration."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Approach, rejected alternatives, slice scopes, and Out of scope keep work within the spec: new work.astro, one Selected work link in about.astro and index.astro, and related tests only. Explicitly excluded are /projects/, Projects label, Work header navigation, BaseHead and public asset edits, config, consts, layouts, shared components, RSS, blog index and posts, Pulumi post, analytics, redesign, Spanilla, unapproved Rise claims, private job-search data, packages, scripts, test framework setup, tracker mutations, and parked drafts."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "The plan records the spec decisions without contradiction: /work/ and Work, discoverability through Selected work sections with Header unchanged, two case studies only, conservative Requirement 4 Rise allowlist and Requirement 5 MCP implementation exclusions, standalone blog/index shell rather than BlogPost, inherited shared default preview art with no BaseHead or public edits, same-tab internal links, new-tab PokeDojo tool with rel=noopener noreferrer, Spanilla excluded, and final copy wording settled during implementation and H2 review within the active constraints."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "The plan frontmatter has title matching the file, status: draft, and date: 2026-12-19. The source spec and brief are active with no blocking open questions. No earlier challenge report exists for this plan key, so this is round 1; only the write-plan report exists for this subject. Current git status shows only untracked lifecycle records, with no tracked or implementation edits, so no dated record was rewritten."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Final case-study wording and the exact surrounding sentence for the About and Home Work links will be settled during implementation and H2 copy review within the active spec constraints.",
+      "impact": "low",
+      "validation": "Human copy review against Requirements 4, 5, 6, 8, 10, 11, and 15 before merge."
+    },
+    {
+      "text": "The app has no automated browser test suite, so 375px overflow and keyboard focus verification will use a browser or Chrome CDP as the plan specifies.",
+      "impact": "low",
+      "validation": "Recorded browser or CDP evidence for /work/, /about/, and /."
+    },
+    {
+      "text": "Candidate 1 may land shared preview art before or after this track, and Work inherits the shared default because it adds no image or hero prop.",
+      "impact": "low",
+      "validation": "Compare og:image and twitter:image across /work/, /about/, and / before and after candidate 1 lands."
+    },
+    {
+      "text": "The PokeDojo live tool URL and both existing blog post URLs resolved on 2026-12-19 and will be rechecked during implementation verification.",
+      "impact": "low",
+      "validation": "Slice 2 and Slice 3 HTTP checks, with browser fallback if bot protection blocks automated requests."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads on main 7913958 of the full plan, plan checklist, active spec, active brief, active discovery, producer report, prior staff-backend-platform spec decision, cited app source files, package metadata, IDEAS.md, git status and report inventory, plus live HTTP checks on 2026-12-19. Skill version is the SHA-256 of challenge-artifact/SKILL.md. All 10 plan checklist checks were evaluated against evidence; no supported finding remains.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0,
+    "plan.slices": 3,
+    "plan.requirements_covered": 19
+  }
+}

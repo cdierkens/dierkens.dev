@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/plans/2026-12-19-blog-hiring-paths.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "fail",
+      "evidence": "Slices 1-3 trace to spec Requirements 1-12 and 14-15 and to the corresponding acceptance criteria: intro copy, ordered published-only topic overview, shared BlogList tags on index and Home, post byline/tags/hiring block, About isolation through showPostMeta={false}, unchanged header nav and changed-file set, and check/build. Requirement 13 line 51 and acceptance criterion line 69 require every new link and tag label to be keyboard reachable with a discernible accessible name, but the plan specifies static non-focusable labels and verification that they are not focus stops, then defers a reviewer objection to an implementation-time stop (see F1)."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Cited files, lines, and tooling check out on current main 7913958: blog/index.astro:13-17 filter/sort, :29 generic sentence, :32 BlogList; BlogList.astro:10-11 filter and :14-37 single anchor without tags; blog.lib.ts:9-15 isPublishedBlog; content/config.ts:12 tags default []; all four published posts and tags match the plan, with ai and TypeScript each appearing twice and 13 unique tags; options-object-pattern.md has no published field; blog/[...slug].astro:10-13 draft redirect and :17-21 props spread; BlogPost.astro:13-30 props and :46-79 article; about.astro:6-10 uses showPostMeta={false}; index.astro:19 slices all published posts so Home includes every post; consts.ts:5-7 SITE_AUTHOR and positioning; Header.astro:9-14 nav; Footer.astro:10 author; package.json name @dierkens.dev/dierkens.dev has check/build and no test script; astro.config.mjs:15-23 server and Cloudflare adapter; tsconfig has no dist exclude and IDEAS.md:16 records check OOM with dist present; wrangler 3.84.1 binary exists in node_modules/.pnpm; Node v26.5.0 loads blog.lib.ts directly with type stripping (tested static import from repo root). No material feasibility failure found."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Three vertical slices each deliver observable value and touch limited files: Slice 1 changes /blog/ intro and topic overview and can ship independently; Slice 2 changes shared BlogList tag labels visible on /blog/ and Home and touches only BlogList.astro; Slice 3 adds post byline, tags, and hiring block through BlogPost gated on showPostMeta while keeping About clean. Each slice has Value, Scope, Touches, Acceptance criteria, Verification, Docs updates None, Depends on, and Rollback or stop."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slices 1 and 2 have no dependencies and touch disjoint files (blog.lib.ts plus blog/index.astro, and BlogList.astro), so they can run in parallel. Slice 3 depends on both for final cross-surface verification, while its layout change uses only the existing [...slug].astro props spread. No cycles; critical path is Slices 1 and 2 followed by Slice 3."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Each slice has concrete commands: clean check/build with dist removed, exact one-off Node assertion for helper filtering/order, rendered dev checks for index, Home, four posts, About and draft absence, production-like wrangler 302 draft check, internal link resolution, copy and scope scans, and manual mobile/focus checks. However, Slice 2's empty-tags failure check uses a future post and draft, both removed by isPublishedBlog before tag rendering, so the empty-tags branch is not actually exercised (see F2). Slice 3 verifies labels are not focus stops and Slice 2 forbids tabindex, which conflicts with spec acceptance criterion line 69's keyboard-reachability wording (see F1)."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "Every slice lists Docs updates None, matching active brief line 71 and spec/plan scope. No current-state docs or generated contract files exist to update; IDEAS.md already records these items and is not edited. Dated records are not rewritten."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points cover astro check OOM from generated dist with rollback to clean check without touching tsconfig, copy drift with copy scans and H2/H3 review, About leak through shared BlogPost with showPostMeta gate and About render check, shared BlogList Home impact with stop before adding a Home prop or editing index.astro, draft/future aggregation via isPublishedBlog, static label accessibility, absence of an automated site test suite, and parallel Work/header tracks. Each slice has rollback and stop instructions; changes are reversible static markup and copy. The keyboard-reachability contradiction is recorded as F1 rather than missing risk coverage."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Approach, Rejected alternatives, and Out of scope align with spec Non-goals and Requirement 14: no tag routes or slugs, no Home/About/Header/Footer/SocialLinks/RSS/consts/BaseHead/astro.config.mjs/tsconfig/package edits, no Work or Projects links, no Spanilla, no analytics, no new claims or Rise metrics, no copy beyond approved positioning. The changed-file allowlist matches the allowed blog files plus optional related tests, and no test runner or package script is added."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "fail",
+      "evidence": "The plan records the major spec decisions and reasons: approved positioning reuse for intro copy, published-only deterministic topic overview, shared BlogList tag rendering accepted on Home, exact frontmatter display text, showPostMeta gating for About, SITE_AUTHOR import for byline, /about and / hiring links without a Home #hiring anchor, unchanged header nav, and isPublishedBlog reuse. One decision contradicts the active spec: static non-focusable tag labels conflict with Requirement 13 and acceptance criterion line 69's 'keyboard reachable' wording, and the plan defers that conflict to a reviewer stop point during implementation (see F1)."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "docs/plans/2026-12-19-blog-hiring-paths.md frontmatter has title matching the spec and brief, status: draft pending challenge pass (write-plan requires draft until a passing challenge), and date: 2026-12-19. Source spec is status: active after H2 approval and spec challenge round 2 pass; brief and discovery are active. No earlier challenge report exists for plan key 2026-12-19-blog-hiring-paths, so this is round 1 and no earlier report was overwritten. The plan file and all repo code are unchanged on main 7913958."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: docs/plans/2026-12-19-blog-hiring-paths.md Approach line 24, Slice 1 Verification line 71, Slice 2 Acceptance criterion line 88, Slice 3 Verification line 125, and Risks and stop points line 138. Trigger: compare the plan's static non-focusable label decision against spec Requirement 13 line 51 and acceptance criterion line 69, which say every new link and tag label is keyboard reachable with a discernible accessible name. Consequence: the plan's acceptance and verification explicitly require the opposite (no focusable tag labels, no tabindex, not focus stops) and defer a reviewer objection to a stop during implementation; this leaves an active spec acceptance criterion contradicted by two slices, so verification may fail or an implementer may add misleading tabindex stops, causing rework or a mid-implementation stop. Fix direction: settle the interpretation before tickets, either record an explicit approved decision/clarification (and update the spec wording if needed) that keyboard reachability applies to interactive links while non-interactive tag labels are readable text in the accessibility tree and not focus stops, or change the plan to satisfy the spec's literal criterion; remove the deferred implementation-time stop.",
+      "evidence": "docs/specs/2026-12-19-blog-hiring-paths.md:51 Requirement 13 'Every new link and tag label is keyboard reachable with a discernible accessible name'; :69 AC 'New links and labels are reachable by keyboard with discernible accessible names'. docs/plans/2026-12-19-blog-hiring-paths.md:24 'tags are plain text labels, not focusable controls ... Static tag labels are not given tabindex just to make them focusable'; :71 'Expect no new focusable tag labels'; :88 'are not given tabindex'; :125 'tag labels appear as readable text and are not focus stops'; :138 'Stop if a reviewer requires focusable labels; that would need a spec change.'",
+      "location": "docs/plans/2026-12-19-blog-hiring-paths.md Approach line 24; Slice 1 Verification line 71; Slice 2 Acceptance criterion line 88; Slice 3 Verification line 125; Risks and stop points line 138"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-19-blog-hiring-paths.md Slice 2 Verification failure checks line 95 and Slice 3 Verification failure checks line 126. Trigger: verify the acceptance criteria that posts with empty tags render no empty label group or separator; Slice 2's suggested failure check uses a future post with the default empty tags and the unpublished draft, but both entries are removed by isPublishedBlog before BlogList or BlogPost can render any tag group. Consequence: the empty-tags guard in the new BlogList markup and post tags markup is never exercised by the listed checks, yet the plan can be marked verified, leaving an untested edge case that could ship an empty list container or stray separator. Fix direction: add a concrete check that exercises a published post with tags absent or empty (for example a temporary throwaway published entry or temporarily empty tags on one published post in the dev server, then reverted and confirmed by git diff), or an explicit source/markup assertion that the tag container and separator are conditional on non-empty tags, and state the expected rendered output.",
+      "evidence": "docs/plans/2026-12-19-blog-hiring-paths.md:95 'a future post with default empty tags renders no blank label list; the unpublished draft contributes no labels on either surface'; :126 'a post with empty tags renders no blank tag group'. apps/dierkens.dev/src/components/BlogList.astro:10-11 and apps/dierkens.dev/src/components/blog.lib.ts:9-15 filter with isPublishedBlog, which excludes missing published dates and future dates before tag rendering. All four published posts in apps/dierkens.dev/src/content/blog/ have non-empty tags; options-object-pattern.md is unpublished. Slice 1's Node assertion does cover a published empty-tags post for uniqueTagsInOrder, but not rendered BlogList or BlogPost markup.",
+      "location": "docs/plans/2026-12-19-blog-hiring-paths.md Slice 2 Verification line 95; Slice 3 Verification line 126"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The proposed intro copy and post hiring block wording in the plan are intended as proposed copy within the approved positioning, subject to H2/H3 copy review; they add no unapproved facts.",
+      "impact": "low",
+      "validation": "Run the plan's copy scans and manual added-line review, and confirm final wording against consts.ts, index.astro, and about.astro."
+    },
+    {
+      "text": "The proposed helper test and marked-up checks run on the repo's current Node v26.5.0 and wrangler 3.84.1 tooling without adding dependencies.",
+      "impact": "low",
+      "validation": "Static import of apps/dierkens.dev/src/components/blog.lib.ts from repo root was executed successfully with Node v26.5.0, and the wrangler binary path exists; build and wrangler preview were not run because this challenge is read-only."
+    },
+    {
+      "text": "Related test files are optional and no committed site test is required because package.json has no test script and config changes are out of scope.",
+      "impact": "low",
+      "validation": "Keep verification within allowed blog files and one-off commands unless a test file can be added without editing package config."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full plan, active spec, active brief, active discovery, write-plan report, prior plan challenge reports, all cited app files (blog index, BlogList, BlogPost, [...slug], blog.lib, content config, four published posts and draft, Home, About, Header, Footer, SocialLinks, BaseHead, consts, astro.config.mjs, package.json, tsconfig, IDEAS.md), current git state at 7913958, existing report history, current challenge-artifact SKILL.md hash, Node static import of blog.lib.ts, and wrangler binary presence. Build, dev server, and wrangler preview were not run because only the challenge report may be written. Both findings are supported by exact source contradictions; remaining uncertainty is human judgment on the final copy wording during implementation.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 2,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

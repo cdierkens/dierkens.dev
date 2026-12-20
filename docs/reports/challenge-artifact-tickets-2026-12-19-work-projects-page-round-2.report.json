@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/tickets/2026-12-19-work-projects-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "Three tickets map one-for-one to the three plan slices and each delivers an independently observable visitor outcome: ticket 1 makes /work/ a real shared-shell route with the Rise case study; ticket 2 makes /work/ a complete proof page with PokeDojo and supporting-writing sections and links; ticket 3 makes /work/ discoverable from About and Home Selected work sections and finishes cross-surface verification. No ticket is a horizontal layer or bundles unrelated work."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "pass",
+      "evidence": "Every acceptance criterion is testable and traces to active spec requirements and plan slice assertions: ticket 1 covers Requirements 1-5, 9, 13-19 for the Work page and Rise case study; ticket 2 covers Requirements 6-8, 9, 13-19 for PokeDojo and supporting-writing proof; ticket 3 covers Requirements 10-19 for About/Home links and cross-surface checks. Round 1 F2 is resolved: ticket 2 criteria and verification scope new-tab and internal-link checks to new links added in Work main content and exclude inherited shared header/footer social links (draft lines 108, 110, 119, 123); ticket 3 criteria and verification scope the header check to the .internal-links nav list and explicitly exclude the site-title brand link to / (lines 168, 174, 188), matching Header.astro:8-15 and plan Slice 3."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "All 19 active spec requirements and all three plan slices are covered without duplicated ownership or gaps: ticket 1 states Requirements 1-5, 9, 13-19; ticket 2 states Requirements 6-8, 9, 13-19; ticket 3 states Requirements 10-12, 13-19. Cross-slice rechecks of Spanilla, preview parity, scope, check, and build are verification carry-forward, not overlapping implementation work. Plan slices 1-3 each map to exactly one ticket."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Ticket 1 has 'Blocked by: None.' Ticket 2 is blocked by 'Feature Request: Render /work/ with the shared shell and Rise case study.' Ticket 3 is blocked by 'Feature Request: Add PokeDojo and supporting AI developer tooling proof to /work/.' This matches plan dependencies (Slice 2 depends on Slice 1; Slice 3 depends on Slice 2 so Selected work links resolve to the complete Work page) and forms an explicit acyclic chain. Each footer Related Issues field repeats the blocker."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each ticket can be picked up once its listed blocker is cleared. Each names the source spec and plan slice, states what to build and the observable outcome, includes full acceptance criteria, verification steps, potential challenges, and out-of-scope boundaries, and carries all needed copy, link, metadata, route, scope, and accessibility constraints by reference to the active spec and plan. No context exists only in the producer conversation; spec and plan are committed working records in the repo."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "Drafts contain no implementation source paths, code snippets, or prescriptive internals; they state routes, public URLs, rendered behavior, copy constraints, verification commands, and scope boundaries. Out-of-scope sections exclude /projects/ route, redirect, or Projects label; header navigation changes; shared layout, metadata, preview asset, config, RSS, blog, and public asset edits; Spanilla mentions or links; unapproved Rise claims; and private job-search data. Boundaries match spec Requirements 5, 9, 12, 15, 16, 17 and plan Out of scope."
+    },
+    {
+      "id": "tickets-template",
+      "status": "pass",
+      "evidence": "Round 1 F1 is resolved: each of the three tickets independently includes the repo feature request template sections (Feature Request heading, Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, Potential Challenges) plus Out of Scope and its own Priority, Estimated Impact, and Related Issues footer (draft lines 71-73, 136-138, 205-207), matching .github/ISSUE_TEMPLATE/feature_request.md:9-40. The shared trailer is gone. Each ticket includes spec and plan links, What to build, Blocked by, and Verification. Status line 5 states drafts await fresh challenge and H3 approval and no issues were created, so drafts do not assume issue-creation approval. No unconfigured tracker labels are proposed, consistent with docs/agents/issue-tracker.md:25-34."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The tickets workflow and docs/agents/issue-tracker.md do not use HITL or AFK turns. The drafts add no needless human-only steps. Browser/CDP checks for 375px overflow and keyboard focus are plan-mandated because apps/dierkens.dev/package.json:5-10 has no test script, and H2 copy review is recorded as a spec decision rather than an extra ticket gate."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Final case-study wording and the exact Selected work link sentence remain subject to H2 copy review within the active spec constraints.",
+      "impact": "low",
+      "validation": "Human copy review against active spec Requirements 4, 5, 6, 8, 10, 11, and 15 during implementation."
+    },
+    {
+      "text": "No tracker labels were requested for these issues, so drafts propose none.",
+      "impact": "low",
+      "validation": "H3 approver can request configured labels before issue creation."
+    },
+    {
+      "text": "The site app has no automated browser test suite, so 375px overflow and keyboard focus checks will use a browser or Chrome CDP during verification.",
+      "impact": "low",
+      "validation": "Recorded browser or CDP evidence for /work/, /about/, and / during implementation verification."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads on main 7913958 of the full ticket drafts, tickets checklist, active spec, active plan, passing round-1 plan challenge report, docs/agents/issue-tracker.md, repo feature request template, producer split-tickets report, round-1 ticket challenge report, cited app source files (about.astro, index.astro, blog/index.astro, BaseHead.astro, Header.astro, Footer.astro, SocialLinks.astro, package.json), public asset listing, and the approved Rise claim brief. Round 1 findings F1 and F2 were independently verified fixed in all three drafts. One earlier report exists for artifact type tickets and key 2026-12-19-work-projects-page (round 1, outcome partial), so this report is round 2. Skill version is the SHA-256 of challenge-artifact/SKILL.md. All 8 ticket checklist checks were evaluated against evidence; no supported finding remains.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0,
+    "tickets.drafts": 3,
+    "tickets.plan_slices": 3,
+    "tickets.round_1_findings_resolved": 2
+  }
+}

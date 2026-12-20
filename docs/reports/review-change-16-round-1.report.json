@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "ticket-16-pulumi-hero: cdierkens/dierkens.dev#16 Feature Request: Give the Pulumi post its own real hero and preview image",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "85710b18f9da3baa023360339b5d3f4b7ecae3cd"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-16.report.json has outcome pass, recommendation proceed, humanReview.required false, and head-match evidence 85710b18f9da3baa023360339b5d3f4b7ecae3cd matching the reviewed commit; all 14 checks and 9 acceptance criteria pass."
+    },
+    {
+      "id": "clean-checkout",
+      "status": "pass",
+      "evidence": "Worktree at ticket-16-pulumi-hero with git rev-parse HEAD equal to 85710b18f9da3baa023360339b5d3f4b7ecae3cd; git status --porcelain --untracked-files=all returned no entries. Branch is 1 commit ahead of main 93319e2 and 0 behind; git show --stat HEAD lists only apps/dierkens.dev/public/images/pulumi-interpolate-hero.png and apps/dierkens.dev/src/content/blog/pulumi-interpolate.md."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "pulumi-interpolate.md:5 sets hero: /images/pulumi-interpolate-hero.png; BlogPost.astro:37-40 passes hero to BaseHead image and line 50 renders it verbatim as root-relative src; BaseHead.astro:18 defaults image to /images/og-default.png and lines 74 and 81 resolve og:image and twitter:image against Astro.site (https://dierkens.dev). Ticket #16 acceptance criteria 1-7 and 9 are covered by the verification report; criterion 8's pre-merge evidence is recorded in verify-change-16.report.json."
+    },
+    {
+      "id": "asset-format-and-copy",
+      "status": "pass",
+      "evidence": "file and sips on apps/dierkens.dev/public/images/pulumi-interpolate-hero.png report PNG 1200x600; direct visual inspection shows site name dierkens.dev, post title Pulumi in Python: Translating Interpolation, Christopher Dierkens, Staff Software Engineer, and approved role wording full-stack with backend and platform depth, payments infrastructure, and AI developer tooling, with no starter or placeholder text and no em dashes. og-default.png remains PNG 1200x630 with matching approved name and role wording and no em dashes."
+    },
+    {
+      "id": "metadata-and-link-safety",
+      "status": "pass",
+      "evidence": "BaseHead.astro keeps canonical URL from Astro.site, og:url/twitter:url from Astro.url, og:type website, author and og:site_name SITE_AUTHOR, and unchanged Person JSON-LD. No source reference to /placeholder-link-preview.png or /blog-placeholder-3.jpg remains in apps/dierkens.dev/src or astro.config.mjs; verification report records zero matches for those paths and example.com across fresh rendered pages, RSS, and built sitemaps, plus HTTP 200 image/png for both assets."
+    },
+    {
+      "id": "scope-and-integration",
+      "status": "pass",
+      "evidence": "Commit 85710b1 changes only the Pulumi post hero frontmatter line and adds the new public PNG; astro.config.mjs, consts.ts, index.astro, about.astro, rss.xml.js, BlogPost.astro, BaseHead.astro, and tsconfig.json are unchanged relative to main 93319e2. Slice 1 BaseHead default and og-default.png are present from merged #15; RSS feed is byte-identical to baseline in the verification report."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Human approval of both PNGs recorded in verify-change-16.report.json criterion-9 satisfies the ticket's human review requirement; this review independently inspected both PNGs for copy, dimensions, and absence of placeholder text or em dashes but did not re-request approval.",
+      "impact": "low",
+      "validation": "verify-change-16.report.json criterion-9 records explicit approval of apps/dierkens.dev/public/images/og-default.png and apps/dierkens.dev/public/images/pulumi-interpolate-hero.png before merge; both files were opened directly in this review."
+    },
+    {
+      "text": "Rendered-output, RSS baseline, and build checks were not re-run during this review; they rely on the fresh verification report which passed with matching head and no human-review gate.",
+      "impact": "low",
+      "validation": "verify-change-16.report.json command-* and criterion-* checks all pass at 85710b18f9da3baa023360339b5d3f4b7ecae3cd; the diff is limited to one frontmatter line and one static PNG, so regression surface is minimal."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout at the requested SHA, passing verification report with matching head and no human-review gate, direct diff and full-file inspection, and direct inspection of both PNG assets show the change meets ticket #16 criteria with no supported defects.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.checks_passed": 7,
+    "review.checks_failed": 0,
+    "review.findings": 0
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "3de152cfbbc21884e4bac2a8a39dfdff864a98e7883c278facd61727f9a17cd7",
+  "subject": "cdierkens/dierkens.dev#8 Give Home a role-led hero and direct hiring call to action (branch ticket-8-home-hiring)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "2a5ba8e9219876b2bca0d76edb08d7d78087e646"
+    },
+    {
+      "id": "command-check",
+      "status": "pass",
+      "evidence": "Exit 0: pnpm --filter @dierkens.dev/dierkens.dev check -> Result (25 files): 0 errors, 0 warnings, 0 hints. Pre-existing ignored apps/dierkens.dev/dist moved aside before check to avoid repo's dist-scan OOM; no tracked state changed."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "Exit 0: pnpm --filter @dierkens.dev/dierkens.dev build -> Server built in 8.05s, Complete."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Rendered Home at commit 2a5ba8e contains exact target role wording 'Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling', 17 years of experience, remote in the United States, and authorized to work in the US without sponsorship. Removed computed senior-years output; 'more than 9 years' and 'years in senior roles' are absent. Core proof includes Rise ($2B+ across 146 countries) and Thangs.com."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Rendered Home has a direct Hiring section with email mailto:cjdierkens@gmail.com, LinkedIn, GitHub, /resume.pdf, and /about links, plus proof links to PokeDojo card search and the selected PokeDojo and Unix principles posts."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Rendered Home anchors include https://pokedojo.pro/toolbelt/card-search, /blog/pokedojo-card-search/, and /blog/unix-principles-for-ai-agents/; 'Spanilla' is absent."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "All Home external new-tab anchors (LinkedIn, GitHub, PokeDojo) have target=_blank and rel=noopener noreferrer; internal, /resume.pdf, and mailto anchors omit target=_blank. Chrome CDP at 375px reported innerWidth 375, document scrollWidth 375, body scrollWidth 375; all 24 visible anchors were focusable with discernible names."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Pre-existing astro check OOM with ignored dist was avoided by moving generated dist aside before running the exact check command; no tracked files or config changed.",
+      "impact": "low",
+      "validation": "Follow-up remains logged in IDEAS.md Inbox."
+    },
+    {
+      "text": "Internal link resolution was verified on dev routes /about, /blog, /resume.pdf, and both selected posts; external profile/proof URLs were matched to intended approved URLs and not fetched over network.",
+      "impact": "low",
+      "validation": "Manual click-through in dev preview or network check if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout, branch ticket-8-home-hiring and HEAD match at 2a5ba8e9219876b2bca0d76edb08d7d78087e646 were verified. Both required commands passed; all four criteria map to rendered Home output, internal link responses, and Chrome 375px/focus checks.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 2,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 4,
+    "verify.criteria_verified": 4
+  }
+}

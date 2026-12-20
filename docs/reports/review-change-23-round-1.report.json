@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-23-work-pokedojo at 65fa569e387b392392c3a4e0b50d0e0f02d77aaf (cdierkens/dierkens.dev#23) against base c18b93426e56cc2cf629d958de4e5a83a31b5319",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "65fa569e387b392392c3a4e0b50d0e0f02d77aaf"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-23.report.json: outcome pass, recommendation proceed, humanReview.required false, head-match evidence 65fa569e387b392392c3a4e0b50d0e0f02d77aaf matches reviewed HEAD; all 10 checks pass with all 7 issue #23 criteria verified."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Issue #23 and plan Slice 2 require adding a PokeDojo card search case study, same-tab links to the existing PokeDojo and Unix principles posts, and one safe new-tab live tool link to work.astro while leaving other surfaces untouched. Diff 65fa569^..65fa569 changes only apps/dierkens.dev/src/pages/work.astro: it updates the page description and adds PokeDojo and supporting-writing sections at lines 45-91. Description, PokeDojo summary, post link, live tool link, Unix principles link, and supporting-writing context all satisfy Requirements 6, 7, 8, 9, 13, 14, 15, 16, 17, 18, and 19; About and Home Work links remain deferred to ticket 3."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "The work.astro standalone shell and slice 1 content are unchanged apart from the description sentence. New sections use valid section/h2/p markup, the existing hr rhythm matches the Rise section, and the internal anchors render same-tab with no target attribute. The live tool anchor has href https://pokedojo.pro/toolbelt/card-search, target=_blank, rel=noopener noreferrer, and visible text live PokeDojo card search. Each new link has non-empty visible text."
+    },
+    {
+      "id": "tests",
+      "status": "pass",
+      "evidence": "The site app has no test script and the plan explicitly rejects adding test framework configuration. Verification covers astro check, astro build, local and built-worker HTTP 200 responses, slice 1 metadata and preview regression, copy and excluded-term greps, link resolution, 375px overflow and keyboard focus, and scoped status/diff checks."
+    },
+    {
+      "id": "claim-and-copy-safety",
+      "status": "pass",
+      "evidence": "Sentence-by-sentence review of work.astro:45-91 against pokedojo-card-search.md and About/Home selected-work copy found only already-public facts: multi-signal search combining LLM query parser, embeddings, keywords, and tournament deck data; two halves with offline classifier labeling every legal card via function x target x source x scope on a 24-verb vocabulary with written definitions plus per-card embeddings; online query parsing into structured filters ranked by dense, sparse, structured, and usage signals; deterministic code validation and overrides; hard filters over the whole legal pool; JSON vector file with brute-force cosine similarity instead of a vector database; and parse results baked into shareable URLs so reloads and shared links skip the model call. Supporting writing says only that Unix principles for AI agents maps the Unix philosophy onto composable AI skills and the audit-to-review pipeline they run, matching the public post and About/Home copy and carrying no Rise claims. Own greps on work.astro found no Spanilla, excluded Rise terms including whole-word Node, em dash, or private job-search terms and paths."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "Rendered Work main content adds exactly three anchors: /blog/pokedojo-card-search/ (same tab, no target), https://pokedojo.pro/toolbelt/card-search (target=_blank, rel=noopener noreferrer), and /blog/unix-principles-for-ai-agents/ (same tab, no target). The live tool is the only new-tab link in Work main content, and verification confirms both internal post routes return HTTP 200 locally and the external tool returns HTTP 200. All three links have discernible accessible names and were reached by keyboard with visible focus at 375px per the verification report."
+    },
+    {
+      "id": "scope-and-integration",
+      "status": "pass",
+      "evidence": "Working tree is clean at 65fa569, main is at base c18b934, and main..HEAD changes only apps/dierkens.dev/src/pages/work.astro (49 insertions, 1 deletion). Own scoped git diff for Header, Footer, SocialLinks, layouts, consts, astro.config.mjs, rss.xml.js, blog content and pages, and public is empty. No About or Home edits, no shared layout or metadata edits, no preview asset or BaseHead changes, and no new test or config files."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This review verified the source diff, linked public posts, About/Home copy, issue/spec/plan/ticket text, and the verification report, plus independently reran git status/diff and copy/scope greps, but did not rerun astro check, build, link resolution, or browser checks during review-change.",
+      "impact": "low",
+      "validation": "The verification report passes the gate with matching head-match SHA and full criterion coverage, and source inspection independently confirms the copy, link attributes, and scope boundaries."
+    },
+    {
+      "text": "The supporting-writing phrase 'composable AI skills' refers to the public Unix principles post and is not the excluded Rise 'agent skills' claim; it appears in a supporting-writing section with no Rise context.",
+      "impact": "low",
+      "validation": "Work copy and public Unix post description use the phrase for AI developer tooling, the excluded-Rise-term grep finds no 'agent skills' match, and the section contains no Rise claims."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the full one-file diff at the requested commit, full work.astro, the PokeDojo and Unix principles posts, About/Home selected-work copy, issue #23, spec Requirements 6-9 and 13-19, plan Slice 2, ticket section 2, and the passing verification report with matching head-match; independently reran copy, excluded-term, em dash, private-term, scoped status, and scoped diff checks. Runtime checks were not rerun during review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 8,
+    "review.files_reviewed": 1,
+    "review.insertions": 49,
+    "review.deletions": 1
+  }
+}

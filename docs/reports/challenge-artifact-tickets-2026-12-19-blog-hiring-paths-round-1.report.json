@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/tickets/2026-12-19-blog-hiring-paths.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "Three drafts map one-to-one to the three active plan slices, each delivering an independently observable reader-facing outcome: Ticket 1 gives /blog/ approved positioning and an ordered topic overview, Ticket 2 shows exact frontmatter tags on list entries on /blog/ and Home Recent Blog Posts, and Ticket 3 adds post-page byline, tags, and hiring handoff while keeping About clean. Ticket 1 combines intro copy and topic overview from the same plan slice on the same page; Ticket 3 adds post-only chrome from slice 3 with its planned cross-surface verification. No ticket is a horizontal layer or bundles unrelated work."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria are concrete and testable and trace to the active spec: Ticket 1 covers Requirements 1, 2, 4, 5, 6, 7, 13, and 14 with the exact 13-tag order verified against the four published posts and content config, plus accessibility semantics matching clarified Requirement 13. Ticket 2 covers Requirements 3, 4, 6, 7, 13, and 14, with exact per-post frontmatter tag lists verified against pokedojo-card-search.md, unix-principles-for-ai-agents.md, success-job.md, and pulumi-interpolate.md. Ticket 3 covers Requirements 2, 4, 7, 8, 9, 10, 11, 12, 13, 14, and 15, with baseline hiring copy free of em dashes and matching plan copy. Verification steps correspond to the plan slices and include clean-state check/build, rendered HTML, draft redirect, scope scans, fixture cleanup, and browser accessibility checks."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "All 15 spec requirements and all three plan slices are covered without separate overlapping implementation work. Slice 1 maps to Ticket 1, Slice 2 maps to Ticket 2, and Slice 3 maps to Ticket 3. Ticket 3 repeats cross-surface checks as assigned by plan Slice 3 Depends on, not as duplicate implementation. No spec requirement or plan slice is uncovered or assigned to two tickets as new work."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Dependencies match the active plan and are acyclic: Ticket 1 Blocked by None, Ticket 2 Blocked by None with explicit parallel note, and Ticket 3 Blocked by Ticket 1 and Ticket 2 because its final cross-surface verification depends on both prior slices and its layout change uses the existing post route data. Critical path is clear: Tickets 1 and 2 in parallel, then Ticket 3."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each draft links the active spec and the specific plan slice, states What to build, Blocked by, Acceptance Criteria, Verification, and Out of Scope, and names concrete routes, labels, and copy. Ticket 2 can be picked up alone and names the shared blog list behavior and both rendered surfaces. Ticket 3 names its blockers and references the existing route data and About behavior without relying on conversation-only context. Repo facts such as slugs, frontmatter tags, routes, and baseline commit 7913958 are discoverable in the linked artifacts and repository."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "Drafts describe outcomes and constraints rather than implementation file paths, code, or prescribed internals. The byline constant mention and tabindex exclusions trace directly to active spec Requirements 8, 13, and 14 and the clarified accessibility decision. Out of Scope sections exclude tag routes, filters, feeds, Home/About/Header/Footer/SocialLinks/RSS/consts/head/config edits, Work or Projects links, copy drift, publishing the draft, analytics, tsconfig or package changes, and visual redesign, matching spec Requirements 2, 6, 7, 11, 12, 14, and 15 and spec Non-goals."
+    },
+    {
+      "id": "tickets-template",
+      "status": "fail",
+      "evidence": "The repo has an available feature request issue template at .github/ISSUE_TEMPLATE/feature_request.md with sections Summary, Problem Statement, Proposed Solution, Use Cases, Acceptance Criteria, Additional Context, and Potential Challenges plus footer fields Priority, Estimated Impact, and Related Issues. docs/agents/issue-tracker.md:34 requires using the repo issue templates when available. The drafts use a compact format with What to build, Blocked by, Acceptance Criteria, Verification, and Out of Scope, but omit the Feature Request title prefix and the Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Potential Challenges, and footer fields. Sibling approved drafts docs/tickets/2026-12-19-staff-backend-platform-interviews.md and docs/tickets/2026-12-19-rss-draft-filtering.md include the full repo feature request structure. The drafts do link the spec and plan, give clear outcomes, and do not assume approval to create issues."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The split-tickets workflow used here does not define HITL or AFK turn labels, so no turn labels are missing or wrong. Verification steps are written for the implementer, including clean check/build, dev and production-like server checks, and browser checks. The only human gate is H3 approval before issue creation, preserved by the draft status line saying no GitHub issues were created and a fresh challenge is required before H3."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: docs/tickets/2026-12-19-blog-hiring-paths.md, ticket headings and sections 1-3. Trigger: the drafts omit the repo feature request issue template fields even though .github/ISSUE_TEMPLATE/feature_request.md is available and docs/agents/issue-tracker.md:34 says to use repo issue templates when available. Each draft uses headings such as '1. Make the blog index...' plus What to build, Blocked by, Acceptance Criteria, Verification, and Out of Scope, but has no 'Feature Request' title prefix, Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Potential Challenges, or footer fields (Priority, Estimated Impact, Related Issues). Consequence: accepting and creating issues from these drafts would violate the repo issue template rule and the tickets-template checklist, produce issue bodies missing the repo's standard context and challenge sections, and likely force rework at or after H3; sibling drafts for staff-backend-platform-interviews and rss-draft-filtering include the full template structure. Fix direction: keep the split-tickets fields and links, but add the repo Feature Request title prefix and matching Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Potential Challenges, and footer fields to each of the three drafts, or otherwise align the draft structure with the available feature request template while preserving the spec/plan links, What to build, Blocked by, Verification, and Out of Scope.",
+      "evidence": ".github/ISSUE_TEMPLATE/feature_request.md defines Feature Request title plus Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, Potential Challenges, and footer fields Priority, Estimated Impact, Related Issues. docs/agents/issue-tracker.md:34 says 'Use the repo issue templates when available, and write done criteria in the issue body before work starts.' docs/tickets/2026-12-19-blog-hiring-paths.md:8,41,74 use plain numbered titles and lines 16,49,82 have only Acceptance Criteria while lines 28,60,97 add Verification and lines 37,70,112 add Out of Scope; grep shows no Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Potential Challenges, Priority, Estimated Impact, or Related Issues sections. Sibling drafts docs/tickets/2026-12-19-staff-backend-platform-interviews.md and docs/tickets/2026-12-19-rss-draft-filtering.md use the full Feature Request template structure, and docs/reports/challenge-artifact-tickets-2026-12-19-staff-backend-platform-interviews-round-1.report.json tickets-template check passed on that structure.",
+      "location": "docs/tickets/2026-12-19-blog-hiring-paths.md sections 1-3"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The challenge treats the repo feature request template as the applicable template for these feature tickets because .github/ISSUE_TEMPLATE/feature_request.md exists and issue-tracker.md requires using available repo issue templates.",
+      "impact": "medium",
+      "validation": "Producer can add the missing template sections or get explicit human agreement on a different ticket body format before H3."
+    },
+    {
+      "text": "The implementation-time manual checks and temporary fixture checks were not executed during this read-only artifact challenge; only artifact traceability and repo source facts were verified.",
+      "impact": "low",
+      "validation": "Run the listed check, build, dev-server, production worker, and browser verification steps during implementation."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full ticket drafts, active spec with clarified Requirement 13, active plan, round 2 passing plan challenge report, docs/agents/issue-tracker.md, repo issue templates, producer split-tickets report, existing ticket draft conventions, and cited app source and content files on main 7913958. Verified tag order, per-post tags, routes, author constant, About isolation, Header/Footer behavior, and all 15 spec requirements against the three tickets. The only supported finding is the missing repo issue template structure.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 1,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 1,
+    "challenge.consecutive_revise_rounds": 1
+  }
+}

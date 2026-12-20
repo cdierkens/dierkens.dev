@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/specs/2026-12-19-work-projects-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Verified on main 7913958 and live on 2026-12-19: apps/dierkens.dev/src/pages/ contains only about.astro, index.astro, blog/index.astro, blog/[...slug].astro, and rss.xml.js; https://dierkens.dev/work/ and /projects/ return 404 while /, /about/, https://pokedojo.pro/toolbelt/card-search, and both post URLs return 200; about.astro lines 12-62 hold the Rise paragraph, staff scope, and three selected-work links; index.astro lines 73-98 duplicate the selected-work list; pokedojo-card-search.md is 261 lines; Spanilla appears nowhere under apps/dierkens.dev/src or public; docs/specs/2026-12-19-staff-backend-platform-interviews.md:82 keeps header navigation at Blog and About; impact medium is grounded in public evidence and the stated lack of analytics."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Success signals are observable and tied to the change: /work/ HTTP 200, canonical https://dierkens.dev/work/, title Work | dierkens.dev, visible Work heading, no post date or reading-time metadata; Rise copy within the approved claim set and exclusions; PokeDojo copy limited to existing public post and About/Home facts; link, copy, accessibility, 375px viewport, keyboard focus, check, build, and changed-file scope checks are all named."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "All 19 requirements are singular and testable. Requirement 4 lists the exact approved Rise allowlist including the exact MCP fact 'built an internal MCP server for company-wide account and operations questions'; Requirement 5 explicitly excludes Node, Fastify, Cloud Run, GCP, MySQL, Inngest, 15 currencies, 10 networks, agent skills, evals, and MCP implementation details (context-backed escape hatch, provider data, BigQuery Kysely adapter) unless separately approved. Requirement 17 scopes implementation files and unchanged paths consistently with the revised acceptance criterion."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria lines 58-76 map one-to-one to Requirements 1-19. The round 2 finding is fixed: line 74 now uses `git status --porcelain --untracked-files=all -- apps/dierkens.dev` so untracked implementation files are caught while shared untracked lifecycle records under docs/ no longer affect the check, and adds a separate `git diff` against Header, Footer, SocialLinks, layouts, consts, config, RSS, blog, and public paths. Verified in the current workspace that the scoped status command outputs nothing and the separate diff list outputs nothing; both are readable by a fresh verifier after implementation."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals lines 80-87 are explicit and separate tracker mutation and parked drafts from allowed delivery workflow. Scope stays limited to the new Work page, Work links inside About and Home Selected work sections, and related tests under apps/dierkens.dev; parallel candidates 1-3, /projects/, header nav, Spanilla, BaseHead/public preview assets, Pulumi/blog/RSS edits, analytics, redesign, and ../job-search edits are excluded. Verified Header.astro:8-15 has only Blog and About links."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions give reasons and rejected alternatives: /work/ and Work over /projects/ and Projects to match existing copy; Selected work links instead of header nav per prior spec line 82; two case studies only; conservative approved Rise claim list with exact MCP fact and excluded implementation details; shared shell reuse via blog/index pattern or BlogPost showPostMeta false with no layout edits; inherited candidate 1 preview art without BaseHead/public edits; link safety and accessibility; no em dash. Risks cover unapproved Rise claims, Spanilla, About/Home drift, header drift, placeholder art dependency, mobile/focus, astro check dist OOM (IDEAS.md:16), and rollback."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "No unresolved blocking product question is presented as settled. Route/label, preview ownership, case-study set, header navigation, Rise allowlist, and Spanilla exclusion are decided; remaining case-study wording, link sentence placement, candidate 1 merge sequencing, and Spanilla approval are listed as non-blocking review items at lines 101-108."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Spec matches active brief docs/briefs/2026-12-19-work-projects-page.md and active discovery docs/discoveries/2026-12-19-hiring-surface-followups.md candidate 4 (lines 124-134, selection lines 168-170). Verified on main 7913958: BaseHead.astro:13,18,21-44,54,60,69-74,78-81 emits canonical on https://dierkens.dev, author meta, og:site_name, Person JSON-LD, and default /placeholder-link-preview.png; Header.astro:8-15 has only Blog and About; BlogPost.astro accepts showPostMeta and suppresses post meta; astro.config.mjs:16 sets site https://dierkens.dev; consts.ts:5-7 defines SITE_AUTHOR; package.json names @dierkens.dev/dierkens.dev with check and build scripts; about.astro and index.astro match cited facts and line ranges; pokedojo-card-search.md:14 links the live tool and unix-principles-for-ai-agents.md is published; resume.md:15-27 supports the allowlist and excluded details; packages/spanilla/package.json is 0.1.0-rc.14 and unlinked from site pages. Candidate 1 spec retains ownership of BaseHead default and /images/og-default.png, consistent with this spec's inheritance boundary."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "Requirements stay at observable routes, metadata, copy boundaries, links, accessibility, viewport, and file scope. Implementation choices (shared shell via blog/index pattern or BlogPost showPostMeta false, inherited BaseHead default image, no layout/BaseHead/public edits) are kept in Decisions and align with existing repo components; no implementation detail exceeds what requirements need."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title Add a Work page with staff-level case studies, status: draft, date: 2026-12-19. No shipped or superseded record was rewritten; prior active spec and parallel draft specs remain intact. Existing reports for this artifact key are round 1 (outcome partial/recommendation revise) and round 2 (outcome fail/recommendation escalate at the consecutive-revise round cap); the human explicitly approved fixing the round 2 low finding and continuing past the cap, so this is round 3 with the artifact evaluated normally and no new cap applied."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The human explicitly approved fixing the round 2 low finding and continuing past the consecutive-revise round cap, so round 3 evaluates the revised spec normally and returns pass.",
+      "impact": "low",
+      "validation": "Recorded in this round 3 report; pass resets the consecutive-revise streak."
+    },
+    {
+      "text": "Candidate 1 retains ownership of the site-wide preview asset at /images/og-default.png and the BaseHead.astro default change, so this spec's no-image-prop inheritance boundary is valid.",
+      "impact": "low",
+      "validation": "Confirm candidate 1 lands separately and Work og:image/twitter:image match Home and About before and after that merge."
+    },
+    {
+      "text": "The conservative narrowing of the Rise MCP approval to 'built an internal MCP server for company-wide account and operations questions' with implementation details excluded is the intended public boundary even though the prior brief recorded the broader phrase 'internal MCP server details'.",
+      "impact": "high",
+      "validation": "Human copy review at H2 against the Requirement 4 allowlist and Requirement 5 exclusions."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full spec, spec checklist, active brief, active discovery, producer report, round 1 and round 2 reports, prior active spec and brief, candidate 1 draft spec, resume, IDEAS.md, all cited app source files, package metadata, .gitignore, public asset listing, git status and diff commands, and live HTTP checks on 2026-12-19. All 10 checklist checks were evaluated against evidence; no check was not_run. Skill version is the SHA-256 of the current challenge-artifact/SKILL.md. The round 2 finding is verified fixed and the human approved continuing past the cap; no supported finding remains.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

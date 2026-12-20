@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "7d6df3bb595b7a99d8f4278e011216f87a5b450aa0052d77e942b0b5dcbcee09",
+  "subject": "docs/specs/2026-12-19-work-projects-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-19-work-projects-page.md has status: active after challenge round 4 passed all 8 checks with no findings, and active discovery docs/discoveries/2026-12-19-hiring-surface-followups.md (status: active line 3) defines candidate 4 at lines 124-134 and records H1 selection of all four candidates at lines 168-170. This spec covers candidate 4 only."
+    },
+    {
+      "id": "existing-spec-check",
+      "status": "pass",
+      "evidence": "docs/specs/ contains the active prior hiring-path spec and three draft parallel-track specs (blog hiring paths, canonical domain/link previews, RSS draft filtering). None covers a Work page; the prior active spec explicitly excludes a Work or Projects page at line 68 and keeps header navigation at Blog and About at line 82. No shipped or superseded spec was edited; the new spec is a separate draft."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "Spec has 19 numbered, singular, testable requirements covering /work/ route and canonical, title/heading/no post metadata, shared shell and inherited #14 metadata, Rise case study, approved Rise claim allowlist with exact MCP fact and exclusions, PokeDojo case study and internal post link, live tool external link, Unix post link, Spanilla absence, About and Home Selected work links with preserved copy, header nav unchanged, accessible and safe link behavior, 375px viewport and keyboard focus, no em dash or private job-search data, inherited preview art without BaseHead/public edits, changed-file scope, check/build, and link resolution."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "19 acceptance criteria map one-to-one to the 19 requirements with observable rendered-output, source-diff, copy, link, accessibility, 375px viewport, keyboard focus, preview image inheritance, scope, build, and live URL checks. The changed-file scope check is app-scoped with `git status --porcelain --untracked-files=all -- apps/dierkens.dev` plus a separate `git diff` check for unchanged header, footer, social links, layouts, consts, config, RSS, blog, Pulumi post, and public paths."
+    },
+    {
+      "id": "repo-evidence",
+      "status": "pass",
+      "evidence": "Verified on main 7913958: src/pages contains only about.astro, index.astro, blog/index.astro, blog/[...slug].astro, and rss.xml.js; about.astro:12-62 and index.astro:73-98 carry the duplicated selected-work links and contact links; Header.astro:8-15 links only Blog and About; BlogPost.astro accepts showPostMeta and renders post metadata only when true; BaseHead.astro:13-19,21-44,54,60,69-74,78-81 emits canonical, #14 meta author, og:site_name, Person JSON-LD, and default image /placeholder-link-preview.png; astro.config.mjs:16 sets site https://dierkens.dev with server output and sitemap; consts.ts:5-7 defines SITE_AUTHOR and approved positioning; Footer.astro and SocialLinks.astro preserve contact links; pokedojo-card-search.md:14 links the live tool and :2-7,26-261 hold the public architecture post; unix-principles-for-ai-agents.md is published; packages/spanilla/package.json is 0.1.0-rc.14 and unlinked; prior brief line 52 holds the approved Rise claim list and exclusions; docs/agents/issue-tracker.md exists; git status shows no tracked source edits."
+    },
+    {
+      "id": "live-evidence",
+      "status": "pass",
+      "evidence": "Live checks on 2026-12-19 returned 200 for https://dierkens.dev/, https://dierkens.dev/about/, https://pokedojo.pro/toolbelt/card-search, https://dierkens.dev/blog/pokedojo-card-search/, and https://dierkens.dev/blog/unix-principles-for-ai-agents/; /work/ and /projects/ returned 404. Live Home and About HTML showed canonical URLs on dierkens.dev, header internal links only /blog and /about, the three selected-work links, email, LinkedIn, GitHub, and resume contact links, and no Work page link."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "pass",
+      "evidence": "Spec scopes to a new Work route at /work/, two case studies (Rise deposits/withdrawals and PokeDojo card search), accurate supporting links to the live PokeDojo tool and existing PokeDojo and Unix posts, and Work links inside About and Home Selected work sections. Non-goals exclude /projects/ route, header nav changes, Spanilla, unapproved Rise claims including the resume's MCP escape-hatch, provider-data, and BigQuery Kysely adapter details, BaseHead/preview asset edits, blog/RSS/Pulumi edits, analytics, redesign, tracker mutations, and publication of parked drafts. Normal implementation branches and pull requests are allowed when authorized by the human integration gate."
+    },
+    {
+      "id": "decisions-open-questions",
+      "status": "pass",
+      "evidence": "Decisions settle /work/ and Work label, discoverability via About/Home Selected work sections with Header unchanged, two case studies and link scope, conservative Rise allowlist with approved MCP fact limited to building an internal MCP server for company-wide account and operations questions and MCP implementation details explicitly excluded, reuse of shared shell without layout edits, inherited candidate 1 preview art without BaseHead/public edits, accessible safe link behavior, no em dash copy, and app-scoped scope verification so shared lifecycle docs do not cause false failures. Open questions are none blocking; exact case-study wording and link sentence placement are reviewed at H2 within stated constraints."
+    },
+    {
+      "id": "challenge-round-1-fixes",
+      "status": "pass",
+      "evidence": "All three challenge round 1 findings are addressed: ac-changed-file-command now uses git status --porcelain --untracked-files=all scoped to apps/dierkens.dev plus separate unchanged-path diff checks; non-goal-branch-pr now forbids tracker mutations and parked-draft publication while allowing authorized implementation branches and pull requests; mcp-details-ambiguous replaces internal MCP server details with the exact approved fact (built an internal MCP server for company-wide account and operations questions) and explicitly excludes the context-backed escape hatch, provider data, BigQuery Kysely adapter, and other MCP implementation details unless separately approved in Requirements 4-5, acceptance criterion 62, and Decisions. Spec remains status: draft."
+    },
+    {
+      "id": "challenge-round-2-fixes",
+      "status": "pass",
+      "evidence": "Round 2 finding ac-changed-file-scope-untracked-docs is fixed by scoping git status --porcelain --untracked-files=all to apps/dierkens.dev, allowing only the new Work page under apps/dierkens.dev/src/pages/, about.astro, index.astro, and related test files under apps/dierkens.dev, and adding a separate git diff check for unchanged Header, Footer, SocialLinks, layouts, consts, config, RSS, blog, Pulumi post, and public paths. Requirement 17 and Decisions now state the app-scoped verification and test-file boundary consistently. Shared lifecycle records under docs/briefs, docs/discoveries, docs/reports, and docs/specs no longer affect the check."
+    },
+    {
+      "id": "h2-approval",
+      "status": "pass",
+      "evidence": "User replied Approve all for H2 on 2026-12-19; spec status is active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "preview-art-dependency",
+      "severity": "low",
+      "summary": "A new Work page rendered without an image or hero inherits BaseHead's current default /placeholder-link-preview.png until candidate 1 ships site-wide preview art.",
+      "evidence": "BaseHead.astro:18 defaults image to /placeholder-link-preview.png and lines 74 and 81 use it for og:image and twitter:image; candidate 1's draft spec defines /images/og-default.png but main 7913958 does not yet contain public/images or that BaseHead default. Requirement 16 records reliance on candidate 1 and keeps BaseHead/public assets out of this track.",
+      "location": "apps/dierkens.dev/src/components/BaseHead.astro:18"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The route is /work/ with visible heading and link label Work, consistent with existing Selected work copy; no /projects/ route or redirect is added.",
+      "impact": "low",
+      "validation": "Confirm route naming at H2 if Projects becomes preferred before planning."
+    },
+    {
+      "text": "Work page discoverability comes only from a single same-tab Work link added inside the existing Selected work sections on About and Home; shared Header navigation stays Blog and About per the prior accepted decision.",
+      "impact": "medium",
+      "validation": "Verify rendered header internal links on /work/, /about/, and / and the scoped diff of about.astro and index.astro."
+    },
+    {
+      "text": "Only Rise deposits/withdrawals outcomes and PokeDojo card search are case studies; the existing PokeDojo and Unix principles posts are linked as supporting proof where accurate, and Spanilla stays completely unlinked and out of copy.",
+      "impact": "medium",
+      "validation": "H2 copy review and acceptance grep for Spanilla and excluded claims."
+    },
+    {
+      "text": "Rise copy stays strictly within the approved claim allowlist recorded in docs/briefs/2026-12-19-staff-backend-platform-interviews.md:52 and existing About/Home facts; resume items Node/Fastify/Cloud Run/GCP/MySQL/Inngest, 15 currencies/10 networks, agent skills, evals, and the resume's MCP implementation details (context-backed escape hatch, provider data, BigQuery Kysely adapter) remain excluded unless separately approved, and MCP copy is limited to building an internal MCP server for company-wide account and operations questions.",
+      "impact": "high",
+      "validation": "Human copy review at H2 and verification checks against the allowlist and excluded terms."
+    },
+    {
+      "text": "The Work page relies on candidate 1's site-wide preview art via BaseHead's default image and does not define its own image, hero, asset, or BaseHead edit.",
+      "impact": "medium",
+      "validation": "Verify Work og:image and twitter:image match Home and About before and after candidate 1 lands, and confirm no BaseHead or public asset diff in this track."
+    },
+    {
+      "text": "Exact case-study sentence wording and the exact surrounding sentence for the Work link in each Selected work section are settled during implementation and H2 review within the spec constraints, with no other About/Home/Pulumi/header/contact copy changed.",
+      "impact": "low",
+      "validation": "H2 copy review checks no em dashes, approved facts only, preserved copy, and scoped diffs."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Every material current-state claim was verified directly on main 7913958 and against live HTTP responses on 2026-12-19, including page inventory, About/Home selected-work and contact links, Header and BlogPost/BaseHead structure, current placeholder preview default, PokeDojo and Unix post content, approved claim list and exclusions, resume MCP bullet details, Spanilla package state, and /work/ and /projects/ 404 responses. Round 1 and round 2 challenge findings were fixed in the spec: app-scoped untracked-file scope command with separate unchanged-path diff checks, allowed branch/PR integration workflow, and exact approved MCP fact with implementation details excluded. Remaining wording choices are non-blocking and delegated to H2 within explicit constraints.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write-spec.requirements": 19,
+    "write-spec.acceptance_criteria": 19,
+    "write-spec.findings": 1,
+    "write-spec.challenge_round_1_fixes": 3,
+    "write-spec.challenge_round_2_fixes": 1,
+    "write-spec.files_written": 2
+  }
+}

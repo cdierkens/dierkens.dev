@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "skill": "integrate-change",
+  "skillVersion": "6ac2fe060ec3201b9b84a04185cfa39dfb0889b42063a13ac492ed68dc5248c5",
+  "subject": "cdierkens/dierkens.dev#10 Make About a complete hiring page (closes #7)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Config includes PR read, PR checks, merge with --match-head-commit, issue read, and issue close operations."
+    },
+    {
+      "id": "h4-approval",
+      "status": "pass",
+      "evidence": "After review-change-7-round-1 passed and H4 was reported for #7, the user explicitly replied 'procede' to proceed with integration for #7, then 'continue' when asked to push the branch and open PR #10. PR #10 closes #7."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "ca3cb04f9767ffbc07983dad4be7c1d77b69a687"
+    },
+    {
+      "id": "verification-pass",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-7.report.json has outcome pass, recommendation proceed, humanReview.required false, and head-match evidence ca3cb04f9767ffbc07983dad4be7c1d77b69a687 matching PR #10 headRefOid."
+    },
+    {
+      "id": "review-pass",
+      "status": "pass",
+      "evidence": "docs/reports/review-change-7-round-1.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match ca3cb04f9767ffbc07983dad4be7c1d77b69a687, and verification-gate pass."
+    },
+    {
+      "id": "review-gates",
+      "status": "pass",
+      "evidence": "Latest review round 1 has humanReview.required false and openQuestions empty; no unresolved review gates or waivers needed."
+    },
+    {
+      "id": "checks-green",
+      "status": "pass",
+      "evidence": "PR #10 reported check Cloudflare Pages SUCCESS. Plan-required local checks pnpm --filter @dierkens.dev/dierkens.dev check and build passed in verify-change-7 round 1. No AGENTS.md or CI workflow required-check names exist beyond the reported check."
+    },
+    {
+      "id": "mergeable",
+      "status": "pass",
+      "evidence": "Before merge, PR #10 was OPEN with headRefOid ca3cb04f9767ffbc07983dad4be7c1d77b69a687, mergeable MERGEABLE, mergeStateStatus CLEAN, and closingIssuesReferences containing issue #7."
+    },
+    {
+      "id": "merge",
+      "status": "pass",
+      "evidence": "Ran configured merge operation once: gh pr merge 10 --squash --delete-branch --match-head-commit ca3cb04f9767ffbc07983dad4be7c1d77b69a687. Succeeded; remote branch deleted; local main fast-forwarded to merge commit b8290d0aec41b616ad11d5002f5ac9b6b78e768d."
+    },
+    {
+      "id": "issues-closed",
+      "status": "pass",
+      "evidence": "Linked issue cdierkens/dierkens.dev#7 belongs to closingIssuesReferences; read-back shows state CLOSED at 2026-12-20T01:04:36Z, verified after merge. One linked issue closed."
+    },
+    {
+      "id": "post-state",
+      "status": "pass",
+      "evidence": "PR #10 read-back shows state MERGED, mergedAt 2026-12-20T01:04:35Z, mergeCommit.oid b8290d0aec41b616ad11d5002f5ac9b6b78e768d, headRefOid ca3cb04f9767ffbc07983dad4be7c1d77b69a687 equal to reviewed SHA. Local main is at b8290d0 and tracks origin/main. Issue #7 is CLOSED."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No board, release, deployment, or label operation was configured or explicitly covered by the approval, so none was performed.",
+      "impact": "low",
+      "validation": "None needed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "H4 approval, passing verification and review reports at the reviewed head, green Cloudflare Pages PR check, clean mergeable PR state, successful pinned squash merge, merged PR read-back, and linked issue #7 CLOSED state were verified directly.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "integrate.issues_closed": 1,
+    "integrate.review_round": 1
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "1fe93145b3bec0c5be37fd562ae1ca8449f3008e3fdcf9dfb833aaec986d53d8",
+  "subject": "branch ticket-9-site-description at eec53099b3aa7c6e106eaa6126a8ef0804b3f615 (cdierkens/dierkens.dev#9) against base bed2c2445920d8abd3feb526f18edf560d926794",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "eec53099b3aa7c6e106eaa6126a8ef0804b3f615"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-9.report.json: outcome pass, recommendation proceed, humanReview.required false, head-match evidence eec53099b3aa7c6e106eaa6126a8ef0804b3f615 matches reviewed HEAD; check and build pass, five criteria verified."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/consts.ts:5-6 updates SITE_DESCRIPTION to 'Christopher Dierkens: Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling.' Shared consumers index.astro:25, blog/index.astro:23, and rss.xml.js:9 all pass SITE_DESCRIPTION into BaseHead description and RSS channel description, matching spec requirement 11 and plan Slice 3 without a page-specific override."
+    },
+    {
+      "id": "integration",
+      "status": "pass",
+      "evidence": "grep for the prior description string under apps/dierkens.dev/src found no remaining references; about.astro:7 meta description uses the same approved role-targeted wording; BaseHead.astro applies the description to meta, og:description, and twitter:description consistently. No tests or snapshots reference the old copy."
+    },
+    {
+      "id": "scope",
+      "status": "pass",
+      "evidence": "git diff --name-only bed2c24..eec5309 lists only apps/dierkens.dev/src/consts.ts (1 insertion, 1 deletion), within allowed site-description files. No unrelated pages, blog metadata presentation, canonical config, or assets changed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The new site description carries the role and positioning wording but omits the 'remote in the United States' and work-authorization clauses that appear on Home and About body copy. Spec requirement 11 and the acceptance criteria ask for role-targeted hiring copy consistent across the three surfaces, and about.astro's accepted meta description uses the same shorter wording, so this matches the surface-appropriate pattern.",
+      "impact": "low",
+      "validation": "Compare with docs/specs/2026-12-19-staff-backend-platform-interviews.md requirement 11 and about.astro:7."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Branch ticket-9-site-description and HEAD match the requested commit, working tree contains only allowed untracked docs/reports/*.report.json files, verification report passes with matching head, and the full one-line diff and all three consumers were reviewed against issue #9, the spec, plan Slice 3, and the brief.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 5,
+    "review.files_reviewed": 1,
+    "review.insertions": 1,
+    "review.deletions": 1
+  }
+}

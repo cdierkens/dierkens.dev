@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "skill": "split-tickets",
+  "skillVersion": "d5f71f9bd2f0407f3542659eb84e1b15fc14abbc0384b027168ccdd01d504214",
+  "subject": "docs/specs/2026-12-19-canonical-domain-link-previews.md, docs/plans/2026-12-19-canonical-domain-link-previews.md, docs/tickets/2026-12-19-canonical-domain-link-previews.md, issues cdierkens/dierkens.dev#15, cdierkens/dierkens.dev#16",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Issue creation used gh issue create with bodies passed through stdin; no labels applied or created."
+    },
+    {
+      "id": "spec-active",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-19-canonical-domain-link-previews.md is status: active after H2 approval on 2026-12-19 and passed fresh spec challenge with no blocking open questions."
+    },
+    {
+      "id": "plan-active-challenge",
+      "status": "pass",
+      "evidence": "docs/plans/2026-12-19-canonical-domain-link-previews.md is status: active with a passing challenge report recorded under Source."
+    },
+    {
+      "id": "ticket-drafts",
+      "status": "pass",
+      "evidence": "2 vertical ticket drafts at docs/tickets/2026-12-19-canonical-domain-link-previews.md, traced to plan slices and spec requirements, in dependency order, with repo Feature Request template structure and no implementation file paths or code."
+    },
+    {
+      "id": "tickets-challenge",
+      "status": "pass",
+      "evidence": "Fresh ticket challenge docs/reports/challenge-artifact-tickets-2026-12-19-canonical-domain-link-previews-round-1.report.json passed all eight checks with no findings and recommendation proceed."
+    },
+    {
+      "id": "h3-approval",
+      "status": "pass",
+      "evidence": "Full drafts and dependency order were shown to the user, and the user explicitly replied \"keep going\" to approve creating the GitHub issues."
+    },
+    {
+      "id": "issue-creation",
+      "status": "pass",
+      "evidence": "Created in dependency order with gh issue create and bodies passed through stdin, no labels applied. Issue #15 default preview art at https://github.com/cdierkens/dierkens.dev/issues/15; issue #16 Pulumi hero and full cross-surface verification at https://github.com/cdierkens/dierkens.dev/issues/16 blocked by #15."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No labels were requested for the issues, so none were applied and no labels were created or modified.",
+      "impact": "low",
+      "validation": "User can ask to add configured labels later if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Tracker config, active spec, active plan with passing challenge, 2 drafted tickets, passing tickets challenge, explicit H3 approval, and sequential GitHub issue creation for cdierkens/dierkens.dev#15, cdierkens/dierkens.dev#16 were verified.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "split-tickets.plan_slices": 2,
+    "split-tickets.tickets_drafted": 2,
+    "split-tickets.issues_created": 2,
+    "split-tickets.challenge_rounds": 1
+  }
+}

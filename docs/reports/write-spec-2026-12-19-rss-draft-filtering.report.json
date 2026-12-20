@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "7d6df3bb595b7a99d8f4278e011216f87a5b450aa0052d77e942b0b5dcbcee09",
+  "subject": "docs/specs/2026-12-19-rss-draft-filtering.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-19-rss-draft-filtering.md is status: active, its fresh challenge round 1 report passed all 8 checks with no findings, and docs/discoveries/2026-12-19-hiring-surface-followups.md is status: active with H1 selection of candidate 2 at lines 168-170. No existing spec covers this candidate; docs/specs contains only 2026-12-19-staff-backend-platform-interviews.md."
+    },
+    {
+      "id": "source-evidence",
+      "status": "pass",
+      "evidence": "Direct reads at main HEAD 7913958 confirm astro.config.mjs:16 now sets site to https://dierkens.dev and commit 7913958 also updated BaseHead.astro, consts.ts, about.astro, and index.astro without changing SITE_TITLE or SITE_DESCRIPTION. rss.xml.js:5-15 still calls getCollection('blog') and maps every entry with context.site and relative /blog/<slug>/ links, with no isPublishedBlog filter, sort, or pubDate mapping. blog.lib.ts:9-14 requires a published date before now. content/config.ts:7-10 makes published optional. options-object-pattern.md has no published date; the four published posts have published dates 2026-11-10, 2026-11-03, 2024-12-03, and 2024-07-17, and their frontmatter titles and descriptions are the current RSS item values verified in the spec. blog/index.astro:13-17 and index.astro:14-19 filter through isPublishedBlog and sort by published descending; BlogList.astro:20-26 displays updated with published fallback; blog/[...slug].astro:11 redirects unpublished entries outside DEV. @astrojs/rss 4.0.9 schema.js:5 and index.js:127,139-149 accept and emit pubDate only and resolve relative links through context.site."
+    },
+    {
+      "id": "live-evidence",
+      "status": "pass",
+      "evidence": "Fresh live checks on 2026-12-20 01:43 UTC confirm /rss.xml returns HTTP 200 with five items, the Options Object Pattern draft first, zero pubDate fields, and cf-cache-status DYNAMIC. Channel, item links, and GUIDs use https://dierkens.dev/..., matching the configured site at HEAD 7913958. Live Home canonical and sitemap also use dierkens.dev. Live route checks return 302 to /404 for /blog/options-object-pattern/ and 200 for the four published routes; live /blog/ lists the four published posts in Pokedojo, Unix principles, success-job, Pulumi order."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "Spec contains 11 numbered, singular, testable requirements covering isPublishedBlog filtering with one request-time now, no dev bypass, descending published order, slug tie-breaker, pubDate from published, relative context.site links preserving the configured dierkens.dev host without hardcoded literals, preserved route and channel metadata, preserved item frontmatter title and description, scoped file changes, HTTP 200 well-formed RSS XML, and check/build gates."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "13 acceptance criteria map to the requirements with observable checks for draft absence, exact four-item published set, missing and future date exclusion, expected chronological order, slug tie-breaker, pubDate values including Pulumi's published date rather than updated date, relative link and configured host behavior, deployed dierkens.dev item links returning HTTP 200, preserved channel copy, exact item title and description preservation for all four published posts with current frontmatter text, XML response, changed-file scope, and check/build commands."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "pass",
+      "evidence": "Non-goals and Decisions keep this track on draft filtering, chronological published ordering, pubDate mapping, relative links, and scope limits. Host configuration is already fixed by commit 7913958 and is not a dependency or an edit target. Canonical URLs, sitemap, preview art, blog UI hiring paths, a Work page, publishing the draft, and changing isPublishedBlog or post-route dev previews are out of scope."
+    },
+    {
+      "id": "decisions-assumptions",
+      "status": "pass",
+      "evidence": "Decisions resolve published versus updated in favor of published for both ordering and pubDate, explicitly confirming that choice while noting the brief leaves the item date field unsettled, resolve dev feed behavior by applying the shared filter in all environments, add slug ascending tie-breaking, keep relative links through context.site against the configured dierkens.dev host, preserve channel metadata, and preserve item frontmatter title and description. Five assumptions record repo-grounded impacts and validation for date choice, all-environment filtering, configured host retention, tie-breaker determinism, and unavailable subscriber data. Open questions are None."
+    },
+    {
+      "id": "challenge-round-1-fixes",
+      "status": "pass",
+      "evidence": "Round 1 challenge findings addressed. F1: added Requirement 8 and an acceptance criterion requiring item <title> and <description> to be preserved from frontmatter, with all four current titles and descriptions listed for the published posts. F2: rephrased the date decision to state the brief leaves the item date field unsettled and the spec confirms published as its choice, rather than attributing published dates to the brief."
+    },
+    {
+      "id": "report-and-artifact",
+      "status": "pass",
+      "evidence": "Spec updated at docs/specs/2026-12-19-rss-draft-filtering.md with status: draft and date: 2026-12-19 plus all required sections, reflecting main 7913958 without a feed host dependency on another track. Report updated at docs/reports/write-spec-2026-12-19-rss-draft-filtering.report.json using schemaVersion 1 and skillVersion 7d6df3bb595b7a99d8f4278e011216f87a5b450aa0052d77e942b0b5dcbcee09, the current SKILL.md SHA-256. humanReview.required is true with reason H2 approval. Only the two permitted files were updated; no source, brief, discovery, existing spec, plan, ticket, or tracker state changed."
+    },
+    {
+      "id": "h2-approval",
+      "status": "pass",
+      "evidence": "User replied Approve all for H2 on 2026-12-19; spec status is active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "The live RSS feed still advertises the unpublished Options Object Pattern draft first and has no pubDate, while rss.xml.js remains unfiltered, unsorted, and unmapped at main 7913958.",
+      "evidence": "Fresh GET https://dierkens.dev/rss.xml on 2026-12-20 01:43 UTC returned HTTP 200 with five items in slug order, The Options Object Pattern first, zero pubDate fields, and dierkens.dev item links. rss.xml.js:5-15 maps getCollection('blog') with no isPublishedBlog filter, no sort, and no pubDate mapping. Live /blog/options-object-pattern/ returns 302 to https://dierkens.dev/404 while the four published routes return 200.",
+      "location": "apps/dierkens.dev/src/pages/rss.xml.js:5-15"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "The app has no automated test script and astro check can scan generated dist and run out of memory, so feed verification depends on check/build and inspecting the served /rss.xml response.",
+      "evidence": "apps/dierkens.dev/package.json:5-11 defines dev, start, check, build, and astro scripts without test. IDEAS.md records the pre-existing astro check OOM when generated dist/ exists. Acceptance criteria use check/build, feed response checks, and a temporary fixture or focused test only if feed tests are added.",
+      "location": "apps/dierkens.dev/package.json:5-11; IDEAS.md"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Use published for both feed ordering and RSS pubDate rather than updated or created, matching the blog index and Home sort key and publication-date semantics; the brief leaves the item date field unsettled and this spec confirms published.",
+      "impact": "medium",
+      "validation": "Verify each feed item date matches published and Pulumi emits 2024-07-17 rather than its 2024-11-10 updated date."
+    },
+    {
+      "text": "Apply published-only filtering in all environments including astro dev with no dev-only bypass, matching Home and blog index filtering rather than the post route's dev-only preview exception.",
+      "impact": "low",
+      "validation": "Inspect the feed route for environment conditionals and confirm the draft is absent in astro dev as well as production output."
+    },
+    {
+      "text": "Astro site is already configured as https://dierkens.dev at main 7913958; this track keeps relative item links resolved through context.site, does not hardcode a host, and does not edit astro.config.mjs.",
+      "impact": "low",
+      "validation": "Verify rss.xml.js has no host literal and that deployed /rss.xml channel, item, and GUID links use https://dierkens.dev/... with HTTP 200 responses for every published item."
+    },
+    {
+      "text": "Break equal published dates by slug ascending so feed order is deterministic while matching the existing alphabetical collection fallback.",
+      "impact": "low",
+      "validation": "Use a temporary equal-date fixture or focused feed test if tests are added to confirm stable ordering."
+    },
+    {
+      "text": "No feed subscriber, traffic, or conversion data exists in the repo, so impact is inferred from the observable public feed defect rather than measured subscription use.",
+      "impact": "low",
+      "validation": "Check server, Cloudflare, or feed-reader logs outside the repo if subscription evidence becomes necessary."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Basis is direct reads of the active brief, discovery, existing spec, repo source at main HEAD 7913958 including the changed astro.config.mjs and consts.ts, content frontmatter, package manifest, installed @astrojs/rss 4.0.9 files, tracker checks, and fresh live HTTP checks of /rss.xml, blog routes, canonical tags, sitemap, and blog index on 2026-12-20 UTC. Remaining uncertainty is limited to unavailable subscriber data and post-deploy behavior; no blocking requirement remains.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write-spec.requirements": 11,
+    "write-spec.acceptance_criteria": 13,
+    "write-spec.findings": 2
+  }
+}

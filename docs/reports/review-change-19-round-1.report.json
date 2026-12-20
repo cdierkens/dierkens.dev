@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "ticket-19-blog-index (cdierkens/dierkens.dev#19)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "c58a473ebe90b4fd29998520a4e5ba245ef4395c"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-19.report.json has outcome `pass`, recommendation `proceed`, humanReview.required false, and head-match pass with evidence c58a473ebe90b4fd29998520a4e5ba245ef4395c matching the reviewed SHA."
+    },
+    {
+      "id": "head-and-tree",
+      "status": "pass",
+      "evidence": "Worktree /Users/chris/.local/share/opencode/worktree/24902c/ticket-19-blog-index: `git rev-parse --abbrev-ref HEAD` = ticket-19-blog-index, `git rev-parse HEAD` and `git rev-parse ticket-19-blog-index` both c58a473ebe90b4fd29998520a4e5ba245ef4395c, `git status --porcelain --untracked-files=all` empty."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/pages/blog/index.astro:31-35 replaces `I write about software development.` with `I'm a Staff Software Engineer. I write about full-stack engineering: backend and platform depth, payments infrastructure, and AI developer tooling.` Overview `<section>` at :38-47 renders only when `tags.length > 0` and precedes the `<BlogList>` section at :49-51. Labels are plain `<li>` text, no anchors, no tabindex. `apps/dierkens.dev/src/components/blog.lib.ts:17-37` adds getPublishedBlogs (isPublishedBlog filter then published value descending sort, matching the previous index logic) and uniqueTagsInOrder (first-appearance de-dupe via Set). Node assertion against the plan fixtures printed `topic order ok` with the exact 13-tag order and excluded missing-published, future-dated, and empty-tags entries."
+    },
+    {
+      "id": "copy-constraints",
+      "status": "pass",
+      "evidence": "Diff copy scan over index.astro and blog.lib.ts for em dash, Spanilla, /work, /projects printed `copy ok` and exited 0; added-line grep for `SITE_AUTHOR =` or prohibited terms found none. Added copy reuses only positioning present in consts.ts:6-7, index.astro:36-37, and about.astro:8,15-16 with no new Rise metric or private job-search detail."
+    },
+    {
+      "id": "accessibility-and-link-safety",
+      "status": "pass",
+      "evidence": "Overview labels are `<li>` static text with no `tabindex` (grep found none), no anchors or interactive nesting; no href is added in index.astro and the only links in the section are unchanged. Existing post links in BlogList.astro remain keyboard focusable with their prior accessible names. Verification report CDP evidence at 375px and 1280px confirms StaticText labels, no Tab stops on labels, and Tab reach plus discernible names on links."
+    },
+    {
+      "id": "scope-and-routes",
+      "status": "pass",
+      "evidence": "`git diff 7913958 --name-only` lists only apps/dierkens.dev/src/components/blog.lib.ts and apps/dierkens.dev/src/pages/blog/index.astro. Targeted diff for Home, About, Header, Footer, SocialLinks, rss.xml.js, consts.ts, BaseHead.astro, astro.config.mjs, and content/blog is empty. `find apps/dierkens.dev/src/pages/blog -type f` lists only `[...slug].astro` and `index.astro`. options-object-pattern.md has no `published` field, so isPublishedBlog excludes it."
+    },
+    {
+      "id": "tests-and-integration",
+      "status": "pass",
+      "evidence": "No site test suite exists in apps/dierkens.dev/package.json; helper behavior is covered by the driven fixture assertion and rendered-page checks recorded in the passing verification report. BlogList still filters passed posts via isPublishedBlog and accepts PublishedBlog[] from getPublishedBlogs; other BlogList callers and BlogPost/About are untouched."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The repository has no AGENTS.md at the worktree or main repo root; review used the active spec, plan Slice 1, brief, ticket section 1, and the review-change contract.",
+      "impact": "low",
+      "validation": "Checked both `/Users/chris/.local/share/opencode/worktree/24902c/ticket-19-blog-index/AGENTS.md` and `/Users/chris/Code/Personal/dierkens.dev/AGENTS.md`; neither exists."
+    },
+    {
+      "text": "Verification evidence for clean check/build and browser accessibility relied on the supplied verify-change-19 report; this review independently re-ran the head/clean-tree check, helper fixture assertion, copy scan, route-file check, and scope diff.",
+      "impact": "low",
+      "validation": "All independently re-run checks matched the verification report; the worktree stayed clean after review."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the two-file diff at the exact clean branch HEAD, confirmed matching verification gate with pass/proceed/no human review, re-ran helper assertion and copy/scope/route checks, and matched each Slice 1 acceptance criterion against source and verification evidence.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings": 0,
+    "review.checks_run": 8,
+    "review.checks_failed": 0
+  }
+}

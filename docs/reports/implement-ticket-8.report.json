@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "07320f4bebfa3a74a04259580e79b40e5714e2d22bf5a96d57657a7e09831c82",
+  "subject": "cdierkens/dierkens.dev#8 Feature Request: Give Home a role-led hero and direct hiring call to action",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "ticket-prerequisites",
+      "status": "pass",
+      "evidence": "Read issue #8 through docs/agents/issue-tracker.md, active spec, active plan Slice 2, and active brief. Created branch ticket-8-home-hiring from main after issue #7 merged. Working tree had only allowed prior report files plus index change."
+    },
+    {
+      "id": "hero-role-copy",
+      "status": "pass",
+      "evidence": "Home hero renders the exact full target role and positioning wording from Requirement 5: Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling; 17 years of experience; remote in the United States; authorized to work in the US without sponsorship. Removed computed years variable and stale senior-years output."
+    },
+    {
+      "id": "core-proof-and-hiring-cta",
+      "status": "pass",
+      "evidence": "Home hero includes Rise scope ($2B+ withdrawals across 146 countries, deposits and withdrawals team) and Thangs.com search proof. Hiring section has team-fit copy and direct links to email, LinkedIn, GitHub, /resume.pdf, and /about."
+    },
+    {
+      "id": "proof-links-and-scope",
+      "status": "pass",
+      "evidence": "Home links PokeDojo card search and the PokeDojo and Unix principles posts; no Spanilla link appears. Global SITE_DESCRIPTION, header nav, Work page, blog tags, canonical/link preview, and other out-of-scope areas were untouched."
+    },
+    {
+      "id": "contact-link-safety-and-accessibility",
+      "status": "pass",
+      "evidence": "Home external new-tab links (LinkedIn, GitHub, PokeDojo) have target=_blank and rel=noopener noreferrer; internal, /resume.pdf, and mailto links omit target=_blank. Chrome CDP at 375px reported innerWidth 375, document scrollWidth 375, body scrollWidth 375; all 24 visible anchors were focusable with discernible names."
+    },
+    {
+      "id": "internal-link-resolution",
+      "status": "pass",
+      "evidence": "Rendered Home internal links /about, /blog, /resume.pdf, /blog/pokedojo-card-search/, and /blog/unix-principles-for-ai-agents/ all returned HTTP 200 in dev; /resume.pdf returned application/pdf with %PDF header."
+    },
+    {
+      "id": "build-and-check",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev check passed with 0 errors, 0 warnings, 0 hints. pnpm --filter @dierkens.dev/dierkens.dev build completed successfully."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Pre-existing astro check OOM with ignored dist was avoided by moving generated dist aside before check, matching the #7 follow-up note in IDEAS.md Inbox.",
+      "impact": "low",
+      "validation": "Follow-up remains logged in IDEAS.md Inbox."
+    },
+    {
+      "text": "External proof and profile URLs were checked against the approved intended URLs and not fetched over the network during verification.",
+      "impact": "low",
+      "validation": "Manual click-through in dev preview or network check if desired."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All four acceptance criteria and verification checks were exercised directly against rendered Home output, internal link responses, build/check commands, and Chrome 375px/focus emulation on branch ticket-8-home-hiring.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.acceptance_criteria": 4,
+    "implement-ticket.files_changed": 1,
+    "implement-ticket.checks_passed": 7
+  }
+}

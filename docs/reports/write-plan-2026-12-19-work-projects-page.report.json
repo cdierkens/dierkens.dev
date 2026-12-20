@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-plan",
+  "skillVersion": "814f9b8025ecc045e7eb195a1cce0bc8ab393c34fc9859c5ba521c6681846e5e",
+  "subject": "docs/plans/2026-12-19-work-projects-page.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-prerequisites",
+      "status": "pass",
+      "evidence": "Spec docs/specs/2026-12-19-work-projects-page.md has status: active after H2 approval on 2026-12-19 and spec challenge round 3 pass; brief docs/briefs/2026-12-19-work-projects-page.md has status: active after brief challenge round 4. Spec has no blocking open questions and no existing plan for this spec."
+    },
+    {
+      "id": "repo-research",
+      "status": "pass",
+      "evidence": "Verified on main 7913958: pages directory has no Work route; blog/index.astro shows the standalone shell pattern; about.astro and index.astro have duplicated Selected work lists and Rise facts; Header.astro stays Blog and About; BaseHead.astro emits canonical, author meta, og:site_name, Person JSON-LD, and default placeholder preview image; astro.config.mjs sets site https://dierkens.dev and server/Cloudflare output; package scripts define check and build only; tsconfig lacks dist exclusion and local dist exists while IDEAS.md:16 records astro check OOM with dist; pokedojo and unix posts provide public copy; approved Rise allowlist is in the active brief and spec; global.css is empty; no site AGENTS.md or test suite."
+    },
+    {
+      "id": "plan-structure",
+      "status": "pass",
+      "evidence": "Plan has three vertical, ordered, independently verifiable slices covering the shared-shell Work route with Rise proof, PokeDojo and supporting-writing proof, and About/Home Selected work links. Each slice has value, scope, touches, traced acceptance criteria, exact verification commands/checks with failure cases (including check/build, dist-before-check, rendered metadata, approved-claim greps, no-Spanilla, em dash/private-data review, scope diffs, 375px overflow, and keyboard focus), docs updates None, dependencies, and rollback/stop. Approach, rejected alternatives, repo facts, risks, and out-of-scope sections are present."
+    },
+    {
+      "id": "plan-artifact",
+      "status": "pass",
+      "evidence": "Plan written at docs/plans/2026-12-19-work-projects-page.md with status: draft. It is ready for a fresh challenge-artifact run with the plan checklist, after which the challenge report path can be recorded and status set to active. No spec, brief, code, ticket, tracker, branch, or configuration state was edited."
+    },
+    {
+      "id": "plan-challenge-activation",
+      "status": "pass",
+      "evidence": "Fresh plan challenge docs/reports/challenge-artifact-plan-2026-12-19-work-projects-page-round-1.report.json passed; challenge path recorded under Source and plan status set active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "no-browser-test-suite",
+      "severity": "low",
+      "summary": "The site app has no automated test script or browser test suite, so 375px overflow and keyboard focus checks require manual or CDP browser verification.",
+      "evidence": "apps/dierkens.dev/package.json:5-10 defines only dev, start, check, build, and astro scripts; prior verify-change reports used Chrome CDP for viewport and focus checks.",
+      "location": "docs/plans/2026-12-19-work-projects-page.md"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Final case-study wording and the exact sentence surrounding the About/Home Work links are settled at implementation and H2 copy review within the active spec requirements.",
+      "impact": "low",
+      "validation": "Human copy review against Requirements 4, 5, 6, 10, 11, and 15 before merge."
+    },
+    {
+      "text": "The Work page uses the standalone blog/index.astro shell rather than BlogPost.astro with showPostMeta={false}, so no published prop or post metadata markup is present.",
+      "impact": "low",
+      "validation": "Verified by rendered /work/ checks for title, h1, canonical, metadata, and absence of post date/reading-time text."
+    },
+    {
+      "text": "Verification runs a local Astro dev server for rendered HTML/link checks and uses Chrome/CDP or a browser for 375px and keyboard focus checks.",
+      "impact": "low",
+      "validation": "Rendered-output and browser checks in slices 1 through 3."
+    },
+    {
+      "text": "Candidate 1 may land site-wide preview art before or after this track; Work inherits whatever default image BaseHead emits without touching BaseHead.astro or public assets.",
+      "impact": "low",
+      "validation": "Confirm Work og:image and twitter:image equal Home and About during slice verification."
+    },
+    {
+      "text": "Generated apps/dierkens.dev/dist is removed before running pnpm check to avoid the known astro check OOM with generated dist, then build recreates it.",
+      "impact": "low",
+      "validation": "Slice verification command order: remove dist, run check, then run build."
+    }
+  ],
+  "openQuestions": [
+    "Non-blocking: final case-study wording and the exact sentence placement of the Work link in the two Selected work sections are reviewed at H2 within the requirements.",
+    "Non-blocking: whether candidate 1's site-wide preview art lands before this track is a merge sequencing detail; the Work page inherits the shared default image either way.",
+    "Non-blocking: Spanilla public proof approval remains a separate decision outside this spec and track."
+  ],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Plan is derived directly from the active spec and active brief, current repo files on main 7913958, recorded H2 decisions, and prior verification command patterns. Remaining uncertainty is routine implementation and manual/CDP verification rather than approach or scope.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "plan.slices": 3,
+    "plan.requirements_covered": 19
+  }
+}

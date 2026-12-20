@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "ticket-15-canonical-preview: cdierkens/dierkens.dev#15 Feature Request: Replace the starter default link preview with a real branded image",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "e2482edbf87150da5404aed00f671eda67df4f1f"
+    },
+    {
+      "id": "command-clean-checkout",
+      "status": "pass",
+      "evidence": "Worktree /Users/chris/.local/share/opencode/worktree/24902c/ticket-15-canonical-preview; `git rev-parse --abbrev-ref HEAD` returned ticket-15-canonical-preview; `git rev-parse HEAD` and `git rev-parse ticket-15-canonical-preview` both returned e2482edbf87150da5404aed00f671eda67df4f1f; `git status --porcelain --untracked-files=all` returned 0 lines (clean) before and after checks."
+    },
+    {
+      "id": "command-asset-format-dimensions",
+      "status": "pass",
+      "evidence": "`test -f apps/dierkens.dev/public/images/og-default.png` exit 0. `file apps/dierkens.dev/public/images/og-default.png` output: PNG image data, 1200 x 630, 8-bit/color RGB, non-interlaced. `sips -g pixelWidth -g pixelHeight apps/dierkens.dev/public/images/og-default.png` output: pixelWidth: 1200, pixelHeight: 630. sha256 4d49048f06f5a03fbca92241fbb3e262a64addddb7b5cc8a794aed19949dec8f, 464519 bytes."
+    },
+    {
+      "id": "command-host-config",
+      "status": "pass",
+      "evidence": "`grep -n 'site: \"https://dierkens.dev\"' apps/dierkens.dev/astro.config.mjs` matched line 16 (`site: \"https://dierkens.dev\",`). `grep -nE 'example\\.com|www\\.dierkens\\.dev' apps/dierkens.dev/astro.config.mjs` returned no matches."
+    },
+    {
+      "id": "command-check-without-dist",
+      "status": "pass",
+      "evidence": "`rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check` exit code 0; Result (25 files): 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "command-build-and-built-asset",
+      "status": "pass",
+      "evidence": "`pnpm --filter @dierkens.dev/dierkens.dev build` exit code 0; `test -f apps/dierkens.dev/dist/images/og-default.png` exit 0; `cmp -s apps/dierkens.dev/public/images/og-default.png apps/dierkens.dev/dist/images/og-default.png` exit 0 (byte-identical)."
+    },
+    {
+      "id": "command-sitemap-output",
+      "status": "pass",
+      "evidence": "Built dist/sitemap-index.xml contains `<loc>https://dierkens.dev/sitemap-0.xml</loc>`. Built dist/sitemap-0.xml has 3 `<loc>` entries (https://dierkens.dev/, /about/, /blog/), all starting with https://dierkens.dev/. `grep -R 'example\\.com' dist/sitemap-index.xml dist/sitemap-0.xml` returned no matches."
+    },
+    {
+      "id": "command-fresh-dev-pages",
+      "status": "pass",
+      "evidence": "Fresh `pnpm --filter @dierkens.dev/dierkens.dev dev --host 127.0.0.1 --port 4399` from this worktree (4321 was bound by another node process). `curl -sS` returned HTTP 200 for /, /about/, /blog/, /blog/pulumi-interpolate/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /?utm_source=test. Parsed HTML: canonicals https://dierkens.dev/, https://dierkens.dev/about/, https://dierkens.dev/blog/, https://dierkens.dev/blog/pulumi-interpolate/, plus https://dierkens.dev/ for /?utm_source=test with query stripped. og:image and twitter:image both https://dierkens.dev/images/og-default.png on /, /about/, /blog/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, and /?utm_source=test; /blog/pulumi-interpolate/ emitted both as absolute https://dierkens.dev/blog-placeholder-3.jpg with visible img src /blog-placeholder-3.jpg. No default-preview page contained placeholder-link-preview.png; Pulumi page contained no placeholder-link-preview.png."
+    },
+    {
+      "id": "command-identity-and-jsonld",
+      "status": "pass",
+      "evidence": "Python parser over all 7 fresh dev HTML responses confirmed each has `<meta name=\"author\" content=\"Christopher Dierkens\">`, og:site_name Christopher Dierkens, og:type website, twitter:card summary_large_image, and exactly one parseable Person JSON-LD exact-matching #14: @context https://schema.org, @type Person, name Christopher Dierkens, alternateName Chris Dierkens, url https://dierkens.dev/, jobTitle Staff Software Engineer, worksFor {name Rise, url https://www.riseworks.io/}, address {Solon, OH, US}, sameAs https://www.linkedin.com/in/cjdierkens/, https://github.com/cdierkens, https://bsky.app/profile/dierkens.dev. og:url/twitter:url match pre-change baseline behavior (local origin and path; query preserved on /?utm_source=test; baseline files used port 4321, fresh run used 4399)."
+    },
+    {
+      "id": "command-rss-host-baseline",
+      "status": "pass",
+      "evidence": "Fresh `curl -fsS http://127.0.0.1:4399/rss.xml` exit 0. `cmp -s rss.xml /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/ticket15/rss-baseline.xml` exit 0 (byte-for-byte identical to pre-change baseline saved during implementation). Parsed feed: channel link https://dierkens.dev/, 5 items in order (The Options Object Pattern draft included, Searching Pokémon cards by what they do, Pulumi in Python: Translating Interpolation, Who decides your build is green?, Unix principles for AI agents), every item link and guid starts with https://dierkens.dev, no example.com."
+    },
+    {
+      "id": "command-asset-http",
+      "status": "pass",
+      "evidence": "Dev runtime `curl -fsSI http://127.0.0.1:4399/images/og-default.png` returned HTTP/1.1 200 OK, Content-Type: image/png, Content-Length 464519. Built output served with `python3 -m http.server 4398 --bind 127.0.0.1 --directory apps/dierkens.dev/dist` (4322 was bound by another node process); `curl -fsSI http://127.0.0.1:4398/images/og-default.png` returned HTTP/1.0 200 OK, Content-type: image/png, Content-Length 464519; downloaded bytes matched built asset."
+    },
+    {
+      "id": "command-diff-scope",
+      "status": "pass",
+      "evidence": "`git diff 7913958..HEAD --name-status` returned only `A apps/dierkens.dev/public/images/og-default.png` and `M apps/dierkens.dev/src/components/BaseHead.astro`. BaseHead diff changes only default image (line 18) and preview URL base from Astro.url to Astro.site (lines 74, 81). `git status --porcelain --untracked-files=all` was empty. astro.config.mjs, consts.ts, index.astro, about.astro, rss.xml.js, BlogPost.astro, pulumi-interpolate.md, and tsconfig.json are unchanged in the commit."
+    },
+    {
+      "id": "command-png-copy-inspection",
+      "status": "pass",
+      "evidence": "Opened apps/dierkens.dev/public/images/og-default.png directly and observed rendered copy: `Christopher Dierkens`, `Staff Software Engineer`, `full-stack with backend and platform depth, payments infrastructure, and AI developer tooling`. Matches approved name and role wording from consts.ts/index.astro; no starter or placeholder text; no em dashes. Human review was subsequently recorded: after being shown the H4 summary naming apps/dierkens.dev/public/images/og-default.png (branded 1200x630 name/role card), the user replied 'go for it', explicitly approving the PNG for merge."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "command-asset-format-dimensions: valid PNG 1200x630 via file/sips. command-png-copy-inspection: rendered copy matches approved wording, no starter/placeholder text, no em dashes. Published at apps/dierkens.dev/public/images/og-default.png and copied byte-identically to dist/images/og-default.png by build."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/components/BaseHead.astro:18 sets `image = \"/images/og-default.png\"`; grep for placeholder in BaseHead.astro returns no matches; diff against 7913958 shows only this default change plus Astro.site preview URL resolution."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "command-fresh-dev-pages: fresh dev responses for /, /about/, /blog/, /blog/pokedojo-card-search/, and /blog/unix-principles-for-ai-agents/ each emitted og:image and twitter:image equal to https://dierkens.dev/images/og-default.png."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "command-fresh-dev-pages: /blog/pulumi-interpolate/ hero override emitted og:image and twitter:image as absolute https://dierkens.dev/blog-placeholder-3.jpg and visible img src /blog-placeholder-3.jpg. Plan slice 1 notes this override until slice 2 replaces Pulumi art."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "command-host-config: astro.config.mjs:16 sets site: \"https://dierkens.dev\" with no example.com or www.dierkens.dev. command-fresh-dev-pages: canonical links matched https://dierkens.dev/ for /, https://dierkens.dev/about/ for /about/, https://dierkens.dev/blog/ for /blog/, https://dierkens.dev/blog/pulumi-interpolate/ for /blog/pulumi-interpolate/, and https://dierkens.dev/ for /?utm_source=test with query stripped."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "command-sitemap-output: dist/sitemap-index.xml points to https://dierkens.dev/sitemap-0.xml; all 3 loc entries in dist/sitemap-0.xml start with https://dierkens.dev/; neither file contains example.com."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "command-rss-host-baseline: fresh /rss.xml is byte-for-byte identical to saved pre-change baseline; channel link https://dierkens.dev/, all 5 item links and guids on https://dierkens.dev, no example.com, same item set, order, draft inclusion, and item metadata."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "command-identity-and-jsonld: all 7 checked pages keep meta author Christopher Dierkens, og:site_name Christopher Dierkens, og:type website, and parseable Person JSON-LD exact-matching the #14 values including url https://dierkens.dev/, jobTitle Staff Software Engineer, worksFor Rise https://www.riseworks.io/, address Solon OH US, and LinkedIn/GitHub/Bluesky sameAs links; canonical/og:url/twitter:url behavior unchanged apart from local test port."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "command-asset-http: direct request to /images/og-default.png returned HTTP 200 with image/png from fresh dev runtime on 127.0.0.1:4399 and from locally served dist output on 127.0.0.1:4398."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "command-check-without-dist: rm -rf dist then pnpm --filter @dierkens.dev/dierkens.dev check exit 0 with 0 errors/warnings/hints. command-build-and-built-asset: pnpm --filter @dierkens.dev/dierkens.dev build exit 0 and dist/images/og-default.png present."
+    },
+    {
+      "id": "criterion-11",
+      "status": "pass",
+      "evidence": "command-diff-scope: only BaseHead.astro modified (preview default and Astro.site URL base) and new public/images/og-default.png added. Host config, consts.ts, page metadata files, RSS logic, BlogPost.astro's layout behavior, and tsconfig.json are unchanged in the commit e2482edbf87150da5404aed00f671eda67df4f1f."
+    },
+    {
+      "id": "criterion-12",
+      "status": "pass",
+      "evidence": "Human approval recorded: the user was shown the H4 summary naming apps/dierkens.dev/public/images/og-default.png (the branded 1200x630 name/role card) and replied 'go for it', explicitly approving the PNG for merge. command-png-copy-inspection independently confirmed the actual PNG renders the approved name and role wording with no starter/placeholder text and no em dashes. Worktree HEAD re-checked unchanged at e2482edbf87150da5404aed00f671eda67df4f1f on ticket-15-canonical-preview with a clean working tree."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Ports 4321 and 4322 were already bound by other node processes in the environment, so fresh dev and static servers ran on equivalent free ports 4399 and 4398.",
+      "impact": "low",
+      "validation": "Same commands and output assertions run against fresh worktree dev server and python3 http.server over dist; HTTP 200 image/png and rendered tags verified."
+    },
+    {
+      "text": "Pre-change RSS baseline was the file saved during implementation at /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/ticket15/rss-baseline.xml, still present and byte-identical to fresh /rss.xml.",
+      "impact": "low",
+      "validation": "Re-run pre-change baseline capture from commit 7913958 if independent history is required; the verification commit does not touch rss.xml.js or feed content."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All 12 required commands and all 12 acceptance criteria pass on the clean verified checkout at e2482edbf87150da5404aed00f671eda67df4f1f, with human approval of apps/dierkens.dev/public/images/og-default.png recorded for merge.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 12,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 12,
+    "verify.criteria_verified": 12
+  }
+}

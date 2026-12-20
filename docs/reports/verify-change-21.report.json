@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "sha256:d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#21 Feature Request: Add byline, topic tags, and a hiring next step to published posts (branch ticket-21-blog-posts)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "a450282c0dc9d6ac151e51f7c6e25ea92e89f859"
+    },
+    {
+      "id": "command-clean-check",
+      "status": "pass",
+      "evidence": "Command: rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check. Exit code 0. dist was absent when check started. astro check reported 26 files, 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "Command: pnpm --filter @dierkens.dev/dierkens.dev build. Exit code 0. Astro server build with @astrojs/cloudflare adapter and sitemap completed successfully."
+    },
+    {
+      "id": "command-rendered-posts",
+      "status": "pass",
+      "evidence": "Dev server on http://127.0.0.1:4321 (root paths resolved to the ticket worktree). curl -fsS http://127.0.0.1:4321/blog/<slug>/ returned 200 for /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /blog/pulumi-interpolate/, and /blog/success-job/. Parsed each <article>: all four contain 'By <a href=\"/about\">Christopher Dierkens</a>' inside the article body, one data-blog-tags container with exact frontmatter labels (ai search embeddings pokemon TypeScript; ai agents unix; pulumi iac python TypeScript JavaScript; CI/CD quick-tip), and one data-post-hiring section with heading Hiring and links About -> /about and Home -> /. Head meta author remains a separate <meta name=\"author\" content=\"Christopher Dierkens\">."
+    },
+    {
+      "id": "command-negative-markup",
+      "status": "pass",
+      "evidence": "On all four post pages, grep -oE 'target=\"_blank\"[^>]*href=\"/(about)?\"|href=\"/(about)?\"[^>]*target=\"_blank\"|href=\"/work[^\"]*\"|href=\"/projects[^\"]*\"' returned no matches. Parsed article anchors: no target attribute on any added internal /about or / link; no /work or /projects href; data-blog-tags container contains zero <a> or <button> elements and zero tabindex attributes; no tag label is nested inside a link or button."
+    },
+    {
+      "id": "command-about-isolation",
+      "status": "pass",
+      "evidence": "curl -fsS http://127.0.0.1:4321/about/ returned 200. Parsed article contains no href=\"/about\" link, no byline link text Christopher Dierkens, zero data-blog-tags containers, zero data-post-hiring blocks, no Hiring heading, and no post tag labels. grep -n 'showPostMeta={false}' apps/dierkens.dev/src/pages/about.astro matched line 10. git diff main --name-only -- apps/dierkens.dev/src/pages/about.astro was empty."
+    },
+    {
+      "id": "command-header-draft",
+      "status": "pass",
+      "evidence": "Fetched / and /blog/ from dev server: header .internal-links anchors were exactly [('/blog','Blog'),('/about','About')], site-title header h2 link href was '/', social links (Bluesky, GitHub, LinkedIn, email) remained present, and The Options Object Pattern and options-object-pattern were absent. No rendered href matched a tag, topic, or tags URL."
+    },
+    {
+      "id": "command-production-worker",
+      "status": "pass",
+      "evidence": "Served apps/dierkens.dev/dist with node node_modules/.pnpm/wrangler@*/node_modules/wrangler/bin/wrangler.js pages dev apps/dierkens.dev/dist --port 8788. curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\\n' http://127.0.0.1:8788/blog/options-object-pattern/ returned '302 http://127.0.0.1:8788/404'. /blog/ contained zero matches for The Options Object Pattern or options-object-pattern. /, /about/, /blog/, and all four published post routes returned 200. Production /blog/pokedojo-card-search/ contained data-blog-tags, data-post-hiring, <h2>Hiring</h2>, and href=\"/about\">Christopher Dierkens</a>."
+    },
+    {
+      "id": "command-internal-links",
+      "status": "pass",
+      "evidence": "All routes /, /about/, /blog/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /blog/pulumi-interpolate/, and /blog/success-job/ returned 200 from both dev http://127.0.0.1:4321 and production-like worker http://127.0.0.1:8788. Added diff lines for the ticket contain only internal /about and / hrefs and introduce no external URLs."
+    },
+    {
+      "id": "command-copy-scan",
+      "status": "pass",
+      "evidence": "Command: git diff 7913958 -- apps/dierkens.dev/src/pages/blog/index.astro apps/dierkens.dev/src/components/BlogList.astro apps/dierkens.dev/src/layouts/BlogPost.astro apps/dierkens.dev/src/components/blog.lib.ts | python3 -c 'import sys; bad=[l for l in sys.stdin if \"\\u2014\" in l or \"Spanilla\" in l or \"/work\" in l or \"/projects\" in l or \"SITE_AUTHOR =\" in l]; print(\"copy ok\" if not bad else \"\".join(bad)); sys.exit(bool(bad))'. Output: copy ok. Exit code 0. Manual review of added lines confirmed only the plan baseline hiring copy and byline/tag markup, no em dash, Spanilla, new Rise metric, or private job-search detail. Rendered post pages contained no em dash."
+    },
+    {
+      "id": "command-scope-diff",
+      "status": "pass",
+      "evidence": "git diff main --name-only listed only apps/dierkens.dev/src/layouts/BlogPost.astro. git show --stat HEAD showed only that file changed in commit a450282. Protected-path diff vs main for index.astro, about.astro, Header.astro, Footer.astro, SocialLinks.astro, rss.xml.js, consts.ts, BaseHead.astro, and astro.config.mjs was empty. find apps/dierkens.dev/src/pages/blog -type f | sort listed only [...slug].astro and index.astro. grep -rn 'SITE_AUTHOR *=' apps/dierkens.dev/src listed only consts.ts:5; BlogPost.astro:11 imports SITE_AUTHOR from ../consts. git diff 7913958 --name-only also lists rss.xml.js and work.astro from earlier merged commits already on main; those are outside commit a450282."
+    },
+    {
+      "id": "command-browser-a11y",
+      "status": "pass",
+      "evidence": "Independent headless Chrome CDP check ran at 375x812 and 1280x800 over /blog/, /, all four posts, and /about/ with zero failures. On every page scrollWidth equaled innerWidth and bodyScrollWidth, and new elements stayed inside the viewport. On all four posts at both viewports, Tab traversal reached byline, hiring-about, and hiring-home links with visible focus indicator (outline-style auto, outline-width 1px), accessible names Christopher Dierkens, About, and Home, and AX roles link with focusable true. All new links had no target attribute (same-tab default). Tag labels were never Tab stops (0 per page), had zero tabindex or link/button nesting issues, appeared in the AX tree as non-focusable StaticText matching exact labels, and no link or button used tag text as its name. About had no new byline link, tags, or hiring block."
+    },
+    {
+      "id": "command-empty-tags-fixture",
+      "status": "pass",
+      "evidence": "Added temporary published post apps/dierkens.dev/src/content/blog/zz-empty-tags-check.md with no tags field: /blog/zz-empty-tags-check/ returned 200 with byline linked to /about, Hiring heading, and links About -> /about and Home -> /, while the article had zero data-blog-tags containers, zero middot separators, and no empty tag group. Repeated with explicit tags: [] and confirmed the same. Removed the fixture with rm, asserted test ! -e passed, git status --short apps/dierkens.dev/src/content/blog was empty, the fixture route then returned 302 to /404 with no fixture or post markup, and all four published posts still had exactly one data-blog-tags container."
+    },
+    {
+      "id": "command-draft-future-filtering",
+      "status": "pass",
+      "evidence": "One-off Node assertion importing getPublishedBlogs and uniqueTagsInOrder passed with output 'topic order ok' and exit code 0, excluding missing-published/draft, future-dated, current-dated, and empty-tag entries while checking duplicate collapse and the exact 13-tag order. Parsed /blog/ pre-ol topic overview showed the 13 labels in exact expected order with zero anchors, no draft title/slug, and zero tag/topic href patterns. Draft title and slug were absent from / and /blog/ and draft post tag content absent from all post pages; production-like worker redirected /blog/options-object-pattern/ to /404."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "All four published post pages rendered inside <article> a visible byline 'By <a href=\"/about\">Christopher Dierkens</a>' (apps/dierkens.dev/src/layouts/BlogPost.astro:61-63). Each page also had separate head <meta name=\"author\" content=\"Christopher Dierkens\"> and existing shared Footer output unchanged; byline markup is distinct from both. Dev route checks returned 200 for all four posts."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "BlogPost.astro:11 imports { SITE_AUTHOR, SITE_TITLE } from ../consts and line 62 renders {SITE_AUTHOR}. grep -rn 'SITE_AUTHOR *=' apps/dierkens.dev/src matched only apps/dierkens.dev/src/consts.ts:5, so no second author name constant was defined."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Rendered post tag labels matched exact frontmatter values: pokedojo-card-search = ai, search, embeddings, pokemon, TypeScript; unix-principles-for-ai-agents = ai, agents, unix; pulumi-interpolate = pulumi, iac, python, TypeScript, JavaScript; success-job = CI/CD, quick-tip. Labels rendered as non-link <span> text inside data-blog-tags (BlogPost.astro:64-76) with zero anchors or buttons. Temporary missing-tags and tags:[] fixtures rendered zero data-blog-tags containers, zero tag labels, and zero middot separators while byline and hiring block still rendered; fixture removed and tree clean."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "All four posts rendered section data-post-hiring with heading Hiring and exact approved copy: \"If you think I’d fit well on your team, learn more on About or see the hiring and contact links on Home.\" (BlogPost.astro:97-108). Hiring anchors were About href=\"/about\" and Home href=\"/\" only, with target attribute unset (no target=\"_blank\") and no /work or /projects href. Negative grep on all four pages returned no matches."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Copy scan command on the track diff against 7913958 output 'copy ok' and exited 0 with no em dash, Spanilla, /work, /projects, or redefined SITE_AUTHOR. Manual added-line review matched only plan baseline hiring copy and markup with no new Rise metric or private job-search detail. Rendered all post pages had no em dash or Spanilla text."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Rendered /about/ article contains no href=\"/about\" byline link, no Christopher Dierkens byline link, zero data-blog-tags containers, zero post tag labels, zero data-post-hiring blocks, and no Hiring heading. apps/dierkens.dev/src/pages/about.astro:10 retains showPostMeta={false}; about.astro has no diff vs main; new byline/tags/hiring markup is gated by showPostMeta at BlogPost.astro:58-91 and 97-108. Footer and existing About content remain unchanged."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Rendered / and /blog/ header .internal-links contained exactly /blog (Blog) and /about (About). Header site-title link href was '/', social links remained present, and Header source was unchanged vs main. No tag or topic route file exists under apps/dierkens.dev/src/pages/blog (only index.astro and [...slug].astro); rendered pages had zero href matches for tag/topic/tags URLs."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Draft options-object-pattern.md title The Options Object Pattern and slug options-object-pattern were absent from rendered /, /blog/, and all post pages and tag content. Node helper assertion confirmed draft-only and future-only tags excluded from uniqueTagsInOrder getPublishedBlogs output; /blog/ topic overview showed only the 13 published tags. Production worker on port 8788 returned 302 redirect to http://127.0.0.1:8788/404 for /blog/options-object-pattern/ and /blog/ contained no draft title."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "Headless Chrome at 375x812 and 1280x800 over all four posts: Tab reached byline, hiring-about, and hiring-home with visible focus indicator (outline-style auto, outline-width 1px); AX roles were link with focusable true and names Christopher Dierkens, About, Home; new anchors had no target attribute, preserving normal same-tab navigation. Dev and production-like routes /about/, /, /blog/, and all four /blog/<slug>/ returned 200."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "Chrome DOM and AX checks at both viewports on all four posts: tag labels rendered as spans with no tabindex, no ancestor link/button, zero interactive descendants in data-blog-tags, 0 tag Tab stops, and AX StaticText nodes matching exact tag labels with focusable false; no link or button used tag label text as its accessible name. Source BlogPost.astro:64-76 uses plain spans in a paragraph with no tabindex or anchors."
+    },
+    {
+      "id": "criterion-11",
+      "status": "pass",
+      "evidence": "Branch vs main diff (git diff main --name-only) and commit a450282 stat contain only apps/dierkens.dev/src/layouts/BlogPost.astro, within allowed shared blog layout scope. Protected diff vs main for Home, About, Header, Footer, SocialLinks, RSS, consts.ts, BaseHead.astro, and astro.config.mjs is empty. SITE_AUTHOR is imported at BlogPost.astro:11 from consts.ts:5 and not redefined. No tag or topic route file exists under src/pages/blog."
+    },
+    {
+      "id": "criterion-12",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist followed by pnpm --filter @dierkens.dev/dierkens.dev check exited 0 with 26 files, 0 errors, 0 warnings, 0 hints while dist was absent. pnpm --filter @dierkens.dev/dierkens.dev build exited 0 and completed the server build. All added/touched internal routes returned 200 from dev and production-like worker."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Default branch main is at c18b934, which already contains earlier merged track commits 7fa7b82 (#25 RSS), 191da6c (#26 blog index), 6277501 (#27 blog list), and c18b934 (#28 Work page). Therefore git diff 7913958 --name-only also lists rss.xml.js and work.astro, while the issue #21 change itself is only commit a450282 and branch diff main contains only apps/dierkens.dev/src/layouts/BlogPost.astro.",
+      "impact": "low",
+      "validation": "git diff main --name-only; git show --stat HEAD; git log --oneline 7913958..HEAD"
+    },
+    {
+      "text": "No repository AGENTS.md exists in the worktree, so repository verification guidance came from package scripts, the issue-tracker doc, issue #21, the active spec, plan slice 3, and ticket section 3.",
+      "impact": "low",
+      "validation": "find . -maxdepth 3 -name AGENTS.md -not -path './node_modules/*' returned no files; required check/build commands were run directly from the ticket and plan."
+    },
+    {
+      "text": "Temporary fixture verification used a transient content file zz-empty-tags-check.md in the worktree and removed it before reporting; the final working tree is clean.",
+      "impact": "low",
+      "validation": "test ! -e apps/dierkens.dev/src/content/blog/zz-empty-tags-check.md passed, git status --short apps/dierkens.dev/src/content/blog was empty, and final git status --porcelain --untracked-files=all was empty."
+    },
+    {
+      "text": "The repo has no site test runner, so independent verification used clean check/build, rendered HTML parsing, production-like wrangler worker requests, one-off Node helper assertion, transient empty-tag fixtures, and headless Chrome CDP mobile/desktop keyboard and accessibility checks.",
+      "impact": "low",
+      "validation": "apps/dierkens.dev/package.json has no test script; all verification artifacts were written outside the worktree and final worktree status was clean."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All 12 issue #21 acceptance criteria and all plan slice 3 verification commands were independently exercised against clean HEAD a450282 with passing check/build, rendered markup for all four posts, About, Home, and blog index, production-like draft redirect and route statuses, copy and scope scans, missing and empty tags fixtures with cleanup, one-off helper assertion, and headless Chrome at 375px and desktop widths.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 13,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 12,
+    "verify.criteria_verified": 12
+  }
+}

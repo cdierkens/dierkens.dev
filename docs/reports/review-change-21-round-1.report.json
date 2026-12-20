@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-21-blog-posts at a450282c0dc9d6ac151e51f7c6e25ea92e89f859 (cdierkens/dierkens.dev#21) against base c18b934 (main)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "a450282c0dc9d6ac151e51f7c6e25ea92e89f859"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-21.report.json: outcome pass, recommendation proceed, humanReview.required false, head-match evidence a450282c0dc9d6ac151e51f7c6e25ea92e89f859 matches reviewed HEAD; all 13 checks pass with 12/12 criteria verified."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Issue #21 and plan Slice 3 ask for a visible article byline linked to /about reusing SITE_AUTHOR, exact frontmatter tags as non-link labels, and a hiring next-step block with approved copy linking /about and /, all gated so About stays clean. apps/dierkens.dev/src/layouts/BlogPost.astro:11 imports SITE_AUTHOR from consts.ts; :17 adds optional tags; :29 defaults tags to []; :59-92 renders byline, conditional data-blog-tags labels, and existing metadata under showPostMeta; :97-108 renders section[data-post-hiring] with heading Hiring, the plan baseline copy, and only /about and / links under the same gate. Copy contains no em dash, Spanilla, Rise metric, or private detail. About passes showPostMeta={false} and has no diff."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/content/config.ts:12 defaults tags to string[] so tags.length is always safe; [...slug].astro:19 spreads page.data including tags. Missing or empty tags omit the entire data-blog-tags container and separators. Astro escapes tag text. Only callers of BlogPost.astro are [...slug].astro and about.astro; the byline/tag/hiring markup is isolated to post pages with showPostMeta true. The hiring block sits inside article after the body slot."
+    },
+    {
+      "id": "tests",
+      "status": "pass",
+      "evidence": "The app has no test script and the plan explicitly rejects adding one. Verification report records clean check/build, one-off helper assertion, rendered markup checks on all four posts, About, Home, and blog index, production-like worker checks, temporary missing and empty tags fixtures with cleanup, and headless Chrome viewport, focus, and accessibility checks."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "New anchors in BlogPost.astro:62, :103, :104 are plain same-tab links to existing routes /about and / with discernible names (Christopher Dierkens, About, Home), no target attribute, no target=_blank, and no /work or /projects href. Tag labels and separators are spans with no href, no tabindex, and no nested link or button, so they are static readable text and not Tab stops; separators are aria-hidden. No new route exists under src/pages/blog (only index.astro and [...slug].astro), and Header navigation is unchanged."
+    },
+    {
+      "id": "integration",
+      "status": "pass",
+      "evidence": "Protected sources (Home index.astro, About about.astro, Header, Footer, SocialLinks, RSS, consts.ts, BaseHead, astro.config.mjs) have no diff against base c18b934; SITE_AUTHOR is imported, not redefined. About renders through BlogPost with showPostMeta={false} at about.astro:10 and receives tags undefined defaulting to [], so no post-only markup reaches /about. Draft options-object-pattern.md handling is unchanged and verification confirms 302 to /404 outside dev."
+    },
+    {
+      "id": "scope",
+      "status": "pass",
+      "evidence": "git diff main --name-only and git show --stat HEAD list only apps/dierkens.dev/src/layouts/BlogPost.astro (32 insertions, 2 deletions), within the allowed shared blog layout surface. Working tree has no tracked or untracked non-report changes, and HEAD equals ticket-21-blog-posts at a450282c0dc9d6ac151e51f7c6e25ea92e89f859."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Review inspected the committed diff, full BlogPost.astro, callers, content schema, protected-file diff, issue #21, spec, plan Slice 3, ticket section 3, implementation report, and verification report. check, build, dev server, and browser checks were not rerun during review-change.",
+      "impact": "low",
+      "validation": "The present verification report passes the gate with head-match matching reviewed HEAD, and source inspection agrees with its behavior claims."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the full one-file diff at a450282c0dc9d6ac151e51f7c6e25ea92e89f859, BlogPost.astro and its only callers ([...slug].astro and about.astro), content schema tags default, protected-source diff against c18b934, no new blog route files, and the passing verification report with matching head-match. Runtime checks were not rerun during review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 8,
+    "review.files_reviewed": 1,
+    "review.insertions": 32,
+    "review.deletions": 2
+  }
+}

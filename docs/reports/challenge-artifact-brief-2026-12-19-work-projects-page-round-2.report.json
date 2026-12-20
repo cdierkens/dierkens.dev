@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "0616ca014ef5f991d51c6d1026412a5370c40085b1c9d508a3773a5f82fc4720",
+  "subject": "docs/briefs/2026-12-19-work-projects-page.md",
+  "outcome": "fail",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-19-hiring-surface-followups.md has status: active (line 3), defines candidate 4 at lines 124-134, and records H1 selection of all four candidates for parallel tracks in Selection (lines 168-170). The brief owns candidate 4 only, keeps its outcome (Rise deposits and withdrawals outcomes, PokeDojo card search architecture, only publicly approved additional work), records medium impact/confidence/effort/risk, and keeps Spanilla excluded. The header-navigation restriction now matches the active spec, and no scope drop or broadening was found."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "All material claims and citations checked resolve independently: about.astro:2-9,11-36,38-61,63-77; index.astro:25,28,30-67,70-95; Header.astro:8-15; BlogPost.astro:13-30,36-40,44-84; BaseHead.astro:14-18,40,47; astro.config.mjs:16-19; blog/index.astro:23,26; pokedojo-card-search.md:2-7,14,26-51,55-82,84-125,153-213,215-261 (261 lines, headings match); unix-principles-for-ai-agents.md:2-7,10-53; pulumi-interpolate.md:2-8,19-160; success-job.md:5-8,16-58; packages/spanilla/package.json:2-3 (version 0.1.0-rc.14, no README, no site page links it); IDEAS.md:7,14,28,29; prior brief 52-57; resume.md:3,7,11-28 and the unapproved items at 15,23-25; discovery 19,39-83,124-134,145-150,152-157,161-162,168-170; spec line 82; plan lines 24,31,124; tickets lines 54,111,119; parallel blog brief line 53. Live checks on 2026-12-19 confirmed /work/ and /projects/ return 404, / and /about/ return 200, PokeDojo card search returns 200, rendered Home/About header links are /blog and /about, and both pages duplicate the three selected-work links. npm latest is 0.1.0-rc.14; gh shows only open issue #2 and no open PRs; git log shows b8290d0, bed2c24, ff99131. Approved Rise claims are narrowed consistently in lines 41, 64, 66, 70, and 77 to the prior brief line 52 list, with extra resume items explicitly unapproved. The docs inventory claim at line 46 is inaccurate and is tracked under brief-current-state."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "fail",
+      "evidence": "Most current-state claims match sources, including no Work route, 404 live routes, Header only Blog and About, duplicated Selected work lists, BaseHead canonical and placeholder defaults, open issue #2, no open PRs, and candidate commits. However, verified `find docs -type f | sort` output includes `docs/agents/issue-tracker.md`, which is not a dated lifecycle record and is cited by the brief itself at line 44. Line 46 says the command shows only dated lifecycle record types (two active discoveries, briefs for parallel tracks, one spec/plan/tickets file, and reports), and line 86 repeats an inventory that omits it. The conclusion that no current-state architecture, glossary, or ADR docs exist is still true. See F1."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "Shared Header/HeaderLink, BlogPost layout reuse, scoped About and Home edits, Pulumi independence, RSS independence, issue #2 out of scope, candidate 1 canonical-host inheritance, BaseHead placeholder preview inheritance (lines 32, 59, 80, 99), and the no-BaseHead/no-preview-asset edit boundary are documented. Header.astro stays Blog and About; the Work page is linked from About and Home Selected work sections; Preview art and route label remain explicit non-blocking spec choices."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "fail",
+      "evidence": "The round 1 header-navigation conflict and approved-claim conflict are resolved: lines 17, 29, 56, 65, and 90 keep header navigation Blog and About per spec line 82, and lines 41, 64, 66, 70, and 77 agree on the approved Rise claim set. One supported conflict remains with the active parallel blog brief: Work brief line 58 says candidate 3 \"may link to the Work route\" and the tracks should agree on the route name before linking, while docs/briefs/2026-12-19-blog-hiring-paths.md lines 21, 45, and 54 explicitly keep candidate 3 independent of candidate 4 by pointing post hiring paths at existing About and Home surfaces and say the future Work page should not be referenced. See F2."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or domain glossary exists in the repo. Terms such as Work or Projects page, case study, proof, public proof, candidate 4, H1, H5, and hiring surface match the active discovery and lifecycle vocabulary without redefinition or duplicate terms."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "The brief now keeps header navigation Blog and About per active spec line 82 and scopes Work page discoverability to page-content links in About and Home Selected work sections. It carries forward prior accepted Rise claim, PokeDojo, and Spanilla decisions and introduces no new accepted decision, architecture rule, or glossary term. Durable changes (H5) is None, and no H5 routing is needed."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching the filename, status: draft, and date: 2026-12-19. The discovery remains status: active. Git status shows only untracked lifecycle artifacts and no tracked edits, so no shipped or superseded dated record was rewritten. Round 1 report exists at docs/reports/challenge-artifact-brief-2026-12-19-work-projects-page-round-1.report.json, and this is round 2. Round cap reached: round 1 was partial (revise) and this round would also revise, so the challenge returns fail/escalate for human decision."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-19-work-projects-page.md line 46 (also line 86). Trigger: the brief says `find docs -type f | sort` shows only dated lifecycle record types and then lists discoveries, briefs, spec/plan/tickets, and reports, but the command output also includes `docs/agents/issue-tracker.md`, which the brief itself cites at line 44 and which is tracker configuration, not a dated lifecycle record. Line 86 similarly describes repo docs as only dated lifecycle records, omitting the tracker doc. Consequence: a concrete traceability defect in the current-state evidence inventory; an implementer or later reviewer comparing the stated inventory to the repo sees a false exhaustive claim, though the substantive conclusion that no architecture, glossary, or ADR docs exist is still true. Fix direction: drop the exhaustive \"only dated lifecycle record types\" phrasing or include `docs/agents/issue-tracker.md` as existing tracker configuration alongside the dated lifecycle records at lines 46 and 86, keeping the no-current-state architecture/glossary/ADR conclusion.",
+      "evidence": "`find docs -type f | sort` output includes docs/agents/issue-tracker.md plus docs/discoveries/, docs/briefs/, docs/specs/, docs/plans/, docs/tickets/, and docs/reports/ files. Brief line 44 cites docs/agents/issue-tracker.md directly. Brief line 46 says the command shows only dated lifecycle record types and line 86 lists only dated lifecycle records; no architecture, glossary, or ADR docs exist.",
+      "location": "docs/briefs/2026-12-19-work-projects-page.md lines 46, 86"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-19-work-projects-page.md line 58 (Parallelization constraints, Blog post hiring paths). Trigger: the brief says candidate 3 \"may link to the Work route or touch `BlogPost.astro`\" and that the two tracks should agree on the route name before linking, while the active parallel brief docs/briefs/2026-12-19-blog-hiring-paths.md says candidate 3 stays independent of candidate 4 by pointing its post path at existing About and Home surfaces, does not reference a future Work page, and says the Work page is out of scope and should not be referenced. Consequence: the Work spec could assume a post-to-Work link or a cross-track route-name dependency that the active blog brief excludes, causing coordination or planning rework. Fix direction: cite the parallel blog brief's actual decision (post handoff points to About and Home and excludes the Work page) and make route-name agreement conditional only if candidate 3 later changes that scope, while keeping the Work track out of blog index and post layout copy.",
+      "evidence": "docs/briefs/2026-12-19-blog-hiring-paths.md:21 (\"stays independent of candidate 4 by pointing the post hiring path at existing About and Home surfaces, not a future Work page\"), :45 (\"Candidate 4's future Work page is out of scope and should not be referenced\"), and :54 (\"Post hiring path must point to existing About and Home surfaces, keeping this track independent of candidate 4's Work page\"). Work brief line 58 says \"That track may link to the Work route or touch `BlogPost.astro`\" and \"the two tracks should agree on the route name before linking\".",
+      "location": "docs/briefs/2026-12-19-work-projects-page.md line 58"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The active parallel brief docs/briefs/2026-12-19-blog-hiring-paths.md is the current scope statement for candidate 3; if it changed separately, the line 58 coordination statement would need rechecking.",
+      "impact": "low",
+      "validation": "Confirm with the candidate 3 track whether it still excludes a post link to the Work page."
+    },
+    {
+      "text": "docs/agents/issue-tracker.md is tracker configuration rather than a current-state architecture, glossary, or ADR document, so its omission does not overturn the brief's Current-state doc updates: None conclusion.",
+      "impact": "low",
+      "validation": "Confirm the brief only needs to name the tracker config in the docs inventory and keep the None decision."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full brief, active discovery, producer and round 1 reports, prior brief, active spec/plan/tickets, parallel briefs, IDEAS.md, cited repo sources, resume.md, and live/gh/npm/git checks on 2026-12-19. Skill version is the SHA-256 of challenge-artifact/SKILL.md. Round count is 2; round 1 was partial and this round would revise, so the round cap applies and the result escalates. Remaining uncertainty is limited to the low-impact assumptions above.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "challenge-round-cap"
+    ]
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 2,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 2,
+    "challenge.consecutive_revise_rounds": 2
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#23 branch ticket-23-work-pokedojo at 65fa569e387b392392c3a4e0b50d0e0f02d77aaf",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "65fa569e387b392392c3a4e0b50d0e0f02d77aaf"
+    },
+    {
+      "id": "command-astro-check",
+      "status": "pass",
+      "evidence": "Removed gitignored apps/dierkens.dev/dist, then `pnpm --filter @dierkens.dev/dierkens.dev check` exited 0 with 0 errors, 0 warnings, 0 hints across 26 files."
+    },
+    {
+      "id": "command-astro-build",
+      "status": "pass",
+      "evidence": "`pnpm --filter @dierkens.dev/dierkens.dev build` exited 0 and generated dist/_worker.js including pages/work.astro.mjs."
+    },
+    {
+      "id": "command-dev-server-fetch",
+      "status": "pass",
+      "evidence": "Served the site locally with `pnpm --filter @dierkens.dev/dierkens.dev dev -- --host 127.0.0.1 --port 4399` (Astro started on http://localhost:4321/), then fetched http://localhost:4321/work/, /, and /about/; all returned HTTP 200. Built Cloudflare worker fetch also returned HTTP 200 for /work/, /, and /about/."
+    },
+    {
+      "id": "command-slice-1-metadata-preview",
+      "status": "pass",
+      "evidence": "Parsed /tmp/verify23-work.html and production built worker HTML /tmp/verify23-built-work.html: canonical https://dierkens.dev/work/, title Work | dierkens.dev, visible h1 Work with no extra h1, author meta Christopher Dierkens, og:site_name Christopher Dierkens, single Person JSON-LD matching BaseHead.astro:21-44 fields and values, no Published on, Updated on, reading-time, or min read text. og:image and twitter:image equal http://localhost:4321/placeholder-link-preview.png on dev work/home/about and http://localhost/placeholder-link-preview.png on built worker output. Shared Header internal-links contain only /blog and /about; Header, Footer, SocialLinks present. Exact `<h1>Work</h1>` passes in built worker HTML; dev HTML adds Astro source attributes while keeping visible text Work."
+    },
+    {
+      "id": "command-anchor-inspection",
+      "status": "pass",
+      "evidence": "Parsed rendered Work main content from dev and built worker HTML. Exactly three anchors: PokeDojo post href=/blog/pokedojo-card-search/ with no target and text Searching Pokémon cards by what they do; live tool href=https://pokedojo.pro/toolbelt/card-search with target=_blank and rel=noopener noreferrer and text live PokeDojo card search; Unix principles post href=/blog/unix-principles-for-ai-agents/ with no target and text Unix principles for AI agents. Built worker HTML contains exact string `<a href=\"https://pokedojo.pro/toolbelt/card-search\" target=\"_blank\" rel=\"noopener noreferrer\">live PokeDojo card search</a>`. Every main-content link has non-empty text, internal links omit target=_blank, and every target=_blank link in main includes rel=noopener noreferrer."
+    },
+    {
+      "id": "command-internal-external-links",
+      "status": "pass",
+      "evidence": "Local site returned HTTP 200 for /blog/pokedojo-card-search/ and /blog/unix-principles-for-ai-agents/. `curl -fsSL -A 'Mozilla/5.0' -o /dev/null -w '%{http_code}\\n' https://pokedojo.pro/toolbelt/card-search` returned 200 with exit 0."
+    },
+    {
+      "id": "command-copy-greps",
+      "status": "pass",
+      "evidence": "Case-insensitive grep for spanilla|fastify|cloud run|gcp|mysql|inngest|15 currencies|10 networks|agent skills|evals|escape hatch|provider data|bigquery kysely returned no matches on apps/dierkens.dev/src/pages/work.astro, /tmp/verify23-work.html, and /tmp/verify23-built-work.html. Whole-word Node grep on work.astro returned no matches. Em dash (U+2014) grep returned no matches on work.astro and rendered output. Private job-search grep criteria|applications|targets|evidence ledger|internal notes|\\.\\./job-search|/Users/ returned no matches on work.astro and built worker HTML; dev HTML matches /Users/ only in Astro dev-injected stylesheet, script, source-map, and toolbar paths, not page copy. Sentence review against pokedojo-card-search.md:12-14,28,57-61,67-82,88-107,113-125,129-205,255 and About/Home selected-work copy found no unsupported PokeDojo facts; supporting-writing copy has no Rise claims."
+    },
+    {
+      "id": "command-mobile-focus-375",
+      "status": "pass",
+      "evidence": "Chrome 159 CDP at 375x812 on http://localhost:4321/work/ reported window.innerWidth 375, document.documentElement.scrollWidth 375, document.body.scrollWidth 375, and one h1 with text Work. Tab traversal reached all ten visible page links in order with non-empty accessible names and computed outline-style auto, outline-width 1px, outline-color rgb(0, 95, 204): brand dierkens.dev, Blog, About, PokeDojo post Searching Pokémon cards by what they do, live tool live PokeDojo card search, Unix principles post Unix principles for AI agents, footer Bluesky, GitHub, LinkedIn, and email. The required PokeDojo post, live tool, and Unix principles post were all reached with discernible names and visible focus."
+    },
+    {
+      "id": "command-scoped-status-diff",
+      "status": "pass",
+      "evidence": "`git status --porcelain --untracked-files=all -- apps/dierkens.dev` produced no output. `git diff -- apps/dierkens.dev/src/components/Header.astro apps/dierkens.dev/src/components/Footer.astro apps/dierkens.dev/src/components/SocialLinks.astro apps/dierkens.dev/src/layouts apps/dierkens.dev/src/consts.ts apps/dierkens.dev/astro.config.mjs apps/dierkens.dev/src/pages/rss.xml.js apps/dierkens.dev/src/content/blog apps/dierkens.dev/src/pages/blog apps/dierkens.dev/public` produced no output. `git show --stat HEAD` reports only apps/dierkens.dev/src/pages/work.astro changed (49 insertions, 1 deletion) with no test or shared file changes."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "PokeDojo section at work.astro:45-79 summarizes the two-half architecture, offline classifier relation function x target x source x scope on a 24-verb vocabulary with written definitions, per-card embeddings, online query parsing into structured filters, four ranking signals dense/sparse/structured/usage, deterministic code validation and overrides, hard filters over the whole legal pool, JSON vector file with brute-force cosine similarity instead of a vector database, and parse results baked into shareable URLs. Every fact matches pokedojo-card-search.md:12-14,28,57-61,67-82,88-107,113-125,129-205,255 and About/Home selected-work copy. The section links /blog/pokedojo-card-search/ in the same tab with no target attribute and visible text Searching Pokémon cards by what they do."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Built worker and dev HTML main content contain exactly one live tool anchor: `<a href=\"https://pokedojo.pro/toolbelt/card-search\" target=\"_blank\" rel=\"noopener noreferrer\">live PokeDojo card search</a>`. It has exact target=_blank and rel=noopener noreferrer and visible link text. No other new-tab link exists in Work main content; the only other target=_blank anchors are shared header and footer SocialLinks."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Supporting writing: AI developer tooling section at work.astro:81-91 says On AI developer tooling, Unix principles for AI agents maps the Unix philosophy onto composable AI skills and the audit-to-review pipeline they run, linking /blog/unix-principles-for-ai-agents/ with no target attribute. Matches the public post description and About/Home selected-work copy and carries no Rise claims."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Rendered Work main content has exactly three anchors. The two internal links href=/blog/pokedojo-card-search/ and href=/blog/unix-principles-for-ai-agents/ omit target. The live tool is the only new-tab link, has both target=_blank and rel=noopener noreferrer, and no internal link has target=_blank. Shared header and footer social links remain separate as allowed by the criterion."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Source work.astro and built/dev rendered Work HTML contain no Spanilla, no excluded Rise terms (fastify, cloud run, gcp, mysql, inngest, 15 currencies, 10 networks, agent skills, evals, escape hatch, provider data, bigquery kysely, or whole-word Node), no em dash, and no private job-search terms or paths. Greps exited 1 with no matches. Dev HTML contains /Users/ only in Astro dev-injected asset paths; built worker HTML has no /Users/ match."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Chrome CDP at 375x812 reported scrollWidth 375 on documentElement and body with innerWidth 375, so no horizontal overflow. Keyboard Tab order reached PokeDojo post link, live PokeDojo card search tool link, and Unix principles post link, each with non-empty accessible name and computed visible focus outline-style auto, width 1px, color rgb(0, 95, 204). All ten visible page links passed the same focus and name check."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "`pnpm --filter @dierkens.dev/dierkens.dev check` exited 0 with 0 errors, 0 warnings, 0 hints across 26 files after removing dist. `pnpm --filter @dierkens.dev/dierkens.dev build` exited 0. Local dev and built worker responses for /work/, /, and /about/ returned HTTP 200. Slice 1 canonical, title, visible Work h1, author meta, og:site_name, Person JSON-LD, absence of post date or reading-time metadata, and preview image parity assertions all pass. Scoped status and diff are empty and HEAD changes only apps/dierkens.dev/src/pages/work.astro, staying within the Work page and related tests."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No AGENTS.md exists in the worktree or main repo; verification used package scripts, the plan slice 2 commands, and the ticket verification contract.",
+      "impact": "low",
+      "validation": "Confirmed AGENTS.md is absent and read package.json scripts check as astro check and build as astro build before running them."
+    },
+    {
+      "text": "The plan command `pnpm --filter @dierkens.dev/dierkens.dev dev -- --host 127.0.0.1 --port 4321` style forwarded an extra `--`, so Astro dev served on http://localhost:4321/ (IPv6 localhost) rather than 127.0.0.1:4399; all local fetches and Chrome CDP checks used http://localhost:4321/ against this worktree's server.",
+      "impact": "low",
+      "validation": "Dev log reported Astro ready on localhost:4321 from this worktree; built Cloudflare worker output independently confirmed production-equivalent HTML, HTTP 200 responses, metadata, anchors, and grep results."
+    },
+    {
+      "text": "The exact grep `<h1>Work</h1>` does not match raw Astro dev HTML because Astro injects data-astro-source-file and data-astro-source-loc attributes into the h1 tag, and `/Users/` appears in dev-injected asset paths. The visible heading text, parsed DOM h1, and production built worker HTML confirm exact `<h1>Work</h1>` and no `/Users/` in output.",
+      "impact": "low",
+      "validation": "Parsed dev DOM h1 text as Work and checked built worker HTML /tmp/verify23-built-work.html for exact `<h1>Work</h1>` and no `/Users/` matches; both passed."
+    },
+    {
+      "text": "Chrome CDP Tab traversal after the ten visible page links reaches hidden Astro dev toolbar elements that are absent from the production build; all ten page links were reached before that with visible focus.",
+      "impact": "low",
+      "validation": "Tab sequence confirmed brand, Blog, About, both posts, live tool, and four footer social/email links with non-empty names and visible outlines before dev toolbar elements."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Every required check and all seven issue acceptance criteria were verified directly through astro check, astro build, local dev and built worker HTML inspection, anchor parsing, HTTP requests for internal and external links, source and rendered greps, copy review against the public post and About/Home copy, scoped git status/diff, and Chrome CDP at 375px for overflow and keyboard focus.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 10,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 7,
+    "verify.criteria_verified": 7,
+    "verify.main_content_links": 3,
+    "verify.main_content_new_tab_links": 1
+  }
+}

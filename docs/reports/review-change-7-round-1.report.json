@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "1fe93145b3bec0c5be37fd562ae1ca8449f3008e3fdcf9dfb833aaec986d53d8",
+  "subject": "cdierkens/dierkens.dev#7 Make About a complete hiring page (branch discovery/hiring-path @ ca3cb04f9767ffbc07983dad4be7c1d77b69a687)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "ca3cb04f9767ffbc07983dad4be7c1d77b69a687"
+    },
+    {
+      "id": "clean-tree",
+      "status": "pass",
+      "evidence": "git status --porcelain --untracked-files=all reported only the untracked docs/reports/verify-change-7.report.json report file."
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-7.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match pass at ca3cb04f9767ffbc07983dad4be7c1d77b69a687, and all listed checks pass."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "About states target role, full-stack with backend and platform depth, payments infrastructure, AI developer tooling, remote US, and work authorization; meta and og description use approved H2 wording; approved Rise and Thangs facts preserved; generic closing replaced with role-fit and next-step copy; proof links present (PokeDojo card search, PokeDojo post, Unix principles post) and Spanilla absent; contact links email, LinkedIn, GitHub, and /resume.pdf present; no dated metadata rendered on About; blog posts keep metadata via showPostMeta default true."
+    },
+    {
+      "id": "correctness",
+      "status": "pass",
+      "evidence": "All external new-tab anchors added in about.astro and SocialLinks.astro include target=\"_blank\" and rel=\"noopener noreferrer\"; internal post links, /resume.pdf, and mailto links omit target. Shared contact links keep Bluesky and GitHub and add LinkedIn and email with sr-only accessible names and aria-hidden icons."
+    },
+    {
+      "id": "tests-and-verification-commands",
+      "status": "pass",
+      "evidence": "Verification report records exit 0 for pnpm --filter @dierkens.dev/dierkens.dev check and build; the app has no automated test script and Slice 1 verification relies on those commands plus rendered output, link, privacy, and manual browser checks."
+    },
+    {
+      "id": "integration",
+      "status": "pass",
+      "evidence": "BlogPost.astro showPostMeta defaults to true, so blog post pages keep Published on, Updated on, and reading time, and blog index uses BlogList unchanged. BaseHead derives both meta description and og:description from the page description prop. Internal post slugs resolve to existing content files pokedojo-card-search.md and unix-principles-for-ai-agents.md. public/resume.pdf byte-matches ../job-search/profile/resume.pdf via cmp."
+    },
+    {
+      "id": "scope",
+      "status": "pass",
+      "evidence": "Diff from base 116e36d to ca3cb04 touches only apps/dierkens.dev/src/pages/about.astro, apps/dierkens.dev/src/layouts/BlogPost.astro, apps/dierkens.dev/src/components/SocialLinks.astro, and apps/dierkens.dev/public/resume.pdf, matching Slice 1 scope; Home and global SITE_DESCRIPTION remain for later slices."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "External PokeDojo, LinkedIn, and GitHub URLs were checked against the approved values in the spec and brief rather than fetched over the network during this review.",
+      "impact": "low",
+      "validation": "Open the links in a browser before merge if live resolution matters beyond code inspection."
+    },
+    {
+      "text": "The public resume PDF is the approved job-search master resume, confirmed byte-identical to ../job-search/profile/resume.pdf and approved for public publication in the brief and spec decisions.",
+      "impact": "low",
+      "validation": "Already validated by cmp and the 2026-12-19 approval recorded in the active spec and brief."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Full diff from 116e36d to ca3cb04 was reviewed against ticket #7, the active spec, Slice 1 of the plan, and the active brief. Branch, HEAD, cleanliness, verification report, rendered-output evidence, source link attributes, internal post slugs, and resume byte match were checked directly. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings": 0,
+    "review.checks_run": 8,
+    "review.checks_failed": 0,
+    "review.files_reviewed": 4
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "ticket-16-pulumi-hero: cdierkens/dierkens.dev#16 Feature Request: Give the Pulumi post its own real hero and preview image",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "85710b18f9da3baa023360339b5d3f4b7ecae3cd"
+    },
+    {
+      "id": "command-clean-checkout",
+      "status": "pass",
+      "evidence": "Worktree /Users/chris/.local/share/opencode/worktree/24902c/ticket-16-pulumi-hero; `git rev-parse --abbrev-ref HEAD` returned ticket-16-pulumi-hero; `git rev-parse HEAD` and `git rev-parse ticket-16-pulumi-hero` both returned 85710b18f9da3baa023360339b5d3f4b7ecae3cd; `git status --porcelain --untracked-files=all` returned 0 lines (clean) before and after checks."
+    },
+    {
+      "id": "command-asset-format-dimensions",
+      "status": "pass",
+      "evidence": "`test -f apps/dierkens.dev/public/images/pulumi-interpolate-hero.png` exit 0. `file` output: PNG image data, 1200 x 600, 8-bit/color RGB, non-interlaced. `sips -g pixelWidth -g pixelHeight` output: pixelWidth: 1200, pixelHeight: 600. Existing apps/dierkens.dev/public/images/og-default.png also reports PNG 1200 x 630 in file/sips. Built copies match source bytes via cmp."
+    },
+    {
+      "id": "command-hero-frontmatter",
+      "status": "pass",
+      "evidence": "`grep -n 'hero: /images/pulumi-interpolate-hero.png' apps/dierkens.dev/src/content/blog/pulumi-interpolate.md` matched line 5. Diff against base 93319e2 shows only that one line changed in the post."
+    },
+    {
+      "id": "command-host-config",
+      "status": "pass",
+      "evidence": "`grep -n 'site: \"https://dierkens.dev\"' apps/dierkens.dev/astro.config.mjs` matched line 16. `grep -nE 'example\\.com|www\\.dierkens\\.dev' apps/dierkens.dev/astro.config.mjs` returned no matches."
+    },
+    {
+      "id": "command-check-without-dist",
+      "status": "pass",
+      "evidence": "`rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check` exit code 0; Result (26 files): 0 errors, 0 warnings, 0 hints. `test ! -e apps/dierkens.dev/dist` succeeded after check."
+    },
+    {
+      "id": "command-build-and-built-assets",
+      "status": "pass",
+      "evidence": "`pnpm --filter @dierkens.dev/dierkens.dev build` exit code 0 (Astro build complete, sitemap generated). apps/dierkens.dev/dist/images/og-default.png and apps/dierkens.dev/dist/images/pulumi-interpolate-hero.png both exist; `cmp -s` confirmed both are byte-identical to their source assets."
+    },
+    {
+      "id": "command-sitemap-output",
+      "status": "pass",
+      "evidence": "Built dist/sitemap-index.xml contains `<loc>https://dierkens.dev/sitemap-0.xml</loc>`. Built dist/sitemap-0.xml has 4 `<loc>` entries (https://dierkens.dev/, /about/, /blog/, /work/), all starting with https://dierkens.dev/. `grep -R 'example\\.com' dist/sitemap-index.xml dist/sitemap-0.xml` returned no matches."
+    },
+    {
+      "id": "command-fresh-dev-pages",
+      "status": "pass",
+      "evidence": "Fresh `pnpm --filter @dierkens.dev/dierkens.dev dev --host 127.0.0.1 --port 45420` from this worktree returned HTTP 200 for /, /about/, /blog/, /blog/pulumi-interpolate/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /blog/success-job/, /?utm_source=test, and /rss.xml. Parsed HTML: canonicals https://dierkens.dev/, https://dierkens.dev/about/, https://dierkens.dev/blog/, https://dierkens.dev/blog/pulumi-interpolate/, and https://dierkens.dev/ for /?utm_source=test with query stripped. og:image and twitter:image both equal https://dierkens.dev/images/og-default.png on /, /about/, /blog/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, and /blog/success-job/. On /blog/pulumi-interpolate/, visible hero `<img class=\"rounded\" width=\"1020\" height=\"510\" src=\"/images/pulumi-interpolate-hero.png\" ...>` is root-relative, both preview tags are absolute https://dierkens.dev/images/pulumi-interpolate-hero.png, and neither /blog-placeholder-3.jpg nor /placeholder-link-preview.png appears."
+    },
+    {
+      "id": "command-identity-and-jsonld",
+      "status": "pass",
+      "evidence": "Python parser over all 8 fresh dev HTML responses confirmed each has `<meta name=\"author\" content=\"Christopher Dierkens\">`, og:site_name Christopher Dierkens, og:type website, twitter:card summary_large_image, and exactly one parseable Person JSON-LD exact-matching #14: @context https://schema.org, @type Person, name Christopher Dierkens, alternateName Chris Dierkens, url https://dierkens.dev/, jobTitle Staff Software Engineer, worksFor {name Rise, url https://www.riseworks.io/}, address {Solon, OH, US}, sameAs https://www.linkedin.com/in/cjdierkens/, https://github.com/cdierkens, https://bsky.app/profile/dierkens.dev."
+    },
+    {
+      "id": "command-rss-host-baseline",
+      "status": "pass",
+      "evidence": "Fresh dev `/rss.xml` is byte-for-byte identical to the pre-change baseline saved at /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/ticket16/rss-baseline.xml (2400 bytes, cmp equal). Parsed feed: channel link https://dierkens.dev/, 4 items in order (Searching Pokémon cards by what they do, Unix principles for AI agents, Who decides your build is green?, Pulumi in Python: Translating Interpolation), every item link and guid starts with https://dierkens.dev, no example.com. Draft options-object-pattern remains absent."
+    },
+    {
+      "id": "command-placeholder-example-absence",
+      "status": "pass",
+      "evidence": "Combined fresh rendered output for /, /about/, /blog/, /blog/pulumi-interpolate/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /blog/success-job/, /?utm_source=test, and /rss.xml had 0 matches for placeholder-link-preview\\.png, blog-placeholder-3\\.jpg, and example\\.com. Built sitemap-index.xml and sitemap-0.xml had 0 matches for example.com."
+    },
+    {
+      "id": "command-asset-http",
+      "status": "pass",
+      "evidence": "Fresh dev runtime (127.0.0.1:45420) `curl -fsSI` returned HTTP/1.1 200 OK with Content-Type: image/png for /images/og-default.png (464519 bytes) and /images/pulumi-interpolate-hero.png (418367 bytes); downloaded bytes match source via cmp. Built output served with `python3 -m http.server 45421 --bind 127.0.0.1 --directory apps/dierkens.dev/dist` returned HTTP/1.0 200 OK with Content-type: image/png for both assets; downloaded bytes match source via cmp."
+    },
+    {
+      "id": "command-diff-scope",
+      "status": "pass",
+      "evidence": "`git diff 93319e2dea1bb30764cddf7c5dfdf5977815a9a6..HEAD --name-status` returned only `A apps/dierkens.dev/public/images/pulumi-interpolate-hero.png` and `M apps/dierkens.dev/src/content/blog/pulumi-interpolate.md`. Base 93319e2 already contains merged #15 (BaseHead.astro default and og-default.png); diff for BaseHead.astro, og-default.png, astro.config.mjs, consts.ts, index.astro, about.astro, rss.xml.js, BlogPost.astro, and tsconfig.json against base is empty. `git status --porcelain --untracked-files=all` is empty."
+    },
+    {
+      "id": "command-png-copy-inspection",
+      "status": "pass",
+      "evidence": "Opened both actual PNGs: og-default.png shows `Christopher Dierkens`, `Staff Software Engineer`, and `full-stack with backend and platform depth, payments infrastructure, and AI developer tooling`; pulumi-interpolate-hero.png shows `dierkens.dev`, post title `Pulumi in Python: Translating Interpolation`, `Christopher Dierkens`, `Staff Software Engineer`, the same approved role wording, and a pulumi.interpolate code motif. No starter or placeholder text and no em dash appears. Human approval of both PNGs was subsequently recorded in criterion-9."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "command-asset-format-dimensions: apps/dierkens.dev/public/images/pulumi-interpolate-hero.png exists as valid PNG 1200x600 via file/sips and is built byte-identically. command-png-copy-inspection: rendered copy uses approved name and role wording, contains no starter/placeholder text, and no em dashes. command-hero-frontmatter confirms publication at /images/pulumi-interpolate-hero.png."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "command-fresh-dev-pages: fresh /blog/pulumi-interpolate/ has visible hero img src=\"/images/pulumi-interpolate-hero.png\", og:image and twitter:image both https://dierkens.dev/images/pulumi-interpolate-hero.png, and no /blog-placeholder-3.jpg."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "command-fresh-dev-pages: fresh dev responses for /, /about/, /blog/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, and /blog/success-job/ each emit https://dierkens.dev/images/og-default.png for both og:image and twitter:image."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "command-placeholder-example-absence: combined fresh rendered output for Home, About, blog index, Pulumi post, three heroless published posts, /?utm_source=test, and /rss.xml has zero matches for /placeholder-link-preview.png, /blog-placeholder-3.jpg, or example.com; both built sitemap files contain no example.com. command-sitemap-output confirms sitemap apex URLs."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "command-asset-http: /images/og-default.png and /images/pulumi-interpolate-hero.png each returned HTTP 200 with image/png from the fresh dev runtime on 127.0.0.1:45420 and from locally served built output on 127.0.0.1:45421, with source-matching bytes."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "command-host-config, command-fresh-dev-pages, command-sitemap-output, command-rss-host-baseline, command-identity-and-jsonld, command-check-without-dist, command-build-and-built-assets, and command-diff-scope all pass: apex host config unchanged, canonical and query-stripping correct, sitemap apex URLs no example.com, RSS byte-identical to baseline with apex links/guids and same membership/order, author/site_name/og:type/Person JSON-LD preserved, check with dist absent and build pass, and protected files unchanged."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "command-diff-scope: branch changes vs base 93319e2 are only pulumi-interpolate.md frontmatter line 5 and new public/images/pulumi-interpolate-hero.png. The shared preview default and og-default.png from merged #15 are present and unchanged; astro.config.mjs, consts.ts, index.astro, about.astro, rss.xml.js, BlogPost.astro, and tsconfig.json are unchanged."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Pre-merge verification record docs/reports/implement-ticket-16.report.json captures evidence for canonical links, sitemap output, RSS host and baseline membership, #14 metadata, Person JSON-LD, default preview tags, Pulumi hero root-relative src and absolute preview tags, placeholder/example.com absence, image responses, and check/build results. This verify-change-16.report.json independently re-ran and records fresh local evidence for all listed surfaces; no post-deploy live confirmation is included."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "Human approval recorded: the user was shown the pending approval summary naming apps/dierkens.dev/public/images/og-default.png (already approved earlier, branded 1200x630 name/role card) and the new apps/dierkens.dev/public/images/pulumi-interpolate-hero.png (1200x600 navy branded Pulumi card) and replied 'Approved', explicitly approving both PNGs and their copy and composition for merge. command-png-copy-inspection independently confirmed the actual PNGs render approved name and role wording with no starter/placeholder text and no em dashes. Worktree HEAD re-checked unchanged at 85710b18f9da3baa023360339b5d3f4b7ecae3cd on ticket-16-pulumi-hero with a clean working tree."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Ports 45420 and 45421 were used for fresh dev and static servers instead of 4321 and 4322 to avoid collisions with other running astro dev processes in the environment.",
+      "impact": "low",
+      "validation": "Same pnpm dev command and python3 -m http.server over dist ran against this worktree; all rendered tags, scans, RSS comparison, and HTTP 200 image/png checks passed."
+    },
+    {
+      "text": "The pre-change RSS baseline was the file saved during implementation at /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/ticket16/rss-baseline.xml and was still present for byte-for-byte comparison.",
+      "impact": "low",
+      "validation": "Fresh /rss.xml was byte-identical to the baseline; the commit does not touch rss.xml.js or feed content."
+    },
+    {
+      "text": "The shared default preview and BaseHead behavior from slice 1 already merged to base main 93319e2 via #15, so this branch's diff contains only the Pulumi hero asset and post frontmatter line.",
+      "impact": "low",
+      "validation": "git diff 93319e2..HEAD shows only those two files; BaseHead.astro and og-default.png were verified present and served correctly in fresh output."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All 14 automated and factual checks pass and all 9 acceptance criteria are verified on the clean checkout at 85710b18f9da3baa023360339b5d3f4b7ecae3cd, with human approval of both apps/dierkens.dev/public/images/og-default.png and apps/dierkens.dev/public/images/pulumi-interpolate-hero.png recorded for merge.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 14,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 9,
+    "verify.criteria_verified": 9
+  }
+}

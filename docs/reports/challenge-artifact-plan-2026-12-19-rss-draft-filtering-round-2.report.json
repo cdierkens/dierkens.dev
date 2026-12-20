@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/plans/2026-12-19-rss-draft-filtering.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "Both slices trace to all 11 active spec requirements and acceptance criteria: shared isPublishedBlog filtering with one request-time now and no dev bypass (Slice 1), published-descending order with slug-ascending tie-breaker, pubDate from published only, preserved frontmatter title/description, preserved SITE_TITLE/SITE_DESCRIPTION/context.site metadata and relative links, HTTP 200 well-formed RSS 2.0, check and build, changed-file scope, and deployed dierkens.dev checks. Round 1 finding F1 is resolved at Slice 2 acceptance line 87, which now states channel link https://dierkens.dev/ separately from item links and GUIDs https://dierkens.dev/blog/<slug>/, matching spec AC line 53, live feed behavior, and Slice 2 verification line 101. Every spec acceptance criterion maps to a slice criterion and verification step."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Checked cited sources at main 7913958: rss.xml.js:1-16 loads all blog entries and maps relative /blog/${post.slug}/ with site: context.site, no filter, sort, or pubDate; blog.lib.ts:5-14 exports PublishedBlog and isPublishedBlog(blog, now) requiring defined published and now > published; content/config.ts:5-13 requires title, description, updated, created with published optional and tags default; all five post frontmatters match the cited dates, including Pulumi published 2024-07-17 and updated 2024-11-10T18:35, and success-job updated 2024-12-03T15:37; blog/index.astro:13-17 and index.astro:14-19 compute one now, filter through isPublishedBlog, and sort published descending (Home has no limit, so four recent posts is accurate); BlogList.astro:10-11 and 20-26 match; blog/[...slug].astro:10-12 is the only import.meta.env.DEV exception; consts.ts:4-7 has SITE_TITLE dierkens.dev and role-targeted SITE_DESCRIPTION; astro.config.mjs:15-19 sets site https://dierkens.dev, server output, Cloudflare adapter; package.json:5-11 and 17,21 define dev/start/check/build/astro with no test script and @astrojs/rss ^4.0.9, astro ^4.16.8; installed @astrojs/rss 4.0.9 schema.js:2-18 accepts title, description, pubDate (union string/number/date), link and has no published/updated/created; dist/index.js:27-34 returns Response with Content-Type application/xml, :127,139-149 resolves relative channel/item links and GUID through site and emits pubDate with toUTCString() only when present; tsconfig extends astro strict; .gitignore:129 ignores dist; IDEAS.md:16 records the check OOM; apps/dierkens.dev/dist exists with _worker.js/pages/rss.xml.astro.mjs and no static rss.xml. Round 1 finding F4 is resolved: plan line 45 now cites dist/index.js:27-34 for application/xml. Fresh live GET https://dierkens.dev/rss.xml returned HTTP 200 application/xml with dierkens.dev channel/item links, five items with the draft first, and no pubDate, consistent with the plan background."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Slice 1 is a vertical outcome: /rss.xml drops the unpublished draft and future-dated entries through the shared predicate in all environments while the feed remains valid and shippable. Slice 2 is a vertical outcome: the feed gains published-descending order, slug tie-breaker, pubDate from published, preserved item/channel text, and relative host-resolved links. Each slice lists Value, Scope, Touches, acceptance criteria, Verification, Docs updates, dependency, and Rollback or stop, and each can ship independently with a valid feed."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slice 1 has no dependency. Slice 2 declares dependency on Slice 1, which is the only valid order because Slice 2 sorts the filtered published set and maps pubDate from published after filtering. There are no cycles, both slices touch only apps/dierkens.dev/src/pages/rss.xml.js in sequence, and parallel tracks owning blog UI, metadata, and other docs are explicitly kept out of the diff."
+    },
+    {
+      "id": "plan-verification",
+      "status": "pass",
+      "evidence": "Both slices specify removing generated dist, running pnpm --filter @dierkens.dev/dierkens.dev check and build, starting astro dev on 127.0.0.1:4321, curling /rss.xml, and parsing with Python xml.etree.ElementTree. Slice 1 now checks channel title, exact SITE_DESCRIPTION, channel link https://dierkens.dev/, item link/GUID hosts, raw draft absence, source shape for isPublishedBlog/one new Date/no DEV/no duplicated comparison, preserved site: context.site and /blog/${post.slug}/ relative links, blog index and Home published-set parity, and a temporary future-dated fixture with explicit test ! -e and scoped git status cleanup. Slice 2 checks order, UTC pubDate against published (Pulumi 2024-07-17 not 2024-11-10), exact title/description text, channel link versus item/GUID hosts, source grep for host literals, equal-date fixtures aaa/zzz plus future fixture, explicit test ! -e cleanup for all three fixtures, scoped git status, scope diff, and post-deploy HTTP 200 item links rather than 302 to /404. This resolves round 1 findings F2 and F3."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "Both slices list Docs updates: None, matching active brief line 71 and spec scope, which limits changes to apps/dierkens.dev/src/pages/rss.xml.js and feed tests or fixtures. No migration, generated contract, or current-state doc update is required; IDEAS.md:12 already records the feed draft and host defects, and dated lifecycle records are not rewritten. No repo doc contradicts the planned behavior."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks cover filter regression with exact four-post, future-fixture, and shared-predicate checks; date source confusion with Pulumi 2024-07-17 versus updated 2024-11-10; link host regression with source and local/deployed XML checks; astro check OOM with dist cleanup, check-before-build, no tsconfig edit, and stop/escalate if a clean check fails; no test script with explicit stop if fixture or dev-server verification cannot run; parallel-track scope drift with diff checks; and confined rollback. Each slice has a rollback or stop section and overall rollback is reverting the route change with no data migration."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Scope and out-of-scope sections match spec Non-goals and Requirement 9: no changes to astro.config.mjs, canonical URLs, sitemap, preview art, blog index, Home, BlogList, BlogPost, post routes, content frontmatter, isPublishedBlog behavior, channel copy, extra feed metadata, tsconfig, or package scripts. Rejected alternatives justify each boundary, both slices declare rss.xml.js only with any feed-specific tests/fixtures, and Slice 2 includes an explicit diff and scope check."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "The plan records every material decision in active spec lines 79-85 and the brief: reuse shared isPublishedBlog with one request-time Date, filter in every environment with no dev bypass, sort published descending and break equal dates by locale-independent slug comparison local to the feed, map pubDate only from published, preserve relative /blog/<slug>/ links and site: context.site with no host literal, preserve SITE_TITLE/SITE_DESCRIPTION and frontmatter title/description, and keep changes within the RSS route plus feed tests/fixtures. No plan decision contradicts the spec."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has title matching the spec, status: draft, and date 2026-12-19. Active sources exist: spec status active with no open questions, brief status active, discovery status active with H1 selection of candidate 2 at line 170. Round 1 report exists for this artifact key and round 2 was resolved as the next round without overwriting round 1; no earlier round 2 exists. Repo HEAD is still 7913958. This challenge wrote only docs/reports/challenge-artifact-plan-2026-12-19-rss-draft-filtering-round-2.report.json and did not edit the artifact, code, docs, branches, commits, or tracker state."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The parsed frontmatter title and description values are authoritative for item text verification; the backslashes before backticks in raw spec acceptance-criteria line 60 are Markdown escapes, not literal output characters.",
+      "impact": "low",
+      "validation": "Read apps/dierkens.dev/src/content/blog/pulumi-interpolate.md:3 (three literal backticks, zero backslashes) and docs/specs/2026-12-19-rss-draft-filtering.md:60 (escaped backticks in raw Markdown); verification should compare XML text to parsed frontmatter values as plan line 85 and spec line 56 require."
+    },
+    {
+      "text": "Main 7913958 already sets astro.config.mjs site to https://dierkens.dev, so relative item links through context.site resolve to the live host without editing config or hardcoding a host in rss.xml.js.",
+      "impact": "low",
+      "validation": "Read astro.config.mjs:15-19, dist/index.js:127,139-143, and util.js createCanonicalURL; fresh GET https://dierkens.dev/rss.xml returned channel link https://dierkens.dev/ and item links at https://dierkens.dev/blog/<slug>/."
+    },
+    {
+      "text": "Temporary feed fixtures placed under apps/dierkens.dev/src/content/blog can be added with the required schema fields and picked up by the Astro dev server, then removed cleanly within verification.",
+      "impact": "low",
+      "validation": "content/config.ts:5-13 requires title, description, created, updated and allows optional published with tags default []; plan lines 71 and 104-105 include explicit fixture paths and cleanup assertions."
+    },
+    {
+      "text": "The post-deploy check on https://dierkens.dev/rss.xml can run after deployment and is the place to prove live host links and HTTP 200 item URLs, since this read-only challenge does not implement the plan or run the build.",
+      "impact": "low",
+      "validation": "Plan line 107 and spec acceptance criteria lines 54 and 63 require the deployed check; the upstream live feed and route status were already reachable when fetched."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct reads of the full revised plan, active spec, active brief, active discovery, write-plan report, round 1 challenge report, and repo files at main 7913958 including rss.xml.js, blog.lib.ts, content/config.ts, all five blog post frontmatters, blog/index.astro, index.astro, BlogList.astro, blog/[...slug].astro, consts.ts, astro.config.mjs, package.json, tsconfig.json, .gitignore, IDEAS.md, installed @astrojs/rss 4.0.9 schema.js/index.js/util.js, dist contents, and current plans/reports directories. A fresh live GET of https://dierkens.dev/rss.xml on 2026-12-19 confirmed HTTP 200, application/xml, dierkens.dev links, five items with the draft first, and no pubDate. This read-only challenge did not run pnpm check/build or start the dev server, so clean-state check success and dev-watcher fixture pickup remain implementation-time verification steps already covered by plan stop points.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

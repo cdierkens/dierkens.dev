@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/plans/2026-12-19-blog-hiring-paths.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "Slices trace to spec Requirements 1-15 and all 15 acceptance criteria. Round 1 F1 is resolved: active spec Requirement 13 (docs/specs/2026-12-19-blog-hiring-paths.md:51), acceptance criterion (:69), and Decision (:93) now require keyboard-focusable links with discernible names while static tag labels are readable text, are not focus stops, and get no tabindex. Plan Approach (:24), Slice 1 Verification (:71), Slice 2 Acceptance (:88) and Verification (:92), Slice 3 Acceptance (:111) and Verification (:125), and Risks (:139) match that clarified wording, and the stale deferred objection stop is removed."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Verified on main 7913958 against current files: blog/index.astro:13-17,29,32; BlogList.astro:10-11,14-37; blog.lib.ts:9-15; content/config.ts:12; four published posts and tags with 15 assignments and 13 unique tags (ai and TypeScript each twice); options-object-pattern.md without published; blog/[...slug].astro:10-13,17-21; BlogPost.astro:13-30,46-79; about.astro:6-10; consts.ts:4-7; Home index.astro:49-70,108; Header.astro:9-14; Footer.astro:10-11; package.json scripts; astro.config.mjs:15-23; tsconfig and IDEAS.md:16 OOM note. Node v26.5.0 and wrangler 3.84.1 binary exist for the planned checks. Round 1 F2 fix is feasible: a temporary published post with missing or empty tags exercises rendered empty-tag branches through the schema default [] while only blog content is temporarily touched and removed."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Three vertical slices each deliver observable reader value with limited file touches: Slice 1 changes /blog/ intro and ordered topic overview alone; Slice 2 shows tags in shared BlogList on /blog/ and Home alone; Slice 3 adds post byline, tags, and hiring block through BlogPost while About stays clean and runs final cross-surface checks. Each slice has Value, Scope, Touches, Acceptance criteria, Verification, Docs updates None, Depends on, and Rollback or stop."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slices 1 and 2 have no dependencies and disjoint file touches (blog.lib.ts plus blog/index.astro versus BlogList.astro), so they can run in parallel. Slice 3 declares dependence on both only for final cross-surface verification while its layout change relies on the existing [...slug].astro page.data spread. No cycles or missing dependency; critical path is clear."
+    },
+    {
+      "id": "plan-verification",
+      "status": "pass",
+      "evidence": "Each slice has concrete commands and expected outcomes: clean dist removal then check and build; exact one-off Node assertion for filter and order edge cases; dev-server rendered checks for index, Home, four posts, About, and draft absence; production-like wrangler draft 302 to /404 and route 200 checks; internal link resolution; copy and scope scans; browser mobile, focus, and accessibility-tree checks matching Requirement 13. Round 1 F2 is resolved: Slice 2 Verification (:95) adds a temporary published zz-empty-tags-check.md with missing tags then tags: [] and asserts rendered entry without tag container while [data-blog-tags] count stays 4, then asserts deletion and clean git status; Slice 3 Verification (:126) repeats the missing and empty tags fixture for the post page, asserting byline and hiring block remain while zero [data-blog-tags] containers render, then asserts cleanup and restored routes."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "Every slice lists Docs updates None, matching active brief line 70 and spec non-goals. No current-state contract or generated doc update is required; existing IDEAS.md and dated lifecycle records are not rewritten."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points cover astro check OOM from generated dist with clean-state check first and no tsconfig edit, copy drift with scans and review, About leak via showPostMeta gate and rendered About check, Home shared-list impact with stop before Home prop or source edit, draft or future tag aggregation via isPublishedBlog, clarified keyboard accessibility semantics, no automated site test suite, and parallel Work/header tracks. Each slice has rollback and stop instructions, and changes are reversible markup and copy."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Approach, Rejected alternatives, and Out of scope align with spec Non-goals and Requirement 14: no tag routes, slugs, or filters; no edits to Home, About, Header, Footer, SocialLinks, RSS, consts.ts, BaseHead.astro, astro.config.mjs, tsconfig, or package scripts; no Work or Projects links; no Spanilla, analytics, new claims, or Rise metrics. Allowed changed-file list is explicit, SITE_AUTHOR must be imported rather than redefined, and temporary fixture files are removed with asserted clean status."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan records the material spec decisions and reasons: approved positioning reuse for intro copy, deterministic published-only topic overview in index order with exact frontmatter text, intentional shared BlogList tags on Home without editing Home, showPostMeta gating for About isolation, SITE_AUTHOR import for byline, same-tab /about and / hiring handoff with no Home anchor edit, unchanged header navigation, isPublishedBlog reuse, and clarified accessibility semantics. No decision contradicts the active spec or defers a spec conflict to implementation."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has title matching the active spec and brief, status: draft, and date: 2026-12-19. Spec, brief, and discovery are active. Existing report history has only round 1 for plan key 2026-12-19-blog-hiring-paths, so this is round 2 and round 1 was not overwritten. Main remains 7913958 and this challenge wrote only the round 2 report."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The proposed intro copy and post hiring block wording are proposed copy within approved positioning and remain subject to H2/H3 copy review within spec constraints.",
+      "impact": "low",
+      "validation": "Run the plan's copy scans and manual added-line review against consts.ts, index.astro, and about.astro."
+    },
+    {
+      "text": "Implementation-time browser, accessibility-tree, build, and wrangler preview checks were not executed during this read-only artifact challenge; the plan specifies exact steps and expected outcomes for them.",
+      "impact": "low",
+      "validation": "Execute check, build, dev-server, and production-like verification commands during implementation and ticket verification."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full revised plan, updated active spec, active brief and discovery, write-plan report, round 1 challenge report, all cited app source and content files, configs, and IDEAS.md on main 7913958, plus confirmation of Node v26.5.0 and the wrangler binary and live route responses. Both round 1 findings F1 and F2 were verified fixed in the artifact and grounded in updated spec wording and schema behavior. Remaining uncertainty is limited to human judgment on final copy wording and implementation-time manual checks.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

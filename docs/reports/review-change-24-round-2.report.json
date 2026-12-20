@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-24-work-links at f81effe10a8eef836b4e35f5e197d2e326f58ec0 (cdierkens/dierkens.dev#24) against origin/main 93319e2",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "f81effe10a8eef836b4e35f5e197d2e326f58ec0 matches requested commit, branch ticket-24-work-links, and git rev-parse ticket-24-work-links; git status --porcelain --untracked-files=all is clean; origin/main is 93319e2dea1bb30764cddf7c5dfdf5977815a9a6."
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-24.report.json has outcome pass, recommendation proceed, humanReview.required false with no reasons, head-match check pass with evidence f81effe10a8eef836b4e35f5e197d2e326f58ec0 matching reviewed HEAD, and all 13 checks pass. Criterion-7 records explicit user approval of the exact copy `Work: staff-level case studies of Rise deposits and withdrawals and PokeDojo card search.`"
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "git diff origin/main...HEAD shows only two 4-line added li elements inside the existing Selected work lists: about.astro:62-65 and index.astro:97-100, each `<li><a href=\"/work/\">Work</a>: staff-level case studies of Rise deposits and withdrawals and PokeDojo card search.</li>`. Rendered text matches the approved copy after whitespace normalization. Exactly one same-tab /work/ link with visible text Work per page, placed after the existing three items; all other About and Home copy, headings, hiring links, and contact links are unchanged."
+    },
+    {
+      "id": "accessibility-link-safety",
+      "status": "pass",
+      "evidence": "Both added anchors have visible text Work, no target attribute, and point to /work/, which exists in HEAD at apps/dierkens.dev/src/pages/work.astro (unchanged from origin/main). No new external links are added by this diff. Header .internal-links remains /blog and /about with a separate brand link to /. verify-change-24 records CDP keyboard focus (outline auto 1px), accessible names for all added links, and 375x812 no-overflow on /work/, /about/, and /."
+    },
+    {
+      "id": "copy-safety",
+      "status": "pass",
+      "evidence": "Independent greps over about.astro, index.astro, and work.astro found no em dash, no Spanilla, no excluded Rise terms, and no private job-search terms or paths. Added copy is within Requirement 15 constraints and now explicitly approved at H2."
+    },
+    {
+      "id": "scope-integration",
+      "status": "pass",
+      "evidence": "git diff --name-status origin/main...HEAD lists only M apps/dierkens.dev/src/pages/about.astro and M apps/dierkens.dev/src/pages/index.astro (8 insertions, 0 deletions). git diff for Header, Footer, SocialLinks, layouts, consts, astro.config.mjs, rss.xml.js, blog content/pages, and public outputs nothing; work.astro has no branch diff. verify-change-24 records check and build exit 0 and all 18 local links plus the live PokeDojo tool returning HTTP 200."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The H2 copy approval of `Work: staff-level case studies of Rise deposits and withdrawals and PokeDojo card search.` is recorded in verify-change-24 criterion-7 and confirmed by the requester; both added list items carry exactly that copy.",
+      "impact": "low",
+      "validation": "Read the added source lines in about.astro:62-65 and index.astro:97-100 and compared the whitespace-normalized rendered wording to the approved sentence."
+    },
+    {
+      "text": "Browser/CDP mobile overflow, focus, and local-link resolution evidence comes from the passing verify-change-24 report; this review independently verified the diff, source copy, scope, and HEAD state but did not re-run browser or dev-server checks.",
+      "impact": "low",
+      "validation": "Inspected verify-change-24 checks criterion-4, criterion-5, and criterion-6 and confirmed each is pass with the reviewed HEAD."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed the complete branch diff against origin/main, read issue #24, spec, plan Slice 3, brief, ticket, implementation report, round 1 report, and updated verification report, checked clean tree and HEAD match, and ran independent source greps. Browser and build checks are taken from the passing verification report at the same HEAD.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 2,
+    "review.findings_total": 0,
+    "review.checks_total": 6,
+    "review.files_reviewed": 2,
+    "review.insertions": 8,
+    "review.deletions": 0
+  }
+}

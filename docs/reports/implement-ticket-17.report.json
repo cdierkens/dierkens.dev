@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "da7d35e5bbcb056bcfe033a1fe981f2b2e9843bc7f2c3f07f7f81294cb6a91f6",
+  "subject": "cdierkens/dierkens.dev#17 Feature Request: Filter the RSS feed to published posts only",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "type-check",
+      "status": "pass",
+      "evidence": "Removed gitignored apps/dierkens.dev/dist, confirmed it was absent, then ran `pnpm --filter @dierkens.dev/dierkens.dev check`: astro check completed with 0 errors, 0 warnings, 0 hints across 25 files. Dependencies were installed in the prepared worktree with `pnpm install --frozen-lockfile` because node_modules was absent."
+    },
+    {
+      "id": "production-build",
+      "status": "pass",
+      "evidence": "Ran `pnpm --filter @dierkens.dev/dierkens.dev build`: astro build completed successfully and regenerated apps/dierkens.dev/dist with the server adapter and RSS route."
+    },
+    {
+      "id": "source-check",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/pages/rss.xml.js imports isPublishedBlog from ../components/blog.lib, creates one `const now = new Date()` in GET, filters posts with `.filter((post) => isPublishedBlog(post, now))`, and maps the existing `{ ...post.data, link: `/blog/${post.slug}/` }`. It has no import.meta.env.DEV or DEV conditional and no duplicated date comparison. `title: SITE_TITLE`, `description: SITE_DESCRIPTION`, and `site: context.site` remain unchanged. Grep found no hardcoded host literal and the diff contains only the publication filter import, one request-time now, and the filter call."
+    },
+    {
+      "id": "dev-server-response",
+      "status": "pass",
+      "evidence": "Started `pnpm --filter @dierkens.dev/dierkens.dev dev --host 127.0.0.1 --port 4321` after waiting for `/`; the worktree log initially bound 4333 because port 4321 was already occupied by another unrelated local dev server, so the same dev command was restarted on 127.0.0.1:4399. GET /rss.xml returned HTTP/1.1 200 OK with `content-type: application/xml`."
+    },
+    {
+      "id": "xml-assertions",
+      "status": "pass",
+      "evidence": "Parsed /rss.xml with Python xml.etree.ElementTree: well-formed `<rss version=\"2.0\">`; channel title `dierkens.dev`; channel description exactly `Christopher Dierkens: Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling.`; channel link `https://dierkens.dev/`; exactly four items with links and GUIDs matching `https://dierkens.dev/blog/<slug>/`; item slugs pokedojo-card-search, unix-principles-for-ai-agents, success-job, pulumi-interpolate; item titles match expected values; `options-object-pattern` absent from raw XML, titles, links, and GUIDs. No item titles, links, or GUIDs point to the draft."
+    },
+    {
+      "id": "surface-parity",
+      "status": "pass",
+      "evidence": "Fetched / and /blog/ from the same dev server and extracted `/blog/<slug>/` links: both surfaces contain the same published slug set as the feed: pokedojo-card-search, pulumi-interpolate, success-job, unix-principles-for-ai-agents. Both use the same isPublishedBlog filter path in src/pages/index.astro and src/pages/blog/index.astro."
+    },
+    {
+      "id": "future-fixture",
+      "status": "pass",
+      "evidence": "Temporarily added apps/dierkens.dev/src/content/blog/future-rss-fixture.md with required title, description, created, updated, and `published: 2099-01-01`, waited for the dev server to reload, fetched /rss.xml, and confirmed the fixture title and slug were absent and the feed still had exactly four items. The existing undated options-object-pattern.md stayed absent without editing its frontmatter. Removed the fixture and confirmed `test ! -e` passed and `git status --short apps/dierkens.dev/src/content/blog` was empty. A post-cleanup fetch still returned HTTP 200 with four items and no draft or fixture."
+    },
+    {
+      "id": "cleanup-and-scope",
+      "status": "pass",
+      "evidence": "Final `git status --short` and diff showed only apps/dierkens.dev/src/pages/rss.xml.js changed; no config, content frontmatter, blog UI, metadata, or post-route edits. Commit e54b2915ecea23b9618d0cde57f4b77864729994 contains only apps/dierkens.dev/src/pages/rss.xml.js (1 file changed, 8 insertions, 4 deletions)."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The ticket's dev verification used port 4399 instead of 4321 because 4321 was occupied by an unrelated existing local dev server; the same worktree dev command and route assertions were used.",
+      "impact": "low",
+      "validation": "HTTP 200 application/xml and XML assertions were verified against the worktree server on 127.0.0.1:4399; no behavior depends on port."
+    },
+    {
+      "text": "Ordering, equal-date tie-breaking, and pubDate mapping from ticket #18 were intentionally not implemented, so the four items retain current collection slug order and have no pubDate.",
+      "impact": "low",
+      "validation": "Confirmed rss.xml.js only adds the shared published filter; ticket #18 owns ordering and dates."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Direct source read of the changed route and shared isPublishedBlog helper, successful astro check and build in the worktree, and dev-server HTTP/XML assertions with temporary future fixture cleanup. Verification used port 4399 due to an unrelated local listener on 4321.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.files_changed": 1,
+    "implement-ticket.checks_passed": 8,
+    "implement-ticket.feed_items": 4
+  }
+}

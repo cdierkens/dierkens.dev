@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/tickets/2026-12-19-work-projects-page.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "Three tickets map one-for-one to the three plan slices and each delivers an independently observable increment: a real shared-shell /work/ route with the Rise case study, PokeDojo plus supporting-writing proof on that route, and About/Home Selected work links to /work/. No ticket is a horizontal layer or bundles unrelated work."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "fail",
+      "evidence": "Most criteria trace to spec requirements and plan slice assertions, but two link-count/scope criteria ignore links that the shared shell already renders. Ticket 2 line 59 says the live PokeDojo tool is 'the only external new-tab link', while shared SocialLinks in Header and Footer already emit Bluesky, GitHub, and LinkedIn anchors with target=\"_blank\". Ticket 3 lines 93 and 107 say rendered header internal links contain only /blog and /about, while Header.astro also renders the site-title brand link to / in h2. See finding F2."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "All 19 active spec requirements are covered across the three tickets without overlap: Ticket 1 covers Requirements 1-5, 9, 15, 16 (source/rendered checks), and slice 1; Ticket 2 covers Requirements 6-8, 9, 13-15, 19 (Work links), and slice 2; Ticket 3 covers Requirements 10-15, 16 (preview parity recheck), 17-19, and slice 3."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Ticket 1 has no blocker, Ticket 2 is blocked by Ticket 1, and Ticket 3 is blocked by Ticket 2, matching plan Slices 1-3 dependencies (Slice 2 extends the Work page; Slice 3 links resolve to the complete Work page). The chain is acyclic and shows the critical path."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each ticket can be picked up with its listed blockers cleared: it names the spec and plan slice, states the observable outcome, lists acceptance criteria, verification steps, scope boundaries, and includes all needed copy, link, metadata, and route constraints by reference to the active spec and plan."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "Drafts contain no implementation file paths, code, or prescriptive internals; only routes, public URLs, observable output, commands, and copy constraints appear. Out-of-scope sections and criteria keep /projects/, header nav changes, shared metadata/preview edits, Spanilla, unapproved Rise claims, and blog/RSS/config edits excluded. Scope wording defects in link-count criteria are recorded under tickets-criteria."
+    },
+    {
+      "id": "tickets-template",
+      "status": "fail",
+      "evidence": "The repo feature request template at .github/ISSUE_TEMPLATE/feature_request.md requires Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, Potential Challenges, Priority, Estimated Impact, and Related Issues. The drafts include Acceptance Criteria plus a single shared Priority/Estimated Impact/Related Issues trailer after ticket 3, and omit Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, and Potential Challenges from every ticket. Spec/plan links, clear outcomes, and no-issues-created status are present. See finding F1."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The tickets workflow and docs/agents/issue-tracker.md do not use HITL or AFK turns. The drafts add no needless human-only steps beyond the plan-mandated browser/CDP checks for 375px overflow and keyboard focus because apps/dierkens.dev has no automated test script."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Trigger: an operator copies a ticket draft into a GitHub issue body or checks it against the repo feature request template. Consequence: each issue would omit the template's Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, and Potential Challenges sections, and Priority/Estimated Impact/Related Issues exist only once in a shared trailer after ticket 3 rather than per ticket, causing rework at H3 or issue creation. Fix direction: give each ticket its own complete feature-request template sections (Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Potential Challenges, Acceptance Criteria, Out of Scope) and its own Priority, Estimated Impact, and Related Issues footer, keeping current spec/plan links, What to build, Verification, and Blocked by content.",
+      "evidence": ".github/ISSUE_TEMPLATE/feature_request.md:9-40 defines the required sections and footer fields; docs/tickets/2026-12-19-work-projects-page.md:7-118 has only Spec and plan, What to build, Blocked by, Acceptance Criteria, Verification, Out of Scope, followed by one shared trailer at lines 120-122. Previous ticket drafts in docs/tickets/2026-12-19-staff-backend-platform-interviews.md included the full template per ticket.",
+      "location": "docs/tickets/2026-12-19-work-projects-page.md tickets 1-3 and shared trailer lines 120-122"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Trigger: a verifier tests the rendered pages literally against the link-count acceptance criteria. Consequence: Ticket 2's claim that the PokeDojo tool is the only external new-tab link is false on /work/ because shared SocialLinks emits Bluesky, GitHub, and LinkedIn target=\"_blank\" anchors in Header and Footer, which could prompt an out-of-scope edit to shared SocialLinks or a failed verification. Ticket 3's check that rendered header internal links contain only /blog and /about also conflicts with Header.astro's site-title brand link to /, which could fail verification or tempt a forbidden Header change. Fix direction: scope Ticket 2's criterion to new links added in the Work main content (and state that existing shared social new-tab links are inherited unchanged), and scope Ticket 3's header check to the internal-links navigation container (or explicitly exclude the header brand link to /), matching plan Slice 3's .internal-links wording.",
+      "evidence": "apps/dierkens.dev/src/components/SocialLinks.astro emits target=\"_blank\" rel=\"noopener noreferrer\" links for bsky.app, github.com, and linkedin.com; Header.astro mounts SocialLinks and Footer.astro mounts SocialLinks. apps/dierkens.dev/src/components/Header.astro:8-15 renders a brand anchor href=\"/\" before .internal-links with only /blog and /about. Draft conflict at docs/tickets/2026-12-19-work-projects-page.md:59 ('the only external new-tab link') and :93, :107 ('header internal links ... only /blog and /about'); plan line 128 already specifies header .internal-links.",
+      "location": "docs/tickets/2026-12-19-work-projects-page.md Ticket 2 acceptance criterion line 59 and Ticket 3 lines 93 and 107"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Final case-study wording and the exact Selected work link sentence remain subject to H2 copy review within the active spec constraints, as recorded in the active spec and plan.",
+      "impact": "low",
+      "validation": "Human copy review against active spec Requirements 4, 5, 6, 8, 10, 11, and 15 during implementation."
+    },
+    {
+      "text": "No tracker labels were requested for these issues, so drafts correctly propose none.",
+      "impact": "low",
+      "validation": "H3 approver can request configured labels before issue creation."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads on main 7913958 of the full ticket drafts, tickets checklist, active spec, active plan, passing round-1 plan challenge report, docs/agents/issue-tracker.md, producer report, repo feature request template, cited app source files (about.astro, index.astro, blog/index.astro, BaseHead.astro, Header.astro, Footer.astro, SocialLinks.astro, BlogPost.astro, package.json, rss.xml.js), both cited blog posts, brief Rise allowlist, and prior ticket draft format. No earlier challenge report exists for artifact key 2026-12-19-work-projects-page and type tickets, so this is round 1. Skill version is the SHA-256 of challenge-artifact/SKILL.md.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 2,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 2,
+    "challenge.consecutive_revise_rounds": 1,
+    "tickets.drafts": 3,
+    "tickets.plan_slices": 3
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#20 Feature Request: Show frontmatter tags on published blog list entries",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "5b5c35da11529dd4d0866f34e17d4ac24687916a"
+    },
+    {
+      "id": "command-type-check",
+      "status": "pass",
+      "evidence": "Clean checkout confirmed with git status --porcelain --untracked-files=all (empty) on branch ticket-20-blog-tags at HEAD equal to ticket-20-blog-tags. Ran `rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check`. Exit code 0. astro check reported 0 errors, 0 warnings, 0 hints across 25 files."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "Ran `pnpm --filter @dierkens.dev/dierkens.dev build` after check. Exit code 0. astro build completed with the Cloudflare server adapter and regenerated apps/dierkens.dev/dist."
+    },
+    {
+      "id": "command-render-blog-home",
+      "status": "pass",
+      "evidence": "Port 4321 was occupied by unrelated node PID 72556, so started `pnpm --dir apps/dierkens.dev exec astro dev --host 127.0.0.1 --port 4562` in the ticket worktree (rendered data-astro-source-file paths referenced /Users/chris/.local/share/opencode/worktree/24902c/ticket-20-blog-tags) and fetched /blog/ and /. Both returned HTTP 200. Parsed list entries on both pages: PokeDojo `ai, search, embeddings, pokemon, TypeScript`; Unix principles `ai, agents, unix`; success-job `CI/CD, quick-tip`; Pulumi `pulumi, iac, python, TypeScript, JavaScript`. Both pages had exactly four [data-blog-tags] containers, no missing or extra labels, and no `The Options Object Pattern` or `options-object-pattern` text."
+    },
+    {
+      "id": "command-markup-and-links",
+      "status": "pass",
+      "evidence": "Parsed rendered DOM on /blog/ and /: every tag container is a p[data-blog-tags] following its post-title </a> (compareDocumentPosition 4), contains only span labels and aria-hidden separator spans, has no a/button descendant and no tabindex. Post-title anchor names contain only title, date, and reading time. `grep -E 'href=\"[^\"]*(tag|topic|tags)'` and DOM href scan found no tag/topic/tags links on either page. `find apps/dierkens.dev/src/pages/blog -type f | sort` lists only [...slug].astro and index.astro. Header links on both pages remain site title `/`, `/blog`, `/about`, and the existing social links only."
+    },
+    {
+      "id": "command-scope-check",
+      "status": "pass",
+      "evidence": "`git diff 7913958 --name-only` lists only apps/dierkens.dev/src/components/BlogList.astro. Protected diff for index.astro, about.astro, Header.astro, Footer.astro, SocialLinks.astro, rss.xml.js, consts.ts, BaseHead.astro, and astro.config.mjs is empty. Copy scan on added lines printed `copy ok` and exited 0. Final `git status --porcelain --untracked-files=all` was empty after fixture cleanup."
+    },
+    {
+      "id": "command-empty-tags-fixtures",
+      "status": "pass",
+      "evidence": "Added temporary apps/dierkens.dev/src/content/blog/zz-empty-tags-check.md with no tags field, then with explicit `tags: []`, fetching /blog/ and / each time. Both runs rendered the entry with title `Empty tags check`, date Nov 30, 2026, and `1 min read`, kept [data-blog-tags] count at 4, and the fixture li had no tag container, no tag spans, and no `·` separator. Removed the fixture, confirmed `test ! -e` passed and `git status --short apps/dierkens.dev/src/content/blog` was empty; refetched /blog/ and / with four tag containers and no fixture title."
+    },
+    {
+      "id": "command-browser-a11y-and-layout",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP at 375x812 and 1280x900 on /blog/ and /: innerWidth, documentElement.scrollWidth, and body.scrollWidth were equal with zero elements overflowing horizontally; mobile containers wrapped to 44px for five-tag posts and stayed 20px elsewhere. Accessibility.getFullAXTree showed tag labels as StaticText nodes and all four post links with exact names equal to title, date, and reading time only (for example `Searching Pokémon cards by what they do Nov 9, 2026 12 min read`). Keyboard Tab traversal reached all four post-title links on both pages with visible `auto 1px` outline, never focused any element inside [data-blog-tags], and the tags had no tabindex."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Fetched /blog/ and / from the ticket worktree dev server; extracted tag labels per published entry match frontmatter exactly: PokeDojo `ai, search, embeddings, pokemon, TypeScript`; Unix principles `ai, agents, unix`; success-job `CI/CD, quick-tip`; Pulumi `pulumi, iac, python, TypeScript, JavaScript`. Four tag containers on each page and no other labels."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Rendered DOM on /blog/ and / shows tags as plain span text with no a/button descendants; href scan for tag/topic/tags returned no matches; `find apps/dierkens.dev/src/pages/blog -type f` confirms no new tag or topic route file."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Each [data-blog-tags] p follows the post-title anchor in DOM order (compareDocumentPosition 4), while the anchor contains only h3 title, date, and reading time. Chrome accessibility tree reports the four post link names as `Searching Pokémon cards by what they do Nov 9, 2026 12 min read`, `Unix principles for AI agents Nov 2, 2026 5 min read`, `Who decides your build is green? Dec 3, 2024 2 min read`, and `Pulumi in Python: Translating Interpolation Nov 10, 2024 4 min read`."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Temporary fixture with missing tags and with explicit `tags: []` rendered its title, date, and reading time on /blog/ and / with [data-blog-tags] count staying 4 and no empty container or separator in its li. Fixture removed; content directory clean and both pages back to four containers with no fixture title."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Parsed /blog/ and / contain no `The Options Object Pattern` text and no `options-object-pattern` identifier; only the four published posts render entries and labels."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "`git diff 7913958 --name-only -- apps/dierkens.dev/src/pages/index.astro apps/dierkens.dev/src/pages/about.astro apps/dierkens.dev/src/components/Header.astro apps/dierkens.dev/src/components/Footer.astro apps/dierkens.dev/src/components/SocialLinks.astro apps/dierkens.dev/src/pages/rss.xml.js apps/dierkens.dev/src/consts.ts apps/dierkens.dev/src/components/BaseHead.astro apps/dierkens.dev/astro.config.mjs` is empty. Home rendered the same shared-list labels with zero horizontal overflow at 375px and 1280px."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "CDP accessibility tree on /blog/ and / at both viewports reports every tag label as StaticText (ai and TypeScript twice, other labels once, matching the four posts) and no tag-only link nodes. Tab traversal never stopped inside [data-blog-tags]; [data-blog-tags] and descendants have no tabindex. All four post-title links were keyboard focus stops with visible outline `auto 1px` and exact accessible names containing only title, date, and reading time."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "`git diff 7913958 --name-only` shows only apps/dierkens.dev/src/components/BlogList.astro, so Header navigation was not edited; rendered header links on /blog/ and / remain site title `/`, Blog `/blog`, About `/about`, and the existing social links with no tag/topic/tags item. `find apps/dierkens.dev/src/pages/blog -type f` lists only [...slug].astro and index.astro."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Dev-server verification used port 4562 instead of the plan's 4321 because 4321 was already occupied by unrelated local node PID 72556.",
+      "impact": "low",
+      "validation": "Confirmed rendered data-astro-source-file paths pointed at the ticket worktree and stopped the isolated server after verification; behavior does not depend on the port."
+    },
+    {
+      "text": "Browser keyboard, accessibility-tree, and layout checks used headless Google Chrome via the DevTools Protocol at 375x812 and 1280x900 rather than a visible browser window.",
+      "impact": "low",
+      "validation": "Inspected DOM geometry, computed focus outlines, keyboard Tab sequence, and Accessibility.getFullAXTree output for /blog/ and / at both widths."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout HEAD verified, clean check and build passed, and every slice 2 acceptance criterion was mapped to rendered HTML, DOM markup, fixture, scope-diff, and headless Chrome accessibility/keyboard/layout evidence on the ticket worktree.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 8,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 8,
+    "verify.criteria_verified": 8
+  }
+}
