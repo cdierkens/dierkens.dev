@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/tickets/2026-12-20-post-discovery-metadata.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "Three tickets map one-for-one to the three active plan slices and each delivers an independently observable outcome. Ticket 1 makes /sitemap-0.xml and /sitemap-index.xml list the four static routes and four published posts with exact lastmod values and no draft (lines 7-65). Ticket 2 puts one exact RSS autodiscovery link in the shared page head so all public routes advertise /rss.xml without changing feed output (lines 74-127). Ticket 3 adds post-only article metadata and BlogPosting JSON-LD while static pages stay website and existing identity metadata and previews stay intact (lines 136-202). No ticket is a horizontal layer or bundles unrelated work."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria are concrete, testable, and trace to active spec requirements and plan slices. Ticket 1 covers Requirements 1-7 plus clean check/build, sitemap assertions, shared-filter exclusion, the context.site origin guard, draft redirect, and worker verification (lines 35-43). Ticket 2 covers Requirement 8 and Requirement 20 with exact RSS link attributes, duplicate absence, and unchanged feed fields (lines 102-106). Ticket 3 covers Requirements 9-22 with exact UTC timestamps and image paths, preserved metadata, updated-absent fallback, escaping, draft and RSS checks, copy scan, and scope (lines 164-174). Round 1 finding f1 is resolved: Ticket 1 verification line 50 now requires confirming the origin guard rejects a missing or non-apex context.site through source inspection or a temporary configuration check. Round 1 finding f2 is resolved: clean check/build criteria at lines 43, 106, and 174 now cite the spec acceptance criteria rather than Requirement 22, while Requirement 22 remains cited only for scope criteria."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "All 22 active spec requirements and all 17 spec acceptance criteria are covered across the three tickets with no uncovered slice or overlapping implementation. Plan Slice 1 maps to Ticket 1, Slice 2 maps to Ticket 2, and Slice 3 maps to Ticket 3. Requirements 19 and 20 are cross-checked by Ticket 3 as final cross-surface verification while Ticket 1 covers sitemap draft exclusion and draft redirect and Ticket 2 covers RSS baseline fields. Repeated clean check and build steps are per-ticket regression checks, not duplicate implementation. Ticket 3 exact timestamp, tag, title, description, keyword, and preview image values match content frontmatter under apps/dierkens.dev/src/content/blog and the active spec acceptance criteria."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Ticket 1 is Blocked by None and Ticket 2 is Blocked by None, matching plan Slices 1 and 2 with Depends on None (plan lines 65 and 79). Ticket 3 is Blocked by the first two tickets (draft line 142), matching plan Slice 3 Depends on Slice 1 and Slice 2 for final cross-surface checks (plan line 99). The graph is acyclic with parallel first tickets and a final cross-surface ticket. No missing or cyclic dependency was found."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each ticket can be picked up with its listed blockers cleared. Each names the source spec and plan slice, states the observable outcome, acceptance criteria, verification steps, blockers, additional context, challenges, and out-of-scope boundaries. Required values such as exact sitemap entries and lastmod dates, the RSS link attributes, article timestamps, preview image URLs, and allowed paths are stated in the tickets or traceable to the active spec and plan in the repo. No context exists only in the producer conversation."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "The drafts state observable routes, metadata, XML and HTML outcomes, verification commands, and scope boundaries without implementation file paths, code snippets, or prescriptive internals. Grep found no astro.config.mjs, BaseHead.astro, BlogPost.astro, src/pages, src/components, src/layouts, SITE_TITLE, verify-no-updated, or scripts paths in the ticket text. context.site and new Date() appear only as contract terms already required by spec acceptance criteria and plan Slice 1. Each ticket has an Out of Scope section excluding RSS content changes, sitemap implementation beyond verification, page design, analytics, deployment, package and lockfile changes, and prior dated records."
+    },
+    {
+      "id": "tickets-template",
+      "status": "pass",
+      "evidence": "Each ticket uses the repo feature request template fields from .github/ISSUE_TEMPLATE/feature_request.md: Feature Request heading, Summary, Problem Statement, Proposed Solution, Use Cases, Acceptance Criteria, Additional Context, Potential Challenges, and footer fields Priority, Estimated Impact, and Related Issues. Each also has Spec and plan links, What to build, Blocked by, Verification, and Out of Scope. The draft status line 5 says draft awaiting challenge and H3 approval, so no issue creation is assumed. No unconfigured tracker labels are proposed, consistent with docs/agents/issue-tracker.md."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The split-tickets workflow and docs/agents/issue-tracker.md do not define HITL or AFK turn labels, so no turn labels are missing or wrong. Verification commands are runnable by an implementer: remove dist before check, use TZ=UTC for check, build, dev, Node helper, and Wrangler worker steps, and use the installed Wrangler worker because astro preview is unsupported by the Cloudflare adapter. The temporary updated-absent route in Ticket 3 is deleted before scope checks. No needless human-only implementation steps appear; H3 approval remains the only human gate."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The production build environment can run with TZ=UTC, as the plan requires and stops on otherwise.",
+      "impact": "medium",
+      "validation": "Confirm deployment build timezone outside the repo before shipping."
+    },
+    {
+      "text": "Ticket 3 can be implemented in parallel with Tickets 1 and 2 before integration even though its Blocked by field lists both, because the plan only requires both for final cross-surface checks.",
+      "impact": "low",
+      "validation": "Implementation may proceed while coordinating shared head and layout files; final verification waits for Tickets 1 and 2."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the revised ticket drafts, round 1 ticket challenge report, active spec, active plan, plan challenge round 3 pass report, active brief, active discovery candidate 1, docs/agents/issue-tracker.md, repo feature request template, content frontmatter for all five blog posts, and current git state at 5a8390d. Both round 1 findings were confirmed addressed. All 8 ticket checklist checks were evaluated against evidence. No calibration records exist for this exact skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.round_1_findings_resolved": 2,
+    "tickets.drafts": 3,
+    "tickets.plan_slices": 3
+  }
+}

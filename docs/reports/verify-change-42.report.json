@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "sha256:d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "GitHub issue #42 / branch ticket-42-cleanup-verification: Remove dead starter files and run full cross-surface desktop, mobile, copy, and metadata verification",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4"
+    },
+    {
+      "id": "command-reference-deletions",
+      "status": "pass",
+      "evidence": "Initial git status --porcelain --untracked-files=all was empty on branch ticket-42-cleanup-verification at ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4 (git rev-parse HEAD equals git rev-parse ticket-42-cleanup-verification). grep -rnE 'SocialLinks|social-links|blog-placeholder|placeholder-link-preview' across apps/dierkens.dev/src, tailwind.config.mjs, astro.config.mjs, and public returned no matches. find apps/dierkens.dev/public -maxdepth 2 -type f lists only favicon.svg, fonts/atkinson-bold.woff, fonts/atkinson-regular.woff, images/og-default.png, images/pulumi-interpolate-hero.png, and resume.pdf. test ! -e passed for SocialLinks.astro and all seven deleted placeholder paths. git grep -n SocialLinks b1530c7 -- apps/dierkens.dev/src confirms the only historical importers were Header.astro, Footer.astro, and index.astro."
+    },
+    {
+      "id": "command-protected-assets",
+      "status": "pass",
+      "evidence": "shasum -a 256 -c design-baseline/protected-assets.sha256 returned OK for both Atkinson WOFF fonts, og-default.png, pulumi-interpolate-hero.png, favicon.svg, and resume.pdf; git diff --name-status b1530c7 for those paths and public/fonts, public/images, public/favicon.svg, public/resume.pdf is empty."
+    },
+    {
+      "id": "command-check-build",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check exited 0 with 26 files, 0 errors, 0 warnings, 0 hints; pnpm --filter @dierkens.dev/dierkens.dev build exited 0 and produced fresh dist with sitemap-index.xml and sitemap-0.xml. Fresh dist contains zero deleted placeholder files and grep found zero placeholder, SocialLinks, or social-links references; protected assets emit at their dist paths."
+    },
+    {
+      "id": "command-dev-routes-rss-sitemap",
+      "status": "pass",
+      "evidence": "Astro dev server on 127.0.0.1:4323 returned HTTP 200 for /, /work/, /about/, /blog/, all four published post routes, the dev-only draft preview /blog/options-object-pattern/, and /rss.xml. Python XML assertions passed: RSS 2.0, channel title dierkens.dev, exact SITE_DESCRIPTION, channel link https://dierkens.dev/, exactly four items in published order (pokedojo-card-search, unix-principles-for-ai-agents, success-job, pulumi-interpolate) with exact titles/descriptions, pubDates 2026-11-10, 2026-11-03, 2024-12-03, 2024-07-17, every link and GUID https://dierkens.dev/blog/<slug>/, no draft reference. Every sitemap-0.xml and sitemap-index.xml <loc> starts https://dierkens.dev."
+    },
+    {
+      "id": "command-metadata-parity",
+      "status": "pass",
+      "evidence": "Rendered normalized head metadata for all eight public routes matched design-baseline/head-metadata.json from b1530c7 across title, description, canonical, author, og:site_name, og:image, twitter:image, og:type, Twitter card/title/description, and Person JSON-LD fields, with only the local dev origin normalized for og:url and twitter:url. git diff b1530c7 for BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, package.json, tsconfig.json, README.md, docs, and protected assets is empty."
+    },
+    {
+      "id": "command-cdp-sweep",
+      "status": "pass",
+      "evidence": "Headless Chrome CDP sweep passed 1224/1224 assertions across all eight public routes at 1280x900 and 375x812 with 16 screenshots at 1440x900 and 375x812. Verified exact 14 color tokens, type/layout tokens, paper/ink body colors, Atkinson stack, mono stacks on eyebrows/metrics/dates/tags, body and heading line heights, uppercase mono label tracking, bold mono stat values, 16px mobile and 24px desktop gutters, 1120px container, 12-column grids with 24px gap collapsing to one column at 375, and <=68ch measures on post, Work, and About bio. Verified zero horizontal overflow at 375, 44x44 px header nav/Email hit areas and primary action hit areas on Home/Work/About, single 72px header row and one-row footer at 1280, wrapped unclipped footer at 375, zero hr, one h1 per route, named landmarks in the accessibility tree, non-empty accessible names, Tab traversal reaching every control in DOM order with 2px solid cobalt outline on light surfaces and lilac-soft on navy at 2px offset, static tags/stats not Tab stops, only active header link carrying aria-current=page, reduced-motion removing transitions/animations/smooth scroll, scripts-disabled content visibility, and token contrast minimums (ink/paper 16.20, ink/surface 17.22, muted/paper 6.88, muted/surface 7.32, on-navy/navy 16.87, on-navy/navy-raised 14.75, on-navy-muted/navy 10.61, on-navy-muted/navy-raised 9.28, cobalt/paper 6.30, cobalt/surface 6.70, lilac-soft/navy 10.00, lilac-soft/navy-raised 8.74, focus pairings >=6.30). Visually inspected Home, Work, About, Blog, and PokeDojo screenshots confirming paper canvas, navy bands/cards, cobalt and lilac accents, Atkinson typography, mono labels/metrics, and no starter chrome or icon rows."
+    },
+    {
+      "id": "command-link-copy-scope",
+      "status": "pass",
+      "evidence": "Python HTTP/source verification passed 642/642 assertions over all eight public routes, dev draft preview, RSS, sitemap, and production worker. Every external new-tab anchor is in the approved set (LinkedIn, GitHub, Bluesky, live PokeDojo card search) with target=_blank rel=noopener noreferrer and exact destination URLs; internal, /resume.pdf, and mailto links have no target; every internal href returns 200; /work/#rise, /work/#pokedojo, and /work/#ai-developer-tooling exist; no tag route hrefs exist. Scoped source added-line and rendered non-code copy scans found zero em dashes, double-hyphen punctuation, case-insensitive Spanilla, excluded Rise terms, private job-search terms, or analytics/UTM terms; post and draft rendered scans were limited to em dash, Spanilla, and analytics terms outside pre/code blocks as specified. git diff b1530c7 for the three content files shows only one removed body H1 line each and zero added lines; pulumi-interpolate.md and success-job.md diffs are empty. git diff --name-status b1530c7 -- apps/dierkens.dev lists only the allowed 16 modified files, new FeaturedPostCard.astro, and eight deletions; no tracked docs or other site files changed."
+    },
+    {
+      "id": "command-production-worker",
+      "status": "pass",
+      "evidence": "Local Wrangler Pages worker over fresh dist on 127.0.0.1:8788 returned 200 for all eight public routes, /rss.xml, /resume.pdf, both WOFF fonts, both preview images, and /favicon.svg; /blog/options-object-pattern/ returned 302 with Location /404; all seven deleted placeholder paths returned 404. Worker temp output was removed and final git status --porcelain --untracked-files=all is empty."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "All eight dead files are absent; grep across source, theme config, site config, and public has no SocialLinks, social-links, blog-placeholder, or placeholder-link-preview reference; fresh dist has zero placeholder files or references; CDP confirmed zero social icon rows, no starter header box-shadow/chrome, no footer gradient, and zero hr across all eight routes."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "shasum -a 256 -c design-baseline/protected-assets.sha256 passed for both fonts, both preview images, favicon, and resume; git diff b1530c7 for those paths is empty; fresh dist emits all six files; production worker returned 200 for /resume.pdf, both fonts, both preview images, and /favicon.svg."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "CDP and HTML assertions across /, /work/, /about/, /blog/, and all four published posts confirmed exactly one h1 per route, semantic banner/navigation/main/contentinfo plus article where applicable, named Primary navigation, non-empty accessible names on every link and button, visible 2px solid focus outlines at 2px offset, zero hr elements, and readable content with script execution disabled."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Token contrast assertions passed all specified pairings with minimum 6.30:1 for normal text/link pairings and >=8.74:1 for navy/lilac focus pairings (all above 4.5:1 and 3:1 thresholds). CDP confirmed exact 14 tokens, paper/ink body colors, Atkinson typography, mono labels/metrics/dates/tags, bold mono stat values, 1120px shell, 12-column grids with 24px gap collapsing at 375px, and <=68ch measures; 375px checks showed zero horizontal overflow, no clipped header/footer controls, 44x44 px header nav/Email hit areas, and 44x44 px primary action hit areas on Home, Work, and About."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "All external new-tab anchors across all routes (LinkedIn, GitHub, Bluesky, live PokeDojo card search) use target=_blank rel=noopener noreferrer with exact approved destination URLs; internal, /resume.pdf, and mailto links omit target; every internal href returned 200; /work/#rise, /work/#pokedojo, and /work/#ai-developer-tooling ids exist; zero tag route hrefs were found."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Protected file diffs against b1530c7 are empty; normalized head metadata matched baseline b1530c7 for all eight public routes across title, description, canonical, author, site name, Person JSON-LD, default preview, PokeDojo preview, and Pulumi hero preview. /rss.xml returned 200 with valid RSS 2.0, exact channel title/description/link, exactly four published items in order with exact titles/descriptions/pubDates and https://dierkens.dev/blog/<slug>/ links and GUIDs, no draft; sitemap URLs all start https://dierkens.dev."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Changed source and rendered visible copy outside pre/code produced zero matches for em dash, double-hyphen punctuation, Spanilla, excluded Rise architecture terms, private job-search terms, and analytics/UTM terms; post/draft scope scans produced zero matches for em dash, Spanilla, and analytics terms. Content diffs show exactly one removed body H1 line each in options-object-pattern.md, pokedojo-card-search.md, and unix-principles-for-ai-agents.md with no other changes. App diff contains only the allowed modified/new/deleted file set and no prior dated docs changed."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "pnpm --filter @dierkens.dev/dierkens.dev check passed with apps/dierkens.dev/dist removed (exit 0, 26 files, 0 errors/warnings/hints); pnpm --filter @dierkens.dev/dierkens.dev build passed (exit 0); fresh dist contains no deleted placeholder files; local production worker returned 200 for all public routes and protected assets, 302 to /404 for the draft route, and 404 for all seven deleted placeholder paths."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "git diff --name-status b1530c7 -- apps/dierkens.dev contains only the allowed modified style/theme/shell/blog/post-layout/Mermaid-loader/pages and three named content posts, new FeaturedPostCard.astro, and the eight deletions; protected metadata, constants, config, RSS, content schema, post route, package, tsconfig, README, and public files other than deleted placeholders are unchanged; git diff b1530c7 -- docs is empty; final worktree status is clean."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Astro dev mode injects astro-dev-toolbar into pages and Tab order; CDP focus assertions excluded that dev-only harness element, while fresh production worker output was verified separately.",
+      "impact": "low",
+      "validation": "CDP traversal filtered astro-dev-toolbar; production worker served fresh dist for all public routes and assets."
+    },
+    {
+      "text": "Unchanged approved Markdown prose, external same-tab links, code fences, and Mermaid syntax in the three earlier content files are exempt from changed-copy term scans per the ticket; their diffs were separately verified to change only the single body H1 line each.",
+      "impact": "low",
+      "validation": "git diff b1530c7 content checks and scoped source/rendered copy scans passed with zero prohibited matches on changed copy."
+    },
+    {
+      "text": "Screenshots were captured from the dev server and include the harmless Astro dev toolbar overlay; site content and styling were independently verified through computed CDP styles and production worker responses.",
+      "impact": "low",
+      "validation": "16 screenshots inspected and 1224 CDP assertions passed; production worker routes/assets passed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All Slice 7 and issue #42 checks ran against the clean committed HEAD ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4: reference and deletion checks, protected asset checksums, clean check/build with dist absent, dev routes and RSS/sitemap parsing, head metadata parity against b1530c7 baseline, 642 HTTP/source/link/copy/scope assertions, 1224 headless Chrome CDP assertions with 16 screenshots, and production Wrangler worker responses. No failures or open questions.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 8,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 9,
+    "verify.criteria_verified": 9,
+    "dierkens.http_source_checks": 642,
+    "dierkens.cdp_assertions": 1224,
+    "dierkens.dev_routes_checked": 8,
+    "dierkens.post_routes_checked": 4,
+    "dierkens.worker_routes_assets_200": 15,
+    "dierkens.worker_deleted_placeholders_404": 7,
+    "dierkens.screenshots_reviewed": 16
+  }
+}

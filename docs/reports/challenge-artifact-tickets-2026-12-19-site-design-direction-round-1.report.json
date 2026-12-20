@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/tickets/2026-12-19-site-design-direction.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tickets-vertical",
+      "status": "pass",
+      "evidence": "The seven ticket drafts map one-for-one to the seven active plan slices and each delivers an independently observable outcome: shared shell, tokens, header, and footer on every route (ticket 1); Home dossier composition plus temporary draft-free blog rows (ticket 2); Work dossier with anchored case studies (ticket 3); About rendered directly through the shell with profile, facts, selected work, and contact band (ticket 4); blog index Topics plus featured card and remaining rows (ticket 5); post pages plus dev-only draft preview (ticket 6); dead-file cleanup and full cross-surface verification (ticket 7). No ticket is a horizontal layer or bundles unrelated work."
+    },
+    {
+      "id": "tickets-criteria",
+      "status": "pass",
+      "evidence": "Each ticket has concrete, testable acceptance criteria and verification steps that trace to the active spec requirements and A1-A62. Verified exact values against the active spec and repo sources: all 14 color tokens and six type and layout token groups (ticket 1 lines 45-47), header nav order Work/About/Blog plus Email and trailing-slash active matching (lines 50-52), footer destinations and link safety (line 54), Home hero copy, stats, proof cards, Recent Writing titles and tag sets (lines 121-127), Work stat tiles, meta rails, action row, and section ids (lines 195-203), About quick facts, bio facts, selected-work cards, and contact band (lines 267-275), blog index Topics order, featured post, and remaining rows (lines 337-344), post single H1, body H1 removals, code and Mermaid styling, hiring CTA copy, and draft behavior (lines 406-414), and cleanup plus metadata, RSS, sitemap, and scope checks (lines 475-483). Values match active spec Requirements 1-62, and content facts match apps/dierkens.dev/src/content/blog/*.md and existing page copy."
+    },
+    {
+      "id": "tickets-coverage",
+      "status": "pass",
+      "evidence": "All 62 active spec requirements and A1-A62 plus all seven plan slices are covered without overlapping work. Ticket traces: ticket 1 covers Requirements 1-6, 10-19 with foundation coverage for 7, 8, 9, 20, 50-52; ticket 2 covers 21-27 plus Home portions of 7-11 and 50-55 and removes Home's SocialLinks importer; ticket 3 covers 28-35; ticket 4 covers 36-40; ticket 5 covers 41-43; ticket 6 covers 44-49 plus post portions of 8-11 and 50-57; ticket 7 covers 20 and 50-62 with full cross-surface verification. Partial per-slice traces for grid, measure, focus, copy, and link checks converge in ticket 7's full sweep, matching the plan coverage table. No plan slice or requirement is uncovered, duplicated, or split into overlapping ownership."
+    },
+    {
+      "id": "tickets-dependencies",
+      "status": "pass",
+      "evidence": "Dependency order matches the plan and is acyclic: ticket 1 has no blockers; tickets 2, 3, and 4 are blocked only by ticket 1; ticket 5 is blocked by tickets 1 and 2 because it uses the ticket 2 compact non-numbered row presentation; ticket 6 is blocked by tickets 1 and 4 because About must stop using the post layout before the post layout changes; ticket 7 is blocked by tickets 1 through 6. The dependency line and Related Issues footer agree in each draft, and the critical path through ticket 7 is explicit."
+    },
+    {
+      "id": "tickets-independent",
+      "status": "pass",
+      "evidence": "Each ticket can be picked up once its listed blockers clear. Every draft names its source spec path, source plan path and slice, what to build, blocked-by state, exact copy and route contracts, acceptance criteria, verification steps, out-of-scope boundaries, and potential challenges. Required context lives in the active spec and active plan in the repo, not only in conversation. Ticket-specific boundaries such as Home's temporary Socials section, Work fragment ids arriving in ticket 3, About's layout separation before ticket 6, and SocialLinks deletion after importers stop are stated explicitly."
+    },
+    {
+      "id": "tickets-scope",
+      "status": "pass",
+      "evidence": "Drafts contain no implementation file paths, code snippets, or prescriptive internal architecture. They state routes, rendered behavior, exact approved copy, link destinations and safety, accessibility and mobile outcomes, verification checks, and allowed-surface boundaries by reference to the active spec and plan. Out-of-scope sections exclude dark-mode toggle from issue #2, new claims, Spanilla mentions or links, excluded Rise architecture or private job-search data, analytics or tracking, tag routes or filters, dependency or config changes, publishing the draft, metadata and RSS changes, prior dated docs edits, and tracker changes. Boundaries match active spec Requirements 54-61 and plan Out of scope."
+    },
+    {
+      "id": "tickets-template",
+      "status": "pass",
+      "evidence": "Every ticket draft includes the repo feature request template sections from .github/ISSUE_TEMPLATE/feature_request.md:9-40 (Feature Request heading, Summary, Problem Statement, Proposed Solution, Use Cases, Additional Context, Acceptance Criteria, Potential Challenges) plus Verification and Out of Scope, and its own Priority, Estimated Impact, and Related Issues footer. Each ticket includes its spec and plan links, What to build, Blocked by, and Verification. The draft header states it awaits fresh challenge and H3 approval and that no GitHub issues were created, so it does not assume issue-creation approval. No unconfigured tracker labels are proposed, consistent with docs/agents/issue-tracker.md:25-36."
+    },
+    {
+      "id": "tickets-execution",
+      "status": "pass",
+      "evidence": "The tickets workflow and docs/agents/issue-tracker.md do not use HITL or AFK turn markers, and the drafts add no needless human-only steps. H2 copy review is recorded as an active spec decision rather than an extra gate. Browser and CDP verification is plan-mandated because apps/dierkens.dev/package.json defines only dev, start, check, build, and astro scripts and no test suite, while verification files and temporary harness scripts stay outside the repo or in the allowed optional verification surface."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Drafts intentionally describe observable outcomes, routes, exact copy, and verification without source file paths, code, or prescriptive internals, while linking the active spec and plan for exact values and boundaries.",
+      "impact": "low",
+      "validation": "Direct read of all seven drafts against active spec Requirements 1-62 and plan Slices 1-7; exact token, copy, route, link, and accessibility values match the sources."
+    },
+    {
+      "text": "Partial per-slice traces for blog index and post copy and link sweeps converge in ticket 7's full cross-surface sweep, as the active plan coverage table specifies.",
+      "impact": "low",
+      "validation": "Ticket 7 lines 481 and 493-495 run full copy, link, metadata, RSS, sitemap, scope, check, and build sweeps across all eight public routes and changed app files."
+    },
+    {
+      "text": "No tracker labels were requested for these drafts, so none are proposed and issue creation remains deferred until after H3 approval.",
+      "impact": "low",
+      "validation": "docs/agents/issue-tracker.md requires labels only when requested; draft header line 6 and producer report record no issues created and no tracker state changed."
+    },
+    {
+      "text": "Aesthetic preference remains uncalibrated without user research or analytics and is validated by rendered desktop and 375px review plus H2 copy review during implementation.",
+      "impact": "medium",
+      "validation": "Tickets include screenshot, desktop and mobile CDP, focus, contrast, and copy review checks; active spec records no blocking open questions."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads on main b1530c78c655d5e6c7b439d834151903772ad4d6 of the full ticket drafts, tickets checklist, active spec, active plan, passing plan challenge round 3 report, docs/agents/issue-tracker.md, repo feature request template, producer split-tickets report, and cited repo sources including Header, HeaderLink, Footer, Main, SocialLinks, BlogList, BlogPost, MermaidLoader, FormattedDate, blog.lib.ts, BaseHead, consts, pages index/work/about/blog index, blog content frontmatter and body headings, public asset listing, package.json, rss route, content config, tailwind config, and global.css. Verified all 62 spec requirements and A1-A62 trace across seven tickets and seven plan slices, dependency order, exact copy and values, template fields, and absence of implementation paths or prescriptive internals. No earlier tickets challenge report exists for key 2026-12-19-site-design-direction, so this is round 1. Skill version is the SHA-256 of challenge-artifact/SKILL.md. No required source was unavailable."
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_evaluated": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.consecutive_revise_rounds": 0,
+    "tickets.drafts": 7,
+    "tickets.plan_slices": 7,
+    "tickets.requirements_checked": 62,
+    "tickets.acceptance_criteria_checked": 62
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/plans/2026-12-20-post-discovery-metadata.md",
+  "outcome": "fail",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "All 22 spec requirements and 17 acceptance criteria map to the three slices: Slice 1 covers requirements 1-7 and criteria 58-64, Slice 2 covers requirement 8 and criterion 65, and Slice 3 covers requirements 9-22 and criteria 66-74. Round 1 f1, f2, and f4 are resolved: every clean check/build, dev, helper, and Wrangler command carries TZ=UTC; the plan records build-time date parsing and production TZ=UTC requirement; sitemap assertions include urlset and sitemapindex namespaces and zero static lastmod elements; context.site is origin-checked with no fallback and matches the stop points. Round 1 f3 and f5 are only partially resolved and are recorded as f1 and f2 below."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "fail",
+      "evidence": "Verified current repo facts at HEAD 5a8390d: site source unchanged from d5a1685; astro.config.mjs has sitemap(), site, output server, Cloudflare adapter, and remark plugins; blog.lib.ts exports isPublishedBlog and getPublishedBlogs; BaseHead and BlogPost props match; all public pages use BaseHead; content frontmatter dates, titles, descriptions, tags, hero image, and preview assets match; Node 26.5.0 imports blog.lib.ts directly and TZ=UTC parses 2024-11-10T18:35 and 2024-12-03T15:37 to the spec values; pnpm --dir exec astro reports 4.16.9; wrangler 3.84.1 binary exists; existing dist worker chunks contain the EST-shifted epochs 1731281700000 and 1733258220000. Two steps fail against the environment: the synthetic route filename begins with an underscore and is ignored by Astro routing, and the scope status command includes 60 pre-existing untracked lifecycle docs under docs/. See f1 and f2."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Three vertical slices deliver observable results: sitemap endpoints listing static routes and published posts, one shared RSS autodiscovery link on every page, and post-only article metadata plus BlogPosting JSON-LD. Each changes only allowed implementation paths and ships independently; Slice 3 notes Slice 1 and Slice 2 as prerequisites only for final cross-surface checks."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Slices 1 and 2 have no dependency between them; Slice 3 depends on both for final cross-surface checks and permits parallel development. Critical path, shared BaseHead/BlogPost/astro.config merge risks, and re-verification after sibling merges are explicit."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Clean rm -rf dist then TZ=UTC check/build commands are runnable and match package.json scripts; dev and Wrangler commands match installed tooling; round 1 f1 is resolved with TZ=UTC assertions on dev and Wrangler worker metadata, JSON-LD, and sitemap lastmod; round 1 f2 is resolved with root and namespace assertions and static zero-lastmod assertions; round 1 f3 intent is covered by a synthetic updated-absent route but that route is unroutable as named; round 1 f5 base diff is added but the union command false-fails on pre-existing untracked docs. Static page Open Graph and Twitter URL, title, and description tags from requirement 16 are also not asserted explicitly. See f1, f2, and f3."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "No ADR, glossary, or current-state architecture doc exists. Spec requirement 22 limits implementation paths, and the plan records IDEAS.md:17 as a separate post-implementation docs cleanup. Generated dist files are removed and rebuilt, not edited, and prior dated records are not changed."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks now cover stale dist files masking endpoints, draft leakage through shared filters, metadata/JSON-LD escaping, shared-file conflicts with sibling tracks, and og:type regression. Build-time timezone handling is recorded in Approach, Repo facts, Verification, Risks, and stop points, including EST-shifted baked timestamps and the production TZ=UTC requirement. context.site fallback contradiction from round 1 f4 is removed."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Implementation edits stay within requirement 22 allowed paths: astro.config.mjs, BaseHead.astro, BlogPost.astro, sitemap endpoints, optional sitemap helper, and optional verification script. Out of scope excludes RSS content, blog layout/copy, tag routes, sibling tracks, package and lockfile changes, analytics, deployment settings, dist edits, and prior dated docs. The execution defect in the scope check is tracked under plan-verification, not scope expansion."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan follows active spec decisions: endpoint routes over stock sitemap integration using shared filters, preserved sitemap-index and sitemap-0 URLs, static-then-newest-post order with slug tiebreak, post-only lastmod from updated, @astrojs/sitemap package retained, shared BaseHead RSS link with SITE_TITLE, post-only og:type=article, separate BlogPosting script after preserved Person JSON-LD, archived article author URL, updated-absent dateModified fallback, ISO UTC timestamps, TZ=UTC verification, no new test framework, and no context.site fallback."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter is title Complete post discovery metadata, status: draft, date 2026-12-20 matching the filename. The plan is a new untracked file; existing plan challenge reports include only round 1, so this is round 2 and no earlier report was overwritten. This challenge wrote only the round 2 report."
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "medium",
+      "summary": "Location: docs/plans/2026-12-20-post-discovery-metadata.md:92. Trigger: the updated-absent synthetic check creates src/pages/__verify-no-updated.astro and fetches /__verify-no-updated/, but Astro skips page files whose basename starts with an underscore and also rejects underscore path segments in public routes. Consequence: the dev route does not exist, the fetch returns 404, and the requirement 15 fallback check cannot pass as written, forcing rework or leaving the updated-absent path unverified. Fix direction: use a routable temporary filename without a leading underscore such as src/pages/verify-no-updated.astro, fetch /verify-no-updated/ under TZ=UTC, include the required BaseHead title and description props plus the article prop, then delete the file and assert its absence before the scope check.",
+      "evidence": "docs/plans/2026-12-20-post-discovery-metadata.md:92; node_modules/.pnpm/astro@4.16.9_@types+node@20.14.1_rollup@4.24.4_typescript@5.6.3/node_modules/astro/dist/core/routing/manifest/create.js:92-94 skips names where name[0] === \"_\"; node_modules/.pnpm/astro@4.16.9_@types+node@20.14.1_rollup@4.24.4_typescript@5.6.3/node_modules/astro/dist/core/util.js:84-88 rejects any route part starting with \"_\"; docs/specs/2026-12-20-post-discovery-metadata.md:47 requires dateModified fallback to published when updated is absent.",
+      "location": "docs/plans/2026-12-20-post-discovery-metadata.md:92"
+    },
+    {
+      "id": "f2",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-20-post-discovery-metadata.md:95. Trigger: the changed-path set unions git diff BASE..HEAD with git status --porcelain --untracked-files=all for the whole repo and asserts every path is allowed by requirement 22, but the current checkout has 60 pre-existing untracked lifecycle records under docs/ (briefs, discoveries, plans, reports, specs, tickets) that are not allowed implementation paths. Consequence: the scope assertion fails even before any implementation edit, so following the plan literally blocks verification or tempts committing or deleting unrelated records. Fix direction: scope the union and manifest checks to apps/dierkens.dev plus root package.json and pnpm-lock.yaml, or record pre-edit untracked docs and subtract them, matching the app-scoped scope check precedent in docs/specs/2026-12-19-work-projects-page.md:100.",
+      "evidence": "docs/plans/2026-12-20-post-discovery-metadata.md:95; git status --porcelain --untracked-files=all at HEAD 5a8390d returns 60 untracked paths, all under docs/, none in requirement 22; docs/specs/2026-12-20-post-discovery-metadata.md:54,74 lists allowed implementation paths; docs/specs/2026-12-19-work-projects-page.md:100 records app-scoped scope verification to avoid false failures from untracked lifecycle records.",
+      "location": "docs/plans/2026-12-20-post-discovery-metadata.md:95"
+    },
+    {
+      "id": "f3",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-20-post-discovery-metadata.md:89,90,93. Trigger: requirement 16 says every page keeps og:url, og:title, og:description, and Twitter title, description, and URL tags, but the Slice 3 verification only asserts those fields on post routes and asserts only author meta, og:site_name, Person JSON-LD, preview images, and canonical on static pages. Consequence: a shared BaseHead edit could drop or alter static page og/twitter title, description, or URL tags while all listed plan checks pass. Fix direction: extend the Home, Work, About, and blog index assertions to confirm those existing og:url, og:title, og:description, twitter:url, twitter:title, and twitter:description tags remain present with baseline values.",
+      "evidence": "docs/specs/2026-12-20-post-discovery-metadata.md:48 requirement 16 covers every page; docs/plans/2026-12-20-post-discovery-metadata.md:89 asserts static pages only for og:type, absence of article tags and BlogPosting, images, and Person JSON-LD; line 90 lists og:url, og:title, og:description, twitter:url, twitter:title, twitter:description only for post routes; line 93 asserts all eight only for author, og:site_name, Person JSON-LD, and canonical.",
+      "location": "docs/plans/2026-12-20-post-discovery-metadata.md:89,90,93"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Repo HEAD is 5a8390d, apps/dierkens.dev source is unchanged from d5a1685, and 60 lifecycle docs under docs/ are untracked in the current checkout. The docs are workflow records, not implementation changes.",
+      "impact": "medium",
+      "validation": "Verified with git rev-parse HEAD, git diff --name-only d5a1685..HEAD -- apps/dierkens.dev, and git status --porcelain --untracked-files=all."
+    },
+    {
+      "text": "The production build environment can and will build with TZ=UTC, since the repo has no build config enforcing it and existing dist chunks were built in EST with shifted baked dates.",
+      "impact": "medium",
+      "validation": "The plan requires TZ=UTC for all checks and production builds and stops if the production environment cannot run with TZ=UTC; confirm the deployment build timezone outside the repo before shipping."
+    },
+    {
+      "text": "Astro 4.16.9 route creation ignores underscore-prefixed filenames and path segments in both dev and build. This was verified from installed Astro router source rather than by creating a temporary route file, because this challenge is read-only.",
+      "impact": "medium",
+      "validation": "Read astro/dist/core/routing/manifest/create.js and astro/dist/core/util.js; rename the synthetic route to remove the leading underscore and confirm the dev response."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the revised plan, round 1 report, active spec, active brief, discovery candidate 1, write-plan report, full Astro config/components/layout/content/pages/rss source, existing dist sitemap and worker chunks, package manifests, router source, git state, and environment tooling. No calibration records exist for this exact skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": ["challenge-round-cap"]
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 2,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 3,
+    "challenge.findings_medium": 1,
+    "challenge.findings_low": 2,
+    "challenge.consecutive_revise_rounds": 2
+  }
+}

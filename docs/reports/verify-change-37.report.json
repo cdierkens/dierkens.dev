@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "f48d0fe6c728273963c5da27208b89a4b5d26481",
+  "subject": "cdierkens/dierkens.dev#37 Feature Request: Rebuild Home as a compact dossier with hero, Hiring card, stats, proof cards, and Recent Writing",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "2de9c6f9a227cc0219917637eefcbecffc2ed68e"
+    },
+    {
+      "id": "command-check-and-build",
+      "status": "pass",
+      "evidence": "Ran `rm -rf apps/dierkens.dev/dist && pnpm --filter @dierkens.dev/dierkens.dev check && pnpm --filter @dierkens.dev/dierkens.dev build` from the worktree root. Exit 0. `astro check` reported 0 errors, 0 warnings, 0 hints across 26 files; `astro build` completed successfully after dist was removed and regenerated."
+    },
+    {
+      "id": "command-dev-route-fetch",
+      "status": "pass",
+      "evidence": "Started `pnpm --dir apps/dierkens.dev exec astro dev --host 127.0.0.1 --port 4337`; fetched routes with `curl -sS -o <file> -w '%{http_code}' http://127.0.0.1:4337<route>`. `/` returned 200 and `/blog/` returned 200; all eight public routes (`/`, `/work/`, `/about/`, `/blog/`, `/blog/pokedojo-card-search/`, `/blog/unix-principles-for-ai-agents/`, `/blog/success-job/`, `/blog/pulumi-interpolate/`) returned 200."
+    },
+    {
+      "id": "command-html-copy-link-metadata-assertions",
+      "status": "pass",
+      "evidence": "Ran `python3 /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify37/run_html_checks.py` against captured rendered `/`, `/blog/`, and all eight route heads plus source files. Exit 0: 355 assertions passed, 0 failed. Covered exact hero/Hiring/stats/proof/Recent Writing markup and copy, tag and draft assertions, `/blog/` compact rows, link targets/rels and local href HTTP 200 resolution, copy/claim scan over source and stripped visible text, and head metadata parity for all 8 routes against the b1530c7 baseline after normalizing only the local dev port."
+    },
+    {
+      "id": "command-cdp-desktop-mobile",
+      "status": "pass",
+      "evidence": "Ran `node /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify37/cdp_checks.mjs` against headless Chrome at 1280x900, 1440x900, 768x900, and 375x812. Exit 0: 527 assertions passed, 0 failed. Covered 12-track/24px-gap desktop grids, one-column mobile collapse, navy Hiring colors, mono stat values, uppercase 0.08em eyebrow, body/heading computed styles, loaded local Atkinson 400/700 fonts, no external fonts, overflow, viewport containment, 44x44 hit areas, 24-link DOM tab order with cobalt and lilac-soft 2px/2px outlines, exact AX link names, static stats/tags not tabbable, reduced motion, JS-disabled content visibility, and screenshots."
+    },
+    {
+      "id": "command-live-tool-curl",
+      "status": "pass",
+      "evidence": "Ran `curl -fsSL -A 'Mozilla/5.0' -o /dev/null -w '%{http_code}\\n' https://pokedojo.pro/toolbelt/card-search`. Exit 0, HTTP 200."
+    },
+    {
+      "id": "command-scope-and-protected-files",
+      "status": "pass",
+      "evidence": "Ran `git status --porcelain --untracked-files=all` (empty); `git diff --name-status 51bbcfa..HEAD` (only `apps/dierkens.dev/src/components/BlogList.astro` and `apps/dierkens.dev/src/pages/index.astro`); `git diff b1530c7..HEAD -- apps/dierkens.dev/src/components/BaseHead.astro apps/dierkens.dev/src/consts.ts apps/dierkens.dev/astro.config.mjs apps/dierkens.dev/src/pages/rss.xml.js apps/dierkens.dev/src/content/config.ts 'apps/dierkens.dev/src/pages/blog/[...slug].astro' apps/dierkens.dev/public` (empty); `shasum -a 256 -c /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/design-baseline/protected-assets.sha256` (6 assets OK)."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Rendered `/` has one h1 with exact text `I build payments infrastructure and AI developer tooling.`, `.hero-copy` eyebrow exact `Staff Software Engineer · Remote US · Authorized to work in the US without sponsorship`, two hero body paragraphs matching the prior positioning and Rise scope/Thangs copy verbatim, and no emoji heading. HTML assertions passed; CDP confirmed one-column mobile and 12-track desktop hero."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Rendered `/` `.band.hiring-card` has h2 `Hiring`, exact copy `If you think I’d fit well on your team, email me or connect on LinkedIn.`, primary `Email` to `mailto:cjdierkens@gmail.com` and `Resume` to `/resume.pdf` with no target, compact `LinkedIn`/`GitHub` links with `target=\"_blank\" rel=\"noopener noreferrer\"` and exact destinations, and `About` to `/about/` with no target. CDP confirmed navy background rgb(11, 21, 53) and on-navy text rgb(246, 248, 255)."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Rendered `/` has three `.stat-card` static blocks with exact value/label pairs `$2B+`/`in completed withdrawals`, `146`/`bank-account countries`, and `17`/`years of experience`; no anchors/buttons or tabindex inside stats. CDP confirmed `.stat-value` font-weight 700 and ui-monospace stack; static stat elements are not Tab stops."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Rendered `/` has three `.proof-card` articles in order with exact titles `Rise: deposits and withdrawals`, `PokeDojo card search`, `AI developer tooling`; summaries match existing approved about/work copy; exact links are `Read the case study` -> `/work/#rise`, `Read the case study` -> `/work/#pokedojo`, `Try live card search` -> `https://pokedojo.pro/toolbelt/card-search` with `target=\"_blank\" rel=\"noopener noreferrer\"`, `See supporting writing` -> `/work/#ai-developer-tooling`, and `Read the post` -> `/blog/unix-principles-for-ai-agents/`, all internal links without target. Live tool URL returned 200."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Rendered `/` and source contain no standalone Socials section or `.social-links`/SocialLinks markup, no Selected work heading/list, no emoji greeting, no 32px social icon row, and zero `<hr>` elements. `index.astro` no longer imports SocialLinks."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Rendered `/` has section aria-labelledby `recent-writing-title` with h2 `Recent Writing`, an `All writing` link to `/blog/` with no target, and a non-numbered `ul.blog-row-list` with exactly three `.blog-row` items in published-descending order: `Searching Pokémon cards by what they do` (2026-11-10), `Unix principles for AI agents` (2026-11-03), `Who decides your build is green?` (2024-12-03). Each row has one title-only link, exact href, one `<time>` from FormattedDate using updated when present, reading time (`12 min read`, `5 min read`, `2 min read`), and exact static tag labels outside anchors."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Rendered `/` tag sets are exact `ai, search, embeddings, pokemon, TypeScript`; `ai, agents, unix`; `CI/CD, quick-tip` as non-link `.blog-tag` spans with no tag route and outside anchors. Draft slug `options-object-pattern` and title `The Options Object Pattern` are absent from rendered `/` and `/blog/` and their HTML; non-link static tags confirmed by HTML assertions and AX name check (no tag text in link names)."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "`/blog/` returned 200 and rendered four published `.blog-row` items in date-descending order (`pokedojo-card-search`, `unix-principles-for-ai-agents`, `success-job`, `pulumi-interpolate`) using `ul.blog-row-list` with no `<ol>`. Each row has one title link whose visible and AX name is the title only, one FormattedDate time, reading time, and static non-link tag labels; draft absent; no tag route hrefs."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "CDP at 1280x900, 1440x900, and 768x900 confirmed `.hero`, `.stats-grid`, `.proof-grid`, and each `.blog-row` compute `display: grid` with 12 grid tracks and `gap: 24px`; 375x812 confirmed each collapses to one track. Hero prose is bounded by `max-width: var(--measure)` with `--measure: 68ch` (`index.astro:188-190`, `global.css:50`)."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "CDP at 375x812 confirmed document/body scrollWidth <= 375, no visible header/main/footer element outside the viewport, header controls visible/non-overlapping with 44x44+ hit rects, Hiring primary actions and proof-card links all >= 44x44 CSS px, and all 14 main links meeting hit rects. Tab traversal at 1280x900 and 375x812 reached all 24 Home links in DOM order with exact AX names and visible `2px solid` `2px` offset outlines (cobalt rgb(29, 78, 216) on light surfaces, lilac-soft rgb(199, 184, 255) on the navy card). Static stat and tag elements have no tabindex and tabIndex -1; only 24 anchors are focusable."
+    },
+    {
+      "id": "criterion-11",
+      "status": "pass",
+      "evidence": "HTML assertions separated main content from shared header/footer: Home main external new-tab destinations are exactly LinkedIn, GitHub, and `https://pokedojo.pro/toolbelt/card-search`, all with `target=\"_blank\" rel=\"noopener noreferrer\"`; across all Home anchors deduplicated new-tab destinations are LinkedIn, GitHub, Bluesky, and the live tool, all safe. All internal, `/resume.pdf`, and `mailto:` anchors omit target; every unique local href path returned HTTP 200 from the dev server; live tool curl returned 200."
+    },
+    {
+      "id": "criterion-12",
+      "status": "pass",
+      "evidence": "Source scan of `index.astro` and `BlogList.astro` plus stripped visible-text scan of `/` and `/blog/` returned zero matches for U+2014, double-hyphen punctuation between words, `spanilla`, excluded Rise terms (`Node`, `Fastify`, `Cloud Run`, `GCP`, `MySQL`, `Inngest`, `15 currencies`, `10 networks`, `agent skills`, `evals`, `context-backed escape hatch`, `provider data`, `BigQuery Kysely adapter`), private job-search terms (`criteria`, `applications`, `targets`, `evidence ledger`, `internal notes`, `../job-search`, `/Users/`), and analytics/UTM terms. Proof summaries match existing approved about.astro/work.astro copy."
+    },
+    {
+      "id": "criterion-13",
+      "status": "pass",
+      "evidence": "Scoped diff on top of ticket 1 (`51bbcfa..HEAD`) changes only `apps/dierkens.dev/src/pages/index.astro` and `apps/dierkens.dev/src/components/BlogList.astro`; working tree is clean. `git diff b1530c7..HEAD` on protected BaseHead, consts, astro.config, rss.xml.js, content config, blog/[...slug], and public is empty; six protected assets match baseline sha256; rendered head metadata for all 8 routes matches the b1530c7 baseline."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Home proof-card links `/work/#rise`, `/work/#pokedojo`, and `/work/#ai-developer-tooling` verify route resolution here; target fragment ids are added and verified in ticket 3 per the ticket Additional Context and plan Slice 2.",
+      "impact": "medium",
+      "validation": "Ticket 3 renders the Work dossier sections with matching ids and verifies the fragment links."
+    },
+    {
+      "text": "The dev-only Astro toolbar injected by `astro dev` is not site markup; it was removed in the CDP test page before AX, tab-order, and screenshot checks. Raw rendered HTML and source assertions cover the site itself.",
+      "impact": "low",
+      "validation": "Production build completed and raw HTML assertions passed without relying on the toolbar; review screenshots and CDP results reflect site-only DOM after toolbar removal."
+    },
+    {
+      "text": "`/blog/` intentionally shows the temporary compact rows from Slice 2 and keeps its prior Topics and `<hr>` until ticket 5 adds Topics, the featured card, and removes the divider; issue #37 criterion 8 only requires the draft-free compact row presentation.",
+      "impact": "low",
+      "validation": "Ticket 5 verification covers `/blog/` Topics order, featured card, remaining rows, and zero `<hr>`."
+    },
+    {
+      "text": "No automated test suite exists in `apps/dierkens.dev`; verification used temporary Python and Node scripts and artifacts outside the repository under `/private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify37/`.",
+      "impact": "low",
+      "validation": "Re-run the two temporary script commands against a dev server on port 4337 if re-checking locally."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout at HEAD 2de9c6f9a227cc0219917637eefcbecffc2ed68e passed check and build after removing dist, rendered route fetches, 355 HTML/source/metadata assertions, 527 headless Chrome CDP assertions, live tool HTTP 200, and scope/protected asset checks with zero failures. No calibrated records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 6,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 13,
+    "verify.criteria_verified": 13,
+    "verify.html_assertions_passed": 355,
+    "verify.cdp_assertions_passed": 527,
+    "verify.routes_fetched_200": 8,
+    "verify.metadata_routes_matched": 8,
+    "verify.protected_assets_verified": 6
+  }
+}

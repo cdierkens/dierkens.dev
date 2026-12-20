@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/briefs/2026-12-19-site-design-direction.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "Independently reread docs/discoveries/2026-12-19-site-design-direction.md (active at line 3, candidate 1 at lines 97-107, H1 selection at lines 136-138). Brief keeps the selected light-first compact technical dossier direction, Work/About/Blog and navy/cobalt/lilac direction from line 138, issue #2 separation, approved copy/proof/contact/Spanilla/link-safety constraints, and scope boundaries from lines 125. No dropped or broadened candidate scope found. The brief's proposed superseding wording adds a direct Email or Resume action in the header, consistent with discovery line 87's clear nav row and no hidden contact dead end, and recorded as an assumption rather than a finding."
+    },
+    {
+      "id": "brief-citations",
+      "status": "pass",
+      "evidence": "All material citations resolve on main b1530c7. Rechecked global.css (0 bytes), tailwind.config.mjs (typography only, empty theme.extend), unused Atkinson fonts via grep, Main.astro:5 prose wrapper, Header.astro:7-16 and 17-56 with dead .social-links rules at 48-56, Footer.astro:7-12, SocialLinks.astro:5-59 with target/rel and mailto at 48-51, BaseHead.astro:4,18, HeaderLink.astro:8-10, index.astro:30-118, work.astro:10-11,21-91, about.astro:6-11,12-82, BlogList.astro:14-52, blog/index.astro:16-19,29-51, BlogPost.astro:46-108, blog/[...slug].astro:10-23, blog.lib.ts:9-21, body H1s at pokedojo-card-search.md:10, unix-principles-for-ai-agents.md:10, options-object-pattern.md:9, pulumi-interpolate.md:5 hero, MermaidLoader.astro:1-17 theme neutral at :5, remark-mermaid.mjs:9-25, astro.config.mjs:15-22, package.json:5-10,12-27 with no test script or test files, public placeholder and font/image files, no analytics matches, gh open only issue #2 and no open PRs, git log at b1530c7 with cited commits, IDEAS.md:15-18 and :16 astro check OOM, and dist/ present. Revised citations to three active specs at staff spec :82, blog spec :50,68,80,92, work spec :47,69,81,92, plus hiring brief :52,55-57 and staff spec :85 / work spec :48, all resolve to the stated navigation, copy, contact, proof, and link-safety decisions."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "pass",
+      "evidence": "Direct source reads on main b1530c7 match the brief's current-state description: empty global stylesheet, starter Tailwind config, unused fonts, shared prose wrapper, starter shell and repeated large social icons, duplicate Home sections, prose-only Work and About, numbered blog list with non-link topic labels, duplicate post titles on published posts and draft, Mermaid neutral theme, unused placeholders, current og-default and Pulumi hero art, no tests, and dist/ present. Docs inventory is accurate: no ADR, architecture, glossary, or other current-state docs exist beyond tracker config, dated lifecycle records, and IDEAS.md. No dated record, code, or doc was rewritten."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "pass",
+      "evidence": "Brief captures shared shell callers across Home, Work, About, blog index, and posts; HeaderLink pathname behavior; About/BlogPost showPostMeta coupling; shared BlogList mounting on Home and blog index with differing discovery presentations; heading ownership and draft preview coupling; existing post features, tags as display labels, and no tag routes; Mermaid client-side loading and neutral theme; approved copy/proof/contact/Spanilla/no-em-dash/link-safety rules; issue #2 and dark-mode scope boundary; Astro 4/Tailwind 3/Cloudflare stack; rss/drafts/metadata preservation; dist/astro-check caveat; and open cleanup, heading-owner, token, Mermaid theming, and copy-review choices. No missing caller or operational constraint found."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "Brief is internally consistent and names the prior Blog/About navigation conflict with the three active specs at lines 13, 58, and 83-93 instead of hiding it. Prior spec quotes match their sources (staff spec:82 exact quoted sentence; blog spec:92 phrase; work spec:92 phrase). Home/Work/About/Blog/post composition, copy, proof, contact, Spanilla, link-safety, and no-em-dash constraints agree with discovery and prior briefs/specs. The prior round 1 contradiction of declaring H5 None is gone."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, or domain glossary exists in the repo. Terms compact technical dossier, candidate 1, H1, H5, hiring card, proof cards, primary header navigation, and superseding wording align with discovery and lifecycle vocabulary without redefinition or duplicate terms."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Round 1 finding F1 is resolved. Brief lines 81-93 now route the header-navigation change through ## Durable changes (H5): it identifies the three active specs and exact prior constraints, provides explicit superseding wording that primary header navigation becomes Work, About, Blog with a direct Email or Resume action and earlier constraints apply only to their dated tracks, states prior dated specs must not be rewritten and the decision will be recorded in the new design spec (docs/specs/2026-12-19-site-design-direction.md) and later knowledge capture, and states the discovery H1 selection is not a substitute for fresh H5 approval, which is required before brief activation or spec writing. Brief remains status draft at line 64 and line 93. No prior spec or doc was edited during the brief stage."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title matching the brief focus, status: draft, date: 2026-12-19. Selected discovery remains status: active. Prior dated specs and briefs remain unchanged on main b1530c7 (git status shows only untracked new docs for this track; git diff is empty). Prior challenge report exists only as round 1; this is round 2 and does not overwrite it."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The exact superseding wording includes a header Email or Resume action beyond the three named header links in discovery line 138, which is consistent with discovery line 87's clear nav row and no hidden contact dead end and with approved contact path rules.",
+      "impact": "low",
+      "validation": "Confirm the header action detail during H5 approval or design-spec composition; it does not change the navigation supersession itself."
+    },
+    {
+      "text": "Discovery line 138 selects the Work/About/Blog navigation direction, while fresh H5 approval is still required before the brief becomes active or the design spec is written because three active specs recorded accepted Blog/About navigation decisions.",
+      "impact": "medium",
+      "validation": "Obtain and record explicit H5 approval of the stated superseding wording, then record it in the new design spec without rewriting prior dated records."
+    },
+    {
+      "text": "Visual screenshot observations in the discovery were not re-captured; current-state conclusions were independently checked against source and command output on main b1530c7.",
+      "impact": "low",
+      "validation": "Render and review desktop and 375px output during implementation."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context direct reads of the full revised brief, active discovery, producer document report, round 1 challenge report, cited active specs and briefs, IDEAS.md, code/config/content sources, gh issue/PR output, and git log/status on main b1530c7. Skill version is SHA-256 of challenge-artifact/SKILL.md. No calibration records exist for this skill version, model, and harness. All material claims and round 1 fix items verified against sources.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0
+  }
+}

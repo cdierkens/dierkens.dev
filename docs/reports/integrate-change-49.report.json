@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "skill": "integrate-change",
+  "skillVersion": "3f69b6af88a9805e030f526ecbf9a29f3cc2f0f2cb6092d8c9faa3b751b9ea20",
+  "subject": "cdierkens/dierkens.dev#49 Remove dead starter files and run full cross-surface verification (closes #42)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Config includes PR read, PR checks, merge with --match-head-commit, issue read, and issue close operations."
+    },
+    {
+      "id": "h4-approval",
+      "status": "pass",
+      "evidence": "After verification and review round 1 passed and H4 was presented for #42, the user explicitly replied 'Yes' approving push, PR creation, and merge."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4"
+    },
+    {
+      "id": "verification-pass",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-42.report.json has outcome pass, recommendation proceed, humanReview.required false, 9/9 criteria and all required commands/checks pass, and head-match evidence ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4 matching PR #49 headRefOid."
+    },
+    {
+      "id": "review-pass",
+      "status": "pass",
+      "evidence": "docs/reports/review-change-42-round-1.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4, and verification-gate pass."
+    },
+    {
+      "id": "review-gates",
+      "status": "pass",
+      "evidence": "Latest review round 1 has humanReview.required false and openQuestions empty; no unresolved review gates or waivers needed."
+    },
+    {
+      "id": "checks-green",
+      "status": "pass",
+      "evidence": "PR #49 Cloudflare Pages check state SUCCESS; required local check and build passed in verify-change-42 and independently in review-change-42 round 1."
+    },
+    {
+      "id": "mergeable",
+      "status": "pass",
+      "evidence": "Immediately before merge, PR #49 was OPEN with headRefOid ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4, mergeable MERGEABLE, mergeStateStatus CLEAN, and closingIssuesReferences containing #42."
+    },
+    {
+      "id": "merge",
+      "status": "pass",
+      "evidence": "Ran configured merge operation once: gh pr merge 49 --squash --delete-branch --match-head-commit ec4f6d1bd27b3e6cb31ef0f7c02db217360ec3b4. Succeeded; remote branch deleted."
+    },
+    {
+      "id": "issues-closed",
+      "status": "pass",
+      "evidence": "Linked issue cdierkens/dierkens.dev#42 belongs to closingIssuesReferences; read-back shows state CLOSED at 2026-12-20T07:46:28Z. One linked issue closed."
+    },
+    {
+      "id": "post-state",
+      "status": "pass",
+      "evidence": "PR #49 read-back shows state MERGED, mergedAt 2026-12-20T07:46:27Z, mergeCommit.oid d5a16851a2ca8e70fa33ee737f5ccb0d1144f07a, headRefOid equal to reviewed SHA. Issue #42 is CLOSED. Local main fast-forwarded to d5a1685."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "No board, release, deployment, or label operation was configured or explicitly covered by the approval, so none was performed.",
+      "impact": "low",
+      "validation": "None needed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "H4 approval, passing verification and review reports at the reviewed head, green Cloudflare Pages check, clean mergeable PR state, successful pinned squash merge, merged PR read-back, and linked issue CLOSED state were verified directly.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "integrate.issues_closed": 1,
+    "integrate.review_round": 1
+  }
+}

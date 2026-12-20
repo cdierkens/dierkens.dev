@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "ac853526e97689bec3dca0cba6262c56678909ee1782990f34f59a77e1e654c0",
+  "subject": "docs/specs/2026-12-19-site-design-direction.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-19-site-design-direction.md has status: active with H5 approval recorded on 2026-12-19, and docs/discoveries/2026-12-19-site-design-direction.md has status: active with candidate 1 selected at lines 136-138. None of the 103 brief lines or discovery 138 lines were edited. The brief prerequisite for write-spec is satisfied."
+    },
+    {
+      "id": "existing-spec-check",
+      "status": "pass",
+      "evidence": "docs/specs/ contains five active dated specs (staff-backend-platform-interviews, blog-hiring-paths, canonical-domain-link-previews, rss-draft-filtering, work-projects-page). None covers the site visual system, shell redesign, or dossier composition. The new spec records the H5-approved navigation supersession without rewriting prior dated specs and deliberately separates About from BlogPost as the brief allowed."
+    },
+    {
+      "id": "repo-evidence",
+      "status": "pass",
+      "evidence": "Verified on main b1530c7: global.css is 0 bytes; tailwind.config.mjs has typography only with empty theme.extend; Atkinson regular and bold WOFF files exist under public/fonts and no @font-face matched; Main.astro:5 has the global prose wrapper; Header.astro:7-16 renders Blog and About plus hidden md:flex SocialLinks, with dead .social-links rules at :48-56; SocialLinks.astro base class includes flex with 32px SVGs; Footer.astro:7-12 renders gradient and centered SocialLinks; index.astro:33-116 has emoji h1, Hiring, duplicate Selected work, Socials, BlogList; work.astro:10-11,21-91 has plain intro plus three hr-separated sections; about.astro:6-11 imports BlogPost with showPostMeta false; BlogList.astro:14-52 renders ol with tags; blog/index.astro:16-19,29-51 has intro, non-link Topics, BlogList; BlogPost.astro:46-108 renders h1 plus post chrome and hiring block; body H1s exist at pokedojo-card-search.md:10, unix-principles-for-ai-agents.md:10, and options-object-pattern.md:9; pulumi-interpolate.md:5 uses /images/pulumi-interpolate-hero.png; MermaidLoader.astro imports mermaid only when pre.mermaid exists and uses theme neutral; default Shiki theme in installed @astrojs/markdown-remark is github-dark; BaseHead.astro:13-81 emits canonical on Astro.site, author meta, Person JSON-LD, og:site_name, and default /images/og-default.png; astro.config.mjs sets site https://dierkens.dev with MDX, sitemap, Tailwind, Cloudflare server, and reading-time/Mermaid plugins; rss.xml.js filters drafts and preserves host via context.site; no test script or test files exist; no analytics grep matches and no Spanilla name in site src."
+    },
+    {
+      "id": "rendered-design-evidence",
+      "status": "pass",
+      "evidence": "Existing 2026-12-19 discovery screenshot observations were reviewed as context, and current-state claims were verified against direct source reads and command output on main b1530c7. Spec Problem and Users and use cases make no clipping claim and state only repo-grounded facts: starter Header/Footer chrome, SocialLinks.astro:5-59 four 32px icons, Header.astro:14 hidden md:flex mount, duplicate post title, prose Work/About columns, numbered blog list, and duplicate social icon rows. Direct viewport checks at 375px and 390px show scrollWidth equals viewport width, and 375px no-overflow behavior remains a verification requirement in Req 16, Req 53, A16, and A53."
+    },
+    {
+      "id": "asset-evidence",
+      "status": "pass",
+      "evidence": "Read public/images/og-default.png and public/images/pulumi-interpolate-hero.png directly; both use the deep navy, cobalt, lilac, grid, and dot palette that grounds the chosen tokens. public/fonts contains atkinson-regular.woff and atkinson-bold.woff. public/ still contains blog-placeholder-1.jpg through blog-placeholder-5.jpg, blog-placeholder-about.jpg, and placeholder-link-preview.png with no source or config references. public/images contains current preview art, and public/resume.pdf and favicon.svg exist. apps/dierkens.dev/dist also exists and holds generated placeholder copies plus sitemap files."
+    },
+    {
+      "id": "skill-version",
+      "status": "pass",
+      "evidence": "skillVersion is the current SHA-256 of /Users/chris/.agents/skills/write-spec/SKILL.md (symlink to /Users/chris/Code/Personal/skills/skills/sdlc/write-spec/SKILL.md): ac853526e97689bec3dca0cba6262c56678909ee1782990f34f59a77e1e654c0. No calibration records exist for this skill version, model, and harness."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "Spec has 62 sequentially numbered, singular, testable requirements covering exact color, type, layout, focus, and reduced-motion tokens; shared shell and grid; Header with Work/About/Blog plus direct Email action and H5 wording record; Footer compact text links; Home split hero, Hiring card, stat strip, proof cards, compact Recent Writing, and removed Socials/duplicate bullets; Work dossier case studies with exact stat tiles, meta rails, action row, and supporting writing; About direct shell with profile header, quick-facts card, selected-work cards, and contact band without blog metadata; blog featured card, rows, Topics, tags, drafts, single post heading owner, styled code/blockquote/Mermaid, and hiring CTA; accessibility, contrast, 375px, copy, link-safety, preserved metadata/RSS/sitemap, cleanup, file scope, and check/build."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "Spec has 62 acceptance criteria labeled A1 through A62 mapping one-to-one to Requirements 1 through 62, each with observable rendered, computed-style, source, diff, copy, contrast, viewport, keyboard, link, metadata, feed, cleanup, scope, or build evidence."
+    },
+    {
+      "id": "h5-navigation",
+      "status": "pass",
+      "evidence": "Requirement 14 and Decisions quote the exact H5-approved superseding wording verbatim: this design track supersedes prior scoped Blog/About header navigation decisions; primary header navigation becomes Work, About, Blog with a direct Email or Resume action; earlier constraints apply only to their dated tracks. Prior dated specs remain unchanged."
+    },
+    {
+      "id": "decisions-open-questions",
+      "status": "pass",
+      "evidence": "Decisions settle palette and layout tokens, Atkinson plus system mono, Email as the direct header action, normalized trailing-slash first-segment active matching in HeaderLink, About separation from BlogPost with full rendered title About Christopher Dierkens | dierkens.dev, layout as single post heading owner with body H1 removal from two published posts and the draft, token-themed Mermaid in existing loader, dark Shiki code framing on navy surface, deletion of seven placeholders and SocialLinks plus dead header CSS, compact Footer text links preserving Bluesky and contact destinations, Home latest three Recent Writing, blog featured latest plus remaining rows with new component files allowed under src/components, exact Work stat tiles and meta rails, About quick facts and contact band, visual QA, and check-before-build with dist removed. Open questions are none blocking; H2 copy and palette review is recorded as review, not a blocker."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "pass",
+      "evidence": "Non-goals exclude dark-mode toggle issue #2, new proof claims, Spanilla, resume changes, analytics or UTM, newsletter/CMS, external profile redesigns, tag routes, draft publication, metadata/preview/RSS/sitemap logic changes, new visual JS or webfonts, prior dated doc rewrites, tracker changes, and dark-only first pass. Requirement 61 gives an explicit implementation file allowlist and deletion set, including new component files under apps/dierkens.dev/src/components/ so blog list splits stay inside acceptance scope."
+    },
+    {
+      "id": "challenge-round-1-fixes",
+      "status": "pass",
+      "evidence": "All four round 1 challenge findings are fixed in the draft spec and report. F1: Req 36 and A36 now specify full rendered title About Christopher Dierkens | dierkens.dev for metadata parity with Req 56/A56. F2: Req 61 and A61 explicitly allow new component files under apps/dierkens.dev/src/components/ and Decision line for blog featured/rows matches that scope. F3: Problem no longer makes the unsupported flex versus hidden md:flex overflow causation claim or cite a temp screenshot path, and report evidence/finding was corrected to repo-grounded source facts while retaining 375px acceptance checks. F4: Req 15, A15, and Decisions require normalized trailing-slash first-segment matching in HeaderLink.astro so /blog/ is active on /blog/pokedojo-card-search/. Spec remains status: draft."
+    },
+    {
+      "id": "challenge-round-2-fixes",
+      "status": "pass",
+      "evidence": "Round 2 low finding residual-mobile-clip-claim is fixed. Users and use cases no longer says the current mobile Home render clips content on the right; the residual clipping sentence was removed because direct viewport checks at 375px and 390px show scrollWidth equals viewport width. The 375px no-overflow requirement remains in Req 16 and Req 53 and acceptance checks A16 and A53. Spec remains status: draft."
+    },
+    {
+      "id": "working-tree-scope",
+      "status": "pass",
+      "evidence": "No source, config, asset, brief, discovery, prior spec, plan, ticket, or tracker file was edited. git status --short on main b1530c7 shows only untracked lifecycle docs for this track plus the new draft spec before the report write. Only docs/specs/2026-12-19-site-design-direction.md and this report are authorized writes."
+    },
+    {
+      "id": "h2-approval",
+      "status": "pass",
+      "evidence": "User replied approved for H2 on 2026-12-20 after the spec passed fresh challenge round 3 with no findings; spec status is active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "cleanup-scope-now-settled",
+      "severity": "low",
+      "summary": "Unused starter placeholder files, dead .social-links CSS, and the bespoke SocialLinks icon component remained in the repo after prior tracks left cleanup open.",
+      "evidence": "public/ contains blog-placeholder-1.jpg through blog-placeholder-5.jpg, blog-placeholder-about.jpg, and placeholder-link-preview.png with no source or config references; Header.astro:48-56 contains dead .social-links rules; current preview art lives under public/images. The spec settles cleanup by deleting the seven placeholders, dead CSS, and SocialLinks.astro once Footer, Header, and Home switch to compact text links.",
+      "location": "apps/dierkens.dev/public and apps/dierkens.dev/src/components/Header.astro:48-56"
+    },
+    {
+      "id": "body-h1-in-draft",
+      "severity": "low",
+      "summary": "The duplicate Markdown body H1 also exists in the unpublished draft, not only in the two published posts named in the discovery.",
+      "evidence": "BlogPost.astro:56 renders an h1 from frontmatter; body H1s exist at pokedojo-card-search.md:10, unix-principles-for-ai-agents.md:10, and options-object-pattern.md:9. The spec keeps BlogPost.astro as the single heading owner and removes all three body H1 lines while preserving draft filtering and dev-only preview behavior.",
+      "location": "apps/dierkens.dev/src/content/blog/options-object-pattern.md:9"
+    },
+    {
+      "id": "discovery-line-drift",
+      "severity": "low",
+      "summary": "The active discovery cites Main.astro:4 for the shared prose wrapper, but the wrapper is on line 5.",
+      "evidence": "Main.astro line 4 is blank and line 5 is the main prose wrapper element; docs/discoveries/2026-12-19-site-design-direction.md:28 cites Main.astro:4. The discovery is not rewritten.",
+      "location": "docs/discoveries/2026-12-19-site-design-direction.md:28"
+    },
+    {
+      "id": "about-layout-coupling",
+      "severity": "low",
+      "summary": "About currently renders through BlogPost with showPostMeta false, coupling the profile page to blog post layout chrome.",
+      "evidence": "about.astro:6-11 imports BlogPost.astro and passes showPostMeta={false}; BlogPost.astro:46-108 owns article h1, post metadata, and hiring CTA. The spec deliberately separates About onto the shared shell directly so profile header, quick-facts card, selected-work cards, and contact band cannot inherit blog metadata, while posts retain designed article chrome.",
+      "location": "apps/dierkens.dev/src/pages/about.astro:6-11"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The specified color, type, spacing, and layout tokens implement the H1-selected light-first compact technical dossier direction, and the specific hex and type values are ready for H2 review. Aesthetic preference remains uncalibrated because the repo has no analytics or user research.",
+      "impact": "medium",
+      "validation": "H2 reviews the token and copy decisions; rendered desktop and 375px review during implementation checks visual quality, contrast, and reading comfort."
+    },
+    {
+      "text": "Header direct action is Email rather than Resume, which the H5-approved wording and brief allow as Email or Resume. Resume remains a primary action in the Home Hiring card, About quick-facts card, About contact band, and Footer.",
+      "impact": "low",
+      "validation": "Rendered header checks assert visible Email, and H2 can swap the action if Resume is preferred without changing navigation."
+    },
+    {
+      "text": "About stops using BlogPost.astro directly, so its prior showPostMeta={false} coupling is replaced by its own shared-shell composition; posts keep showPostMeta gating and no blog metadata appears on About.",
+      "impact": "medium",
+      "validation": "Diff and rendered About checks confirm no BlogPost import, no date, reading time, byline, tags, hero, or post hiring CTA; prior dated specs are not rewritten."
+    },
+    {
+      "text": "Block code uses the default github-dark Shiki syntax colors on the navy code surface token without changing astro.config.mjs, and inline code uses the light tinted token for contrast in light prose.",
+      "impact": "low",
+      "validation": "Contrast and rendered code checks on posts with code blocks, including Pulumi, at desktop and 375px."
+    },
+    {
+      "text": "Mermaid theme base variables use the specified palette-matched colors and Atkinson sans inside the existing conditional MermaidLoader script, with no new client dependency.",
+      "impact": "low",
+      "validation": "Rendered PokeDojo post diagram check plus source check that only one conditional dynamic Mermaid import exists and theme is base."
+    },
+    {
+      "text": "Deleting SocialLinks.astro and the seven starter placeholders is safe once grep confirms no importers and fresh build output contains no references, while preserving all social/contact destinations in the Footer.",
+      "impact": "low",
+      "validation": "Grep imports and deleted paths after implementation, compare Footer destinations and link safety, and inspect fresh build output."
+    },
+    {
+      "text": "The repo has no test script, so verification relies on existing Astro check and build commands plus source, rendered HTML, computed-style, contrast, keyboard, and 375px checks, with optional verification or test files allowed under apps/dierkens.dev.",
+      "impact": "low",
+      "validation": "Run check with generated dist removed, run build, and record rendered checks against A1 through A62."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "All current-state source, config, content, asset, and prior spec claims were verified directly on main b1530c7, and the spec settles every non-blocking choice from the brief with exact tokens, copy, layouts, cleanup decisions, and acceptance checks. Direct viewport checks at 375px and 390px showed scrollWidth equals viewport width, so the spec makes no current clipping claim and keeps 375px no-overflow as a verification requirement. Uncertainty is aesthetic and visual: the compact technical dossier palette, typography, and page compositions have medium discovery confidence with no analytics or user research, and rendered visual quality remains a verification requirement rather than a measured outcome. Existing 2026-12-19 screenshot observations were context only. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write-spec.requirements": 62,
+    "write-spec.acceptance_criteria": 62,
+    "write-spec.findings": 4,
+    "write-spec.assumptions": 7,
+    "write-spec.challenge_round_1_fixes": 4,
+    "write-spec.challenge_round_2_fixes": 1,
+    "write-spec.files_written": 2
+  }
+}

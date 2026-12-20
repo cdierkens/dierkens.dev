@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-38-work-dossier at bb0f33afd5f77d367b2dab3d27228dbe375a227f (cdierkens/dierkens.dev#38) against base 51bbcfa148b6c55f0a42b707bac1da223a744e92",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "bb0f33afd5f77d367b2dab3d27228dbe375a227f"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-38.report.json: outcome pass, recommendation proceed, humanReview.required false, head-match pass with evidence bb0f33afd5f77d367b2dab3d27228dbe375a227f matching reviewed HEAD, all 11 criteria and 8 checks pass."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "apps/dierkens.dev/src/pages/work.astro:1-220 meets Requirements 28-35. BaseHead title Work | dierkens.dev, existing description, canonical https://dierkens.dev/work/, one h1 Work, shared Header/Footer, no post metadata; sections with ids rise, pokedojo, ai-developer-tooling (:62, :115, :193) each use .card.grid-12, eyebrow, and h2; zero hr; exact six stat pairs (:13-23, :74-83, :125-134) as non-link static p/div markup with no tabindex; exact six meta pairs (:25-41, :101-112, :162-173) in dl/dt/dd; action row (:175-190) has Try live card search to https://pokedojo.pro/toolbelt/card-search with target=_blank rel=noopener noreferrer and Read the write-up to /blog/pokedojo-card-search/ with no target; supporting section (:193-215) links Unix principles for AI agents to /blog/unix-principles-for-ai-agents/ with no target and no Rise claims. Independent dev-server CDP run confirmed computed 12-track 24px-gap grids on all three sections at 1280px, single-column below 768px, body measures at 673.3px (cap 705.024px), and zero horizontal overflow at 375px."
+    },
+    {
+      "id": "claim-copy-safety",
+      "status": "pass",
+      "evidence": "Manual review of work.astro against the approved public Rise allowlist in docs/briefs/2026-12-19-staff-backend-platform-interviews.md:52, existing Work/About copy, and the published PokeDojo and Unix posts found all Rise facts (Staff Software Engineer, team of four engineers and three direct reports, 5M+ requests a month, $2B+ completed withdrawals, 146 bank-account countries, 350k+ active withdrawal accounts, direct deposits, three payout rails with two state-regulated, 0.94% to under 0.01% external errors, v2 requirements service at $120M+ a month, internal MCP server, 204 agent co-authored merged PRs, 17 years) within approved facts, and all PokeDojo facts (Builder, offline classifier and online search, 24-verb vocabulary, four dense/sparse/structured/usage signals) from mandated spec strings or existing public copy. Independent source and stripped-rendered-text scan found zero matches for U+2014, double-hyphen punctuation between words, Spanilla, excluded Rise terms, private job-search terms, and analytics/tracking terms."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "Within main only Try live card search has target=_blank and rel=noopener noreferrer; Read the write-up and Unix principles for AI agents have no target. Shared Footer is unchanged and keeps LinkedIn, GitHub, and Bluesky new-tab links. Independent dev-server fetches returned HTTP 200 for /work/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /resume.pdf, and /, and the live tool URL returned HTTP 200 with a Mozilla/5.0 user agent. All three fragment ids exist for Home proof-card links."
+    },
+    {
+      "id": "accessibility",
+      "status": "pass",
+      "evidence": "work.astro uses semantic header, section with aria-labelledby, aside with aria-label, dl/dt/dd meta groups, and h1/h2 heading order; no tabindex on static tiles or labels and no interactive wrapper around stats. Independent CDP checks showed valid computed colors (navy on lilac-soft primary action, on-navy on navy secondary action, cobalt supporting link, ink/muted on surface) and action hit boxes of 188.3x50.4 and 177.3x52.4 CSS px at desktop and 245x50.4 and 245x52.4 CSS px at 375px, all at least 44x44. Global focus-visible outline is 2px cobalt on light surfaces and lilac-soft under .band as in global.css:116-124; verification report confirms 13/13 link focus outlines, non-empty accessible names, no static tile Tab stops, and 12/12 contrast pairings."
+    },
+    {
+      "id": "scope-integration",
+      "status": "pass",
+      "evidence": "Worktree is clean at bb0f33afd5f77d367b2dab3d27228dbe375a227f. git diff 51bbcfa..HEAD --stat lists only apps/dierkens.dev/src/pages/work.astro (194 insertions, 69 deletions). git diff over protected BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, blog content, and public is empty; verification report confirms all six protected asset checksums pass. Home proof-card fragments /work/#rise, /work/#pokedojo, and /work/#ai-developer-tooling resolve to existing section ids."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This review independently inspected the full one-file diff, rendered HTML from a local dev server on a separate port, and computed desktop 1280x900 and mobile 375x812 layout, color, and hit-area values through headless Chrome CDP; it did not rerun astro check or astro build, relying on the passing verify-change-38 report for those commands.",
+      "impact": "low",
+      "validation": "verify-change-38.report.json records check exit 0 (0 errors, 0 warnings, 0 hints), build exit 0, 27/27 HTML assertions, 37/37 CDP assertions, and 12/12 contrast pairings at the reviewed SHA; independent CDP and HTTP checks matched the spec criteria."
+    },
+    {
+      "text": "Presentation eyebrows Rise · Case study, PokeDojo · Case study, and Supporting writing are new display labels not explicitly named in the spec, while all substantive copy reuses approved facts or exact spec strings.",
+      "impact": "low",
+      "validation": "Spec Requirement 29 asks for mono eyebrows without fixing eyebrow text; manual allowlist review found the eyebrows make no proof claims, and all Rise and PokeDojo facts match the approved allowlist and existing public copy."
+    },
+    {
+      "text": "The PokeDojo Role value Builder appears only as a mandated spec string (Requirement 32 and issue #38 acceptance criteria) rather than verbatim in the existing post or Work copy.",
+      "impact": "low",
+      "validation": "Spec Requirement 32 and issue #38 acceptance criteria explicitly fix Role / Builder, and plan Slice 3 says exact strings named in the spec are allowed."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed complete diff and full work.astro at exact HEAD bb0f33afd5f77d367b2dab3d27228dbe375a227f against issue #38, spec Requirements 28-35, plan Slice 3, brief allowlist, ticket section 3, implementation report, and passing verification report. Independent clean-tree, scoped-diff, protected-file diff, copy scan, HTTP route/live-tool checks, and desktop/mobile headless Chrome geometry and color checks all passed with no supported finding.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 7,
+    "review.files_reviewed": 1,
+    "review.insertions": 194,
+    "review.deletions": 69
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/plans/2026-12-19-site-design-direction.md",
+  "outcome": "fail",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "The revised plan traces all 62 spec requirements and A1-A62 across seven slices: tokens/shell/nav (1-6,10-20,50-52), Home (21-27), Work (28-35), About (36-40), blog index (41-43), posts/draft (44-49), and cross-surface/cleanup (53-62). H5 navigation wording in plan line 21 matches active spec Requirement 14 and brief line 89: Work/About/Blog plus Email, with prior dated specs untouched. Round 1 findings F1-F5 are addressed in the revised text: Home/Work link assertions are scoped or include Footer links, Home copy is asserted across the existing two paragraphs as three segments, index.astro hr count is four, Slice 6 rollback preserves Slice 1 global.css rules, and metadata parity covers all eight public routes."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Verified on main b1530c7: touched files and paths exist; package filter and scripts match package.json; Node v26.5.0, pnpm 9.14.4, headless Chrome, and Wrangler 3.84.1 exist; @astrojs/tailwind injects base.css with applyBaseStyles true; global.css is 0 bytes; tailwind.config.mjs has empty theme.extend; four published posts, dates, tags, unique topic order, body H1 locations, blockquotes/code/Mermaid fences, protected assets and sizes, dist stale placeholders, tsconfig without dist exclusion, and IDEAS.md:16 OOM note all match. Contrast math for listed token pairs matches to two decimals. Source claims around Header/Footer/Main/HeaderLink/BlogList/BlogPost/MermaidLoader/BaseHead/consts/config also match. The Shiki comment-color contrast conflict is recorded under plan-verification."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Seven vertical slices each deliver a visitor-facing outcome and remain independently buildable and checkable: shared shell on every route (Slice 1), Home plus non-numbered BlogList rows (Slice 2), Work dossier (Slice 3), About direct shell (Slice 4), blog index with featured card and rows (Slice 5), posts plus dev draft reading surfaces (Slice 6), cleanup and full verification (Slice 7). Each slice records Value, Scope, Touches, Acceptance criteria, Verification, Docs updates, Depends on, and Rollback or stop."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Dependencies are explicit and acyclic: Slice 1 first; Slices 2-4 depend on Slice 1; Slice 5 depends on Slice 1 and Slice 2 BlogList; Slice 6 depends on Slice 1 and Slice 4 isolation of About; Slice 7 depends on all prior slices. SocialLinks cleanup waits until Header/Footer stop importing in Slice 1 and Home stops in Slice 2, then deletion in Slice 7; placeholder deletion follows reference checks. Home proof links to Work fragments are added by Slice 3 and checked there as the plan notes."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Verification is detailed and mostly feasible: dist-absent check/build, HTML/XML parsing, dev and Wrangler route/draft checks, copy/claim scans, CDP desktop/mobile geometry, focus, AX tree, reduced motion, scripts-disabled, contrast, screenshots, and scope diffs. However two verification contradictions remain: Slice 7 copy/claim scan over changed source and all rendered pages matches pre-existing approved post content and Mermaid syntax (see slice7-copy-scan-existing-content), and Slice 6 block-code contrast requires 4.5:1 for normal syntax text against code surface #0B1535 while forbidding syntax-color changes, but Shiki github-dark comment color #6A737D computes to 3.72:1 on #0B1535 and appears in Pulumi and PokeDojo code blocks (see shiki-code-comment-contrast)."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "No current-state architecture doc, ADR, glossary, or migration record exists; brief Current-state doc updates is None and Requirement 61 forbids editing prior dated docs under docs/. All seven slices list Docs updates None; generated build output and cleanup are handled through verification instead of doc edits."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points cover unapproved claims, H5 navigation, About isolation, token contrast and focus visibility, Shiki/Mermaid constraints, dist-present astro check OOM, browser/CDP availability, scope drift, and external URL availability. Every slice has rollback and stop criteria. Slice 6 rollback now restores only pre-Slice-6 state or reverses only the Slice 6 diff while keeping Slice 1 tokens and shell rules in global.css, with b1530c7 reserved for full rollback."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Planned edits stay inside Requirement 61 allowed files: global.css, tailwind.config.mjs, shell components, BlogList, BlogPost, MermaidLoader, new FeaturedPostCard.astro under src/components, pages index/work/about/blog index, one-line H1 removals in three named posts, deletion of SocialLinks.astro and seven placeholders, optional verification files, and no prior dated docs or metadata/config/route/RSS edits. Out of scope excludes issue #2 dark mode toggle, new claims, Spanilla, tag routes, analytics, dependencies, and metadata/RSS/sitemap behavior changes. Finding slice7-copy-scan-existing-content risks tempting out-of-scope edits if the scan is taken literally."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan decisions match active spec: CSS variables mapped into Tailwind with no duplicate @tailwind directives, About direct shell with BlogPost showPostMeta retained, BlogPost owns single post H1 with three body H1 removals, Mermaid theme base with exact themeVariables inside existing conditional loader, Shiki github-dark framing on code surface, Footer as single contact/social row, static tags preserving display case, featured latest plus rows, Work dossier with exact stat/meta/action rows, cleanup in this pass, and dist-absent check before build. H5-approved Work/About/Blog plus Email action is recorded without rewriting prior specs; H2 copy/visual review remains final wording check."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has matching title, status draft, and date 2026-12-19. Source cites spec active after H2 with spec challenge round 3 pass, brief active after H5 with brief challenge round 2 pass, discovery active with H1 candidate 1, and plan round 1 partial/revise. Existing reports confirm those rounds; highest existing plan report for key 2026-12-19-site-design-direction is round 1, so this is round 2. Working tree remains main b1530c7; lifecycle docs are untracked and no dated record was rewritten. Round 1 was partial/revise and this round has supported findings, so consecutive revise rounds reach 2 and the challenge round cap applies."
+    }
+  ],
+  "findings": [
+    {
+      "id": "slice7-copy-scan-existing-content",
+      "severity": "medium",
+      "summary": "Location: Slice 7 Verification line 267 (with term lists defined at lines 138, 165, and 189). Trigger: the full copy/claim sweep scans changed source files and stripped rendered text across all routes for excluded Rise terms, private job-search terms, and double-hyphen punctuation and expects zero matches. Changed source includes the three Markdown posts whose only planned change is removing one H1 line, and rendered routes include the published posts. Existing approved content already matches those patterns: unix-principles-for-ai-agents.md:40,59 has \"acceptance criteria\" (criteria); pokedojo-card-search.md:67,77 has \"targets\"; options-object-pattern.md:32 has \"nodejs\" matching case-insensitive Node; pokedojo-card-search.md Mermaid lines 94-104,168-169 have spaced ` -- ` edge syntax. Consequence: Slice 7 verification fails on a correct implementation, or an implementer edits approved published post bodies or Mermaid diagrams to clear the scan, violating the one-line H1 removal scope and content constraints. Fix direction: scope the copy/claim and punctuation scan to new or changed copy and template source (Home/Work/About and shared components), or explicitly exclude unchanged Markdown body lines, code fences, and Mermaid syntax, and scan rendered post pages outside pre/code for prohibited em dash, Spanilla, and analytics terms.",
+      "evidence": "docs/plans/2026-12-19-site-design-direction.md:267 requires zero matches scanning changed source and stripped rendered text over all routes; :138,165,189 define excluded Rise terms including Node, private job-search terms including criteria and targets, and double-hyphen punctuation. apps/dierkens.dev/src/content/blog/unix-principles-for-ai-agents.md:40,59 contain \"acceptance criteria\"; pokedojo-card-search.md:67,77 contain \"targets\"; options-object-pattern.md:32 contains \"nodejs\"; pokedojo-card-search.md:94-104,168-169 contain Mermaid edge syntax with ` -- `. The plan allows only one H1 line removal from each of those three files at :222,235 and :241.",
+      "location": "docs/plans/2026-12-19-site-design-direction.md:267"
+    },
+    {
+      "id": "shiki-code-comment-contrast",
+      "severity": "medium",
+      "summary": "Location: Slice 6 Verification line 240 (also acceptance line 229 and source/theme check line 239). Trigger: verification requires block code text and syntax colors against the computed navy code surface to meet at least 4.5:1 for normal text, while line 239 says to apply the code-surface background without changing Shiki syntax token colors. Built output uses Shiki github-dark with comment token color #6A737D; against --color-code-surface #0B1535 that computes to 3.72:1, below 4.5:1 for normal code text. The Pulumi post (lines 24, 78) and PokeDojo post (lines 145-146) contain rendered code comments, and both are in the Slice 6 CDP test set. Consequence: Slice 6 verification fails on the documented contrast threshold, triggering the slice stop condition or forcing a syntax-color override/config change the plan says not to make. Fix direction: state explicitly that low-contrast Shiki comment spans may be overridden in scoped global.css or post CSS to a token color that clears 4.5:1 on #0B1535, or revise the verification criterion and documented exception with measured values while staying inside Requirement 46 and allowed files.",
+      "evidence": "docs/plans/2026-12-19-site-design-direction.md:229,239,240 require readable contrast on --color-code-surface without changing syntax token colors and fail the slice if block code text/syntax colors miss 4.5:1 normal or 3:1 large. apps/dierkens.dev/dist/_worker.js/chunks/pulumi-interpolate_Ckb6Mwmw.mjs and pokedojo-card-search_I4tH3i2M.mjs render Astro Shiki github-dark spans with comment color #6A737D; shiki@1.22.2 github-dark theme token comment foreground is #6A737D. WCAG contrast of #6A737D on #0B1535 is 3.72:1. comments appear at apps/dierkens.dev/src/content/blog/pulumi-interpolate.md:24,78 and pokedojo-card-search.md:145-146.",
+      "location": "docs/plans/2026-12-19-site-design-direction.md:239-240"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The active spec and brief are authoritative for H5 Work/About/Blog navigation plus the Email action, and prior dated specs stay unmodified.",
+      "impact": "low",
+      "validation": "Spec Requirement 14 and brief line 89 match plan line 21; plan keeps prior specs out of scope and untouched."
+    },
+    {
+      "text": "No current-state docs, ADRs, or glossary updates are required; verification harness files remain outside the repo.",
+      "impact": "low",
+      "validation": "Brief Current-state doc updates is None and repo has no current-state architecture or ADR records; plan lists Docs updates None in every slice."
+    },
+    {
+      "text": "Token contrast math in the plan is correct; only the Shiki syntax-token contrast threshold in Slice 6 conflicts with measured github-dark output.",
+      "impact": "medium",
+      "validation": "Recomputed all 12 listed token pairings and focus colors exactly; measured Shiki comment color #6A737D on #0B1535 at 3.72:1."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All ten checklist checks were evaluated against the revised plan, active spec/brief/discovery, producer report, round 1 report, and main b1530c7 source, content, built Shiki output, and token math. Both findings are direct contradictions between verification commands and existing repo content/rendered output. No required source was unavailable. Round 1 was partial/revise, so this second consecutive revise triggers the challenge round cap and requires human escalation instead of another revise loop.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": ["challenge-round-cap"]
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_evaluated": 10,
+    "challenge.findings": 2,
+    "challenge.requirements_checked": 62,
+    "challenge.consecutive_revise_rounds": 2
+  }
+}

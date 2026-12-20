@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "sha256:d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#54: Add RSS feed autodiscovery to every page head",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "command-astro-check",
+      "status": "pass",
+      "evidence": "`rm -rf apps/dierkens.dev/dist && TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev check` exited 0 on a clean checkout at HEAD: astro check reported 0 errors, 0 warnings, 0 hints across 26 files. The only warning was the pre-existing @astrojs/cloudflare incompatibility with the Sharp image service."
+    },
+    {
+      "id": "command-astro-build",
+      "status": "pass",
+      "evidence": "`TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev build` exited 0 from fresh dist output: server build completed with @astrojs/cloudflare. Non-fatal warnings were the same Sharp adapter warning and a Vite chunk-size warning."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "Under a TZ=UTC astro dev server, all eight public routes (`/`, `/work/`, `/about/`, `/blog/`, `/blog/pokedojo-card-search/`, `/blog/unix-principles-for-ai-agents/`, `/blog/pulumi-interpolate/`, `/blog/success-job/`) returned HTTP 200. Each response contained exactly one link element matching the exact markup `<link rel=\"alternate\" type=\"application/rss+xml\" title=\"dierkens.dev\" href=\"https://dierkens.dev/rss.xml\">`, emitted from BaseHead.astro:5 and BaseHead.astro:56-62 in the leading metadata before the first body/style marker."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "The installed Wrangler Pages worker serving the fresh TZ=UTC dist build returned HTTP 200 for all eight public routes, including static `/` and post `/blog/pokedojo-card-search/`. Each Wrangler-served response contained the same single exact link with rel, type, title, and absolute href attributes in the leading metadata."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Across all 8 dev responses and all 8 Wrangler responses, each document had rssAltCount=1, anyRssHrefCount=1, exactCount=1, and exactly one `application/rss+xml` occurrence. No route contained a duplicate or alternate RSS link."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "`/rss.xml` returned HTTP 200 with `application/xml` and 2400 bytes under both TZ=UTC astro dev and the TZ=UTC Wrangler-served build. Both responses were byte-identical (cmp) to baseline RSS generated under TZ=UTC from base commit 5a8390d. Parsing confirmed 4 items in order (pokedojo-card-search, unix-principles-for-ai-agents, success-job, pulumi-interpolate) with the exact baseline titles, descriptions, links, GUIDs, pubDate values, channel title `dierkens.dev`, and channel description."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "`rm -rf apps/dierkens.dev/dist && TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev check && TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev build` exited 0; astro check reported 0 errors, 0 warnings, 0 hints and astro build completed."
+    },
+    {
+      "id": "scope-shared-head",
+      "status": "pass",
+      "evidence": "`git diff --name-status 5a8390d..HEAD` reports only `M apps/dierkens.dev/src/components/BaseHead.astro` (9 insertions, 1 deletion: SITE_TITLE import and the RSS alternate link). RSS generation, content, consts, package manifests, lockfile, and other files are unchanged. `git status --porcelain --untracked-files=all` is empty after removing generated Wrangler temp artifacts."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "eddbb069370686636ce7158632d89f38ba414a77"
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Rendered documents do not include an explicit `<head>` element because Html.astro renders only `<html><slot /></html>`. The RSS link is emitted in the same leading metadata block as canonical and meta tags before body/style content, where HTML parsers place it in the document head.",
+      "impact": "low",
+      "validation": "Checked every dev and Wrangler route response for one exact link positioned before the first body/style marker."
+    },
+    {
+      "text": "The repository has no test script or test framework, so behavior was verified with scripted Node fetch and markup/XML assertions plus baseline RSS comparison rather than committed tests.",
+      "impact": "low",
+      "validation": "package.json exposes only dev, start, check, build, and astro scripts; all eight routes, both servers, and RSS baseline parity were verified directly."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "A clean checkout at the verified HEAD passed both required TZ=UTC commands, all eight public routes returned the exact unique RSS link in dev and Wrangler output, RSS was byte-identical to a TZ=UTC baseline built from commit 5a8390d, and the diff is limited to BaseHead.astro.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 2,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 5,
+    "verify.criteria_verified": 5,
+    "verify.routes_verified_dev": 8,
+    "verify.routes_verified_wrangler": 8,
+    "verify.rss_items_verified": 4,
+    "verify.files_changed": 1
+  }
+}

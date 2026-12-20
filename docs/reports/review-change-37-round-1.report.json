@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "f5f27e61b20ccaf42577a36f2d34182c8e3197b1ad78867f4967c366a072e674",
+  "subject": "branch ticket-37-home-dossier at 2de9c6f9a227cc0219917637eefcbecffc2ed68e (cdierkens/dierkens.dev#37) against base 51bbcfa148b6c55f0a42b707bac1da223a744e92",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "2de9c6f9a227cc0219917637eefcbecffc2ed68e"
+    },
+    {
+      "id": "verification-gate",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-37.report.json: outcome pass, recommendation proceed, humanReview.required false with no reasons, head-match check pass with evidence 2de9c6f9a227cc0219917637eefcbecffc2ed68e matching reviewed HEAD; all 6 command checks and criterion-1 through criterion-13 pass, including 355 HTML assertions and 527 CDP assertions with 0 failures."
+    },
+    {
+      "id": "spec-fit",
+      "status": "pass",
+      "evidence": "Diff 51bbcfa..2de9c6f touches only the two Slice 2 files named by issue #37 and plan Slice 2, apps/dierkens.dev/src/pages/index.astro and apps/dierkens.dev/src/components/BlogList.astro. index.astro:79-82 renders the exact mono eyebrow, exact h1, and the prior positioning and Rise/Thangs paragraphs verbatim across two paragraphs with no emoji heading; :85-107 renders the navy .band Hiring card with h2 Hiring, exact copy, primary Email mailto and Resume /resume.pdf without target, compact LinkedIn and GitHub links with target=_blank rel=noopener noreferrer, and About to /about/ without target; :17-21 and :110-122 render the exact three stat pairs as static spans with no links or tabindex; :23-62 and :124-148 render the Rise, PokeDojo, and AI developer tooling proof cards in order with exact titles, approved summaries, exact link text, hrefs, targets, and rels; :150-159 renders Recent Writing with an All writing link to /blog/ and BlogList; no Socials section, Selected work list, SocialLinks import, emoji heading, or <hr> remains. BlogList.astro:10-52 filters through isPublishedBlog, resolves readingTime from blog.render(), renders a non-numbered ul.blog-row-list with title-only links inside h3, FormattedDate using updated when present else published, reading time, and static non-link tags outside anchors; :55-137 implements 12-track 24px-gap rows at 768px and above and a single-column mobile layout. index.astro:15 uses getPublishedBlogs(collection, now).slice(0, 3) for published-descending latest three; :188-190 bounds hero prose at var(--measure); :318-331 spans 7+5 hero/hiring and 4+4+4 stat/proof columns on the shared .grid-12 primitive with 24px gap."
+    },
+    {
+      "id": "claim-copy-safety",
+      "status": "pass",
+      "evidence": "Manual comparison of index.astro proof summaries and hero copy against existing approved about.astro, work.astro, and prior index.astro copy found verbatim reuse of the Rise deposits and withdrawals sentence, PokeDojo multi-signal search sentence, and supporting AI developer tooling sentence, plus exact spec strings for eyebrow, h1, Hiring copy, stats, titles, and links. Independent source and rendered-text scan found no U+2014 em dash, double-hyphen punctuation between words, Spanilla mention, excluded Rise technologies or confidential architecture, private job-search terms or paths, or analytics/tracking terms. Rendered Home and /blog/ HTML also lacked the Options Object Pattern title and options-object-pattern slug."
+    },
+    {
+      "id": "link-safety",
+      "status": "pass",
+      "evidence": "Independent dev-server fetch returned HTTP 200 for / and /blog/, and an independent HTML parse of rendered / listed exactly these Home main links: mailto:cjdierkens@gmail.com, /resume.pdf, LinkedIn and GitHub with target=_blank rel=noopener noreferrer, /about/, /work/#rise, /work/#pokedojo, live PokeDojo tool with target=_blank rel=noopener noreferrer, /work/#ai-developer-tooling, /blog/unix-principles-for-ai-agents/, /blog/, and three post routes. Across all Home anchors the only new-tab destinations are LinkedIn, GitHub, the PokeDojo tool, and shared Footer Bluesky, all with rel=noopener noreferrer; every internal, resume, and mailto anchor has no target. /work/, /about/, /resume.pdf, /blog/, and post routes exist; Home proof-card fragment ids /work/#rise, /work/#pokedojo, and /work/#ai-developer-tooling are explicitly deferred to ticket 3 by the ticket Additional Context and verified there."
+    },
+    {
+      "id": "accessibility",
+      "status": "pass",
+      "evidence": "Rendered / has a single h1 and sequential heading levels h1, h2 Hiring, h3 proof titles, h2 Recent Writing, h3 row titles; sections carry aria-labelledby or aria-label names and render inside semantic main, header, footer, article, section, and ul/li landmarks. Stats and tags are static spans with no anchors and no tabindex; Hiring actions, compact links, proof links, All writing, and blog row title links have min-height 44px or min-width 44px where primary. Global styles provide 2px solid cobalt focus-visible outlines at 2px offset and lilac-soft on navy .band surfaces with no outline removal. verify-change-37 reports CDP confirmation at 1280x900, 1440x900, 768x900, and 375x812 of 12-track/24px grids, one-column mobile collapse, navy and on-navy computed colors, bold mono stat values, 44x44 hit areas, 24-link DOM tab order, visible cobalt and lilac-soft focus outlines, non-empty accessible names, static stats and tags not tabbable, and no horizontal overflow; independent source and HTML inspection agree with that structure."
+    },
+    {
+      "id": "recent-writing-and-blog-rows",
+      "status": "pass",
+      "evidence": "Rendered / and source show Recent Writing using ul.blog-row-list with exactly the latest three published posts in published-descending order: Searching Pokémon cards by what they do, Unix principles for AI agents, and Who decides your build is green?, each with title-only link, FormattedDate using updated, reading time, and exact static non-link tag sets ai/search/embeddings/pokemon/TypeScript, ai/agents/unix, and CI/CD/quick-tip. Rendered /blog/ independently returned 200 with four published rows in date-descending order, no ol, title-only links, static tags outside anchors, and the draft absent; /blog/ retains its existing Topics section and single <hr> which plan Slice 2 and ticket #37 explicitly leave for ticket 5."
+    },
+    {
+      "id": "scope-integration",
+      "status": "pass",
+      "evidence": "Worktree is clean at 2de9c6f9a227cc0219917637eefcbecffc2ed68e on branch ticket-37-home-dossier matching the requested branch SHA. git diff --name-status 51bbcfa..HEAD lists only apps/dierkens.dev/src/components/BlogList.astro and apps/dierkens.dev/src/pages/index.astro (421 insertions, 123 deletions). git diff over protected BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, and public is empty; SocialLinks.astro remains untouched for Slice 7; verification report confirms six protected asset checksums and metadata parity for eight routes."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "This review independently inspected the full two-file diff, current source, issue #37, active spec Requirements 21-27 and related page criteria, plan Slice 2, brief, ticket section 2, implementation report, and verification report, and independently ran clean-tree and scoped-diff checks, a local dev-server fetch for / and /blog/, and a rendered HTML parse. It did not rerun astro check, astro build, or headless Chrome CDP checks, relying on the passing verify-change-37 report at the exact reviewed SHA for those commands.",
+      "impact": "low",
+      "validation": "verify-change-37.report.json records check and build exit 0, 355 HTML assertions and 527 CDP assertions with 0 failures, live tool HTTP 200, and scope and protected-asset checks at 2de9c6f9a227cc0219917637eefcbecffc2ed68e; independent dev-server fetch and HTML parse matched its rendered structure and link-safety evidence."
+    },
+    {
+      "text": "Home proof-card fragment links /work/#rise, /work/#pokedojo, and /work/#ai-developer-tooling resolve to the /work/ route now, while matching section ids are added and verified in ticket 3 per ticket #37 Additional Context and plan Slice 2.",
+      "impact": "low",
+      "validation": "Ticket #37 and plan Slice 2 explicitly defer Work section ids to ticket 3; /work/ currently returns 200 and the proof-card hrefs are exact."
+    },
+    {
+      "text": "/blog/ intentionally keeps its existing h1, intro copy, Topics section, and one <hr> until ticket 5 adds Topics styling and the featured card and removes the divider; ticket #37 criterion 8 only requires the shared BlogList compact rows to be draft-free and non-numbered on /blog/.",
+      "impact": "low",
+      "validation": "Ticket #37 Out of Scope assigns blog index Topics and featured composition to ticket 5, plan Slice 2 scope says the same, and rendered /blog/ shows four published draft-free rows with static tags and no ol."
+    },
+    {
+      "text": "No automated test suite exists in apps/dierkens.dev; verification uses temporary Python and Node scripts outside the repository, consistent with plan rejected alternatives.",
+      "impact": "low",
+      "validation": "apps/dierkens.dev/package.json has no test script and plan rejects adding a runner; review verified behavior via source inspection and independent rendered HTML checks."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed complete two-file diff and related shared styles, shell components, blog library, content frontmatter, and approved About/Work copy at exact HEAD 2de9c6f9a227cc0219917637eefcbecffc2ed68e against issue #37, spec Requirements 21-27 and related page criteria, plan Slice 2, brief, ticket section 2, implementation report, and passing verification report. Independent clean-tree, scoped-diff, protected-file diff, dev-server route fetch, and rendered HTML checks all passed with no supported finding; build and CDP results rely on the verification report rather than being rerun during review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.findings_total": 0,
+    "review.checks_total": 7,
+    "review.files_reviewed": 2,
+    "review.insertions": 421,
+    "review.deletions": 123
+  }
+}

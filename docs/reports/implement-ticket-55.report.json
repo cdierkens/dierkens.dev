@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "GitHub issue #55: Feature Request: Add article metadata and BlogPosting JSON-LD to published posts",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "acceptance-static-pages-website-metadata",
+      "status": "pass",
+      "evidence": "Under TZ=UTC dev and Wrangler route verification, /, /work/, /about/, and /blog/ each emit og:type=website, zero article:* meta tags, one Person JSON-LD script, no BlogPosting JSON-LD, preservation of og:url, og:title, og:description, twitter:url, twitter:title, and twitter:description, and og-default preview images."
+    },
+    {
+      "id": "acceptance-post-article-og-tags",
+      "status": "pass",
+      "evidence": "All four published post routes emit og:type=article with no og:type=website, article:published_time, article:modified_time, article:author https://dierkens.dev/about/, and ordered article:tag values matching frontmatter tags including CI/CD, TypeScript, and JavaScript."
+    },
+    {
+      "id": "acceptance-post-timestamps-utc",
+      "status": "pass",
+      "evidence": "TZ=UTC dev and Wrangler assertions matched exact meta and JSON-LD timestamps: pokedojo-card-search 2026-11-10T00:00:00.000Z both; unix-principles-for-ai-agents 2026-11-03T00:00:00.000Z both; pulumi-interpolate 2024-07-17T00:00:00.000Z and 2024-11-10T18:35:00.000Z; success-job 2024-12-03T00:00:00.000Z and 2024-12-03T15:37:00.000Z."
+    },
+    {
+      "id": "acceptance-blogposting-jsonld",
+      "status": "pass",
+      "evidence": "Each post emits one parseable BlogPosting JSON-LD object alongside one unchanged Person JSON-LD object with @context https://schema.org, @type BlogPosting, exact frontmatter headline and description, canonical url and mainEntityOfPage, exact dates, author Person name Christopher Dierkens and url https://dierkens.dev/about/, absolute image, and ordered comma-space keywords."
+    },
+    {
+      "id": "acceptance-preview-and-jsonld-images",
+      "status": "pass",
+      "evidence": "pulumi-interpolate uses https://dierkens.dev/images/pulumi-interpolate-hero.png in og:image, twitter:image, and BlogPosting image; the other three posts and all four static pages use https://dierkens.dev/images/og-default.png in the applicable image tags."
+    },
+    {
+      "id": "acceptance-preserved-identity-metadata",
+      "status": "pass",
+      "evidence": "All eight routes keep meta author Christopher Dierkens, og:site_name Christopher Dierkens, baseline Person JSON-LD values, apex canonical URLs, one RSS alternate link, and existing Open Graph and Twitter title, description, URL, and image tags."
+    },
+    {
+      "id": "acceptance-updated-absent-fallback",
+      "status": "pass",
+      "evidence": "Temporary dev route apps/dierkens.dev/src/pages/verify-no-updated.astro mounted BaseHead with article published 2026-01-02T03:04:05.000Z and no updated; route emitted no article:modified_time and BlogPosting dateModified equaled datePublished 2026-01-02T03:04:05.000Z. Route file was deleted, is absent from git status and source, and returns 404 on the Wrangler worker."
+    },
+    {
+      "id": "acceptance-escaping-and-parse",
+      "status": "pass",
+      "evidence": "parse5 parsed the HTML for all eight routes and JSON.parse parsed every application/ld+json script; rendered values for Pokémon, apostrophes in Pulumi and success-job descriptions, and CI/CD all parsed cleanly without malformed HTML or JSON."
+    },
+    {
+      "id": "acceptance-draft-rss-sitemap",
+      "status": "pass",
+      "evidence": "TZ=UTC dev draft preview /blog/options-object-pattern/ returned 200 with one h1 The Options Object Pattern; Wrangler production draft route returned 302 with Location /404. /rss.xml matched the four published items in baseline order with exact titles, descriptions, links, GUIDs, and pubDates. /sitemap-0.xml kept eight entries with exact post lastmods and no draft; /sitemap-index.xml referenced only https://dierkens.dev/sitemap-0.xml."
+    },
+    {
+      "id": "acceptance-copy-and-scope",
+      "status": "pass",
+      "evidence": "Copy scan over the two changed files and 11 rendered routes or XML responses found zero matches for em dash, Spanilla, private job-search patterns, or analytics/UTM patterns. Changed-path union against base 0c963ac is only apps/dierkens.dev/src/components/BaseHead.astro and apps/dierkens.dev/src/layouts/BlogPost.astro; package.json and pnpm-lock.yaml are unchanged."
+    },
+    {
+      "id": "acceptance-clean-check-build",
+      "status": "pass",
+      "evidence": "rm -rf apps/dierkens.dev/dist && TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev check && TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev build exited 0 after commit; astro check reported 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "worktree-and-branch",
+      "status": "pass",
+      "evidence": "Worked in /Users/chris/.local/share/opencode/worktree/24902c/ticket-55-article-metadata on ticket-55-article-metadata based on 0c963ac; working tree clean after commit and generated Wrangler temp files removed."
+    },
+    {
+      "id": "wrangler-fresh-build-verification",
+      "status": "pass",
+      "evidence": "TZ=UTC Wrangler pages dev over the fresh dist worker passed static metadata, post metadata, exact UTC JSON-LD timestamps, preview images, preserved identity tags, RSS, sitemap lastmods, draft redirect, and temporary-route absence assertions."
+    },
+    {
+      "id": "local-commit",
+      "status": "pass",
+      "evidence": "Committed implementation locally as 2d332cf20afae8a6352b6d6108875ffdf172a367 on ticket-55-article-metadata; no push, pull request, issue close, label change, or main branch edit."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Verification used base commit 0c963ac (includes merged tickets #53 and #54) and ran clean check, build, dev server, and Wrangler responses with TZ=UTC for deterministic timezone-less frontmatter timestamps.",
+      "impact": "low",
+      "validation": "Exact UTC meta and JSON-LD timestamps and sitemap lastmod assertions matched the spec in both dev and Wrangler output."
+    },
+    {
+      "text": "The temporary updated-absent verification route was created after the fresh UTC build and deleted before commit, so the built worker does not include it.",
+      "impact": "low",
+      "validation": "git status has no leftover route, the file is absent from src/pages, and the Wrangler worker returns 404 for /verify-no-updated/."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Implementation is limited to two source files and verified with clean TZ=UTC check and build plus full per-route HTML, JSON-LD, XML, RSS, draft, fallback, Wrangler, copy, and scope assertions.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "implement-ticket.acceptance_criteria": 11,
+    "implement-ticket.checks": 14,
+    "implement-ticket.files_changed": 2,
+    "implement-ticket.commits": 1,
+    "implement-ticket.findings": 0,
+    "implement-ticket.routes_verified": 8
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/specs/2026-12-20-post-discovery-metadata.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "pass",
+      "evidence": "Problem is grounded in verified current state: live https://dierkens.dev/sitemap-0.xml returns HTTP 200 application/xml (522 bytes) with only https://dierkens.dev/, /about/, /blog/, and /work/; sitemap-index.xml points only to sitemap-0.xml; all four published post routes return HTTP 200; production /blog/options-object-pattern/ returns HTTP 302 with location /404; live /blog/pokedojo-card-search/ head has og:type=website, only Person JSON-LD, no article tags, no RSS alternate link, and default og:image. Source matches: astro.config.mjs:17 registers stock sitemap(), BaseHead.astro:69 hardcodes og:type=website, and BaseHead.astro:21-44,62-66 emits only Person JSON-LD. No analytics or Search Console data exists, matching the active brief and discovery candidate 1."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Success signals are measurable from rendered output and HTTP responses: valid sitemap XML with exactly eight URLs, post-only lastmod, single RSS alternate link on all eight public routes, post-only article metadata and BlogPosting JSON-LD with exact expected values, unchanged static metadata and preview images, preserved RSS and draft behavior, and clean check/build exit 0. The spec states success is judged from rendered metadata and live behavior rather than traffic because no analytics or Search Console data exists."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "pass",
+      "evidence": "All 22 requirements are singular and testable. Round 1 finding f1 is resolved: requirement 15 now pins BlogPosting headline to the frontmatter title (explicitly not the document title with site suffix), description to frontmatter description, date fields to toISOString, author Person name and about URL, resolved absolute preview image URL, and keyword order. Requirement 18 is narrowed to actual characters present in content (apostrophes, Pokémon, CI/CD), resolving f2. Requirement 22 now enumerates exact allowed implementation and verification paths, resolving f4. Implementation choices remain in Decisions rather than being smuggled into requirements."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "All 17 acceptance criteria are concrete and collectively cover requirements 1-22. Round 1 finding f3 is resolved: criterion 64 checks unchanged astro config settings and markdown plugins; criterion 63 checks future-dated exclusion through getPublishedBlogs or isPublishedBlog with new Date(); criterion 67 checks absence of og:type=website, article:author, article:date tags, and ordered exact tags; criterion 69 checks preserved author meta, og:site_name, baseline Person JSON-LD, and canonicals on all eight routes including post og/twitter tags; criterion 70 checks static and post preview images; criterion 75 limits the diff to requirement 22 paths and forbids package.json and pnpm-lock.yaml changes. Criterion 68 enumerates exact per-post lastmod values, JSON-LD headline, canonical url and mainEntityOfPage, publish and modified timestamps, image, keywords, and author values, all verified against frontmatter and TZ=UTC parsing (pokedojo title 'Searching Pokémon cards by what they do', tags ai/search/embeddings/pokemon/TypeScript; unix dates 2026-11-03 and tags ai/agents/unix; pulumi published 2024-07-17, updated 2024-11-10T18:35, hero /images/pulumi-interpolate-hero.png, tags pulumi/iac/python/TypeScript/JavaScript; success-job published 2024-12-03, updated 2024-12-03T15:37, tags CI/CD and quick-tip). Criterion 71 covers actual escaping cases; criterion 72 covers draft dev preview, draft production 302, and RSS preservation; criteria 62 and 59-61 cover sitemap endpoints and draft absence."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Non-goals clearly exclude sibling candidates (theme, 404, skip link, image weight), RSS behavior changes, visual or copy redesign, tag routes, new hero art, dependency or lockfile cleanup, analytics or UTM, deployment changes, and hand-editing dist. Requirement 22 and criterion 75 now give an explicit allowlist: astro.config.mjs, BaseHead.astro, BlogPost.astro, sitemap-index.xml.js or .ts, sitemap-0.xml.js or .ts, optional src/components/sitemap.lib.ts, and optional scripts/verify-post-discovery-metadata.mjs, while existing content, consts.ts, rss.xml.js, existing pages, styles, package.json, and pnpm-lock.yaml stay unchanged. Scope stays within discovery candidate 1."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions state reasons and alternatives: custom Astro endpoints replacing stock sitemap integration to enumerate the content collection through getPublishedBlogs/isPublishedBlog; retaining sitemap-index.xml for URL continuity; deterministic static-then-posts ordering with slug tiebreak; post-only lastmod from updated; leaving @astrojs/sitemap installed to avoid lockfile churn; shared BaseHead RSS link with SITE_TITLE; post-only og:type=article; self-hosted about author URL; separate BlogPosting script alongside preserved Person JSON-LD with published fallback for dateModified; ISO dates with TZ=UTC route verification matching Cloudflare UTC runtime; clean check/build without a new test framework. Risks and rollback cover stale dist output, draft leakage, escaping, shared-file merge conflicts with sibling tracks, and og:type regression."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Open questions is None. The brief's non-blocking choices (sitemap approach, lastmod policy, feed link placement, JSON-LD fields) are resolved in Decisions with rationale, and the prior scoped metadata exclusions are recorded as track-scoped with an intentional post-only article contract. Remaining execution assumptions (Astro endpoints under server output with Cloudflare adapter and TZ=UTC verification matching production) are recorded in Decisions and this report rather than hidden."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "pass",
+      "evidence": "Spec matches the active brief, active discovery candidate 1, write-spec report, and document report on routes, frontmatter facts, tags, Pulumi hero image, live 302 draft behavior, apex origin, and preserved RSS. Requirements and criteria agree with each other: static routes omit lastmod, posts use updated dates in UTC, posts emit article metadata and BlogPosting, static pages keep website og:type and no BlogPosting, and Person JSON-LD is preserved. The base og:title keeps its existing site suffix while BlogPosting headline uses the bare frontmatter title, which is explicitly distinguished. Prior canonical-domain and design spec exclusions are dated track constraints and the spec records the new contract in Decisions."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "Requirements describe observable HTTP, XML, head metadata, and JSON-LD contracts; endpoint choice, allowed paths, and date serialization are separated into Decisions and scope constraints. Requirement 15's JSON-LD mapping is testable at rendered output. Existing exports support the design: blog.lib.ts:9-21 provides isPublishedBlog and getPublishedBlogs, [...slug].astro:6-23 resolves posts and filters drafts, BlogPost.astro:13-31 already receives title, description, published, hero, updated, and tags, and rss.xml.js:6-34 shows the existing publication sort pattern. Sitemap endpoint file names match Astro's existing rss.xml.js dot-route pattern."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Spec frontmatter has title Complete post discovery metadata, status: draft, date: 2026-12-20 matching the filename and brief. Existing reports for this spec key contain only round 1 (partial), so this is round 2 and does not overwrite it. The spec and underlying dated records were not rewritten. This challenge wrote only the round 2 report and made no other repository edits."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Astro server endpoints at src/pages/sitemap-index.xml.ts and src/pages/sitemap-0.xml.ts work with output: server and the Cloudflare adapter without new dependencies or lockfile changes.",
+      "impact": "medium",
+      "validation": "Clean check and build with dist removed, then fresh runtime requests to /sitemap-index.xml and /sitemap-0.xml checking XML content type, valid XML, and eight expected URLs."
+    },
+    {
+      "text": "Route verification runs under TZ=UTC so timezone-less frontmatter timestamps 2024-11-10T18:35 and 2024-12-03T15:37 parse to 2024-11-10T18:35:00.000Z and 2024-12-03T15:37:00.000Z, matching Cloudflare's UTC runtime. Under a non-UTC local TZ, JS Date parsing shifts those instants.",
+      "impact": "medium",
+      "validation": "Record TZ=UTC in the verification command and compare rendered article and JSON-LD timestamps and sitemap lastmod dates against the exact acceptance values."
+    },
+    {
+      "text": "Search and social impact cannot be measured because the repo has no analytics or Search Console data; success relies on rendered metadata and live HTTP behavior.",
+      "impact": "low",
+      "validation": "Inspect search and share previews after deployment if access exists."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the revised spec, active brief, active discovery candidate 1, document report, write-spec report, round 1 spec challenge report, round 2 brief challenge report, source files (astro.config.mjs, BaseHead.astro, BlogPost.astro, blog.lib.ts, content config, four published post frontmatters and draft, rss.xml.js, package.json, consts.ts, [...slug].astro, page BaseHead call sites), and live HTTP checks on https://dierkens.dev on 2026-12-20. All four round 1 findings were confirmed addressed and all material claims and acceptance values verified. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.checks_total": 10,
+    "challenge.checks_failed": 0,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 0,
+    "challenge.round_1_findings_resolved": 4
+  }
+}

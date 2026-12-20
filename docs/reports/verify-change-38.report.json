@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "cdierkens/dierkens.dev#38 Feature Request: Render Work as a dossier with anchored case studies, stat tiles, meta rails, and action row (branch ticket-38-work-dossier)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "bb0f33afd5f77d367b2dab3d27228dbe375a227f"
+    },
+    {
+      "id": "command-check",
+      "status": "pass",
+      "evidence": "Removed generated apps/dierkens.dev/dist, then ran `pnpm --filter @dierkens.dev/dierkens.dev check` from worktree root: exit 0, astro check result 0 errors, 0 warnings, 0 hints across 26 files."
+    },
+    {
+      "id": "command-build",
+      "status": "pass",
+      "evidence": "Ran `pnpm --filter @dierkens.dev/dierkens.dev build` after check: exit 0, Astro server build complete, sitemap generated."
+    },
+    {
+      "id": "command-dev-routes",
+      "status": "pass",
+      "evidence": "Started local Astro dev server on 127.0.0.1:4391 from this worktree and fetched /work/, /blog/pokedojo-card-search/, and /blog/unix-principles-for-ai-agents/ with curl -sS: all returned HTTP 200. Every local href on /work/ (/, /work/, /about/, /blog/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /resume.pdf) returned HTTP 200."
+    },
+    {
+      "id": "command-live-tool-url",
+      "status": "pass",
+      "evidence": "Ran `curl -fsSL -A 'Mozilla/5.0' -o /dev/null -w '%{http_code}' https://pokedojo.pro/toolbelt/card-search`: exit 0, HTTP 200."
+    },
+    {
+      "id": "command-html-assertions",
+      "status": "pass",
+      "evidence": "Ran independent Python HTML parser script against rendered /work/ using the documented metadata baseline: exit 0, 27/27 assertions passed. Covered head metadata and baseline parity, shared header/footer, no post metadata, section ids/content/surfaces/measures, zero hr, exact stats and meta rails, action row, supporting link and no nearby Rise claims, link safety, accessible names, internal link resolution, fragment targets, and copy/claim scan."
+    },
+    {
+      "id": "command-cdp-checks",
+      "status": "pass",
+      "evidence": "Ran independent headless Chrome CDP script against /work/ at 1280x900 and 375x812: exit 0, 37/37 assertions passed. Covered 12-column grid with 24px gap at desktop and one column at mobile, 68ch measure, zero horizontal overflow, action hit areas at least 44x44, bold mono stats, mono uppercase eyebrows with tracking, token colors, 13/13 link focus outlines, band and light focus colors, static tiles and labels not Tab stops, DOM-order tab traversal, non-empty AX names, and 12 contrast pairings."
+    },
+    {
+      "id": "command-protected-assets",
+      "status": "pass",
+      "evidence": "Ran `sha256sum -c design-baseline/protected-assets.sha256`: exit 0, all six protected assets OK (atkinson-regular.woff, atkinson-bold.woff, og-default.png, pulumi-interpolate-hero.png, favicon.svg, resume.pdf)."
+    },
+    {
+      "id": "command-scope-diff",
+      "status": "pass",
+      "evidence": "`git diff 51bbcfa..HEAD --stat` shows only apps/dierkens.dev/src/pages/work.astro changed (1 file, 194 insertions, 69 deletions). `git diff b1530c7..HEAD --name-only -- <protected metadata, consts, astro config, rss, content config, post route, blog content, public>` returned empty output, exit 0. Pre- and post-run `git status --porcelain --untracked-files=all` was empty."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "/work/ returned HTTP 200 and rendered exact title Work | dierkens.dev, exact existing meta description, canonical https://dierkens.dev/work/, one h1 Work, shared header and footer, author meta Christopher Dierkens, og:site_name Christopher Dierkens, Person JSON-LD matching the b1530c7 baseline, full head metadata parity with baseline after normalizing dev port, and zero published date, updated date, reading-time, or time elements (command-dev-routes, command-html-assertions checks head-* and shared-*)."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Rendered sections with ids rise, pokedojo, and ai-developer-tooling each contain a non-empty .eyebrow, h2 heading, card surface, and .measure body copy; zero hr elements; CDP confirmed eyebrow computed uppercase monospace with 0.96px tracking and card/border token surfaces (html sections-ids, sections-content, zero-hr; cdp eyebrow, token-colors, grid checks)."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Exact six stat pairs rendered: Rise $2B+ / completed withdrawals, 146 / bank-account countries, <0.01% / external errors, down from 0.94%; PokeDojo 2 / search halves, 4 / ranking signals, 24 / verbs in the vocabulary. Tiles are not inside anchors or buttons, have no tabindex, and computed bold monospace values (font-weight 700, ui-monospace stack); CDP confirmed focusable main elements are only the three links (html rise-stats, pokedojo-stats; cdp stat-bold-mono, static-not-tab-stops)."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Rise meta rail dt/dd pairs are exactly Role / Staff Software Engineer, Team / Deposits and withdrawals, four engineers and three direct reports, Scope / 5M+ requests a month; 350k+ active withdrawal accounts. Manual Rise source and rendered copy review stayed within the approved public claim list and existing About/Work facts (html rise-meta-rail; copy review)."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "PokeDojo meta rail dt/dd pairs are exactly Role / Builder, Scope / Offline classifier and online search, Signals / Dense, sparse, structured, and usage. Values use facts already public in the existing PokeDojo post and prior Work copy (html pokedojo-meta-rail; manual review)."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "PokeDojo action group renders Try live card search to https://pokedojo.pro/toolbelt/card-search with target _blank and rel noopener noreferrer, and Read the write-up to /blog/pokedojo-card-search/ with no target, both inside role group PokeDojo actions (html pokedojo-action-row; cdp action-hit-44x44 and action focus checks)."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Supporting AI developer tooling section links Unix principles for AI agents to /blog/unix-principles-for-ai-agents/ with no target; its section text has zero Rise claim matches for Rise, $2B+, 146, 0.94%, 5M+, 350k+, 204, $120M+, payout rails, or MCP (html supporting-link, supporting-no-rise-claims)."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Scanned work.astro source and stripped rendered visible text: zero matches for U+2014, double-hyphen punctuation between words, Spanilla case-insensitive, excluded Rise terms (Node, Fastify, Cloud Run, GCP, MySQL, Inngest, 15 currencies, 10 networks, agent skills, evals, context-backed escape hatch, provider data, BigQuery Kysely adapter), private job-search terms (criteria, applications, targets, evidence ledger, internal notes, ../job-search, /Users/), and analytics/tracking terms. Manual review confirmed every Rise metric and sentence is in the approved public allowlist and existing Work/About facts, and every PokeDojo fact comes from existing public post and page copy; added strings are required spec labels/values plus presentation eyebrows (html copy-claim-scan; manual allowlist review)."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "Within main only Try live card search has target _blank with rel noopener noreferrer. Across all 13 anchors, the external new-tab destination set is exactly footer LinkedIn, GitHub, Bluesky plus the live tool, all with rel noopener noreferrer; all internal, /resume.pdf, and mailto anchors have no target; all 13 anchors have non-empty accessible names in HTML and AX tree; all internal hrefs returned HTTP 200 and the live tool URL returned HTTP 200 (html link-safety-main, link-safety-all, anchor-names, internal-links-resolve; command-dev-routes; command-live-tool-url)."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "CDP at 1280x900: all three dossier sections compute grid with 12 tracks and 24px gap; all four .measure bodies are at or below 705.02px computed 68ch cap; 375x812: sections compute 1 column, zero horizontal overflow (doc/body scrollWidth 375 equals innerWidth), all anchors within viewport, action links 245x50.4 and 245x52.4 CSS px (at least 44x44), static tiles and meta labels not Tab stops, all 13 Work links reached in DOM order with solid 2px outline at 2px offset (cobalt on light, lilac-soft on navy band) and non-empty AX names; supporting link focus is visible (cdp desktop-1280-* and mobile-375-* checks; html anchor-names)."
+    },
+    {
+      "id": "criterion-11",
+      "status": "pass",
+      "evidence": "Branch diff from slice 1 base 51bbcfa shows only apps/dierkens.dev/src/pages/work.astro changed. Protected BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content config, post route, blog content, and public had empty diff; all six protected asset checksums passed; pre- and post-run worktree status was clean (command-scope-diff; command-protected-assets; head-match)."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Verification used the worktree's existing node_modules from implementation; no install, config change, or tracked file change was made during verification.",
+      "impact": "low",
+      "validation": "Pre- and post-run git status --porcelain --untracked-files=all was empty; only ignored dist and .astro build/dev output were generated."
+    },
+    {
+      "text": "Head metadata baseline parity normalized the local dev server port in og:url and twitter:url from 4391 to the baseline's 4321; all 21 metadata entries otherwise matched the b1530c7 baseline for /work/.",
+      "impact": "low",
+      "validation": "Independent HTML script compared current /work/ head metadata against design-baseline head-metadata.json with port normalization only."
+    },
+    {
+      "text": "PokeDojo body copy was retained from the prior public Work page and its facts are supported by the published pokedojo-card-search post; Rise copy and new labels/eyebrows were manually reviewed against the approved public claim allowlist and spec values.",
+      "impact": "low",
+      "validation": "Manual review of work.astro and rendered Work section text against the brief allowlist, prior work.astro, and pokedojo-card-search.md."
+    },
+    {
+      "text": "Verification artifacts live outside the repo at /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/verify38/ (HTML results, CDP results, scripts, desktop and mobile screenshots).",
+      "impact": "low",
+      "validation": "Artifacts remain available for review."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout verified on branch ticket-38-work-dossier at bb0f33afd5f77d367b2dab3d27228dbe375a227f; check and build exited 0; independent rendered HTML 27/27, CDP 37/37, contrast 12/12, route/link HTTP checks, protected asset checksums, and scoped diff all passed.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 8,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 11,
+    "verify.criteria_verified": 11,
+    "verify.html_assertions_passed": 27,
+    "verify.cdp_assertions_passed": 37,
+    "verify.contrast_pairings_passed": 12,
+    "verify.protected_assets_verified": 6,
+    "verify.internal_routes_checked": 7,
+    "verify.anchors_verified": 13
+  }
+}

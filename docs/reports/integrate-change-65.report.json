@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "skill": "integrate-change",
+  "skillVersion": "3f69b6af88a9805e030f526ecbf9a29f3cc2f0f2cb6092d8c9faa3b751b9ea20",
+  "subject": "cdierkens/dierkens.dev#65 Add article metadata and BlogPosting JSON-LD to published posts (closes #55)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "tracker-config",
+      "status": "pass",
+      "evidence": "docs/agents/issue-tracker.md exists with provider github, cli gh, minVersion 2.72.0, labels bug/idea/skill. Config includes PR read, PR checks, merge with --match-head-commit, issue read, and issue close operations."
+    },
+    {
+      "id": "h4-approval",
+      "status": "pass",
+      "evidence": "User approved H4 for #55. After PR #65 conflicted with sibling merges, branch was rebased onto main da057fd preserving both noindex and article metadata, freshly verified and reviewed at new head 19fa334, then merged under the approved #55 work."
+    },
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "19fa334888cdb3121143c616592303359d8b9ed0"
+    },
+    {
+      "id": "verification-pass",
+      "status": "pass",
+      "evidence": "docs/reports/verify-change-55.report.json has outcome pass, recommendation proceed, humanReview.required false, matching head 19fa334888cdb3121143c616592303359d8b9ed0, 11/11 criteria pass, 424 dev checks and 422 Wrangler checks."
+    },
+    {
+      "id": "review-pass",
+      "status": "pass",
+      "evidence": "docs/reports/review-change-55-round-2.report.json has outcome pass, recommendation proceed, humanReview.required false, head-match 19fa334888cdb3121143c616592303359d8b9ed0, verification-gate pass, and preserved noindex plus sibling hero markup."
+    },
+    {
+      "id": "review-gates",
+      "status": "pass",
+      "evidence": "Latest review round 2 has humanReview.required false and no unresolved findings or open questions."
+    },
+    {
+      "id": "checks-green",
+      "status": "pass",
+      "evidence": "PR #65 Cloudflare Pages check state SUCCESS after rebase; required local check and build passed under TZ=UTC in verify-change-55."
+    },
+    {
+      "id": "mergeable",
+      "status": "pass",
+      "evidence": "Immediately before merge, PR #65 was OPEN with headRefOid 19fa334888cdb3121143c616592303359d8b9ed0, mergeable MERGEABLE, mergeStateStatus CLEAN, and closingIssuesReferences containing #55."
+    },
+    {
+      "id": "merge",
+      "status": "pass",
+      "evidence": "Ran configured merge once: gh pr merge 65 --squash --delete-branch --match-head-commit 19fa334888cdb3121143c616592303359d8b9ed0. Succeeded; remote branch deleted."
+    },
+    {
+      "id": "issues-closed",
+      "status": "pass",
+      "evidence": "Linked issue cdierkens/dierkens.dev#55 belongs to closingIssuesReferences; read-back shows state CLOSED at 2026-12-20T16:31:34Z."
+    },
+    {
+      "id": "post-state",
+      "status": "pass",
+      "evidence": "PR #65 read-back shows state MERGED, mergedAt 2026-12-20T16:31:33Z, mergeCommit.oid 8fa2ccadcbcc8ece661186bbb8427ab276c8e595, headRefOid 19fa334 equal to reviewed SHA. Issue #55 is CLOSED. Local main was fast-forwarded to the merge commit."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Conflict resolution preserved sibling 404 noindex behavior and hero picture markup while keeping article metadata contract; fresh verification and review at the rebased head covered the combined output.",
+      "impact": "medium",
+      "validation": "Verified by fresh verify-change-55 and review-change-55 round 2 at 19fa334."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh verification and review at the rebased head, green Cloudflare Pages check, clean mergeable PR, successful pinned squash merge, merged PR read-back, and issue CLOSED state were verified directly.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "integrate.issues_closed": 1,
+    "integrate.review_round": 2
+  }
+}

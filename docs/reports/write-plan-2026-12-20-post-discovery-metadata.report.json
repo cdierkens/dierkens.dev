@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-plan",
+  "skillVersion": "f01ac33af5cfe72a81d690ad05d0b1dcc56ed3485a5f5558c29d5f22728a9ac3",
+  "subject": "docs/plans/2026-12-20-post-discovery-metadata.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-prerequisites",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-20-post-discovery-metadata.md has status: active after H2 approval on 2026-12-20. Brief docs/briefs/2026-12-20-post-discovery-metadata.md is active, spec challenge round 2 passed, and no open questions remain."
+    },
+    {
+      "id": "repo-research",
+      "status": "pass",
+      "evidence": "Cited current astro.config.mjs with sitemap integration, live four-URL sitemap and sitemap index behavior, BaseHead props and hardcoded og:type=website, BlogPost props and propagation gap, blog.lib published filter and sorting behavior, content schema and exact post dates/tags, preview image resolution, absent test script, dist/check OOM constraint, and unsupported astro preview under the Cloudflare adapter. Verification uses astro dev, clean build, and installed Wrangler binary."
+    },
+    {
+      "id": "plan-structure",
+      "status": "pass",
+      "evidence": "Plan is written with status: draft, source links, approach and decisions, rejected alternatives, repo facts, three vertical slices with value, scope, touches, acceptance criteria, exact verification commands and assertions, docs updates, dependencies, rollback, risks and stop points, and out of scope. Slices cover sitemap endpoints, RSS autodiscovery, and post article metadata."
+    },
+    {
+      "id": "plan-artifact",
+      "status": "pass",
+      "evidence": "docs/plans/2026-12-20-post-discovery-metadata.md exists with all template sections and cites the active spec and brief. Fresh challenge-artifact plan round 3 returned pass with recommendation proceed at docs/reports/challenge-artifact-plan-2026-12-20-post-discovery-metadata-round-3.report.json, and the plan status was set to active. No spec, code, tracker, branch, commit, or config state was changed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Route and build verification runs with TZ=UTC so timezone-less updated timestamps parse deterministically and bake into the worker with the spec values; production builds must also run with TZ=UTC.",
+      "impact": "medium",
+      "validation": "Run clean check/build, dev, and Wrangler checks with TZ=UTC and assert exact timestamps in both dev and worker output."
+    },
+    {
+      "text": "The installed Wrangler package in the pnpm store can serve the built Cloudflare worker locally for production-like checks without adding dependencies.",
+      "impact": "low",
+      "validation": "Verified wrangler 3.84.1 exists under node_modules/.pnpm and prior track plans used it for pages dev route checks."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "The plan derives directly from the active spec, active brief, round 2 spec challenge pass, and direct source and live HTTP checks on 2026-12-20. The remaining implementation details are recorded decisions and verification commands.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "plan.slices": 3,
+    "plan.requirements_covered": 22,
+    "plan.acceptance_criteria_covered": 17,
+    "plan.findings": 0
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "f48d0fe6c728273963c5da27208b89a4b5d26481",
+  "subject": "cdierkens/dierkens.dev#41: Render published posts and the dev draft preview with one designed title, framed reading content, Mermaid, and hiring CTA",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "baseline-assets-and-pre-edit-hashes",
+      "status": "pass",
+      "evidence": "Captured protected asset hashes before editing and rechecked against baseline and pre-edit sha256 files: pulumi-interpolate-hero.png, og-default.png, both Atkinson WOFF files, favicon.svg, and resume.pdf all OK."
+    },
+    {
+      "id": "content-h1-removal",
+      "status": "pass",
+      "evidence": "grep -rn '^# ' apps/dierkens.dev/src/content/blog/*.md returned no matches. Each of pokedojo-card-search.md, unix-principles-for-ai-agents.md, and options-object-pattern.md diff versus b1530c7 contains exactly one removed line (its body H1) and zero added lines; frontmatter and all other body content unchanged."
+    },
+    {
+      "id": "clean-check-and-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist, then ran pnpm --filter @dierkens.dev/dierkens.dev check && pnpm --filter @dierkens.dev/dierkens.dev build. Both exited 0; astro check reported 0 errors, 0 warnings, 0 hints."
+    },
+    {
+      "id": "dev-post-routes",
+      "status": "pass",
+      "evidence": "Dev server on 127.0.0.1:4331 returned 200 for /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /blog/success-job/, /blog/pulumi-interpolate/, and /blog/options-object-pattern/."
+    },
+    {
+      "id": "post-markup-parity",
+      "status": "pass",
+      "evidence": "All five post pages parsed: exactly one h1 equal to frontmatter title, one title heading, zero hr, byline text 'By Christopher Dierkens' linked to /about without target, exact tag labels under data-blog-tags as static spans, Published/Updated dates via FormattedDate, reading time, Pulumi framed hero /images/pulumi-interpolate-hero.png only, PokeDojo 4 pre.mermaid placeholders and 4 code blocks, hiring marker/heading/exact copy and same-tab /about and / links on every post."
+    },
+    {
+      "id": "metadata-and-protected-diffs",
+      "status": "pass",
+      "evidence": "Rendered head metadata for all eight public routes (/, /work/, /about/, /blog/, four published posts) matched baseline b1530c7 captures exactly across all 21 head items per route after normalizing only the dev server port. Protected diffs against b1530c7 are empty for BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, remark plugins, unchanged posts (success-job.md, pulumi-interpolate.md), package.json, and public assets."
+    },
+    {
+      "id": "draft-feed-and-worker-redirect",
+      "status": "pass",
+      "evidence": "Draft title/slug absent from dev /, /blog/, and /rss.xml. Dev /blog/options-object-pattern/ returned 200 with exactly one h1 'The Options Object Pattern'. Fresh dist served by Wrangler Pages worker on port 8788 returned 302 with redirect_url http://127.0.0.1:8788/404 for /blog/options-object-pattern/; all four published post routes returned 200 with single h1."
+    },
+    {
+      "id": "mermaid-loader-and-theme",
+      "status": "pass",
+      "evidence": "MermaidLoader.astro has one dynamic import('mermaid') guarded by if (!document.querySelector('pre.mermaid')) return; initializes startOnLoad false, theme 'base', exact themeVariables primaryColor #E8ECFF, primaryTextColor #111A33, primaryBorderColor #1D4ED8, lineColor #4A5673, secondaryColor #EDE9FE, tertiaryColor #F6F8FC, and Atkinson sans fontFamily. No new script or package dependency; remark-mermaid.mjs unchanged. Runtime rendered 4 SVGs inside pre.mermaid on PokeDojo at both viewports."
+    },
+    {
+      "id": "code-blockquote-mermaid-contrast-and-styles",
+      "status": "pass",
+      "evidence": "CDP desktop and mobile checks on PokeDojo, Pulumi, and Unix principles verified: post body computed width 705.02px equal to computed 68ch measure at desktop and 343px at 375; blockquotes have 4px cobalt left border and rgb(234, 239, 250) tinted surface; inline code background rgb(234, 239, 250); code blocks border solid, radius 12px, padding 16px/20px, overflow-x auto, navy background rgb(11, 21, 53). 375 code token spans checked across PokeDojo and Pulumi, including 4 comment spans; non-comment Shiki colors preserved exactly; scoped override lifted comment spans from #6A737D to rgb(166, 180, 214) at 8.63:1; minimum code token contrast 6.74:1. Mermaid pre surfaces are bordered with 12px radius, 16px padding, overflow-x auto, and SVGs contained."
+    },
+    {
+      "id": "cdp-geometry-and-mobile",
+      "status": "pass",
+      "evidence": "CDP at 1280x900 and 375x812 on all three target posts: document/body scrollWidth equaled viewport width (1280/375), post body inside viewport, code/diagrams/blockquotes contained, images max-width 100% and inside frames/body. Extra CDP checks on success-job and draft at 1280 and 375 also showed zero overflow, contained images/code, single h1, zero hr, and CTA present."
+    },
+    {
+      "id": "accessibility-focus-contrast",
+      "status": "pass",
+      "evidence": "CDP Accessibility tree showed banner, navigation (Primary), main, article, contentinfo, one h1, and non-empty names on all link/button/nav nodes for all three target posts. Keyboard traversal cycled through 20 (PokeDojo), 26 (Pulumi), and 13 (Unix) site controls including header, footer, byline, and CTA About/Home links; every focused control had 2px solid rgb(29, 78, 216) outline at 2px offset; tags and reading time were never Tab stops and had no tabindex. Sampled heading/body/byline/tag/CTA text and links all met contrast with minimum 6.3:1."
+    },
+    {
+      "id": "reduced-motion-and-scripts-disabled",
+      "status": "pass",
+      "evidence": "With prefers-reduced-motion: reduce emulated on all three posts: match true, html scroll-behavior auto, transition durations 0s, animation names none, zero running animations. With script execution disabled, article h1, body paragraphs, and code blocks remained visible; on PokeDojo four pre.mermaid elements remained non-empty text placeholders without generated SVGs."
+    },
+    {
+      "id": "copy-and-link-safety-scans",
+      "status": "pass",
+      "evidence": "Scanned changed source files BlogPost.astro, MermaidLoader.astro, global.css and added content lines for em dash, double-hyphen punctuation, Spanilla, excluded Rise terms, private job-search terms, and analytics/UTM terms: zero hits. Scanned rendered post visible text outside code/pre for em dash, Spanilla, and analytics/UTM, and rendered /, /work/, /about/, /blog/ visible text for all prohibited terms: zero hits. CTA and byline links have no target; shared external new-tab links retain target=_blank rel=noopener noreferrer."
+    },
+    {
+      "id": "scope-diff-and-commit",
+      "status": "pass",
+      "evidence": "Worktree branch ticket-41-post-pages commit db0b079 changes only BlogPost.astro, MermaidLoader.astro, global.css, and the three named blog Markdown files. No Home/Work/About/blog index edits, no push, no PR, no issue/ tracker changes."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The unchanged approved success-job.md body opens with a bold lead-in identical to its frontmatter title. Duplicate title verification is scoped to layout/heading duplication; editing that body file is outside Slice 6 allowed files.",
+      "impact": "low",
+      "validation": "Verified one h1 and exactly one title heading on /blog/success-job/; the second visible phrase is unchanged approved body content present on baseline b1530c7."
+    },
+    {
+      "text": "Astro dev mode injects astro-dev-toolbar into the page and keyboard tab order; CDP focus checks filtered that dev-only harness element. Production worker output does not include it.",
+      "impact": "low",
+      "validation": "Focus traversal cycled through site controls after ignoring astro-dev-toolbar; fresh built worker served all published posts with the same post markup and no dev toolbar."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All Slice 6 acceptance criteria were verified through source assertions, clean check/build, rendered HTML parsing, production worker redirect checks, and Chrome CDP at desktop and mobile with code token contrast and focus measurements.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "dierkens.files_changed": 6,
+    "dierkens.post_routes_verified_dev": 5,
+    "dierkens.post_routes_verified_worker": 4,
+    "dierkens.head_routes_exact_match": 8,
+    "dierkens.code_token_spans_checked": 375,
+    "dierkens.comment_spans_checked": 4,
+    "dierkens.min_code_token_contrast_ratio": 6.74,
+    "dierkens.comment_contrast_ratio": 8.63,
+    "dierkens.min_ui_contrast_ratio": 6.3,
+    "dierkens.post_body_measure_px": 705.02,
+    "dierkens.post_body_mobile_width_px": 343,
+    "dierkens.mermaid_diagrams_verified": 4,
+    "dierkens.focus_controls_checked": 59,
+    "dierkens.cdp_viewports_checked": 2
+  }
+}

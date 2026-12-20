@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "skill": "implement-ticket",
+  "skillVersion": "sha256:1a6edc6b9014e3708adf896edc4aca9112ecf24fceac25c47ffa44397b9314b0",
+  "subject": "GitHub issue #40: Show ordered static Topics plus a featured latest post card and remaining compact rows on the blog index",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "clean-check-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist, then pnpm --filter @dierkens.dev/dierkens.dev check passed (27 files, 0 errors, 0 warnings, 0 hints) and pnpm --filter @dierkens.dev/dierkens.dev build exited 0."
+    },
+    {
+      "id": "blog-route-head-and-copy",
+      "status": "pass",
+      "evidence": "HTTP 200 for /blog/; <title>Blog | dierkens.dev</title>; meta description equals SITE_DESCRIPTION; canonical https://dierkens.dev/blog/; exactly one h1 'Blog'; approved intro copy exact; zero <hr> elements."
+    },
+    {
+      "id": "topics-static-ordered",
+      "status": "pass",
+      "evidence": "Topics section heading exact and 13 static non-link labels in exact order: ai, search, embeddings, pokemon, TypeScript, agents, unix, CI/CD, quick-tip, pulumi, iac, python, JavaScript. Zero anchors, href, or tabindex inside Topics."
+    },
+    {
+      "id": "featured-latest-post",
+      "status": "pass",
+      "evidence": "Newest published post by published descending renders in FeaturedPostCard.astro (article.card.grid-12.featured-post): title link 'Searching Pokémon cards by what they do' to /blog/pokedojo-card-search/, frontmatter description exact, updated date through FormattedDate, reading time, and static tags ai, search, embeddings, pokemon, TypeScript outside anchors."
+    },
+    {
+      "id": "remaining-rows-and-exclusion",
+      "status": "pass",
+      "evidence": "Remaining rows render /blog/unix-principles-for-ai-agents/, /blog/success-job/, and /blog/pulumi-interpolate/ in published descending order with title link, displayed date, reading time, and exact static tag sets. No <ol> anywhere; featured post absent from rows."
+    },
+    {
+      "id": "unique-once-and-draft-absent",
+      "status": "pass",
+      "evidence": "All post links across /blog/ are exactly the four published slugs once in order. Draft title 'The Options Object Pattern', draft slug options-object-pattern, and draft content are absent from rendered HTML, Topics, featured card, rows, and visible text."
+    },
+    {
+      "id": "blog-lib-helper-assertion",
+      "status": "pass",
+      "evidence": "One-off Node assertion imported apps/dierkens.dev/src/components/blog.lib.ts, confirmed isPublishedBlog/getPublishedBlogs exclude missing, future, and draft entries, preserve published descending order, and uniqueTagsInOrder collapses duplicate tags into the exact 13-label order. Temporary script removed after run."
+    },
+    {
+      "id": "link-safety-and-resolution",
+      "status": "pass",
+      "evidence": "Only external new-tab anchors are shared footer LinkedIn, GitHub, and Bluesky, each target=_blank rel=noopener noreferrer. All internal, mailto, and /resume.pdf anchors have no target. Every internal href on /blog/ (/, /about/, /work/, /blog/, four post routes, /resume.pdf) returned 200; no tag URL hrefs exist."
+    },
+    {
+      "id": "metadata-parity",
+      "status": "pass",
+      "evidence": "Rendered head metadata for all 8 public routes matched design-baseline/head-metadata.json from b1530c7 for title, description, canonical, author, og:site_name, og:image, twitter:image, og:type, og:title, twitter:title, og:description, twitter:description, name=title, and Person JSON-LD after normalizing localhost port."
+    },
+    {
+      "id": "copy-scans",
+      "status": "pass",
+      "evidence": "Changed source files index.astro and FeaturedPostCard.astro plus stripped rendered /blog/ visible text outside code/pre had zero matches for em dash, double-hyphen punctuation between words, Spanilla, excluded Rise terms, private job-search terms, and analytics/UTM terms."
+    },
+    {
+      "id": "grid-geometry-and-mobile",
+      "status": "pass",
+      "evidence": "CDP at 1280x900 and 768x900 computed 12 grid tracks with 24px row and column gap on .blog-index, .featured-post, and .blog-row. At 375x812 each computed one column. No document or body horizontal overflow at 1280, 768, or 375 widths."
+    },
+    {
+      "id": "keyboard-focus",
+      "status": "pass",
+      "evidence": "CDP Tab traversal at 1280x900, 768x900, and 375x812 reached all 14 anchors in DOM order including featured title and three row title links, with :focus-visible and 2px solid cobalt rgb(29, 78, 216) outline at 2px offset. Static Topics and row/featured tags were not Tab stops."
+    },
+    {
+      "id": "accessibility-names-and-tags",
+      "status": "pass",
+      "evidence": "Accessibility.getFullAXTree exposed 14 named link nodes matching the 14 anchors, all names non-empty, and the four post title names exact. All 28 static tag elements had tabIndex -1, no tabindex attribute, and no anchor ancestor."
+    },
+    {
+      "id": "token-colors-and-screenshots",
+      "status": "pass",
+      "evidence": "Computed body paper rgb(246, 248, 252) and ink rgb(17, 26, 51), featured card surface rgb(255, 255, 255) with border rgb(214, 221, 237), cobalt links rgb(29, 78, 216), and topic surface white. Desktop 1280x900, extra 1440x900, and fresh mobile 375x812 screenshots captured in temp directory and inspected."
+    },
+    {
+      "id": "protected-files-scope",
+      "status": "pass",
+      "evidence": "Commit f0238e5a2624ea7f52c63ca54e7734b07b3f197a adds src/components/FeaturedPostCard.astro and modifies src/pages/blog/index.astro only on top of 4602b40. Diffs from 4602b40 and b1530c7 for BaseHead.astro, consts.ts, astro.config.mjs, rss.xml.js, content/config.ts, blog/[...slug].astro, blog content, public assets, package.json, tsconfig.json, and README.md are empty; worktree clean after commit."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Full-route implementation was used because issue #40 links the active spec, plan slice 5, and ticket section 5; no Full-route gates were skipped.",
+      "impact": "low",
+      "validation": "Read issue #40, active spec, plan slice 5, and ticket section 5 before editing."
+    },
+    {
+      "text": "The prepared worktree lacked node_modules, so pnpm install --frozen-lockfile was run to execute check, build, and dev server verification; no lockfile or manifest changes were committed.",
+      "impact": "low",
+      "validation": "git status was clean after commit and git diff 4602b40 -- apps/dierkens.dev shows only the two ticket files."
+    },
+    {
+      "text": "FormattedDate renders dates in local America/New_York timezone, so UTC-midnight frontmatter dates display one calendar day earlier (for example Nov 9, 2026 for 2026-11-10); this matches the shared component behavior.",
+      "impact": "low",
+      "validation": "Browser and Node both produced Nov 9, 2026 for new Date('2026-11-10T00:00:00.000Z') with the repo timezone; verification asserts shared component usage and timezone-local output."
+    },
+    {
+      "text": "Temporary verification scripts, HTTP captures, and screenshots live outside the repository under the OpenCode temp directory and were not committed.",
+      "impact": "low",
+      "validation": "Scoped git status after commit is empty."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All required content, Topics ordering, featured/row composition, draft exclusion, helper assertion, link safety, metadata parity, geometry, focus, accessibility, copy scan, check/build, and scope checks passed against the committed blog index implementation.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "filesChanged": 2,
+    "linesAdded": 209,
+    "linesRemoved": 22,
+    "metadataParityRoutesPassed": 8,
+    "cdpViewportsPassed": 3,
+    "topicsRendered": 13,
+    "publishedPostsRendered": 4,
+    "staticTagsChecked": 28,
+    "totalChecksFailed": 0
+  }
+}

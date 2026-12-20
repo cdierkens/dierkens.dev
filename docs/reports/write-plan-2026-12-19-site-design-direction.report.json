@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-plan",
+  "skillVersion": "814f9b8025ecc045e7eb195a1cce0bc8ab393c34fc9859c5ba521c6681846e5e",
+  "subject": "docs/plans/2026-12-19-site-design-direction.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-prerequisites",
+      "status": "pass",
+      "evidence": "Spec docs/specs/2026-12-19-site-design-direction.md has status: active after H2 approval on 2026-12-19 and spec challenge round 3 pass at docs/reports/challenge-artifact-spec-2026-12-19-site-design-direction-round-3.report.json. Brief docs/briefs/2026-12-19-site-design-direction.md has status: active after H5 approval on 2026-12-19 and brief challenge round 2 pass at docs/reports/challenge-artifact-brief-2026-12-19-site-design-direction-round-2.report.json. No existing plan covers this spec, and no blocking open questions remain. Requirement 14 already records the exact H5-approved Work/About/Blog superseding wording, and prior dated specs remain unmodified."
+    },
+    {
+      "id": "repo-research",
+      "status": "pass",
+      "evidence": "Direct reads on main b1530c7 confirmed: src/styles/global.css is 0 bytes; tailwind.config.mjs has only typography and empty theme.extend; @astrojs/tailwind injects base.css through page-ssr with applyBaseStyles true; public/fonts has only atkinson-regular.woff and atkinson-bold.woff with no @font-face; Main.astro:5 applies the prose wrapper; Header.astro, Footer.astro, SocialLinks.astro, and HeaderLink.astro match the starter shell and current SocialLinks importers are Header, Footer, and Home; index.astro:14-19 uses .slice(0) and has emoji, four hr elements at lines 47, 71, 103, and 107, duplicate Selected work, Socials, and BlogList; work.astro has three hr sections and existing approved copy; about.astro uses BlogPost with showPostMeta={false}; blog/index.astro already uses getPublishedBlogs and uniqueTagsInOrder plus an hr and Topics; BlogList.astro renders a numbered ol; BlogPost.astro renders h1, byline, tags, dates, reading time, hr, slot, and data-post-hiring; MermaidLoader.astro conditionally imports Mermaid with theme neutral; body H1 lines exist at pokedojo-card-search.md:10, unix-principles-for-ai-agents.md:10, options-object-pattern.md:9; four published posts and exact tag/date order plus the undated draft are verified; protected metadata files are current with default /images/og-default.png and Pulumi hero /images/pulumi-interpolate-hero.png; protected fonts, images, favicon, and resume exist; seven tracked placeholders remain in public/ and stale dist/ while source/config have no references; package.json has no test script; tsconfig does not exclude dist and IDEAS.md:16 records astro check OOM with dist; Chrome and Wrangler 3.84.1 exist for CDP and production-worker checks; token contrast math clears AA. Round 2 source checks confirmed existing approved Markdown matches that Slice 7 now excludes from unchanged-body scans: unix-principles-for-ai-agents.md:40,59 has acceptance criteria, pokedojo-card-search.md:67,77 has targets, options-object-pattern.md:32 has nodejs, and pokedojo-card-search.md:94-104,168-169 has Mermaid spaced -- syntax. Shiki github-dark comment color #6A737D measures 3.72:1 on #0B1535 and appears in rendered Pulumi and PokeDojo code blocks, so Slice 6 now explicitly allows a scoped global.css override for low-contrast comment spans."
+    },
+    {
+      "id": "plan-structure",
+      "status": "pass",
+      "evidence": "Plan at docs/plans/2026-12-19-site-design-direction.md has status: draft and required sections: Source, Approach and decisions, Rejected alternatives, Repo facts, Slices, Risks and stop points, Assumptions and open questions, and Out of scope. It defines 7 ordered vertical slices covering all 62 requirements and A1-A62 through a coverage table plus per-slice traces: shell/tokens/nav, Home, Work, About, blog index, posts/draft, and cleanup/full verification. Every slice has Value, Scope, Touches, Acceptance criteria, Verification with exact commands/checks and failure cases (clean dist-absent check/build, rendered assertions, links, copy, scope, desktop and 375px CDP swatch/focus/overflow/accessibility, contrast, reduced motion, screenshots, draft redirect worker check), Docs updates None, Depends on, and Rollback or stop. H5 Work/About/Blog header nav is recorded as already in spec Requirement 14 with prior specs untouched. Revised plan scopes Slice 2 and Slice 3 link assertions to page content or the full shared-header/footer new-tab set, asserts Home copy across the existing two-paragraph structure, records the correct four hr count, keeps Slice 6 rollback to pre-Slice-6 state without wiping Slice 1 global.css rules, and covers all eight public routes for metadata parity. Round 2 revision scopes Slice 7 copy scans to new/changed copy and templates, excludes unchanged approved Markdown body lines, code fences, and Mermaid syntax, and scans rendered post pages outside pre/code for em dash, Spanilla, and analytics terms only; Slice 6 explicitly allows a scoped CSS override for low-contrast Shiki comment spans and requires measured 4.5:1 comment-token contrast on the navy code surface."
+    },
+    {
+      "id": "plan-artifact",
+      "status": "pass",
+      "evidence": "Plan written at docs/plans/2026-12-19-site-design-direction.md with status: draft and no em dash or double-hyphen punctuation between words. It is ready for a fresh challenge-artifact run with the plan checklist before any activation. Only the plan and this report were written; no code, spec, brief, discovery, existing plan, ticket, tracker, branch, or config state changed. Slice scope stays within Requirement 61 allowed files, planned new component FeaturedPostCard.astro is allowed, cleanup deletions are explicit, and all 62 requirements are traced without adding scope. Re-read after challenge round 1 (docs/reports/challenge-artifact-plan-2026-12-19-site-design-direction-round-1.report.json, partial/revise): F1 shared Footer new-tab expectations and main-scoped assertions are fixed in Slices 2 and 3 acceptance and verification; F2 Home copy is asserted across the existing two paragraphs as three approved copy segments; F3 index.astro hr count is corrected to four with lines 47, 71, 103, 107; F4 Slice 6 rollback keeps Slice 1 tokens and restores only pre-Slice-6 state; F5 metadata parity captures and compares all eight public routes. Plan remains status: draft and ready for fresh challenge-artifact round 2. Re-read after human-approved round 2 fixes (docs/reports/challenge-artifact-plan-2026-12-19-site-design-direction-round-2.report.json, fail/escalate due to round cap): F1 copy-scan scope now excludes unchanged Markdown bodies, code fences, and Mermaid syntax with explicit pre-existing examples and restricts rendered post-page scans outside pre/code to em dash, Spanilla, and analytics terms; F2 allows a scoped global.css override for low-contrast Shiki comment spans and verifies measured comment contrast on Pulumi lines 24,78 and PokeDojo lines 145-146. Plan remains status: draft and ready for fresh challenge-artifact round 3 with the plan checklist."
+    },
+    {
+      "id": "plan-challenge-activation",
+      "status": "pass",
+      "evidence": "Fresh plan challenge docs/reports/challenge-artifact-plan-2026-12-19-site-design-direction-round-3.report.json passed all 10 checks with no findings; challenge path recorded under Source and plan status set active."
+    }
+  ],
+  "findings": [
+    {
+      "id": "no-browser-test-suite",
+      "severity": "low",
+      "summary": "The site app has no test script or browser test suite, so desktop and 375px overflow, focus, contrast, reduced-motion, accessibility, and screenshot checks require headless Chrome CDP verification.",
+      "evidence": "apps/dierkens.dev/package.json:5-10 defines only dev, start, check, build, and astro scripts; prior verify reports used Chrome CDP; Chrome exists at /Applications/Google Chrome.app/Contents/MacOS/Google Chrome and Node is v26.5.0. The plan specifies temporary Node CDP scripts outside the repo and stop if checks cannot run.",
+      "location": "docs/plans/2026-12-19-site-design-direction.md"
+    },
+    {
+      "id": "astro-check-dist-oom",
+      "severity": "low",
+      "summary": "Pre-existing astro check scans generated dist JS and can run out of memory while apps/dierkens.dev/dist exists because tsconfig does not exclude it.",
+      "evidence": "apps/dierkens.dev/tsconfig.json extends astro strict without dist exclusion, apps/dierkens.dev/dist exists on b1530c7, and IDEAS.md:16 records the OOM failure mode. Every slice removes dist before check and never edits tsconfig.",
+      "location": "apps/dierkens.dev/tsconfig.json, IDEAS.md:16"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The H5 approval recorded in the active brief and spec Requirement 14 is authoritative for Work/About/Blog header navigation plus the Email action, and prior dated specs are not rewritten.",
+      "impact": "low",
+      "validation": "Spec and brief statuses are active, Requirement 14 records the exact wording, and implementation scope allows no prior docs edits."
+    },
+    {
+      "text": "New display copy uses exact strings named in the spec plus existing approved summaries, bio facts, and claim allowlist; final wording and visual spacing are reviewed at H2 within those constraints.",
+      "impact": "low",
+      "validation": "Rendered copy assertions, source/rendered claim and em-dash scans, and H2 copy review before merge."
+    },
+    {
+      "text": "@astrojs/tailwind keeps injecting base.css, so global.css adds tokens, base overrides, and component rules without duplicate @tailwind directives; tailwind.config.mjs maps CSS variables without new dependencies.",
+      "impact": "low",
+      "validation": "Clean build and computed token/font/layout checks in Slices 1 and 7, plus no package.json diff."
+    },
+    {
+      "text": "Verification uses a temporary baseline metadata and asset checksum capture from main b1530c7 outside the repo, local dev server, Wrangler production worker, and temporary headless Chrome CDP scripts without adding a test framework or app script.",
+      "impact": "low",
+      "validation": "Slice 7 baseline parity, Wrangler route, and CDP checks; scope check excludes temporary files because they live outside the repo."
+    },
+    {
+      "text": "Aesthetic preference for the compact technical dossier palette and typography remains uncalibrated because the repo has no analytics or user research.",
+      "impact": "medium",
+      "validation": "Rendered desktop 1280/1440 and 375px screenshot review against the H1/H2-approved direction during implementation."
+    },
+    {
+      "text": "Mermaid theme base variables and Shiki code framing can be implemented inside MermaidLoader.astro and global.css without config, remark plugin, or dependency changes, including a scoped CSS override for low-contrast Shiki comment spans on the navy code surface.",
+      "impact": "low",
+      "validation": "Slice 6 source/theme, rendered code-token contrast including comment spans, and rendered overflow checks; stop only if non-comment syntax tokens or config/dependency changes are required."
+    }
+  ],
+  "openQuestions": [
+    "Non-blocking: final H2 copy review and visual spacing review remain before merge within the approved strings, claim allowlist, and H1/H5 direction.",
+    "Non-blocking: dark-mode toggle issue #2 remains open and out of scope; only CSS variables are defined for future theme work.",
+    "Non-blocking: aesthetic outcome is uncalibrated without user research or analytics and is validated by rendered desktop and 375px review after implementation."
+  ],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Plan is derived directly from the active spec and active brief after spec challenge round 3 pass, with all cited repo files, content dates/tags/H1 lines, protected assets, scripts, verification tools, token contrast math, and Shiki comment contrast verified on main b1530c7. All 62 requirements and A1-A62 are mapped to 7 vertical slices. Challenge round 1 returned revise with five findings F1-F5, all addressed in the prior revision. Challenge round 2 returned fail/escalate with two findings and the human approved fixing both and continuing past the challenge round cap: Slice 7 copy scans now target changed copy/templates and non-pre/code rendered post text with explicit exclusions for unchanged approved Markdown and Mermaid syntax, and Slice 6 allows a scoped CSS override for low-contrast Shiki comment spans with measured 4.5:1 contrast on #0B1535. Remaining uncertainty is uncalibrated visual preference and manual browser review during implementation, not approach or scope.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "plan.slices": 7,
+    "plan.requirements_covered": 62,
+    "plan.acceptance_criteria_covered": 62,
+    "plan.findings": 2,
+    "plan.files_written": 2,
+    "plan.challenge_round_1_findings_addressed": 5,
+    "plan.challenge_round_2_findings_addressed": 2
+  }
+}

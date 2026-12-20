@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "675514f21b58ac838dfe9f387ffac57fde9b66bdcd88a46e85635f2d1fc30f78",
+  "subject": "docs/specs/2026-12-19-site-design-direction.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-problem",
+      "status": "fail",
+      "evidence": "Most current-state claims in docs/specs/2026-12-19-site-design-direction.md:11 were verified on main b1530c7: global.css is 0 bytes, tailwind.config.mjs has an empty theme, Atkinson fonts are unused, Main.astro:5 has the prose wrapper, Header/Footer keep starter styles and 32px SocialLinks icons, Home has the emoji heading, hrs, duplicate Selected work, standalone Socials and numbered BlogList, Work and About are prose columns, and three Markdown bodies contain H1s. One causal claim fails: Header.astro:14 passes hidden md:flex to SocialLinks while SocialLinks.astro:5 adds base flex, but compiled Tailwind CSS orders .hidden after .flex, so the header SocialLinks is hidden below md; the cited design-audit/home-mobile.png is 390x2000, not 375px, shows the whole page column clipped on the right, and exists only under /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/design-audit, not in the repo."
+    },
+    {
+      "id": "spec-success",
+      "status": "pass",
+      "evidence": "Goals and success signals at lines 15-26 define observable outcomes: shared tokens/surfaces on /, /work/, /about/, /blog/ and posts; Work/About/Blog plus Email in rendered header on every page including mobile; Home split hero, Hiring card, stat strip, three proof cards, compact Recent Writing without Socials or duplicate Selected work; About/Work/blog/post compositions with single post H1; fresh check and build with dist absent plus rendered desktop and 375px accessibility, focus, copy, and link-safety review. Qualitative reading comfort is backed by concrete token, measure, contrast, and responsive checks at lines 40-46, 51-53."
+    },
+    {
+      "id": "spec-requirements",
+      "status": "fail",
+      "evidence": "Requirements 1-62 are mostly singular and testable against source, computed styles, DOM, HTTP, and commands, and they match the active brief's direction. Requirement 15 at line 54 inaccurately says HeaderLink 'keeps pathname-prefix active matching' while Requirement 13 changes header hrefs to trailing-slash routes; current HeaderLink.astro:10 matches href === pathname or href === '/' + first segment, so href='/blog/' does not match '/blog/pokedojo-card-search/'. The required active behavior is testable, but the wording misstates the existing implementation and leaves the needed HeaderLink change implicit."
+    },
+    {
+      "id": "spec-criteria",
+      "status": "pass",
+      "evidence": "Acceptance criteria A1-A62 at lines 120-181 map one-to-one to Requirements 1-62 and cover token values, fonts and type tokens, grid and measure, no hr, landmarks, focus and reduced motion, Header/Footer behavior and link safety, Home sections and Recent Writing, Work case studies/stat tiles/meta rails/action row, About profile/quick facts/selected work/contact band, blog Topics/featured/rows, drafts and single post H1, code/blockquote/Mermaid/hiring CTA, 375px overflow, copy constraints, preserved metadata/RSS/sitemap, cleanup, scope, and check/build. The About title conflict is tracked under spec-consistency rather than as a missing criterion."
+    },
+    {
+      "id": "spec-scope",
+      "status": "fail",
+      "evidence": "Non-goals at lines 183-194 are thorough and boundary the work against dark-mode implementation, new proof claims, Spanilla, resume changes, analytics, tag routes, draft publication, metadata/feed changes, new JS/webfonts, and prior doc rewrites. Requirement 61 and A61 at lines 115 and 180 restrict changes to named existing files plus deleted SocialLinks.astro, seven placeholders, and optional verification/test files, but Decision at line 209 expressly permits splitting BlogList 'into row and featured components', which would create an unlisted component file and fail A61 unless kept inside an allowlisted file."
+    },
+    {
+      "id": "spec-tradeoffs",
+      "status": "pass",
+      "evidence": "Decisions at lines 196-215 give reasons for color palette, Atkinson plus system mono, 1120px shell and 68ch measure, Email instead of Resume header action, About separation from BlogPost, single post heading owner, Mermaid base theme, dark Shiki code framing, cleanup, compact Footer text links, blog featured latest plus rows, static tag labels, Work dossier, About quick facts, and check-before-build with dist removed. Risks and rollback at lines 221-232 cover header supersession, About metadata leakage, draft preview damage, contrast, deleted assets, Mermaid/code overflow, metadata/RSS regression, astro check OOM, and visual preference. Rejected dark-only and other alternatives are recorded in Non-goals and the discovery."
+    },
+    {
+      "id": "spec-questions",
+      "status": "pass",
+      "evidence": "Brief non-blocking choices are settled in the spec: cleanup of placeholder files and dead CSS rides along (Req 20, 58-60), BlogPost owns the single post title and three body H1 lines are removed (Req 44), exact tokens and layouts are recorded (Req 1-12), Mermaid moves to theme base with palette variables (Req 47), and H5 navigation supersession is recorded verbatim (Req 14). Open questions at lines 217-219 state none blocking and leave copy/palette review to H2 within constraints; assumptions are recorded at line 215."
+    },
+    {
+      "id": "spec-consistency",
+      "status": "fail",
+      "evidence": "Requirement 14 matches the active brief's exact H5 wording at docs/briefs/2026-12-19-site-design-direction.md:89, and prior dated specs remain untouched. However Requirement 36 and A36 at lines 84 and 155 say About preserves/keeps page title `About Christopher Dierkens`, while current About passes title `About Christopher Dierkens` into BlogPost.astro:38, which appends ` | ${SITE_TITLE}` before BaseHead.astro:57 emits the full title `About Christopher Dierkens | dierkens.dev`. Requirement 56 and A56 at lines 110 and 175 require rendered metadata and titles to match main b1530c7, so the new direct About layout cannot satisfy both literal title statements. HeaderLink trailing-slash mismatch at Req 15 is a second consistency gap between new hrefs in Req 13 and existing HeaderLink logic."
+    },
+    {
+      "id": "spec-implementation",
+      "status": "pass",
+      "evidence": "As a visual design spec, the implementation-level detail (exact CSS custom properties, @font-face files, type/layout tokens, 12-column grid, focus outlines, Mermaid theme variables, Shiki dark code framing, cleanup file list) is the design requirement itself and stays within existing Astro/Tailwind/Mermaid features. No new UI framework, client script, webfont, or dependency is introduced; metadata/feed behavior stays in unchanged files; Mermaid keeps its existing conditional loader. Requirement 61 explicitly draws the implementation file boundary."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "The spec frontmatter at lines 1-5 has title matching the brief and discovery direction, status draft, date 2026-12-19. H5 approval is recorded in the active brief dated 2026-12-19 and the spec records the superseding wording without rewriting prior dated specs or briefs. git status --short on b1530c7 shows only new untracked lifecycle docs for this track, and git status --porcelain --untracked-files=all -- apps/dierkens.dev is empty. Shipped or prior dated records were not rewritten."
+    }
+  ],
+  "findings": [
+    {
+      "id": "about-title-acceptance-conflict",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-19-site-design-direction.md:84,155 (Req 36, A36) conflicts with lines 110,175 (Req 56, A56). Trigger: About currently enters BlogPost.astro with title `About Christopher Dierkens`, and BlogPost.astro:38 appends ` | dierkens.dev` before BaseHead.astro:57 emits `<title>About Christopher Dierkens | dierkens.dev</title>`. Consequence: moving About directly to the shared shell and following the literal title `About Christopher Dierkens` would change the rendered title and fail the Requirement 56/A56 metadata-parity check, or the spec will fail one of A36/A56 as written. Fix: state the exact rendered title `About Christopher Dierkens | dierkens.dev` in Requirement 36 and A36, or explicitly say preserve the title stem plus ` | dierkens.dev`, consistent with the exact `Work | dierkens.dev` and `Blog | dierkens.dev` titles.",
+      "evidence": "apps/dierkens.dev/src/pages/about.astro:6-11 passes title={`About ${SITE_AUTHOR}`} to Layout; apps/dierkens.dev/src/layouts/BlogPost.astro:37-38 sets BaseHead title={`${title} | ${SITE_TITLE}`}; apps/dierkens.dev/src/components/BaseHead.astro:57 emits <title>{title}</title>; consts.ts:4-5 has SITE_TITLE dierkens.dev and SITE_AUTHOR Christopher Dierkens.",
+      "location": "docs/specs/2026-12-19-site-design-direction.md:84,155 and 110,175"
+    },
+    {
+      "id": "allowlist-vs-blog-component-split",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-19-site-design-direction.md:115,180 (Req 61, A61) conflicts with Decision at line 209. Trigger: Decision says 'Existing BlogList may be extended with presentation props or split into row and featured components', but Requirement 61 and A61 allow changes only within named existing files, deletions, and optional verification or test files under apps/dierkens.dev. Consequence: splitting the presentations into new component files (for example a featured card or row component) would fail A61's scope check and require rework, while forcing inline duplicates inside BlogList/pages conflicts with the Decision's wording. Fix: either add named new component files under apps/dierkens.dev/src/components/ to the Requirement 61/A61 allowlist, or state explicitly that row and featured presentations must live inside allowlisted files such as BlogList.astro and the blog index.",
+      "evidence": "Spec Decision line 209 permits BlogList to be 'extended with presentation props or split into row and featured components'; Requirement 61 at line 115 permits 'changes stay within ... BlogList.astro, BlogPost.astro, MermaidLoader.astro, pages ..., ... optional verification or test files'; A61 at line 180 checks git status contains only allowed implementation files, deleted SocialLinks.astro and seven placeholders, and optional verification or test files.",
+      "location": "docs/specs/2026-12-19-site-design-direction.md:115,180,209"
+    },
+    {
+      "id": "home-mobile-evidence-causal-error",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-19-site-design-direction.md:11 (Problem). Trigger: the problem statement says Home social links carry conflicting `flex` and `hidden md:flex` utilities, 'so the 375px screenshot clips the right side of the page' citing `design-audit/home-mobile.png`. In source, the conflicting classes are on the Header SocialLinks mount (Header.astro:14 with SocialLinks.astro:5 base flex), and compiled Tailwind CSS places `.hidden` after `.flex`, so `.hidden` wins below md and the header social icons are hidden, not the cause of the observed clip; the referenced screenshot is 390x2000 (not 375px), shows the full content column clipped on the right, and lives only in a temp directory outside the repo. Consequence: the problem statement rests on an unsupported causal claim and an unreproducible evidence path, which could misdirect mobile work or prevent a fresh engineer from checking the baseline. Fix: remove or correct the causal clause, cite the actual at-375px observation (and verified cause if stated), store the screenshot in the repo or cite its real artifact path, and keep the 375px overflow checks in Req 16 and A53.",
+      "evidence": "apps/dierkens.dev/src/components/Header.astro:14 mounts <SocialLinks class=\"hidden md:flex\" />; apps/dierkens.dev/src/components/SocialLinks.astro:5 root class list starts with flex; compiled apps/dierkens.dev/dist/_astro/about.KG26nnxx.css has .flex at byte 17465 and .hidden at byte 17505; file command on /private/var/folders/cw/g1rg_4zd13s4wj2my535f2tw0000gn/T/opencode/design-audit/home-mobile.png reports 390 x 2000; find in the working tree found no design-audit screenshot.",
+      "location": "docs/specs/2026-12-19-site-design-direction.md:11"
+    },
+    {
+      "id": "headerlink-trailing-slash-mismatch",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-19-site-design-direction.md:52,54,134 (Req 13, Req 15, A15). Trigger: Requirement 13 changes header hrefs to trailing-slash `/work/`, `/about/`, `/blog/`, while Requirement 15 says HeaderLink 'keeps pathname-prefix active matching' so post routes under `/blog/` mark `Blog`. Current HeaderLink.astro:10 computes `href === pathname || href === '/' + subpath?.[0]`; for href `/blog/` and pathname `/blog/pokedojo-card-search/`, `'/blog/' !== '/blog'`, so Blog is not marked active. Consequence: preserving the existing comparison fails A15 on post routes, and the 'keeps' wording hides the required HeaderLink logic change. Fix: reword Requirement 15 to require normalized trailing-slash/first-segment prefix matching in HeaderLink (or strip trailing slashes before comparing), and keep A15's `/blog/pokedojo-card-search/` active-state check.",
+      "evidence": "apps/dierkens.dev/src/components/HeaderLink.astro:8-10 extracts subpath = pathname.match(/[^\\/]+/g) and isActive = href === pathname || href === '/' + subpath?.[0]; evaluating the condition with href='/blog/' and pathname='/blog/pokedojo-card-search/' returns false while href='/blog/' and pathname='/blog/' returns true.",
+      "location": "docs/specs/2026-12-19-site-design-direction.md:52,54,134"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The H5 navigation supersession recorded in the active brief at docs/briefs/2026-12-19-site-design-direction.md:89-93 is treated as the authoritative approval record; external user approval was not independently re-verified.",
+      "impact": "low",
+      "validation": "Brief status is active, its challenge round 2 passed, and Requirement 14 quotes the exact wording verbatim."
+    },
+    {
+      "text": "Visual preference for the compact technical dossier palette and typography remains uncalibrated because the repo has no analytics or user research; this challenge verifies artifact accuracy and feasibility, not aesthetic preference.",
+      "impact": "medium",
+      "validation": "Discovery records medium confidence on aesthetics; H2 copy/palette review and rendered desktop and 375px review during implementation remain required."
+    },
+    {
+      "text": "References to 'existing approved' summaries, bio facts, and hiring copy in Requirements 24, 39, and 48 are traceable to existing pre-change pages, prior approved specs, and H2 copy review.",
+      "impact": "low",
+      "validation": "Source pages index.astro, about.astro, work.astro, and BlogPost.astro contain the referenced facts and copy; final wording is reviewed at H2."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All checklist checks were evaluated against main b1530c7 source, content, config, compiled CSS, existing screenshots, the active brief/discovery, prior dated specs, and the producer report. Concrete findings are supported by direct file evidence. Aesthetic preference remains uncalibrated, and no documented calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 4,
+    "challenge.checks_passed": 6,
+    "challenge.findings": 4
+  }
+}

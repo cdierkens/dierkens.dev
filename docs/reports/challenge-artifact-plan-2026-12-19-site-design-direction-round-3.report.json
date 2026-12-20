@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/plans/2026-12-19-site-design-direction.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "plan-spec-fit",
+      "status": "pass",
+      "evidence": "The revised plan traces all 62 active spec requirements and A1-A62 across seven slices through the coverage table at lines 29-45 and per-slice traces: shell/tokens/nav (1-6, 10-20, 50-52), Home (21-27), Work (28-35), About (36-40), blog index (41-43), posts/draft (44-49), and cross-surface/cleanup (53-62). No required scope is dropped. H5 navigation wording at line 21 matches active spec Requirement 14 and brief line 89: Work/About/Blog plus direct Email, with prior dated specs untouched. Round 2 fixes are present: Slice 7 lines 259 and 267 scope copy scans to changed copy/templates and non-post rendered copy while exempting unchanged approved Markdown and Mermaid syntax, and Slice 6 lines 222, 229, 239, and 240 explicitly allow and verify a scoped global.css override for low-contrast Shiki comment spans while preserving non-comment github-dark colors."
+    },
+    {
+      "id": "plan-feasibility",
+      "status": "pass",
+      "evidence": "Verified against main b1530c7: global.css is 0 bytes; tailwind.config.mjs loads only typography with empty theme.extend; @astrojs/tailwind injects base.css via page-ssr with applyBaseStyles true at dist/index.js:37-54; package name and scripts match the pnpm filters; Node v26.5.0, pnpm 9.14.4, headless Chrome, and Wrangler 3.84.1 are present; four published posts have the stated dates, tags, titles, and unique Topics order, with the undated draft excluded; body H1 lines exist only at options-object-pattern.md:9, pokedojo-card-search.md:10, and unix-principles-for-ai-agents.md:10; protected fonts, images, favicon, and resume exist with stated sizes; public contains exactly the seven placeholders plus six protected files; dist contains stale placeholders and a four-URL sitemap; tsconfig does not exclude dist and IDEAS.md:16 records the check OOM caveat. Token contrast math matches the plan to two decimals for all 12 listed pairings. Built code blocks use github-dark token colors; every non-background token color clears 4.5:1 on #0B1535 (minimum 6.74:1), and only comment color #6A737D measures 3.72:1, appearing on Pulumi lines 24, 78 and PokeDojo lines 145-146, so the planned scoped CSS override in global.css is feasible without config or dependency edits. Live PokeDojo URL returned HTTP 200. Source claims for Header/Footer/Main/HeaderLink/BlogList/BlogPost/MermaidLoader/remark plugins/BaseHead/consts/config/RSS/content schema and blog.lib match the repo."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "Seven vertical slices each deliver a visitor-facing, independently buildable and checkable outcome: shared shell and tokens on every route (Slice 1), Home plus non-numbered BlogList rows (Slice 2), Work dossier (Slice 3), About direct shell (Slice 4), blog index Topics plus featured card and rows (Slice 5), posts plus dev draft preview (Slice 6), and cleanup plus full verification (Slice 7). Every slice includes Value, Scope, Touches, Acceptance criteria, Verification, Docs updates, Depends on, and Rollback or stop."
+    },
+    {
+      "id": "plan-ordering",
+      "status": "pass",
+      "evidence": "Dependencies are explicit and acyclic: Slice 1 is the foundation; Slices 2-4 depend on Slice 1; Slice 5 depends on Slice 1 and Slice 2 BlogList rows; Slice 6 depends on Slice 1 and Slice 4 isolating About from BlogPost; Slice 7 depends on all prior slices. SocialLinks cleanup waits until Header/Footer stop importing it in Slice 1 and Home stops in Slice 2, then deletion in Slice 7. Placeholder deletion follows reference checks. Home proof-card links to Work fragments are added in Slice 3 and checked there as the plan notes."
+    },
+    {
+      "id": "plan-verification",
+      "status": "pass",
+      "evidence": "Every slice has concrete verification: dist-absent check and build, rendered head/content/link assertions, copy and claim scans, scoped git status and protected-file diffs, desktop and mobile CDP geometry, focus, accessibility tree, reduced motion, scripts-disabled, token/code contrast, screenshots, Wrangler production worker and draft redirect, RSS and sitemap parsing, and metadata parity across all eight public routes. Both round 2 contradictions are resolved. Slice 7 line 267 excludes unchanged approved Markdown prose, code fences, and Mermaid syntax (acceptance criteria, targets, nodejs, and Mermaid spaced --) from term scans and scans rendered post pages outside pre/code only for em dash, Spanilla, and analytics/UTM terms. Slice 6 lines 229, 239, and 240 allow the scoped Shiki comment override in global.css and verify measured 4.5:1 contrast for every token span including Pulumi lines 24, 78 and PokeDojo lines 145-146. Independent measurement found no other github-dark token color below 4.5:1 on #0B1535, so the verification threshold is achievable without changing non-comment token colors."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "No current-state architecture doc, ADR, glossary, or migration record exists; the active brief Current-state doc updates is None and Requirement 61 forbids editing prior dated docs under docs/. All seven slices list Docs updates None. Generated build output and cleanup are handled through verification and deletion rather than doc edits."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks and stop points cover unapproved copy or proof claims, H5 navigation supersession, About isolation, token contrast and focus visibility, Shiki and Mermaid integration including the scoped comment override, dist-present check OOM, browser and CDP availability, scope drift, and external URL availability. Every slice has rollback and stop criteria. Slice 6 rollback now reverses only the Slice 6 diff or restores pre-Slice-6 state while keeping Slice 1 tokens and shell rules in global.css intact. Slice 7 rollback restores the eight deleted files from b1530c7."
+    },
+    {
+      "id": "plan-scope",
+      "status": "pass",
+      "evidence": "Planned edits stay inside Requirement 61 allowed files: global.css, tailwind.config.mjs, Header/HeaderLink/Footer/Main, BlogList, BlogPost, MermaidLoader, new FeaturedPostCard.astro under src/components, pages index/work/about/blog index, one-line body H1 removals in three named posts, deletion of SocialLinks.astro and seven placeholders, and optional verification files. Protected metadata/config/route/RSS/public assets and prior dated docs stay untouched. Out of scope excludes issue #2 dark-mode toggle, new claims, Spanilla, tag routes, analytics, dependencies, and metadata or feed behavior changes. The revised Slice 7 copy scan explicitly forbids editing approved post prose, code comments, or Mermaid syntax to satisfy a scan."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan decisions match the active spec: CSS custom properties mapped once into Tailwind without duplicate @tailwind directives; About direct shell with BlogPost showPostMeta gate retained; BlogPost owns the single post H1 with three body H1 removals; Mermaid theme base with exact themeVariables inside the existing conditional loader; Shiki github-dark framing on the navy code surface with a scoped comment-contrast override allowed within global.css; Footer as single contact row; static tags preserving display case; featured latest plus remaining rows; Work dossier with exact stat tiles, meta rails, and action row; cleanup in this pass; dist-absent check before build; H5 Work/About/Blog plus Email action without rewriting prior specs; H2 copy review remains the final wording check."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Plan frontmatter has matching title, status draft, and date 2026-12-19. Source lines 11-14 cite active spec after H2 with spec challenge round 3 pass, active brief after H5 with brief challenge round 2 pass, active discovery with H1 candidate 1, plan round 1 partial/revise, and plan round 2 fail/escalate with the human decision to fix both findings and continue past the challenge round cap. Existing reports confirm those rounds and statuses. Highest existing plan report for key 2026-12-19-site-design-direction is round 2, so this is a fresh round 3 report with no earlier round overwritten. Working tree remains main b1530c7; lifecycle docs are untracked and no dated record was rewritten."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The human explicitly approved fixing both round 2 findings and continuing the challenge past the round cap on 2026-12-19; this round independently re-evaluated the revised plan instead of treating the producer report or revision as evidence.",
+      "impact": "low",
+      "validation": "Round 2 report records fail/escalate with reason challenge-round-cap and two medium findings; plan line 14 and the producer report record the human decision; all ten checklist checks were re-run against main b1530c7 and the revised plan."
+    },
+    {
+      "text": "The active spec and brief are authoritative for H5 Work/About/Blog navigation plus Email, and prior dated specs stay unmodified.",
+      "impact": "low",
+      "validation": "Spec Requirement 14 and brief line 89 match plan line 21; plan keeps prior specs out of scope and untouched."
+    },
+    {
+      "text": "No current-state docs, ADRs, or glossary updates are required, and verification harness files remain outside the repo.",
+      "impact": "low",
+      "validation": "Brief Current-state doc updates is None, no current-state architecture or ADR records exist, every slice lists Docs updates None, and plan scope checks stay on apps/dierkens.dev plus temp dirs."
+    },
+    {
+      "text": "Aesthetic preference remains uncalibrated without user research or analytics and is validated by rendered desktop and 375px review plus H2 copy review during implementation.",
+      "impact": "medium",
+      "validation": "Plan includes screenshot review, H2 copy review, and explicit stop points; no blocking open question exists."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All ten plan checklist checks were evaluated in a fresh context against the revised plan, active spec, active brief, active discovery, producer report, rounds 1 and 2 reports, and main b1530c7 source, content, protected assets, built Shiki output, contrast math, and verification tools. Both round 2 findings were independently verified as resolved: the Slice 7 copy-scan scope excludes unchanged approved Markdown and Mermaid syntax, and Slice 6 explicitly permits and verifies the scoped Shiki comment override. Measured contrast shows all non-comment github-dark token colors clear 4.5:1 on #0B1535. The human approved continuing past the round cap. No required source was unavailable.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.checks_evaluated": 10,
+    "challenge.findings": 0,
+    "challenge.requirements_checked": 62,
+    "challenge.acceptance_criteria_checked": 62,
+    "challenge.round2_findings_verified": 2,
+    "challenge.consecutive_revise_rounds": 0
+  }
+}

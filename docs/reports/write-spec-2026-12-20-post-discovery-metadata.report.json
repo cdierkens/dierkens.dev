@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "ea83e51c240c5790b61aad43a63d0eedaf84450353c342a975977abf1468e5a8",
+  "subject": "docs/specs/2026-12-20-post-discovery-metadata.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "brief-prerequisite",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-20-post-discovery-metadata.md has status: active. Challenge-artifact brief round 2 returned pass with recommendation proceed and no remaining findings at docs/reports/challenge-artifact-brief-2026-12-20-post-discovery-metadata-round-2.report.json."
+    },
+    {
+      "id": "existing-spec-check",
+      "status": "pass",
+      "evidence": "Checked docs/specs/ for existing post discovery metadata work. No prior spec covers sitemap post coverage, RSS autodiscovery, or article metadata. The canonical-domain and design specs are dated tracks whose scoped exclusions do not block this newly selected work."
+    },
+    {
+      "id": "evidence-grounded",
+      "status": "pass",
+      "evidence": "Requirements and decisions cite current source behavior and live output: astro.config.mjs:15-19, blog/[...slug].astro:6-23, sitemap-0.xml with four routes, four live post routes, BaseHead.astro:7-11,13,21-44,53-54,62-81, BlogPost.astro:13-31,37-41,57-95, content/config.ts:3-13, blog.lib.ts:9-36, rss.xml.js:6-34, and package.json scripts."
+    },
+    {
+      "id": "requirements",
+      "status": "pass",
+      "evidence": "22 singular, testable requirements cover sitemap-0 and sitemap-index responses, exact published post and static route sets, draft exclusion through isPublishedBlog, lastmod policy, stock integration removal, feed alternate link, per-route og:type, article Open Graph dates/author/tags, BlogPosting JSON-LD fields, preserved metadata and preview images, escaping, draft preview and RSS preservation, copy constraints, and allowed file scope."
+    },
+    {
+      "id": "acceptance-criteria",
+      "status": "pass",
+      "evidence": "17 acceptance criteria map to the requirements with concrete commands, routes, expected XML URL counts, exact lastmod values, exact per-post JSON-LD values, tag display examples, metadata and preview image assertions, escaping checks, copy scans, and exact scope diff checks."
+    },
+    {
+      "id": "scope-boundaries",
+      "status": "pass",
+      "evidence": "Non-goals exclude sibling candidates, RSS behavior changes, visual or copy redesign, tag routes, extra preview art, package dependency cleanup, analytics, and deployment changes. Implementation scope is limited to astro.config.mjs, BaseHead.astro, BlogPost.astro, new sitemap files, and optional verification files."
+    },
+    {
+      "id": "decisions-assumptions",
+      "status": "pass",
+      "evidence": "Decisions record endpoint routes preserving sitemap-index.xml and sitemap-0.xml, deterministic ordering, post-only lastmod, shared head RSS link, post-only article tags, self-hosted article author URL, separate BlogPosting JSON-LD, ISO date handling, and clean-check verification without a new test framework. No blocking open questions remain."
+    },
+    {
+      "id": "spec-artifact",
+      "status": "pass",
+      "evidence": "docs/specs/2026-12-20-post-discovery-metadata.md exists with status: active after H2 approval and all required sections: Problem, Goals and success signals, Users and use cases, Requirements, Acceptance criteria, Non-goals, Decisions, Open questions, and Risks and rollback."
+    },
+    {
+      "id": "spec-challenge",
+      "status": "pass",
+      "evidence": "Fresh challenge-artifact spec round 2 returned pass with recommendation proceed and no remaining findings at docs/reports/challenge-artifact-spec-2026-12-20-post-discovery-metadata-round-2.report.json."
+    },
+    {
+      "id": "h2-approval",
+      "status": "pass",
+      "evidence": "User replied 'approve' to the H2 decision brief on 2026-12-20, and the spec status was set to active."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Search and social lift cannot be measured in this repo because no analytics or Search Console data exists; success is verified through rendered metadata, XML responses, and route behavior.",
+      "impact": "low",
+      "validation": "Inspect live share previews and search indexing after deploy if access is available."
+    },
+    {
+      "text": "Astro route endpoints for sitemap-index.xml and sitemap-0.xml work through the existing server output and Cloudflare adapter without new dependencies.",
+      "impact": "medium",
+      "validation": "Clean check, build, and rendered route assertions in implementation verification."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "The spec is grounded in the active brief, round 2 challenge pass, direct source reads, live HTTP checks on 2026-12-20, and concrete route and metadata assertions. Implementation details are decided and reversible.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "write-spec.requirements": 22,
+    "write-spec.acceptance_criteria": 17,
+    "write-spec.findings": 0,
+    "write-spec.assumptions": 2
+  }
+}

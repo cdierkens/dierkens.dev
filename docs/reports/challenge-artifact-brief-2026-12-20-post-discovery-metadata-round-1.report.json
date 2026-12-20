@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "62dacc97f4a607f839810f52e86c069fe2bb345d9524a8cedbfa6383a89a2ee5",
+  "subject": "docs/briefs/2026-12-20-post-discovery-metadata.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "brief-discovery",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md is status: active (line 3). Selection lines 228-230 record H1 selecting all five candidates for parallel tracks on 2026-12-20. Brief owns candidate 1 (lines 130-140), ranked first at line 192, and keeps sitemap coverage, RSS autodiscovery, Article/BlogPosting JSON-LD, og:type=article, and article date/author/tag metadata. No dropped, contradicted, or broadened candidate scope found."
+    },
+    {
+      "id": "brief-citations",
+      "status": "fail",
+      "evidence": "Most citations resolve: astro.config.mjs:15-19, blog/[...slug].astro:6-23, BaseHead.astro:7-11,13,21-44,53-54,62-81, BlogPost.astro:13-31,37-41,57-95, content/config.ts:3-13, four published post frontmatters and draft, blog.lib.ts:9-36, rss.xml.js:6-34, blog index and page head call sites, installed @astrojs/sitemap 3.2.1 options, live sitemap-0.xml 522 bytes with four URLs, sitemap-index.xml single entry, four post routes 200, four RSS items, no alternate links across all eight live pages, gh issue/PR state, and comparable-site counts (jvns 769, lethain 1,169, Simon alternate). Two citation defects remain: requirement 5 of the prior canonical-domain spec is cited for preserving all head tags when it covers only author meta, og:site_name, and Person JSON-LD; and line 62's public-copy constraint has no citation. See F2 and F4."
+    },
+    {
+      "id": "brief-current-state",
+      "status": "fail",
+      "evidence": "Live HTTP on 2026-12-20 confirms sitemap-0.xml with four static URLs and no posts, four published post routes 200, draft route 302 to /404, RSS with four items, no alternate link on any live route, and post head with og:type=website, Person JSON-LD only, default og:image, and no article metadata. Source, installed package, git sync at d5a1685 with only untracked docs, and tracker reads match. One current-state error remains: line 20 labels created as optional, but content/config.ts:9 makes created required and line 37 of the brief says so. See F1."
+    },
+    {
+      "id": "brief-constraints",
+      "status": "fail",
+      "evidence": "Callers, shared BaseHead use, BlogPost coupling, dynamic post route, isPublishedBlog filtering, unchanged RSS behavior, parallel-candidate overlap, prior dated spec exclusions, and metadata escaping are recorded. Two current repo constraints are missing: apps/dierkens.dev/package.json has no test script and no test files, and IDEAS.md:16 records that astro check scans generated dist/ JS and OOMs when dist/ exists, while apps/dierkens.dev/dist is present now. See F3."
+    },
+    {
+      "id": "brief-contradictions",
+      "status": "pass",
+      "evidence": "Substantive scope, constraints, and unknowns agree with the active discovery and do not silently conflict with linked prior specs. Brief lines 54, 74, and 83 explicitly name the prior canonical-domain og:type non-goal and design-spec metadata freeze and classify them as dated track scoping decisions for the spec to resolve. The created-optional wording error is tracked under brief-current-state rather than a scope or decision conflict."
+    },
+    {
+      "id": "brief-glossary",
+      "status": "pass",
+      "evidence": "No glossary, ADR, architecture, or current-state glossary record exists in the repo. Terms candidate 1, H1, H5, post discovery metadata, feed autodiscovery, article metadata, apex host, and sitemap align with the discovery and prior lifecycle records without redefinition or duplicate terminology."
+    },
+    {
+      "id": "brief-durable",
+      "status": "pass",
+      "evidence": "Durable changes (H5) records None. The prior canonical-domain and design specs' exclusions on og:type and metadata files are track-scoped implementation constraints in dated records, not a standing architecture rule, ADR, or glossary term. Brief explicitly names the earlier og:type non-goal at line 74 and requires the new spec to record the intentional metadata contract. No silent durable change found."
+    },
+    {
+      "id": "brief-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title Complete post discovery metadata, status: draft, date: 2026-12-20 matching the brief filename and active discovery. No shipped or superseded dated record was rewritten; git status shows only untracked docs on main d5a1685 and no tracked modifications. This is round 1 for this artifact key; no earlier challenge report exists to overwrite."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-20-post-discovery-metadata.md line 20 (Problem and current state). Trigger: the brief says the four published posts carry 'optional hero and created dates', but src/content/config.ts:8-10 makes published and hero optional while created is required, and the brief's own Verified evidence line 37 correctly says created is required. Consequence: a spec writer or implementer reading only the summary could treat created as optional and build date fallback or schema logic around a false assumption, and the brief contradicts itself. Fix direction: change line 20 to say the posts carry required title, description, updated, and created dates plus published, tags, and optional hero.",
+      "evidence": "apps/dierkens.dev/src/content/config.ts:5-13 defines published: z.coerce.date().optional(), updated: z.coerce.date(), created: z.coerce.date(), hero: z.string().optional(), tags: z.array(z.string()).default([]). All four published posts include created: pokedojo-card-search.md:4, unix-principles-for-ai-agents.md:4, pulumi-interpolate.md:6, success-job.md:3. Brief line 37 states 'required title, description, updated, and created; optional published and hero'.",
+      "location": "docs/briefs/2026-12-20-post-discovery-metadata.md line 20 (Problem and current state)"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-20-post-discovery-metadata.md line 60 (Constraints and accepted decisions). Trigger: the brief cites prior canonical-domain spec requirement 5 for preserving 'Person JSON-LD fields, author meta, og:site_name, canonical, og:url, og:title, og:description, og:image, and Twitter tags', but requirement 5 covers only author meta, og:site_name, and Person JSON-LD. Consequence: the accepted-record citation overstates what requirement 5 requires, which can mislead a spec or review about the source of the head-tag preservation constraint. Fix direction: keep the preservation constraint but cite requirement 5 only for identity metadata, requirement 2 for canonical, requirement 8 for preview image tags, and BaseHead.astro:21-81 for existing og:url, og:title, og:description, and Twitter tags. Same-cause minor range fix: line 41 cites blog/index.astro:20-27 for getPublishedBlogs, while the call is at line 19 and lines 20-27 cover tags, featured post, and BaseHead.",
+      "evidence": "docs/specs/2026-12-19-canonical-domain-link-previews.md:46 requirement 5 covers meta author, og:site_name, and Person JSON-LD only; line 43 requirement 2 covers canonical; line 49 requirement 8 covers og:image and twitter:image. apps/dierkens.dev/src/components/BaseHead.astro:53-81 holds canonical, og:url, og:title, og:description, og:image, and Twitter tags. apps/dierkens.dev/src/pages/blog/index.astro:19 contains getPublishedBlogs; line 27 contains BaseHead.",
+      "location": "docs/briefs/2026-12-20-post-discovery-metadata.md line 60 (Constraints and accepted decisions); also line 41"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "Location: docs/briefs/2026-12-20-post-discovery-metadata.md line 70 (Unknowns and unverified claims) and Constraints and accepted decisions lines 58-65. Trigger: the validation says 'implementation spec and tests must prove all four published posts appear, drafts stay absent, and static routes remain present', but the brief omits two known repo verification constraints: apps/dierkens.dev/package.json has no test script or test files, and IDEAS.md:16 records that astro check scans generated dist/ JS and OOMs when dist/ exists, with apps/dierkens.dev/dist currently present. Consequence: spec or plan verification can assume an existing test harness or run astro check against the existing generated dist output and fail with an OOM, causing avoidable rework. Fix direction: record both constraints in Constraints or Unknowns, citing package.json:5-10 and IDEAS.md:16, and state that verification uses build/output/HTTP assertions unless test tooling is added and runs astro check with generated dist removed.",
+      "evidence": "apps/dierkens.dev/package.json scripts are dev, start, check, build, astro; find over apps/dierkens.dev excluding node_modules found no test or spec files. IDEAS.md:16 states astro check scans generated dist/ JS and OOMs when dist/ exists, and says to exclude dist or run check before build. apps/dierkens.dev/dist exists on disk with build output timestamped Dec 19 23:02.",
+      "location": "docs/briefs/2026-12-20-post-discovery-metadata.md lines 58-65 and 70 (Constraints and accepted decisions; Unknowns and unverified claims)"
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "summary": "Location: docs/briefs/2026-12-20-post-discovery-metadata.md line 62 (Constraints and accepted decisions). Trigger: the brief states the public-copy constraints 'avoids em dashes, keeps approved Rise claims, excludes Spanilla, and keeps private job-search details out' with no citation, and the private job-search detail rule is not in discovery line 17; it comes from prior specs. Consequence: a material public-copy constraint lacks a source path, so a spec or reviewer cannot trace the private job-search rule or approved Rise claim allowlist to an accepted source. Fix direction: cite discovery line 17 for approved positioning, approved Rise claims, Spanilla exclusion, no em dashes, and link-safety, and cite the prior specs for private job-search details and claim scope, including docs/specs/2026-12-19-blog-hiring-paths.md:40, docs/specs/2026-12-19-work-projects-page.md:50, and docs/specs/2026-12-19-staff-backend-platform-interviews.md:42. Add the discovery's link-safety rule if any link markup is touched.",
+      "evidence": "Brief line 62 has no parenthetical citation. Discovery line 17 lists approved positioning, approved Rise claims, contact destinations, PokeDojo proof, Spanilla exclusion, no em dashes, and link-safety rules, but not private job-search details. Prior specs carry the private job-search rule at docs/specs/2026-12-19-blog-hiring-paths.md:40, docs/specs/2026-12-19-work-projects-page.md:50, and docs/specs/2026-12-19-staff-backend-platform-interviews.md:42, with approved claim scope at docs/briefs/2026-12-19-staff-backend-platform-interviews.md:52.",
+      "location": "docs/briefs/2026-12-20-post-discovery-metadata.md line 62 (Constraints and accepted decisions)"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Prior canonical-domain and design spec exclusions on og:type and metadata files are track-scoped dated constraints, not durable architecture rules, so Durable changes (H5): None is acceptable provided the new metadata spec records the intentional contract.",
+      "impact": "medium",
+      "validation": "Confirm during spec review or H5 policy check that an active dated spec non-goal is not treated as a durable accepted decision requiring H5 before og:type=article is adopted."
+    },
+    {
+      "text": "External comparable observations were spot-checked live on 2026-12-20 and matched: jvns.ca canonical and Atom alternate with 769 sitemap URLs, lethain.com sitemap with 1,169 URLs including posts and tags, and simonwillison.net canonical and Atom alternate.",
+      "impact": "low",
+      "validation": "Re-fetch comparable sites if their current metadata is used for later scope decisions."
+    },
+    {
+      "text": "No Search Console, analytics, or share-debugger data exists to verify search or social impact; impact remains inferred from live gaps and comparable patterns as the discovery records.",
+      "impact": "low",
+      "validation": "Inspect search and share previews after deployment if access exists."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh-context reads of the full brief, active discovery, document report, prior specs and briefs, IDEAS.md, app source and content, package.json, installed @astrojs/sitemap 3.2.1 source and types, tracker reads via gh, git status and commit history, and live HTTP fetches on https://dierkens.dev on 2026-12-20. No calibration records exist for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.checks_total": 8,
+    "challenge.checks_failed": 3,
+    "challenge.checks_not_run": 0,
+    "challenge.findings": 4
+  }
+}

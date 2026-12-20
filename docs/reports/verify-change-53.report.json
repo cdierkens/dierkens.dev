@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "d54a801ab495e867d2d2d57f7501426370992548c97959d5f770ff320c0221a1",
+  "subject": "ticket-53-sitemap: GitHub issue #53 Feature Request: Publish every published post in the sitemap",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "7dd523610c29cf5e0ca9c20a57e34a1381879b52"
+    },
+    {
+      "id": "command-clean-check-build",
+      "status": "pass",
+      "evidence": "Removed apps/dierkens.dev/dist, then ran TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev check (exit 0; 28 files, 0 errors, 0 warnings, 0 hints) and TZ=UTC pnpm --filter @dierkens.dev/dierkens.dev build (exit 0; [build] Complete!). Only the expected Sharp adapter warning appeared."
+    },
+    {
+      "id": "command-dev-sitemap-xml",
+      "status": "pass",
+      "evidence": "Started TZ=UTC pnpm --dir apps/dierkens.dev exec astro dev --host 127.0.0.1 --port 4391 and fetched /sitemap-0.xml and /sitemap-index.xml. Both returned HTTP 200 with content-type application/xml; charset=utf-8, passed xmllint --noout, had XML declarations, urlset/sitemapindex roots with xmlns http://www.sitemaps.org/schemas/sitemap/0.9, exact 8 ordered entries and exact lastmods, zero static lastmod elements, no draft, and sitemap-index single loc https://dierkens.dev/sitemap-0.xml."
+    },
+    {
+      "id": "command-helper-published-filter",
+      "status": "pass",
+      "evidence": "TZ=UTC node --input-type=module importing apps/dierkens.dev/src/components/blog.lib.ts asserted isPublishedBlog/getPublishedBlogs include a past-dated post and exclude missing and future published dates; output {\"included\":[\"past\"],\"past\":true,\"missing\":false,\"future\":false}. Source inspection confirmed sitemap-0.xml.ts:3,27 imports and calls getPublishedBlogs(blogs, new Date()) and sorts ties by slug; both routes read context.site with no fallback and throw when !site or site.origin !== https://dierkens.dev."
+    },
+    {
+      "id": "command-origin-guard",
+      "status": "pass",
+      "evidence": "Started a temporary TZ=UTC astro dev on port 4392 with --site https://example.com without editing config. Both /sitemap-0.xml and /sitemap-index.xml returned HTTP 500 and logged 'Sitemap requires site origin https://dierkens.dev; received https://example.com.' at sitemap-0.xml.ts:21 and sitemap-index.xml.ts:18. Missing context.site is guarded by !site in both routes."
+    },
+    {
+      "id": "command-wrangler-pages-dev",
+      "status": "pass",
+      "evidence": "Ran TZ=UTC node node_modules/.pnpm/wrangler@3.84.1_@cloudflare+workers-types@4.20241022.0/node_modules/wrangler/bin/wrangler.js pages dev apps/dierkens.dev/dist --port 8798 against the fresh UTC build. Both sitemap routes returned HTTP 200 with Content-Type application/xml; charset=utf-8 and passed xmllint --noout. Responses were byte-identical (cmp) to dev for both routes, with identical namespace, entries, order, lastmods, and no draft. /blog/options-object-pattern/ returned HTTP 302 Location: /404. /rss.xml returned HTTP 200 with no options-object-pattern reference."
+    },
+    {
+      "id": "command-config-and-scope-diff",
+      "status": "pass",
+      "evidence": "git diff --name-only 5a8390d..HEAD lists exactly apps/dierkens.dev/astro.config.mjs, apps/dierkens.dev/src/pages/sitemap-0.xml.ts, and apps/dierkens.dev/src/pages/sitemap-index.xml.ts. astro.config.mjs diff removes only the @astrojs/sitemap import and sitemap() call; site: \"https://dierkens.dev\", mdx(), tailwind(), output: \"server\", adapter: cloudflare(), and remarkPlugins: [remarkReadingTime, remarkMermaid] remain unchanged. package.json and pnpm-lock.yaml have no diff."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "/sitemap-0.xml returned HTTP 200 with application/xml; charset=utf-8 under both TZ=UTC astro dev and Wrangler, parsed with xmllint --noout, and is a <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> document."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "Both dev and Wrangler responses contain exactly 8 <url> entries in order: https://dierkens.dev/, /about/, /blog/, /work/, /blog/pokedojo-card-search/, /blog/unix-principles-for-ai-agents/, /blog/success-job/, /blog/pulumi-interpolate/. No duplicates; every <loc> uses https://dierkens.dev."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Post entries carry <lastmod> 2026-11-10 (pokedojo-card-search), 2026-11-03 (unix-principles-for-ai-agents), 2024-12-03 (success-job), and 2024-11-10 (pulumi-interpolate) in both dev and Wrangler XML. The four static entries contain zero <lastmod> elements."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "options-object-pattern is absent from /sitemap-0.xml, /sitemap-index.xml, and /rss.xml (grep count 0). Helper check confirmed shared isPublishedBlog/getPublishedBlogs exclude missing and future published dates, and sitemap-0.xml.ts:27 calls getPublishedBlogs(blogs, new Date())."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Under dev and Wrangler, /sitemap-index.xml returned HTTP 200 application/xml; charset=utf-8, parsed with xmllint --noout, had <sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> root, one <sitemap>, and only <loc>https://dierkens.dev/sitemap-0.xml</loc>."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "astro.config.mjs diff against 5a8390d removes only the sitemap import and sitemap() integration call; site, mdx(), tailwind(), output: \"server\", cloudflare(), and remarkPlugins are unchanged."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Source inspection found !site || site.origin !== CANONICAL_ORIGIN guards in both routes with explicit throw and no fallback. A temporary TZ=UTC astro dev with --site https://example.com returned HTTP 500 for both routes with the explicit configuration error."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Wrangler Pages dev over the fresh UTC dist returned HTTP 302 with Location: /404 for /blog/options-object-pattern/."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "Clean dist removal followed by TZ=UTC check and build both exited 0. Fresh Wrangler-served dist returned both sitemap routes with byte-identical XML to dev: same namespace, entries, order, lastmods, and no draft."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Missing context.site rejection was verified by source inspection of the explicit !site guard in both routes, while non-apex rejection was exercised through astro dev --site https://example.com.",
+      "impact": "low",
+      "validation": "sitemap-0.xml.ts:18-24 and sitemap-index.xml.ts:15-21 both share the same CANONICAL_ORIGIN check and throw before producing XML."
+    },
+    {
+      "text": "Wrangler 3.84.1 reported no compatibility_date and fell back to 2024-10-22; this did not affect route responses.",
+      "impact": "low",
+      "validation": "Both Wrangler sitemap responses matched dev byte-for-byte and draft redirect returned 302 to /404."
+    },
+    {
+      "text": "The unused @astrojs/sitemap dependency remains in package.json as specified by the slice and spec non-goal.",
+      "impact": "low",
+      "validation": "git diff 5a8390d..HEAD shows no changes to package.json or pnpm-lock.yaml."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Clean checkout and HEAD matched on branch ticket-53-sitemap. Clean UTC check and build passed, dev and fresh Wrangler responses satisfied all XML assertions byte-for-byte, shared filter and origin guard were exercised, and diff scope matched the allowed three files.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 7,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 9,
+    "verify.criteria_verified": 9
+  }
+}

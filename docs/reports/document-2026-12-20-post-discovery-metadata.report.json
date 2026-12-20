@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "skill": "document",
+  "skillVersion": "e7af37cc30cc354d1676dfcc7037bb9ef22536674c9457ffecf4a303df2ac4fd",
+  "subject": "docs/briefs/2026-12-20-post-discovery-metadata.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "discovery-selection",
+      "status": "pass",
+      "evidence": "docs/discoveries/2026-12-20-post-discovery-and-theme-polish.md has status: active (line 3). Selection (lines 228-230) records H1 selecting all five candidates on 2026-12-20 for parallel tracks, including candidate 1 Complete post discovery metadata (lines 130-140). This brief covers candidate 1 only."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "All material claims cite current source lines, live HTTP responses on 2026-12-20, installed package details, or tracker reads. Verified astro.config.mjs:15-19, blog/[...slug].astro:6-23, BaseHead.astro:7-11,13,21-44,53-54,62-81, BlogPost.astro:13-31,37-41,57-95, content/config.ts:3-13, four published post frontmatters and draft, blog.lib.ts:9-36, rss.xml.js:6-34, blog/index.astro:17-20,27, package.json:5-11 scripts with no test script, existing dist and IDEAS.md:16 check/OOM constraint, prior spec citations for private job-search details, live sitemap-0.xml with four routes, four live post routes, no RSS alternate in source or head, installed @astrojs/sitemap 3.2.1 options, read-only issue and PR scan, and four comparable live checks."
+    },
+    {
+      "id": "current-state",
+      "status": "pass",
+      "evidence": "No ADR, glossary, or current-state architecture docs exist. This run wrote only the brief and report. IDEAS.md:17 accurately records the current og:type=website gap and is noted as moving to Done after implementation. Prior dated specs remain unchanged and their scoped exclusions are distinguished from durable rules."
+    },
+    {
+      "id": "brief",
+      "status": "pass",
+      "evidence": "docs/briefs/2026-12-20-post-discovery-metadata.md is written with status: draft and all template sections: Selected discovery, Problem and current state, Verified evidence, Callers/dependencies/prior art, Constraints and accepted decisions, Unknowns and unverified claims, Current-state doc updates, Durable changes (H5), and Open questions. Non-blocking choices for sitemap generation, lastmod, feed link placement, and JSON-LD fields are recorded explicitly."
+    },
+    {
+      "id": "h5-routing",
+      "status": "pass",
+      "evidence": "Durable changes (H5) is None. The work fills missing sitemap, feed autodiscovery, and article metadata; no accepted architecture rule, ADR, or glossary term changes."
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "medium",
+      "summary": "The live sitemap omits all published posts and pages do not advertise the RSS feed.",
+      "evidence": "Live sitemap-0.xml on 2026-12-20 contains only /, /about/, /blog/, and /work/. Four published post routes return 200 and appear in /rss.xml. No rss.xml reference exists in source or page-head HTML.",
+      "location": "apps/dierkens.dev/astro.config.mjs:17, apps/dierkens.dev/src/components/BaseHead.astro"
+    },
+    {
+      "id": "f2",
+      "severity": "medium",
+      "summary": "Published posts emit generic website Open Graph metadata and only Person JSON-LD.",
+      "evidence": "BaseHead.astro:69 hardcodes og:type=website and BaseHead.astro:62-66 emits Person JSON-LD on every page. Live post HTML has no Article or BlogPosting JSON-LD and no article date, author, or tag metadata.",
+      "location": "apps/dierkens.dev/src/components/BaseHead.astro:62-81, apps/dierkens.dev/src/layouts/BlogPost.astro"
+    },
+    {
+      "id": "f3",
+      "severity": "low",
+      "summary": "Candidate 1 shares BaseHead and BlogPost with other parallel candidates.",
+      "evidence": "Candidate 2 likely changes BaseHead.astro and BlogPost.astro, while candidates 4 and 5 also touch shared shell or post markup. Sequential rebases and cross-track verification are needed before merge.",
+      "location": "apps/dierkens.dev/src/components/BaseHead.astro, apps/dierkens.dev/src/layouts/BlogPost.astro"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The sitemap should include all four published post routes on https://dierkens.dev alongside existing static routes and exclude the draft.",
+      "impact": "high",
+      "validation": "Spec and verification should assert the published-only route set and apex origin from a fresh build."
+    },
+    {
+      "text": "Article metadata belongs on published post pages; static pages keep the existing generic Open Graph type and Person JSON-LD.",
+      "impact": "medium",
+      "validation": "Spec should define exact per-route metadata expectations and preserve existing tags on Home, Work, About, and blog index."
+    },
+    {
+      "text": "RSS content, ordering, and draft filtering remain unchanged; this candidate only advertises the existing feed in page heads.",
+      "impact": "medium",
+      "validation": "Regression verification should compare the four-item feed before and after implementation."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Current-state claims come from direct source reads with current line numbers, live HTTP checks on 2026-12-20, installed plugin details, and read-only tracker reads. Remaining choices are non-blocking spec decisions: sitemap generation approach, lastmod policy, feed link placement, and JSON-LD field details.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "document.citations": 20
+  }
+}
