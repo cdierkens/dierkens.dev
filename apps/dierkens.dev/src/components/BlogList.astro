@@ -8,45 +8,131 @@ type Props = {
 };
 
 const now = new Date();
-const blogs = Astro.props.blogs.filter((blog) => isPublishedBlog(blog, now));
+const publishedBlogs = Astro.props.blogs.filter((blog) =>
+  isPublishedBlog(blog, now),
+);
+const rows = await Promise.all(
+  publishedBlogs.map(async (blog) => {
+    const { remarkPluginFrontmatter } = await blog.render();
+    return { blog, readingTime: remarkPluginFrontmatter.readingTime };
+  }),
+);
 ---
 
-<ol>
+<ul class="blog-row-list">
   {
-    blogs.map((blog) => (
-      <li>
-        <a href={`/blog/${blog.slug}/`}>
-          <h3 class="mb-0">{blog.data.title}</h3>
-          <p class="flex justify-between mb-2">
-            <span>
-              {blog.data.updated ? (
-                <FormattedDate date={blog.data.updated} />
-              ) : (
-                <FormattedDate date={blog.data.published} />
-              )}
-            </span>
-
-            {blog
-              .render()
-              .then((result) => result.remarkPluginFrontmatter.readingTime)}
+    rows.map(({ blog, readingTime }) => (
+      <li class="blog-row">
+        <h3 class="blog-row__title">
+          <a href={`/blog/${blog.slug}/`}>{blog.data.title}</a>
+        </h3>
+        <p class="blog-row__meta">
+          <span>
+            {blog.data.updated ? (
+              <FormattedDate date={blog.data.updated} />
+            ) : (
+              <FormattedDate date={blog.data.published} />
+            )}
+          </span>
+          <span>{readingTime}</span>
+        </p>
+        {blog.data.tags.length > 0 && (
+          <p class="blog-row__tags" data-blog-tags>
+            {blog.data.tags.map((tag, index) => (
+              <>
+                {index > 0 && <span aria-hidden="true">·</span>}
+                <span class="tag blog-tag">{tag}</span>
+              </>
+            ))}
           </p>
-        </a>
-        {
-          blog.data.tags.length > 0 && (
-            <p
-              class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0 mb-2 text-sm"
-              data-blog-tags
-            >
-              {blog.data.tags.map((tag, index) => (
-                <>
-                  {index > 0 && <span aria-hidden="true">·</span>}
-                  <span>{tag}</span>
-                </>
-              ))}
-            </p>
-          )
-        }
+        )}
       </li>
     ))
   }
-</ol>
+</ul>
+
+<style>
+  .blog-row-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .blog-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    min-width: 0;
+    padding-block: 1rem;
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .blog-row:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .blog-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .blog-row__title {
+    margin: 0;
+    font-size: var(--text-h3);
+  }
+
+  .blog-row__title a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .blog-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .blog-row__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+  }
+
+  .blog-tag {
+    padding: 0.125rem 0.5rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 768px) {
+    .blog-row {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .blog-row__title {
+      grid-column: span 5;
+    }
+
+    .blog-row__meta {
+      grid-column: span 3;
+    }
+
+    .blog-row__tags {
+      grid-column: span 4;
+    }
+  }
+</style>
