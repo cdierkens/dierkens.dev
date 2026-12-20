@@ -1,7 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import BaseHead from "../../components/BaseHead.astro";
-import { isPublishedBlog } from "../../components/blog.lib";
+import {
+  getPublishedBlogs,
+  uniqueTagsInOrder,
+} from "../../components/blog.lib";
 import BlogList from "../../components/BlogList.astro";
 import Body from "../../components/Body.astro";
 import Footer from "../../components/Footer.astro";
@@ -12,9 +15,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
 
 const collection = await getCollection("blog");
 const now = new Date();
-const blogs = collection
-  .filter((blog) => isPublishedBlog(blog, now))
-  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const blogs = getPublishedBlogs(collection, now);
+const tags = uniqueTagsInOrder(blogs);
 ---
 
 <!doctype html>
@@ -26,8 +28,24 @@ const blogs = collection
     <Header />
     <Main>
       <h1>Blog</h1>
-      <p>I write about software development.</p>
+      <p>
+        I'm a Staff Software Engineer. I write about full-stack engineering:
+        backend and platform depth, payments infrastructure, and AI developer
+        tooling.
+      </p>
       <hr />
+      {
+        tags.length > 0 && (
+          <section>
+            <h2>Topics</h2>
+            <ul class="not-prose flex flex-wrap gap-2 list-none p-0">
+              {tags.map((tag) => (
+                <li class="rounded border px-2 py-1 text-sm">{tag}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
       <section>
         <BlogList blogs={blogs} />
       </section>
