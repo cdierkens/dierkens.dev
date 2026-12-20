@@ -8,7 +8,7 @@ import Main from "../components/Main.astro";
 import { SITE_TITLE } from "../consts";
 
 const description =
-  "Staff-level case studies from Christopher Dierkens, starting with Rise deposits and withdrawals outcomes and team scope.";
+  "Staff-level case studies from Christopher Dierkens: Rise deposits and withdrawals outcomes, and PokeDojo card search architecture.";
 ---
 
 <!doctype html>
@@ -39,6 +39,54 @@ const description =
           requirements service is at $120M+ a month. The team built an internal
           MCP server for company-wide account and operations questions, and the
           work includes 204 agent co-authored merged PRs.
+        </p>
+      </section>
+      <hr />
+      <section>
+        <h2>PokeDojo: card search</h2>
+        <p>
+          PokeDojo is a live multi-signal search over Standard-legal Pokémon TCG
+          cards, combining an LLM query parser, embeddings, keywords, and
+          tournament deck data.
+        </p>
+        <p>
+          Search has two halves. An offline classifier labels every legal card
+          with what it does, using a function relation (function × target ×
+          source × scope) built on a 24-verb vocabulary with written
+          definitions, and every card also gets an embedding. Online search
+          parses a query into structured filters and ranks candidates across
+          four signals: dense, sparse, structured, and usage.
+        </p>
+        <p>
+          Code validates model output and overrides it with deterministic rules.
+          Hard filters run over the whole legal pool, not only top retrieval
+          results. Vectors live in a JSON file scanned with brute-force cosine
+          similarity instead of a vector database, which keeps infrastructure
+          simple at this card-pool size. Each parse result is baked into a
+          shareable URL, so reloading or sharing a link skips the model call.
+        </p>
+        <p>
+          Read the full architecture and bug write-up in
+          <a href="/blog/pokedojo-card-search/"
+            >Searching Pokémon cards by what they do</a
+          >, or try the
+          <a
+            href="https://pokedojo.pro/toolbelt/card-search"
+            target="_blank"
+            rel="noopener noreferrer">live PokeDojo card search</a
+          >.
+        </p>
+      </section>
+      <hr />
+      <section>
+        <h2>Supporting writing: AI developer tooling</h2>
+        <p>
+          On AI developer tooling,
+          <a href="/blog/unix-principles-for-ai-agents/"
+            >Unix principles for AI agents</a
+          >
+          maps the Unix philosophy onto composable AI skills and the
+          audit-to-review pipeline they run.
         </p>
       </section>
     </Main>
