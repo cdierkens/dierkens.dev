@@ -5,7 +5,7 @@ import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 
 import cloudflare from "@astrojs/cloudflare";
-import { remarkMermaid } from "./astro-plugins/remark-mermaid.mjs";
+import remarkMermaidMotion from "mermaid-motion/remark";
 import { remarkReadingTime } from "./astro-plugins/remark-reading-time.mjs";
 
 // https://astro.build/config
@@ -16,6 +16,15 @@ export default defineConfig({
   output: "server",
   adapter: cloudflare(),
   markdown: {
-    remarkPlugins: [remarkReadingTime, remarkMermaid],
+    remarkPlugins: [
+      remarkReadingTime,
+      [
+        remarkMermaidMotion,
+        {
+          mode: "scroll",
+          mermaidConfig: { theme: "base" },
+        },
+      ],
+    ],
   },
 });
