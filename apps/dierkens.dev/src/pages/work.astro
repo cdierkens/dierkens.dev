@@ -60,6 +60,8 @@ const description =
                           href={entry.href}
                           target="_blank"
                           rel="noopener noreferrer"
+                          data-umami-event="outbound-project"
+                          data-umami-event-project={entry.id ?? entry.name}
                         >
                           {entry.name}
                         </a>

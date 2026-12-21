@@ -41,6 +41,7 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
             <p>If you think I’d fit well on your team, email me or connect on LinkedIn.</p>
             <p class="hiring-actions">
               <a class="button-primary" href="mailto:cjdierkens@gmail.com"
+                data-umami-event="contact-click"
                 >Email</a
               >
               <a class="button-primary" href="/resume.pdf">Resume</a>
@@ -48,11 +49,15 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
             <p class="hiring-links">
               <a
                 href="https://www.linkedin.com/in/cjdierkens"
+          data-umami-event="outbound-project"
+          data-umami-event-network="linkedin"
                 target="_blank"
                 rel="noopener noreferrer">LinkedIn</a
               >
               <a
                 href="https://github.com/cdierkens"
+          data-umami-event="outbound-project"
+          data-umami-event-network="github"
                 target="_blank"
                 rel="noopener noreferrer">GitHub</a
               >

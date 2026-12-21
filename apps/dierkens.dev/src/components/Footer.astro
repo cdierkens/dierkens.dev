@@ -8,10 +8,12 @@ const today = new Date();
       &copy; {today.getFullYear()} Christopher Dierkens
     </p>
     <ul class="site-footer__links">
-      <li><a href="mailto:cjdierkens@gmail.com">Email</a></li>
+      <li><a href="mailto:cjdierkens@gmail.com" data-umami-event="contact-click">Email</a></li>
       <li>
         <a
           href="https://www.linkedin.com/in/cjdierkens"
+          data-umami-event="outbound-project"
+          data-umami-event-network="linkedin"
           target="_blank"
           rel="noopener noreferrer">LinkedIn</a
         >
@@ -19,6 +21,8 @@ const today = new Date();
       <li>
         <a
           href="https://github.com/cdierkens"
+          data-umami-event="outbound-project"
+          data-umami-event-network="github"
           target="_blank"
           rel="noopener noreferrer">GitHub</a
         >
@@ -26,6 +30,8 @@ const today = new Date();
       <li>
         <a
           href="https://bsky.app/profile/dierkens.dev"
+          data-umami-event="outbound-project"
+          data-umami-event-network="bluesky"
           target="_blank"
           rel="noopener noreferrer">Bluesky</a
         >
