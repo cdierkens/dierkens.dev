@@ -10,13 +10,14 @@ Personal site for Christopher Dierkens, Staff Software Engineer. The site is an 
 - Local Atkinson Hyperlegible fonts in `public/fonts/`
 - RSS feed at `/rss.xml` through `@astrojs/rss`
 - Custom sitemap endpoints at `/sitemap-index.xml` and `/sitemap-0.xml`
-- Mermaid diagram conversion and reading time through local remark plugins in `astro-plugins/`
+- Mermaid diagrams rendered at build time to animated inline SVG by `mermaid-motion`
+- Reading time through a local remark plugin in `astro-plugins/`
 
 ## Project structure
 
 ```text
 apps/dierkens.dev/
-├── astro-plugins/          # remark reading-time and Mermaid plugins
+├── astro-plugins/          # remark reading-time plugin
 ├── public/                 # favicon, fonts, preview images, resume.pdf
 ├── src/
 │   ├── components/         # shared shell, head metadata, blog list pieces
@@ -50,7 +51,7 @@ apps/dierkens.dev/
 - `isPublishedBlog` and `getPublishedBlogs` in `src/components/blog.lib.ts` are the shared publication rule. Entries need a past `published` date to appear on Home, the blog index, RSS, and the sitemap.
 - `src/content/blog/options-object-pattern.md` stays unpublished. It previews in `astro dev` only; non-dev requests redirect to `/404`.
 - `src/layouts/BlogPost.astro` owns the single post `<h1>` from the frontmatter title. Do not add `#` H1 headings inside post Markdown.
-- Fenced `mermaid` blocks are converted by `astro-plugins/remark-mermaid.mjs` and loaded on posts with diagrams only.
+- Fenced `mermaid` blocks render at build time through `mermaid-motion/remark` as animated inline SVG with no client JavaScript. Theme colors come from the `--mermaid-*` CSS custom properties in `src/styles/global.css`.
 
 ## Shell, metadata, and styling
 

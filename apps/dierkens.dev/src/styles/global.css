@@ -19,23 +19,24 @@
   color-scheme: light;
 
   /* Palette */
-  --color-paper: #F6F8FC;
-  --color-surface: #FFFFFF;
-  --color-navy: #0B1535;
+  --color-paper: #f6f8fc;
+  --color-surface: #ffffff;
+  --color-navy: #0b1535;
   --color-navy-raised: #132149;
-  --color-ink: #111A33;
-  --color-muted: #4A5673;
-  --color-border: #D6DDED;
-  --color-cobalt: #1D4ED8;
-  --color-lilac: #7C5CE6;
-  --color-lilac-soft: #C7B8FF;
-  --color-on-navy: #F6F8FF;
-  --color-on-navy-muted: #BCC7E6;
-  --color-code-surface: #0B1535;
-  --color-inline-code: #EAEFFA;
+  --color-ink: #111a33;
+  --color-muted: #4a5673;
+  --color-border: #d6dded;
+  --color-cobalt: #1d4ed8;
+  --color-lilac: #7c5ce6;
+  --color-lilac-soft: #c7b8ff;
+  --color-on-navy: #f6f8ff;
+  --color-on-navy-muted: #bcc7e6;
+  --color-code-surface: #0b1535;
+  --color-inline-code: #eaeffa;
 
   /* Typography */
-  --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --text-display: clamp(2.25rem, 5vw, 3.5rem);
   --text-h2: clamp(1.5rem, 3vw, 2rem);
@@ -53,25 +54,101 @@
   --header-height: 72px;
   --radius-card: 12px;
   --border-width: 1px;
+
+  /* Mermaid 13 CSS custom properties */
+  --mermaid-fontFamily: "Atkinson Hyperlegible", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --mermaid-primaryColor: #e8ecff;
+  --mermaid-mainBkg: #e8ecff;
+  --mermaid-primaryBorderColor: #1d4ed8;
+  --mermaid-nodeBorder: #1d4ed8;
+  --mermaid-primaryTextColor: #111a33;
+  --mermaid-nodeTextColor: #111a33;
+  --mermaid-textColor: #111a33;
+  --mermaid-lineColor: #4a5673;
+  --mermaid-arrowheadColor: #4a5673;
+  --mermaid-background: #ffffff;
+  --mermaid-edgeLabelBackground: #f6f8fc;
+  --mermaid-flowchartEdgeLabelBackground: #f6f8fc;
+  --mermaid-flowchartEdgeLabelColor: #111a33;
+  --mermaid-secondaryColor: #ede9fe;
+  --mermaid-tertiaryColor: #f6f8fc;
+  --mermaid-actorBkg: #e8ecff;
+  --mermaid-actorBorder: #1d4ed8;
+  --mermaid-actorTextColor: #111a33;
+  --mermaid-actorLineColor: #4a5673;
+  --mermaid-signalColor: #4a5673;
+  --mermaid-signalTextColor: #111a33;
+  --mermaid-labelBoxBkgColor: #e8ecff;
+  --mermaid-labelBoxBorderColor: #1d4ed8;
+  --mermaid-labelBoxTextColor: #111a33;
+  --mermaid-loopTextColor: #4a5673;
+  --mermaid-noteBkgColor: #ede9fe;
+  --mermaid-noteBorderColor: #1d4ed8;
+  --mermaid-noteTextColor: #111a33;
+  --mermaid-activationBkgColor: #ede9fe;
+  --mermaid-activationBorderColor: #4a5673;
+  --mermaid-clusterBkg: #f6f8fc;
+  --mermaid-clusterBorder: #d6dded;
+  --mermaid-altSectionBkgColor: #f6f8fc;
+  --mermaid-sectionBkgColor: #f6f8fc;
+  --mermaid-sectionBkgColor2: #ffffff;
+  --mermaid-gridColor: #d6dded;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --color-paper: #070D1C;
-    --color-surface: #111C37;
-    --color-navy: #1A2B57;
-    --color-navy-raised: #22356A;
-    --color-ink: #E8EDF8;
-    --color-muted: #B6C2DC;
-    --color-border: #667BB2;
-    --color-cobalt: #8AB4FF;
-    --color-lilac: #A78BFA;
-    --color-lilac-soft: #C7B8FF;
-    --color-on-navy: #F6F8FF;
-    --color-on-navy-muted: #BCC7E6;
-    --color-code-surface: #0B1535;
-    --color-inline-code: #1C294C;
+    --color-paper: #070d1c;
+    --color-surface: #111c37;
+    --color-navy: #1a2b57;
+    --color-navy-raised: #22356a;
+    --color-ink: #e8edf8;
+    --color-muted: #b6c2dc;
+    --color-border: #667bb2;
+    --color-cobalt: #8ab4ff;
+    --color-lilac: #a78bfa;
+    --color-lilac-soft: #c7b8ff;
+    --color-on-navy: #f6f8ff;
+    --color-on-navy-muted: #bcc7e6;
+    --color-code-surface: #0b1535;
+    --color-inline-code: #1c294c;
+    --mermaid-primaryColor: #1c294c;
+    --mermaid-mainBkg: #1c294c;
+    --mermaid-primaryBorderColor: #8ab4ff;
+    --mermaid-nodeBorder: #8ab4ff;
+    --mermaid-primaryTextColor: #e8edf8;
+    --mermaid-nodeTextColor: #e8edf8;
+    --mermaid-textColor: #e8edf8;
+    --mermaid-lineColor: #bcc7e6;
+    --mermaid-arrowheadColor: #bcc7e6;
+    --mermaid-background: #111c37;
+    --mermaid-edgeLabelBackground: #2a2455;
+    --mermaid-flowchartEdgeLabelBackground: #2a2455;
+    --mermaid-flowchartEdgeLabelColor: #e8edf8;
+    --mermaid-secondaryColor: #2a2455;
+    --mermaid-tertiaryColor: #111c37;
+    --mermaid-actorBkg: #1c294c;
+    --mermaid-actorBorder: #8ab4ff;
+    --mermaid-actorTextColor: #e8edf8;
+    --mermaid-actorLineColor: #bcc7e6;
+    --mermaid-signalColor: #bcc7e6;
+    --mermaid-signalTextColor: #e8edf8;
+    --mermaid-labelBoxBkgColor: #1c294c;
+    --mermaid-labelBoxBorderColor: #8ab4ff;
+    --mermaid-labelBoxTextColor: #e8edf8;
+    --mermaid-loopTextColor: #bcc7e6;
+    --mermaid-noteBkgColor: #2a2455;
+    --mermaid-noteBorderColor: #8ab4ff;
+    --mermaid-noteTextColor: #e8edf8;
+    --mermaid-activationBkgColor: #2a2455;
+    --mermaid-activationBorderColor: #bcc7e6;
+    --mermaid-clusterBkg: #111c37;
+    --mermaid-clusterBorder: #667bb2;
+    --mermaid-altSectionBkgColor: #111c37;
+    --mermaid-sectionBkgColor: #111c37;
+    --mermaid-sectionBkgColor2: #1c294c;
+    --mermaid-gridColor: #667bb2;
   }
 }
 
@@ -342,8 +419,29 @@ pre {
 .post-body ol,
 .post-body table,
 .post-body blockquote,
-.post-body pre:not(.mermaid) {
+.post-body pre {
   margin: 0 0 1rem;
+}
+
+.post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.post-body svg.mermaid {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
 }
 
 .post-body ul,
@@ -385,7 +483,7 @@ pre {
   overflow-wrap: break-word;
 }
 
-.post-body pre:not(.mermaid) {
+.post-body pre {
   box-sizing: border-box;
   max-width: 100%;
   padding: 1rem 1.25rem;
@@ -414,7 +512,7 @@ pre {
 }
 
 .post-body pre.astro-code span[style*="6A737D" i] {
-  color: #A6B4D6 !important;
+  color: #a6b4d6 !important;
 }
 
 .post-body table {
