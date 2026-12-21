@@ -5,40 +5,12 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Html from "../components/Html.astro";
 import Main from "../components/Main.astro";
+import TechMark from "../components/TechMark.astro";
 import { SITE_TITLE } from "../consts";
+import { workCategories } from "../data/work";
 
 const description =
-  "Staff-level case studies from Christopher Dierkens: Rise deposits and withdrawals outcomes, and PokeDojo card search architecture.";
-
-const riseStats = [
-  { value: "$2B+", label: "completed withdrawals" },
-  { value: "146", label: "bank-account countries" },
-  { value: "<0.01%", label: "external errors, down from 0.94%" },
-];
-
-const pokedojoStats = [
-  { value: "2", label: "search halves" },
-  { value: "4", label: "ranking signals" },
-  { value: "24", label: "verbs in the vocabulary" },
-];
-
-const riseMeta = [
-  { label: "Role", value: "Staff Software Engineer" },
-  {
-    label: "Team",
-    value: "Deposits and withdrawals, four engineers and three direct reports",
-  },
-  {
-    label: "Scope",
-    value: "5M+ requests a month; 350k+ active withdrawal accounts",
-  },
-];
-
-const pokedojoMeta = [
-  { label: "Role", value: "Builder" },
-  { label: "Scope", value: "Offline classifier and online search" },
-  { label: "Signals", value: "Dense, sparse, structured, and usage" },
-];
+  "A classified index of live products, client sites, and developer workflow docs maintained by Christopher Dierkens.";
 ---
 
 <!doctype html>
@@ -49,172 +21,191 @@ const pokedojoMeta = [
   <Body>
     <Header />
     <Main>
-      <div class="flex flex-col gap-8 py-8 md:gap-12 md:py-12">
-        <header class="flex flex-col gap-4">
+      <div class="work-page">
+        <header class="work-page__header">
+          <p class="eyebrow work-page__eyebrow">Selected work</p>
           <h1>Work</h1>
-          <p class="measure">
-            I am a Staff Software Engineer at Rise. I lead the deposits and
-            withdrawals team: four engineers and three direct reports. Across my
-            career, I have 17 years of experience.
+          <p class="work-page__intro">
+            Live products, client sites, and how I work.
           </p>
         </header>
 
-        <section
-          id="rise"
-          aria-labelledby="rise-heading"
-          class="card grid-12"
-        >
-          <div class="md:col-span-12">
-            <p class="eyebrow text-muted">Rise · Case study</p>
-            <h2 id="rise-heading" class="mt-2">
-              Rise: deposits and withdrawals
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 gap-4 md:col-span-12 md:grid-cols-3">
-            {
-              riseStats.map((stat) => (
-                <div class="rounded-card border border-border bg-paper p-4">
-                  <p class="stat-value text-ink">{stat.value}</p>
-                  <p class="text-small text-muted">{stat.label}</p>
-                </div>
-              ))
-            }
-          </div>
-
-          <div class="measure flex flex-col gap-4 md:col-span-8">
-            <p>
-              The deposits and withdrawals systems handle 5M+ requests a month.
-              Rise has completed $2B+ in withdrawals across 146 bank-account
-              countries, with 350k+ active withdrawal accounts. The platform
-              supports direct deposits and three payout rails, two
-              state-regulated.
-            </p>
-            <p>
-              External errors dropped from 0.94% to under 0.01%, and the v2
-              requirements service is at $120M+ a month. The team built an
-              internal MCP server for company-wide account and operations
-              questions, and the work includes 204 agent co-authored merged PRs.
-            </p>
-          </div>
-
-          <aside class="md:col-span-4" aria-label="Rise role, team, and scope">
-            <dl class="flex flex-col gap-4">
-              {
-                riseMeta.map((item) => (
-                  <div>
-                    <dt class="mono-label text-muted">{item.label}</dt>
-                    <dd class="text-small text-ink">{item.value}</dd>
-                  </div>
-                ))
-              }
-            </dl>
-          </aside>
-        </section>
-
-        <section
-          id="pokedojo"
-          aria-labelledby="pokedojo-heading"
-          class="card grid-12"
-        >
-          <div class="md:col-span-12">
-            <p class="eyebrow text-muted">PokeDojo · Case study</p>
-            <h2 id="pokedojo-heading" class="mt-2">PokeDojo: card search</h2>
-          </div>
-
-          <div class="grid grid-cols-1 gap-4 md:col-span-12 md:grid-cols-3">
-            {
-              pokedojoStats.map((stat) => (
-                <div class="rounded-card border border-border bg-paper p-4">
-                  <p class="stat-value text-ink">{stat.value}</p>
-                  <p class="text-small text-muted">{stat.label}</p>
-                </div>
-              ))
-            }
-          </div>
-
-          <div class="measure flex flex-col gap-4 md:col-span-8">
-            <p>
-              PokeDojo is a live multi-signal search over Standard-legal Pokémon
-              TCG cards, combining an LLM query parser, embeddings, keywords,
-              and tournament deck data.
-            </p>
-            <p>
-              Search has two halves. An offline classifier labels every legal
-              card with what it does, using a function relation (function ×
-              target × source × scope) built on a 24-verb vocabulary with
-              written definitions, and every card also gets an embedding.
-              Online search parses a query into structured filters and ranks
-              candidates across four signals: dense, sparse, structured, and
-              usage.
-            </p>
-            <p>
-              Code validates model output and overrides it with deterministic
-              rules. Hard filters run over the whole legal pool, not only top
-              retrieval results. Vectors live in a JSON file scanned with
-              brute-force cosine similarity instead of a vector database, which
-              keeps infrastructure simple at this card-pool size. Each parse
-              result is baked into a shareable URL, so reloading or sharing a
-              link skips the model call.
-            </p>
-          </div>
-
-          <aside class="md:col-span-4" aria-label="PokeDojo role, scope, and signals">
-            <dl class="flex flex-col gap-4">
-              {
-                pokedojoMeta.map((item) => (
-                  <div>
-                    <dt class="mono-label text-muted">{item.label}</dt>
-                    <dd class="text-small text-ink">{item.value}</dd>
-                  </div>
-                ))
-              }
-            </dl>
-          </aside>
-
-          <div
-            class="band flex flex-col gap-4 md:col-span-12 md:flex-row md:flex-wrap md:items-center"
-            role="group"
-            aria-label="PokeDojo actions"
-          >
-            <a
-              href="https://pokedojo.pro/toolbelt/card-search"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center justify-center rounded-card bg-lilac-soft px-5 py-3 font-bold text-navy hover:underline">Try live card search</a
+        {
+          workCategories.map((category) => (
+            <section
+              class="work-category"
+              aria-labelledby={`work-category-${category.id}`}
             >
-            <a
-              href="/blog/pokedojo-card-search/"
-              class="inline-flex min-h-11 items-center justify-center rounded-card border border-on-navy-muted px-5 py-3 font-bold text-on-navy hover:underline">Read the write-up</a
-            >
-          </div>
-        </section>
-
-        <section
-          id="ai-developer-tooling"
-          aria-labelledby="ai-developer-tooling-heading"
-          class="card grid-12"
-        >
-          <div class="md:col-span-12">
-            <p class="eyebrow text-muted">Supporting writing</p>
-            <h2 id="ai-developer-tooling-heading" class="mt-2">
-              AI developer tooling
-            </h2>
-          </div>
-
-          <div class="measure md:col-span-8">
-            <p>
-              On AI developer tooling,
-              <a href="/blog/unix-principles-for-ai-agents/"
-                >Unix principles for AI agents</a
+              <h2
+                id={`work-category-${category.id}`}
+                class="work-category__heading"
               >
-              maps the Unix philosophy onto composable AI skills and the
-              audit-to-review pipeline they run.
-            </p>
-          </div>
-        </section>
+                {category.label}
+              </h2>
+              <div class="work-grid">
+                {category.entries.map((entry) => (
+                  <article id={entry.id} class="card work-card">
+                    <div class="work-card__identity">
+                      <span class="work-card__monogram" aria-hidden="true">
+                        {entry.monogram}
+                      </span>
+                      <h3 class="work-card__title">
+                        <a
+                          href={entry.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {entry.name}
+                        </a>
+                      </h3>
+                    </div>
+                    <p class="work-card__description">{entry.description}</p>
+                    <ul
+                      class="work-card__tech"
+                      aria-label={`${entry.name} technology`}
+                    >
+                      {entry.tech.map((tech) => (
+                        <li>
+                          <TechMark name={tech} />
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))
+        }
       </div>
     </Main>
     <Footer />
   </Body>
 </Html>
+
+<style>
+  .work-page {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-block: 2rem 3rem;
+  }
+
+  .work-page__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .work-page__eyebrow {
+    margin: 0;
+    color: var(--color-cobalt);
+  }
+
+  .work-page__header h1 {
+    margin: 0;
+  }
+
+  .work-page__intro {
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  .work-category {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .work-category__heading {
+    margin: 0;
+    font-size: var(--text-h3);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+
+  .work-card__identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .work-card__monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper);
+    color: var(--color-cobalt);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: var(--line-height-heading);
+  }
+
+  .work-card__title {
+    margin: 0;
+    min-width: 0;
+    font-size: var(--text-h3);
+    overflow-wrap: anywhere;
+  }
+
+  .work-card__title a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .work-card__title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .work-card__description {
+    margin: 0;
+    max-width: var(--measure);
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .work-card__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.875rem;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-card__tech li {
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    .work-page {
+      gap: 3rem;
+      padding-block: 3rem 4rem;
+    }
+  }
+</style>

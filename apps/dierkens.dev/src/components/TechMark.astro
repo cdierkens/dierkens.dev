@@ -1,0 +1,42 @@
+---
+import { techMarks, type TechMarkKey } from "../data/tech-marks";
+
+interface Props {
+  readonly name: TechMarkKey;
+}
+
+const { name } = Astro.props;
+const mark = techMarks[name];
+---
+
+<span class="tech-mark">
+  <svg
+    class="tech-mark__icon"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d={mark.path} fill="currentColor"></path>
+  </svg>
+  <span class="tech-mark__label">{mark.label}</span>
+</span>
+
+<style>
+  .tech-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-muted);
+    line-height: var(--line-height-heading);
+  }
+
+  .tech-mark__icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .tech-mark__label {
+    font-size: var(--text-small);
+  }
+</style>

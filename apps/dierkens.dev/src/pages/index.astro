@@ -14,52 +14,6 @@ const collection = await getCollection("blog");
 const now = new Date();
 const blogs = getPublishedBlogs(collection, now).slice(0, 3);
 
-const stats = [
-  { value: "$2B+", label: "in completed withdrawals" },
-  { value: "146", label: "bank-account countries" },
-  { value: "17", label: "years of experience" },
-];
-
-const proofCards = [
-  {
-    title: "Rise: deposits and withdrawals",
-    summary:
-      "At Rise, I lead the deposits and withdrawals team: four engineers and three direct reports, on a platform that has moved $2B+ in withdrawals across 146 countries.",
-    links: [
-      { label: "Read the case study", href: "/work/#rise", external: false },
-    ],
-  },
-  {
-    title: "PokeDojo card search",
-    summary:
-      "PokeDojo is a live multi-signal search over Standard-legal Pokémon TCG cards, combining an LLM query parser, embeddings, keywords, and tournament deck data.",
-    links: [
-      { label: "Read the case study", href: "/work/#pokedojo", external: false },
-      {
-        label: "Try live card search",
-        href: "https://pokedojo.pro/toolbelt/card-search",
-        external: true,
-      },
-    ],
-  },
-  {
-    title: "AI developer tooling",
-    summary:
-      "How the Unix philosophy maps onto composable AI skills and the audit-to-review pipeline they run.",
-    links: [
-      {
-        label: "See supporting writing",
-        href: "/work/#ai-developer-tooling",
-        external: false,
-      },
-      {
-        label: "Read the post",
-        href: "/blog/unix-principles-for-ai-agents/",
-        external: false,
-      },
-    ],
-  },
-];
 ---
 
 <!doctype html>
@@ -79,7 +33,7 @@ const proofCards = [
             <p class="eyebrow hero-eyebrow">Staff Software Engineer · Remote US · Authorized to work in the US without sponsorship</p>
             <h1 id="hero-title">I build payments infrastructure and AI developer tooling.</h1>
             <p>I'm a Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling. I have 17 years of experience, work remotely in the United States, and am authorized to work in the US without sponsorship.</p>
-            <p>At Rise, I lead the deposits and withdrawals team, on a platform that has moved $2B+ in withdrawals across 146 countries. Before Rise, I built backend search and semantic search at Thangs.com.</p>
+            <p>This site collects the things I build and maintain, my writing, and how I work.</p>
           </div>
 
           <section class="band hiring-card" aria-labelledby="hiring-title">
@@ -107,43 +61,13 @@ const proofCards = [
           </section>
         </section>
 
-        <section
-          class="grid-12 stats-grid home-section"
-          aria-label="Metrics"
-        >
-          {
-            stats.map((stat) => (
-              <div class="card stat-card">
-                <span class="stat-value">{stat.value}</span>
-                <span class="stat-label">{stat.label}</span>
-              </div>
-            ))
-          }
-        </section>
-
-        <section class="home-section" aria-label="Proof">
-          <div class="grid-12 proof-grid">
-            {
-              proofCards.map((card) => (
-                <article class="card proof-card">
-                  <h3>{card.title}</h3>
-                  <p class="proof-summary">{card.summary}</p>
-                  <p class="proof-actions">
-                    {card.links.map((link) => (
-                      <a
-                        href={link.href}
-                        target={link.external ? "_blank" : undefined}
-                        rel={
-                          link.external ? "noopener noreferrer" : undefined
-                        }
-                      >
-                        {link.label}
-                      </a>
-                    ))}
-                  </p>
-                </article>
-              ))
-            }
+        <section class="home-section" aria-labelledby="work-pointer-title">
+          <div class="card work-pointer">
+            <h2 id="work-pointer-title">Work</h2>
+            <p>Live products, client sites, and how I work.</p>
+            <p class="work-pointer__link">
+              <a href="/work/">See the work index</a>
+            </p>
           </div>
         </section>
 
@@ -256,49 +180,29 @@ const proofCards = [
     min-width: 0;
   }
 
-  .stat-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 0;
-  }
-
-  .stat-card .stat-value {
-    font-size: var(--text-h2);
-    line-height: var(--line-height-heading);
-  }
-
-  .stat-label {
-    color: var(--color-muted);
-  }
-
-  .proof-card {
+  .work-pointer {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     min-width: 0;
   }
 
-  .proof-card h3 {
+  .work-pointer h2 {
     margin: 0;
   }
 
-  .proof-summary {
+  .work-pointer p {
     margin: 0;
     color: var(--color-muted);
   }
 
-  .proof-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    margin: auto 0 0;
-  }
-
-  .proof-actions a {
+  .work-pointer__link a {
     display: inline-flex;
     align-items: center;
+    min-width: 44px;
     min-height: 44px;
+    color: var(--color-cobalt);
+    font-weight: 700;
   }
 
   .section-heading {
@@ -328,11 +232,6 @@ const proofCards = [
 
     .hiring-card {
       grid-column: span 5;
-    }
-
-    .stats-grid .stat-card,
-    .proof-grid .proof-card {
-      grid-column: span 4;
     }
   }
 </style>
