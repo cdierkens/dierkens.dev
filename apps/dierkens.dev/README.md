@@ -35,7 +35,7 @@ apps/dierkens.dev/
 | Route                                  | Purpose                                                |
 | -------------------------------------- | ------------------------------------------------------ |
 | `/`                                    | Home dossier                                           |
-| `/work/`                               | Work case studies                                      |
+| `/work/`                               | Classified work index                                  |
 | `/about/`                              | About and contact paths                                |
 | `/blog/`                               | Blog index                                             |
 | `/blog/<slug>/`                        | Published posts                                        |
