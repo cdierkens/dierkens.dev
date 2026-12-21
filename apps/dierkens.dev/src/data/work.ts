@@ -2,9 +2,9 @@ import type { TechMarkKey } from "./tech-marks";
 
 export interface WorkEntry {
   readonly description: string;
+  readonly favicon: string;
   readonly href: string;
   readonly id?: string;
-  readonly monogram: string;
   readonly name: string;
   readonly tech: readonly TechMarkKey[];
 }
@@ -23,7 +23,7 @@ export const workCategories: readonly WorkCategory[] = [
       {
         id: "pokedojo",
         name: "PokeDojo",
-        monogram: "PD",
+        favicon: "/images/work/pokedojo.svg",
         description:
           "Pokémon TCG tools for card search, deck legality checks, and match prep.",
         href: "https://pokedojo.pro/",
@@ -31,7 +31,7 @@ export const workCategories: readonly WorkCategory[] = [
       },
       {
         name: "Basement of Stinkology",
-        monogram: "BS",
+        favicon: "/images/work/basement-of-stinkology.png",
         description: "Sign-in gated movie watchlist and viewing tracker.",
         href: "https://basementofstinkology.app/",
         tech: ["nuxt", "vue", "tailwindcss", "prisma", "firebase"],
@@ -44,7 +44,7 @@ export const workCategories: readonly WorkCategory[] = [
     entries: [
       {
         name: "Bluebird Cabinetry and Design",
-        monogram: "BB",
+        favicon: "/images/work/bluebird-cabinetry-and-design.png",
         description:
           "Cabinetry design, sales, and 3D space planning site for a Cincinnati studio.",
         href: "https://bluebirdcabinetryanddesign.com/",
@@ -58,7 +58,7 @@ export const workCategories: readonly WorkCategory[] = [
     entries: [
       {
         name: "Dierkens Agent Skills",
-        monogram: "DS",
+        favicon: "/images/work/dierkens-agent-skills.svg",
         description:
           "Public docs and CLI for a personal agent skills library and evidence-backed software workflow.",
         href: "https://skills.dierkens.dev/",

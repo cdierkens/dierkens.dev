@@ -46,8 +46,14 @@ const description =
                 {category.entries.map((entry) => (
                   <article id={entry.id} class="card work-card">
                     <div class="work-card__identity">
-                      <span class="work-card__monogram" aria-hidden="true">
-                        {entry.monogram}
+                      <span class="work-card__favicon" aria-hidden="true">
+                        <img
+                          src={entry.favicon}
+                          alt=""
+                          width="32"
+                          height="32"
+                          decoding="async"
+                        />
                       </span>
                       <h3 class="work-card__title">
                         <a
@@ -143,22 +149,22 @@ const description =
     min-width: 0;
   }
 
-  .work-card__monogram {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .work-card__favicon {
+    display: block;
     flex-shrink: 0;
     width: 2.75rem;
     height: 2.75rem;
+    overflow: hidden;
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-card);
     background-color: var(--color-paper);
-    color: var(--color-cobalt);
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: var(--line-height-heading);
+  }
+
+  .work-card__favicon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .work-card__title {
