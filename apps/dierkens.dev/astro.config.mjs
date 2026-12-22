@@ -5,7 +5,7 @@ import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 
 import cloudflare from "@astrojs/cloudflare";
-import remarkMermaidMotion from "mermaid-motion/remark";
+import remarkMermaidMotion from "@dierkens.dev/mermaid-motion/remark";
 import { remarkReadingTime } from "./astro-plugins/remark-reading-time.mjs";
 
 // https://astro.build/config

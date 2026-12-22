@@ -44,6 +44,9 @@ importers:
       '@astrojs/tailwind':
         specifier: ^5.1.2
         version: 5.1.2(astro@4.16.9(@types/node@20.14.1)(rollup@4.24.4)(typescript@5.6.3))(tailwindcss@3.4.14)
+      '@dierkens.dev/mermaid-motion':
+        specifier: 0.1.0
+        version: 0.1.0
       '@tailwindcss/typography':
         specifier: ^0.5.15
         version: 0.5.15(tailwindcss@3.4.14)
@@ -53,9 +56,6 @@ importers:
       mdast-util-to-string:
         specifier: ^4.0.0
         version: 4.0.0
-      mermaid-motion:
-        specifier: github:cdierkens/mermaid-motion#851fed374d3bc4e632ccdf4559e76bf0985cdf84
-        version: https://codeload.github.com/cdierkens/mermaid-motion/tar.gz/851fed374d3bc4e632ccdf4559e76bf0985cdf84
       reading-time:
         specifier: ^1.5.0
         version: 1.5.0
@@ -272,6 +272,10 @@ packages:
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
+
+  '@dierkens.dev/mermaid-motion@0.1.0':
+    resolution: {integrity: sha512-KZw4ceZz4bniG3ER7s5pSfKyoJlb5Vhd6oIZK8f9Iqe/2uhOIvHtkDQRrzi4kq2/c7YnD5XViSaWe8Ni4OM3Bw==}
+    engines: {node: '>=20'}
 
   '@emmetio/abbreviation@2.3.3':
     resolution: {integrity: sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA==}
@@ -2096,11 +2100,6 @@ packages:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
     engines: {node: '>= 8'}
 
-  mermaid-motion@https://codeload.github.com/cdierkens/mermaid-motion/tar.gz/851fed374d3bc4e632ccdf4559e76bf0985cdf84:
-    resolution: {tarball: https://codeload.github.com/cdierkens/mermaid-motion/tar.gz/851fed374d3bc4e632ccdf4559e76bf0985cdf84}
-    version: 0.1.0
-    engines: {node: '>=20'}
-
   mermaid@13.0.0:
     resolution: {integrity: sha512-0Uk8PJOpT+swi1Pl+tuja0rpeBFNpC8KXNQwFqyBvggxR3ywmM6fA4JJDSJCTjFvPHSjlly7dsuedjHZR4GGIQ==}
     engines: {node: '>=20'}
@@ -3529,6 +3528,13 @@ snapshots:
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
+
+  '@dierkens.dev/mermaid-motion@0.1.0':
+    dependencies:
+      dom-serializer: 3.2.0
+      domhandler: 6.0.1
+      htmlparser2: 12.0.0
+      mermaid: 13.0.0
 
   '@emmetio/abbreviation@2.3.3':
     dependencies:
@@ -5399,13 +5405,6 @@ snapshots:
   merge-stream@2.0.0: {}
 
   merge2@1.4.1: {}
-
-  mermaid-motion@https://codeload.github.com/cdierkens/mermaid-motion/tar.gz/851fed374d3bc4e632ccdf4559e76bf0985cdf84:
-    dependencies:
-      dom-serializer: 3.2.0
-      domhandler: 6.0.1
-      htmlparser2: 12.0.0
-      mermaid: 13.0.0
 
   mermaid@13.0.0:
     dependencies:
