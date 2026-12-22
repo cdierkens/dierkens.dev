@@ -8,6 +8,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Html from "../components/Html.astro";
 import Main from "../components/Main.astro";
+import TechMark from "../components/TechMark.astro";
 import { SITE_AUTHOR, SITE_DESCRIPTION } from "../consts";
 
 const collection = await getCollection("blog");
@@ -31,9 +32,9 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
         <section class="grid-12 hero" aria-labelledby="hero-title">
           <div class="hero-copy">
             <p class="eyebrow hero-eyebrow">Staff Software Engineer · Remote US · Authorized to work in the US without sponsorship</p>
-            <h1 id="hero-title">I build payments infrastructure and AI developer tooling.</h1>
-            <p>I'm a Staff Software Engineer, full-stack with backend and platform depth, payments infrastructure, and AI developer tooling. I have 17 years of experience, work remotely in the United States, and am authorized to work in the US without sponsorship.</p>
-            <p>This site collects the things I build and maintain, my writing, and how I work.</p>
+            <h1 id="hero-title">I build payments infrastructure, search, and AI developer tooling.</h1>
+            <p>I'm a Staff Software Engineer with 17 years of experience, full-stack with backend and platform depth. I work across the stack, from front end to back end and cloud infrastructure, and I go deepest on backend and platform work. I'm remote in the United States and authorized to work in the US without sponsorship.</p>
+            <p>This site collects the things I build and maintain, my writing, and how I work. The <a class="tap-link" href="/resume.pdf">resume</a> has the full history.</p>
           </div>
 
           <section class="band hiring-card" aria-labelledby="hiring-title">
@@ -64,6 +65,73 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
               <a href="/about/">About</a>
             </p>
           </section>
+        </section>
+
+        <section class="home-section" aria-labelledby="profile-title">
+          <div class="section-heading">
+            <h2 id="profile-title">What I build and how I work</h2>
+          </div>
+          <div class="grid-12 profile-grid">
+            <div class="card profile-card">
+              <h3>What I build</h3>
+              <p>I've built payments infrastructure, search and AI systems, and developer tooling across 17 years, from React, Next.js, Vue, and Nuxt interfaces to APIs, data stores, and cloud infrastructure. On PokeDojo, my card search combines an LLM query parser, embeddings, keywords, and tournament deck data. At Physna, I collaborated on backend search for Thangs.com, building full-text and autocomplete APIs with MongoDB Atlas and working with teammates on semantic search using Pinecone and MongoDB as vector stores. At Rise, I led the deposits and withdrawals team on payments infrastructure.</p>
+              <p class="profile-links">
+                <a
+                  href="https://pokedojo.pro/toolbelt/card-search"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-umami-event="outbound-project"
+                  data-umami-event-project="pokedojo-card-search">Try PokeDojo card search</a
+                >
+              </p>
+            </div>
+            <div class="card profile-card">
+              <h3>How I work</h3>
+              <p>I like small, single-purpose tools that compose. The <a class="tap-link" href="https://skills.dierkens.dev/" target="_blank" rel="noopener noreferrer">agent skills library</a> I maintain works that way: each skill does one job and hands off to the next step. I wrote about the idea in <a class="tap-link" href="/blog/unix-principles-for-ai-agents/">Unix principles for AI agents</a>. I'm open to full-stack roles, including front-end-leaning ones, for the right fit, and the backend is where I find the hardest system design problems. I'd rather own an outcome end to end with people who care about craft and make room to keep learning.</p>
+            </div>
+            <div class="card profile-card stack-card">
+              <h3>Technologies I work across</h3>
+              <div class="stack-groups">
+                <div class="stack-group">
+                  <h4 class="mono-label stack-label">Languages</h4>
+                  <ul class="stack-list">
+                    <li><TechMark name="typescript" /></li>
+                    <li><span class="stack-text">Python</span></li>
+                  </ul>
+                </div>
+                <div class="stack-group">
+                  <h4 class="mono-label stack-label">Front end</h4>
+                  <ul class="stack-list">
+                    <li><TechMark name="react" /></li>
+                    <li><TechMark name="nextjs" /></li>
+                    <li><TechMark name="vue" /></li>
+                    <li><TechMark name="nuxt" /></li>
+                    <li><TechMark name="tailwindcss" /></li>
+                    <li><TechMark name="vite" /></li>
+                  </ul>
+                </div>
+                <div class="stack-group">
+                  <h4 class="mono-label stack-label">
+                    Back end, data, and platform
+                  </h4>
+                  <ul class="stack-list">
+                    <li><TechMark name="effect" /></li>
+                    <li><TechMark name="prisma" /></li>
+                    <li><span class="stack-text">PostgreSQL</span></li>
+                    <li><span class="stack-text">MySQL</span></li>
+                    <li><span class="stack-text">MongoDB Atlas</span></li>
+                    <li><span class="stack-text">Pinecone</span></li>
+                    <li><TechMark name="firebase" /></li>
+                    <li><TechMark name="googlecloud" /></li>
+                    <li><TechMark name="cloudflare" /></li>
+                    <li><span class="stack-text">Pulumi</span></li>
+                    <li><TechMark name="vercel" /></li>
+                    <li><TechMark name="sanity" /></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section class="home-section" aria-labelledby="work-pointer-title">
@@ -185,6 +253,81 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
     min-width: 0;
   }
 
+  .profile-grid {
+    align-items: stretch;
+  }
+
+  .profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .profile-card h3 {
+    margin: 0;
+  }
+
+  .profile-card p {
+    margin: 0;
+  }
+
+  .profile-card .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    margin-top: auto;
+    padding-top: 0.25rem;
+    font-size: var(--text-small);
+  }
+
+  .profile-links a,
+  .tap-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-weight: 700;
+  }
+
+  .stack-card {
+    gap: 1rem;
+  }
+
+  .stack-groups {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .stack-group {
+    min-width: 0;
+  }
+
+  .stack-label {
+    margin: 0 0 0.5rem;
+    color: var(--color-muted);
+  }
+
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stack-list li {
+    min-width: 0;
+  }
+
+  .stack-text {
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    line-height: var(--line-height-heading);
+  }
+
   .work-pointer {
     display: flex;
     flex-direction: column;
@@ -237,6 +380,19 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
 
     .hiring-card {
       grid-column: span 5;
+    }
+
+    .profile-card {
+      grid-column: span 6;
+    }
+
+    .stack-card {
+      grid-column: span 12;
+    }
+
+    .stack-groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
     }
   }
 </style>
