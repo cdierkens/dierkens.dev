@@ -34,7 +34,10 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
             <p class="eyebrow hero-eyebrow">Staff Software Engineer · Remote US · Authorized to work in the US without sponsorship</p>
             <h1 id="hero-title">I build payments infrastructure, search, and AI developer tooling.</h1>
             <p>I'm a Staff Software Engineer with 17 years of experience, full-stack with backend and platform depth. I work across the stack, from front end to back end and cloud infrastructure, and I go deepest on backend and platform work. I'm remote in the United States and authorized to work in the US without sponsorship.</p>
-            <p>This site collects the things I build and maintain, my writing, and how I work. The <a class="prose-tap" href="/resume.pdf">resume</a> has the full history.</p>
+            <p>This site collects the things I build and maintain, my writing, and how I work.</p>
+            <p class="link-row">
+              <a href="/resume.pdf">The resume has the full history</a>
+            </p>
           </div>
 
           <section class="band hiring-card" aria-labelledby="hiring-title">
@@ -87,7 +90,11 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
             </div>
             <div class="card profile-card">
               <h3>How I work</h3>
-              <p>I like small, single-purpose tools that compose. The <a class="prose-tap" href="https://skills.dierkens.dev/" target="_blank" rel="noopener noreferrer">agent skills library</a> I maintain works that way: each skill does one job and hands off to the next step. I wrote about the idea in <a class="prose-tap" href="/blog/unix-principles-for-ai-agents/">Unix principles for AI agents</a>. I'm open to full-stack roles, including front-end-leaning ones, for the right fit, and the backend is where I find the hardest system design problems. I'd rather own an outcome end to end with people who care about craft and make room to keep learning.</p>
+              <p>I like small, single-purpose tools that compose. The agent skills library I maintain works that way: each skill does one job and hands off to the next step. I wrote about the idea in Unix principles for AI agents. I'm open to full-stack roles, including front-end-leaning ones, for the right fit, and the backend is where I find the hardest system design problems. I'd rather own an outcome end to end with people who care about craft and make room to keep learning.</p>
+              <p class="link-row">
+                <a href="https://skills.dierkens.dev/" target="_blank" rel="noopener noreferrer">See the skills docs</a>
+                <a href="/blog/unix-principles-for-ai-agents/">Read the write-up</a>
+              </p>
             </div>
             <div class="card profile-card stack-card">
               <h3>Technologies I work across</h3>
@@ -290,18 +297,21 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
     font-weight: 700;
   }
 
-  .prose-tap {
-    position: relative;
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding-top: 0.25rem;
+    font-size: var(--text-small);
   }
 
-  .prose-tap::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: -0.25rem;
-    right: -0.25rem;
-    height: 44px;
-    transform: translateY(-50%);
+  .link-row a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-weight: 700;
   }
 
   .stack-card {
