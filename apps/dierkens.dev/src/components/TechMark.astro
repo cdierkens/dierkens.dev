@@ -16,7 +16,7 @@ const mark = techMarks[name];
     aria-hidden="true"
     focusable="false"
   >
-    <path d={mark.path} fill="currentColor"></path>
+    {mark.path && <path d={mark.path} fill="currentColor"></path>}
   </svg>
   <span class="tech-mark__label">{mark.label}</span>
 </span>
@@ -31,6 +31,7 @@ const mark = techMarks[name];
   }
 
   .tech-mark__icon {
+    display: block;
     flex-shrink: 0;
     width: 1.125rem;
     height: 1.125rem;
