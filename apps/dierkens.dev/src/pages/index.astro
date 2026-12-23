@@ -78,7 +78,7 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
             <div class="card profile-card">
               <h3>What I build</h3>
               <p>I've built payments infrastructure, search and AI systems, and developer tooling across 17 years, from React, Next.js, Vue, and Nuxt interfaces to APIs, data stores, and cloud infrastructure. On PokeDojo, my card search combines an LLM query parser, embeddings, keywords, and tournament deck data. At Physna, I collaborated on backend search for Thangs.com, building full-text and autocomplete APIs with MongoDB Atlas and working with teammates on semantic search using Pinecone and MongoDB as vector stores. At Rise, I led the deposits and withdrawals team on payments infrastructure.</p>
-              <p class="profile-links">
+              <p class="link-row">
                 <a
                   href="https://pokedojo.pro/toolbelt/card-search"
                   target="_blank"
@@ -279,24 +279,6 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
     margin: 0;
   }
 
-  .profile-card .profile-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    margin: 0;
-    margin-top: auto;
-    padding-top: 0.25rem;
-    font-size: var(--text-small);
-  }
-
-  .profile-links a {
-    display: inline-flex;
-    align-items: center;
-    min-width: 44px;
-    min-height: 44px;
-    font-weight: 700;
-  }
-
   .link-row {
     display: flex;
     flex-wrap: wrap;
@@ -312,6 +294,10 @@ const blogs = getPublishedBlogs(collection, now).slice(0, 3);
     min-width: 44px;
     min-height: 44px;
     font-weight: 700;
+  }
+
+  .profile-card .link-row {
+    margin-top: auto;
   }
 
   .stack-card {
